@@ -1,0 +1,25 @@
+[Desktop Entry]
+Name=Cluster
+Name[zh_TW]=容器叢集
+Name[zh_CN]=容器集群
+Name[ja]=クラスター
+Name[ko]=클러스터
+Name[fr]=Cluster
+Name[de]=Cluster
+Name[es]=Clúster
+Name[it]=Cluster
+Name[pt_BR]=Cluster
+Name[ru]=Кластер
+Name[vi]=Cụm máy
+Name[th]=คลัสเตอร์
+Name[id]=Klaster
+GenericName=Kubernetes Manager
+GenericName[zh_TW]=Kubernetes 管理
+Comment=用點選的方式建好、管好一個 Kubernetes 叢集（k3s）
+Comment[en]=Build and manage a Kubernetes cluster (k3s) by clicking
+Keywords=kubernetes;k8s;k3s;cluster;container;叢集;容器;
+Exec=pomelo-cluster
+Icon=pomelo-cluster
+Type=Application
+Categories=System;X-Pomelo-Productivity;
+StartupWMClass=pomelo-cluster

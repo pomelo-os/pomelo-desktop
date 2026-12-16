@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Pomelo
+Comment=輕量、快速的桌面環境
+Comment[zh_TW]=輕量、快速的桌面環境
+Exec=pomelo-session
+TryExec=pomelo-session
+Type=Application
+DesktopNames=Pomelo

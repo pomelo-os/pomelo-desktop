@@ -1,0 +1,17 @@
+[Desktop Entry]
+Name=Assistant
+Name[zh_TW]=小幫手
+Comment=在這台電腦上執行的 AI 小幫手
+Comment[en]=Local AI assistant
+Keywords=ai;assistant;chat;llm;小幫手;小柚;柚子;助理;聊天;pomi;
+Exec=pomelo-assistant
+Icon=pomelo-assistant
+Type=Application
+Categories=Utility;X-Pomelo-Productivity;
+StartupWMClass=pomelo-assistant
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings
+Name[zh_TW]=小幫手設定
+Exec=pomelo-assistant --settings

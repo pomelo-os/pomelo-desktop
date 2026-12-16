@@ -878,6 +878,8 @@ static void do_insert_cd(void)
 	int ok = pm_file_dialog(_("選擇光碟映像"), "pomelo-vm", icon, 0, dir[0] ? dir : NULL, NULL, types, 1, &type, path, sizeof path);
 	paint_all();
 	if (!ok) return;
+	char cerr[300];
+	if (vm_check_iso(path, cerr, sizeof cerr, NULL, 0)) { show_error(_("無法放入光碟"), cerr); return; }
 	char q[PATH_MAX + 16], cmd[PATH_MAX + 200];
 	js_quote(q, sizeof q, path);
 	snprintf(cmd, sizeof cmd, "{\"execute\":\"blockdev-change-medium\",\"arguments\":{\"id\":\"cd\",\"filename\":%s,\"format\":\"raw\",\"read-only-mode\":\"read-only\"}}", q);
@@ -1122,7 +1124,7 @@ static void menu_power(void)
 	};
 	switch (popup_at(TB_POWER, m, LEN(m))) {
 	case 1:
-		if (qmp_simple(CV, "system_powerdown")) show_error(_("無法關機"), _("跟虛擬機器的連線中斷了"));
+		if (qmp_powerdown(CV)) show_error(_("無法關機"), _("跟虛擬機器的連線中斷了"));
 		break;
 	case 2:
 		if (confirm(_("重新開機就像按下電腦的重置按鈕，沒存的資料會不見。"), _("重新開機"))) qmp_simple(CV, "system_reset");
@@ -1471,7 +1473,7 @@ static void close_window(void)
 	char msg[300];
 	snprintf(msg, sizeof msg, _("「%s」還在執行，關掉視窗後要怎麼做？"), CV->name);
 	int r = ask(msg, b, 3, 2, 1);
-	if (r == 0) { save_thumb(); qmp_simple(CV, "system_powerdown"); quit_req = 1; }
+	if (r == 0) { save_thumb(); qmp_powerdown(CV); quit_req = 1; }
 	else if (r == 2) { save_thumb(); quit_req = 1; }
 }
 

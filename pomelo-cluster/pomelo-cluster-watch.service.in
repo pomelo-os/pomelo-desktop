@@ -1,0 +1,7 @@
+[Unit]
+Description=Pomelo cluster watch (notify when something is wrong)
+
+[Service]
+Type=oneshot
+ExecStart=@BINDIR@/pomelo-cluster watch
+Nice=10

@@ -1,0 +1,710 @@
+# pomelo-firewall Bahasa Indonesia 翻譯（原文	譯文）
+Telnet 沒有加密，密碼會用明碼在網路上傳送。	Telnet tidak terenkripsi; kata sandi dikirim lewat jaringan sebagai teks biasa.
+改用 SSH（22 埠）；若一定要用，只允許特定 IP。	Gunakan SSH (port 22); jika harus dipakai, izinkan hanya IP tertentu.
+FTP 沒有加密，帳號密碼與檔案都能被旁人看到。	FTP tidak terenkripsi; nama pengguna, kata sandi, dan berkas dapat dilihat orang lain.
+改用 SFTP（走 SSH）或 FTPS；若一定要用，只允許特定網段。	Gunakan SFTP (lewat SSH) atau FTPS; jika harus dipakai, izinkan hanya subnet tertentu.
+TFTP 完全沒有認證，任何人都能讀寫檔案。	TFTP sama sekali tanpa autentikasi; siapa pun dapat membaca dan menulis berkas.
+除非在開機安裝網路中，否則請關閉；需要時只允許特定 IP。	Matikan kecuali Anda berada di jaringan instalasi boot jaringan; bila perlu, izinkan hanya IP tertentu.
+rsh、rlogin 是過時且不安全的遠端登入，沒有加密。	rsh dan rlogin adalah login jarak jauh yang usang dan tidak aman, tanpa enkripsi.
+改用 SSH，並關閉這個埠。	Gunakan SSH dan tutup port ini.
+SMB（檔案分享）暴露在網路上是勒索軟體與漏洞攻擊最常見的入口。	SMB (berbagi berkas) yang terbuka ke jaringan adalah pintu masuk paling umum bagi ransomware dan eksploitasi.
+只允許區網（例如 192.168.0.0/16）或特定 IP，不要對全網開放。	Izinkan hanya LAN (mis. 192.168.0.0/16) atau IP tertentu; jangan buka untuk semua orang.
+NetBIOS 是舊式檔案分享，常被用來探測與攻擊。	NetBIOS adalah berbagi berkas versi lama, sering dipakai untuk pemindaian dan serangan.
+只允許區網，或直接關閉。	Izinkan hanya LAN, atau tutup saja.
+RDP 是被暴力破解與漏洞攻擊最多的服務之一。	RDP adalah salah satu layanan yang paling sering diserang brute force dan eksploitasi.
+只允許特定 IP 或透過 VPN 連線；不要對全網開放。	Izinkan hanya IP tertentu atau sambungkan lewat VPN; jangan buka untuk semua orang.
+VNC 的加密與認證通常很弱。	Enkripsi dan autentikasi VNC biasanya lemah.
+只允許特定 IP，或改走 SSH 隧道／VPN。	Izinkan hanya IP tertentu, atau gunakan terowongan SSH atau VPN.
+資料庫直接對全網開放，會被暴力破解與掃描。	Basis data yang terbuka untuk semua orang akan diserang brute force dan dipindai.
+只允許應用程式主機的 IP 或區網；不要對全網開放。	Izinkan hanya IP host aplikasi atau LAN; jangan buka untuk semua orang.
+只允許應用程式主機的 IP 或區網。	Izinkan hanya IP host aplikasi atau LAN.
+MongoDB 對全網開放且沒設密碼，是資料外洩最常見的原因。	MongoDB yang terbuka untuk semua orang tanpa kata sandi adalah penyebab kebocoran data yang paling umum.
+只允許應用程式主機的 IP，並確認有開啟認證。	Izinkan hanya IP host aplikasi dan pastikan autentikasi aktif.
+Redis 預設沒有密碼，對全網開放等於讓別人控制你的主機。	Redis tidak punya kata sandi secara bawaan; terbuka untuk semua orang berarti membiarkan orang lain mengendalikan host Anda.
+只允許本機或特定 IP。	Izinkan hanya localhost atau IP tertentu.
+Elasticsearch 對全網開放常導致資料被讀取或刪除。	Elasticsearch yang terbuka untuk semua orang sering menyebabkan data dibaca atau dihapus.
+只允許特定 IP，並開啟認證。	Izinkan hanya IP tertentu dan aktifkan autentikasi.
+MQTT 預設沒有加密，裝置資料與控制指令可能被看到或竄改。	MQTT tidak terenkripsi secara bawaan; data perangkat dan perintah kontrol dapat dilihat atau diubah.
+改用 8883（TLS），或只允許區網／特定 IP。	Gunakan 8883 (TLS), atau izinkan hanya LAN atau IP tertentu.
+SNMP v1／v2c 用明碼社群字串，資訊容易外洩。	SNMP v1/v2c memakai community string berupa teks biasa, sehingga informasi mudah bocor.
+只允許監控主機的 IP，並改用 SNMPv3。	Izinkan hanya IP host pemantau dan beralih ke SNMPv3.
+Docker 沒加密的 API 等於把整台主機的管理員權限交給任何人。	API Docker tanpa enkripsi sama dengan menyerahkan kendali administrator penuh atas seluruh host kepada siapa saja.
+不要對外開放；需要時用 TLS（2376）並限制來源。	Jangan diekspos keluar; bila perlu, gunakan TLS (2376) dan batasi sumbernya.
+Memcached 沒有認證，且曾被用來放大 DDoS 攻擊。	Memcached tidak punya autentikasi dan pernah dipakai untuk serangan DDoS amplifikasi.
+對所有來源開放	Terbuka untuk semua sumber
+這個埠	Port ini
+如果這台主機就是專門提供這個服務、而且前面有其他保護（VPN、上游防火牆），可以保留並選「不再提示」。	Jika host ini memang khusus menyediakan layanan ini dan sudah dilindungi di tempat lain (VPN, firewall hulu), Anda dapat mempertahankannya dan memilih "Jangan tampilkan lagi".
+改成只允許區網	Izinkan hanya LAN
+SSH 對所有來源開放，而且沒有速率限制	SSH terbuka untuk semua sumber dan tanpa pembatasan laju
+網路上的機器人會不停嘗試猜密碼。	Bot di internet terus mencoba menebak kata sandi.
+開啟「Pomelo 防護」的自動封鎖與連線數限制，或只允許特定 IP；並建議改用金鑰登入。	Aktifkan blokir otomatis dan batas koneksi di "Perlindungan Pomelo", atau izinkan hanya IP tertentu; disarankan juga login dengan kunci.
+如果 sshd 已經設定只能用金鑰登入，風險小很多。	Jika sshd sudah diatur hanya menerima login dengan kunci, risikonya jauh lebih kecil.
+開啟自動封鎖	Aktifkan blokir otomatis
+允許的來源範圍很大	Rentang sumber yang diizinkan sangat besar
+這個網段包含上千萬個位址，不太可能全部都是你信任的。	Subnet ini berisi puluhan juta alamat; tidak mungkin semuanya tepercaya.
+縮小成真正需要的網段或 IP。	Persempit menjadi subnet atau IP yang benar-benar dibutuhkan.
+如果這是公司內部的大網段（例如 10.0.0.0/8），可以保留。	Jika ini jaringan internal besar milik perusahaan (mis. 10.0.0.0/8), Anda dapat mempertahankannya.
+縮小來源	Persempit sumber
+這條規則允許所有來源連入所有埠	Aturan ini mengizinkan semua sumber mengakses semua port
+等於沒有防火牆。	Itu sama saja dengan tidak punya firewall.
+改成只允許需要的埠（例如 22、80、443），或限制來源。	Izinkan hanya port yang dibutuhkan (mis. 22, 80, 443), atau batasi sumbernya.
+只有在這條規則是故意放在最後當作「預設允許」時才是正常的。	Ini normal hanya jika aturan ini sengaja diletakkan paling akhir sebagai "izinkan secara bawaan".
+允許了全部種類的 ICMP	Semua jenis ICMP diizinkan
+除了 ping 與必要的錯誤通知之外，其他 ICMP（例如重新導向）可能被拿來攻擊。	Selain ping dan pemberitahuan galat yang penting, ICMP lain (seperti redirect) dapat dipakai untuk menyerang.
+只允許 echo-request（ping）、destination-unreachable、time-exceeded。	Izinkan hanya echo-request (ping), destination-unreachable, time-exceeded.
+這裡只檢查 IPv4 的 ICMP；IPv6 需要 ICMPv6（鄰居探索）才能運作，允許全部 ICMPv6 是正常的。	Di sini hanya ICMP IPv4 yang diperiksa; IPv6 membutuhkan ICMPv6 (neighbor discovery) agar berfungsi, jadi mengizinkan semua ICMPv6 itu normal.
+這是臨時規則，已經過期但還在生效	Ini aturan sementara yang sudah kedaluwarsa tetapi masih aktif
+備註裡的到期日已過，這條規則可能被遺忘了。	Tanggal kedaluwarsa di catatan sudah lewat; aturan ini mungkin terlupakan.
+確認不再需要後刪除或停用。	Hapus atau nonaktifkan setelah memastikan tidak dibutuhkan lagi.
+備註的日期只是文字，系統不會自動移除這條規則。	Tanggal di catatan hanyalah teks; sistem tidak akan menghapus aturan ini secara otomatis.
+備註寫的是	Catatan menyebutkan
+但埠是	tetapi port-nya
+備註和實際內容不一致，之後維護的人容易看錯。	Catatan tidak cocok dengan isi sebenarnya, sehingga mudah menyesatkan orang yang merawatnya nanti.
+確認要開的是哪個埠，並修正備註或埠。	Pastikan port mana yang seharusnya dibuka, lalu perbaiki catatan atau port-nya.
+如果服務改用了非標準埠（例如 SSH 改成 2222），這是正常的。	Jika layanan memakai port tidak standar (mis. SSH diubah ke 2222), ini normal.
+你目前連線的位址	Alamat koneksi Anda saat ini
+預設閘道（路由器）	Gateway bawaan (router)
+DNS 伺服器	Server DNS
+這條規則會擋掉	Aturan ini akan memblokir
+擋掉之後可能立刻斷線、無法上網或無法連回這台主機。	Setelah diblokir, koneksi Anda bisa langsung putus, internet tidak bisa diakses, atau Anda tidak bisa terhubung kembali ke host ini.
+改成更精確的來源，或確認真的要封鎖。	Gunakan sumber yang lebih tepat, atau pastikan Anda memang ingin memblokirnya.
+如果你是從別的位址連線，這條可能不影響你。	Jika Anda terhubung dari alamat lain, aturan ini mungkin tidak memengaruhi Anda.
+這條規則會擋掉整個區網	Aturan ini memblokir seluruh LAN
+區網內的電腦、印表機都連不到這台主機。	Komputer dan printer di LAN tidak akan bisa menjangkau host ini.
+確認真的要封鎖整個區網。	Pastikan Anda memang ingin memblokir seluruh LAN.
+如果這台是對外伺服器、不需要區網連入，這是正常的。	Jika ini server yang menghadap publik dan tidak perlu akses LAN, ini normal.
+這條鏈是由其他程式管理的	Chain ini dikelola oleh program lain
+直接修改，下次該程式重新載入規則時會被覆蓋。	Jika diubah langsung, perubahan akan tertimpa saat program itu memuat ulang aturannya.
+建議到該工具（ufw、firewalld、Docker…）設定；或改放在 INPUT 或 DOCKER-USER。	Sebaiknya atur di alat tersebut (ufw, firewalld, Docker...), atau letakkan aturan Anda di INPUT atau DOCKER-USER.
+入站的預設政策是「允許」，而且最後沒有全部擋掉的規則	Kebijakan masuk bawaan adalah "Izinkan" dan tidak ada aturan akhir yang memblokir semuanya
+沒有被特別擋掉的埠都是開放的。	Setiap port yang tidak diblokir secara khusus terbuka.
+套用「基本規則」：允許已建立的連線與 SSH，其餘預設拒絕（會先給你看差異，並有 30 秒自動還原）。	Terapkan "Aturan dasar": izinkan koneksi yang sudah terjalin dan SSH, tolak sisanya secara bawaan (Anda melihat perbedaannya dulu, dengan pemulihan otomatis dalam 30 detik).
+如果這台主機的防火牆在別處（路由器、雲端安全群組、上游設備），這個提示可以忽略。	Jika firewall host ini ada di tempat lain (router, security group cloud, perangkat hulu), pemberitahuan ini dapat diabaikan.
+套用基本規則	Terapkan aturan dasar
+第	Aturan nomor 
+條規則永遠不會生效：被第	 tidak pernah berlaku: tertutup oleh aturan nomor 
+條擋在前面	 yang berada di depannya
+前面的規則已經處理了同樣的封包，這條多餘。	Aturan sebelumnya sudah menangani paket yang sama; aturan ini berlebihan.
+前面的規則做了相反的處理，這條的意圖不會實現。	Aturan sebelumnya melakukan hal yang berlawanan, sehingga maksud aturan ini tidak akan pernah berlaku.
+調整順序（把比較具體的規則放前面），或刪除多餘的規則。	Ubah urutan (taruh aturan yang lebih spesifik di depan) atau hapus aturan yang berlebihan.
+如果這條是故意保留備用，可以選「不再提示」。	Jika Anda sengaja menyimpan aturan ini sebagai cadangan, pilih "Jangan tampilkan lagi".
+出站全部允許，而且沒有任何記錄	Semua lalu lintas keluar diizinkan dan tidak ada yang dicatat
+如果主機被入侵，向外連線的行為不會留下紀錄。	Jika host disusupi, koneksi keluar tidak akan meninggalkan catatan.
+需要時可以對新的出站連線加一條限速的「記錄」規則。	Bila perlu, tambahkan aturan "Catat" dengan pembatasan laju untuk koneksi keluar baru.
+一般桌面電腦這樣設定很普遍，不一定要處理。	Ini umum pada desktop biasa dan belum tentu perlu diperbaiki.
+無法讀取目前的 iptables 規則	Tidak dapat membaca aturan iptables saat ini
+規則在你編輯期間被其他程式改動了：	Aturan diubah oleh program lain saat Anda mengedit:
+請重新載入後再編輯（為了避免蓋掉別人的修改，沒有寫入任何東西）	Muat ulang lalu edit lagi (agar tidak menimpa perubahan orang lain, tidak ada yang ditulis)
+無法建立備份，已取消寫回	Tidak dapat membuat cadangan; penulisan dibatalkan
+寫回失敗，已自動還原到寫回前的備份	Penulisan gagal; otomatis dipulihkan ke cadangan sebelum penulisan
+系統沒有偵測到規則持久化機制（iptables-persistent／iptables-services）	Mekanisme penyimpanan aturan permanen tidak terdeteksi (iptables-persistent / iptables-services)
+無法讀取規則	Tidak dapat membaca aturan
+為了避免把其他程式管理的規則存進檔案、造成重開機後衝突，沒有同步存檔	Tidak disinkronkan ke berkas, agar aturan yang dikelola program lain tidak tersimpan dan menimbulkan konflik setelah reboot
+請用那些程式自己的方式保存。	Simpan dengan cara bawaan program-program tersebut.
+無法寫入	Tidak dapat menulis
+已同步存到	Juga disimpan ke
+；請確認 iptables 與 ip6tables 服務已啟用（systemctl enable iptables ip6tables）	; pastikan layanan iptables dan ip6tables sudah aktif (systemctl enable iptables ip6tables)
+Pomelo 防火牆管理員 — iptables 的圖形管理介面（不取代 iptables、ufw、firewalld，就地讀取、就地寫回）\n\n用法：pomelo-firewall [選項]      沒有選項時開啟視窗\n\n查看\n  --status                  防火牆狀態（各鏈政策、規則數、命中、防護、並存的防火牆）\n  --list [--json]           列出所有規則：白話說明與等價的 iptables 指令\n  --bans                    封鎖清單（Pomelo 防護的 ipset）\n  --backups                 備份清單\n\n修改（需要管理員；寫回前自動備份、預檢、%d 秒內沒有 --confirm 就自動還原）\n  --allow 埠[/協定] [--from CIDR]    允許連入（預設 tcp）。例：--allow 80、--allow 53/udp --from 192.168.1.0/24\n  --deny 埠[/協定]|IP|CIDR           拒絕：埠（丟棄該埠的連入）或 IP（丟棄來自該 IP 的封包）\n  --remove 鏈:編號 [--table 表] [--ipv6]   刪除規則（預設 filter 表、IPv4；編號見 --list）\n  --basic [basic|desktop|web|strict]   套用基本規則範本（預設 basic；INPUT 預設政策改為拒絕，並保留你目前連線的來源）\n  --timeout 秒              自訂自動還原秒數（0＝不設，預設 30）；--yes 略過互動確認；--i-understand 接受預檢警告\n  --confirm                 保留剛才的變更（取消自動還原）\n  --revert                  立刻還原到寫回前的備份\n\n防護（POMELO_* 鏈與 ipset；只管自己的鏈）\n  --protect 等級            loose｜standard｜strict｜off（SYN 洪水、連線數上限、無效封包、反欺騙、自動封鎖）\n  --ban IP [--for 時間]     封鎖 IP（時間例：10m、1h、2d、perm；預設 1h）\n  --unban IP                解除封鎖\n\n備份、匯入匯出\n  --backup [原因]           建立備份（iptables-save 完整輸出）\n  --restore 名稱            回復到某份備份\n  --export 檔               匯出 Pomelo JSON（含白話說明）\n  --export-iptables 檔      匯出 iptables-save 格式（IPv4；IPv6 接在 "# ip6tables" 之後）\n  --import 檔｜--import-iptables 檔   匯入（驗證格式與大小上限、顯示差異、匯入前自動備份；不認得的規則會被拒絕而不是亂寫）\n\n緊急還原（鎖住自己時，在本機終端機或救援模式執行）\n  pomelo-firewall --reset   只移除 Pomelo 自己的防護鏈與 ipset，不碰系統其他規則\n  pomelo-firewall --disable 同上，並取消「開機還原」\n  pomelo-firewall --restore 名稱   或直接用 iptables-restore < /var/lib/pomelo-firewall/backups/名稱.v4\n  最後手段：iptables -P INPUT ACCEPT; iptables -F INPUT\n\n  --json                    機器可讀輸出（--status／--list／--bans／--backups）\n  --help                    顯示這個說明\n	Pengelola Firewall Pomelo — antarmuka grafis untuk iptables (tidak menggantikan iptables, ufw, atau firewalld; membaca dan menulis langsung di tempat)\n\nPenggunaan: pomelo-firewall [opsi]      Tanpa opsi akan membuka jendela\n\nLihat\n  --status                  Status firewall (kebijakan tiap chain, jumlah aturan, kecocokan, perlindungan, firewall yang berdampingan)\n  --list [--json]           Daftar semua aturan: deskripsi bahasa sederhana dan perintah iptables yang setara\n  --bans                    Daftar blokir (ipset Perlindungan Pomelo)\n  --backups                 Daftar cadangan\n\nUbah (perlu administrator; mencadangkan dan memeriksa dulu sebelum menulis, dan memulihkan otomatis jika tidak ada --confirm dalam %d detik)\n  --allow port[/protokol] [--from CIDR]    Izinkan masuk (bawaan tcp). Contoh: --allow 80, --allow 53/udp --from 192.168.1.0/24\n  --deny port[/protokol]|IP|CIDR           Tolak: port (buang paket masuk ke port itu) atau IP (buang paket dari IP itu)\n  --remove chain:nomor [--table tabel] [--ipv6]   Hapus aturan (bawaan tabel filter, IPv4; nomor terlihat di --list)\n  --basic [basic|desktop|web|strict]   Terapkan templat aturan dasar (bawaan basic; kebijakan bawaan INPUT menjadi tolak, dan sumber koneksi Anda saat ini dipertahankan)\n  --timeout detik           Atur detik pemulihan otomatis (0 = tidak diatur, bawaan 30); --yes melewati konfirmasi interaktif; --i-understand menerima peringatan pemeriksaan awal\n  --confirm                 Pertahankan perubahan yang baru dibuat (batalkan pemulihan otomatis)\n  --revert                  Pulihkan segera ke cadangan sebelum penulisan\n\nPerlindungan (chain POMELO_* dan ipset; hanya mengelola chain miliknya sendiri)\n  --protect tingkat         loose|standard|strict|off (SYN flood, batas koneksi, paket tidak valid, anti-spoofing, blokir otomatis)\n  --ban IP [--for waktu]    Blokir IP (contoh waktu: 10m, 1h, 2d, perm; bawaan 1h)\n  --unban IP                Cabut blokir\n\nCadangan, impor, dan ekspor\n  --backup [alasan]         Buat cadangan (keluaran lengkap iptables-save)\n  --restore nama            Pulihkan cadangan\n  --export berkas           Ekspor JSON Pomelo (dengan deskripsi bahasa sederhana)\n  --export-iptables berkas  Ekspor dalam format iptables-save (IPv4; IPv6 mengikuti "# ip6tables")\n  --import berkas|--import-iptables berkas   Impor (memvalidasi format dan batas ukuran, menampilkan perbedaan, mencadangkan sebelum impor; aturan yang tidak dikenali ditolak, bukan ditulis sembarangan)\n\nPemulihan darurat (jika Anda terkunci, jalankan di terminal lokal atau mode penyelamatan)\n  pomelo-firewall --reset   Hanya menghapus chain perlindungan dan ipset milik Pomelo sendiri; aturan sistem lain tidak disentuh\n  pomelo-firewall --disable Sama seperti di atas, dan membatalkan juga "pulihkan saat boot"\n  pomelo-firewall --restore nama   atau langsung pakai iptables-restore < /var/lib/pomelo-firewall/backups/nama.v4\n  Pilihan terakhir: iptables -P INPUT ACCEPT; iptables -F INPUT\n\n  --json                    Keluaran yang dapat dibaca mesin (--status/--list/--bans/--backups)\n  --help                    Tampilkan bantuan ini\n
+選項	Opsi
+缺少參數	Argumen tidak ada
+沒有取得管理員授權（或已取消）	Otorisasi administrator tidak diperoleh (atau dibatalkan)
+無法啟動 pomelo-firewall-helper	Tidak dapat menjalankan pomelo-firewall-helper
+預檢警告：\n	Peringatan pemeriksaan awal:\n
+後端	Backend
+！警告：iptables-nft 與 iptables-legacy 兩邊都有規則，兩套規則集會同時評估。	! Peringatan: iptables-nft dan iptables-legacy sama-sama memiliki aturan; kedua set aturan dievaluasi bersamaan.
+其他程式管理的規則	Aturan yang dikelola program lain
+預設唯讀	Hanya baca secara bawaan
+並存的防火牆（兩邊的規則都會生效）	Firewall yang berdampingan (aturan di kedua sisi berlaku)
+Pomelo 防護	Perlindungan Pomelo
+開啟	Aktif
+關閉	Nonaktif
+內建鏈規則總數	Total aturan chain bawaan
+封包	Paket
+提示：INPUT 預設政策是「允許」。可用 --basic 套用基本規則（會先備份，並有自動還原安全網）。	Catatan: kebijakan bawaan INPUT adalah "Izinkan". Gunakan --basic untuk menerapkan aturan dasar (dicadangkan dulu, dengan jaring pengaman pemulihan otomatis).
+由 	Oleh 
+（唯讀）	 (hanya baca)
+沒有需要改動的地方。	Tidak ada yang perlu diubah.
+將會改動：	Akan diubah:
+套用嗎？[y/N] 	Terapkan? [y/N] 
+已取消，沒有改動任何東西。	Dibatalkan; tidak ada yang diubah.
+沒有套用。確認風險後可加上 --i-understand 重試。	Tidak diterapkan. Setelah meninjau risikonya, coba lagi dengan --i-understand.
+已套用。如果網路與連線正常，請在	Diterapkan. Jika jaringan dan koneksi Anda normal, jalankan dalam
+秒內執行：pomelo-firewall --confirm（否則自動還原到套用前）	detik: pomelo-firewall --confirm (jika tidak, otomatis dipulihkan ke kondisi sebelum diterapkan)
+現在按 Enter 保留變更，Ctrl-C 或不動則自動還原… 	Tekan Enter sekarang untuk mempertahankan perubahan; Ctrl-C atau tidak melakukan apa pun akan memulihkan otomatis... 
+已保留。	Dipertahankan.
+時間到，已自動還原。	Waktu habis; dipulihkan otomatis.
+已套用（沒有設定自動還原）。	Diterapkan (tanpa pemulihan otomatis).
+--timeout 要在 0–600 秒	--timeout harus antara 0 dan 600 detik
+不認得的選項：	Opsi tidak dikenali:
+已保留變更。	Perubahan dipertahankan.
+已還原到寫回前的備份。	Dipulihkan ke cadangan sebelum penulisan.
+已移除 Pomelo 的防護鏈與 ipset（系統其他規則沒有動）。	Chain perlindungan dan ipset Pomelo dihapus (aturan sistem lain tidak disentuh).
+已備份：	Dicadangkan:
+已回復。	Dipulihkan.
+已封鎖	Diblokir
+已解除封鎖	Blokir dicabut
+防護已關閉。	Perlindungan dimatikan.
+等級要是 loose、standard、strict 或 off	Tingkat harus loose, standard, strict, atau off
+防護已套用。	Perlindungan diterapkan.
+已匯出到	Diekspor ke
+讀不到檔案，或超過 4 MB	Tidak dapat membaca berkas, atau melebihi 4 MB
+有規則被拒絕（不會寫入）。加上 --yes 才會套用其餘的部分。	Beberapa aturan ditolak (tidak ada yang akan ditulis). Tambahkan --yes untuk menerapkan sisanya.
+範本要是 basic、desktop、web 或 strict	Templat harus basic, desktop, web, atau strict
+規則編號格式是 鏈:編號，例如 INPUT:3	Format nomor aturan adalah chain:nomor, mis. INPUT:3
+沒有這條規則	Aturan tidak ditemukan
+IP 格式不對	Format IP tidak valid
+協定要是 tcp 或 udp	Protokol harus tcp atau udp
+埠格式不對（例如 80、ssh、8000-8100）	Format port tidak valid (mis. 80, ssh, 8000-8100)
+--from 的格式不對	Format --from tidak valid
+建議（重要）	Disarankan (penting)
+建議	Disarankan
+沒有 filter/INPUT 鏈	Tidak ada chain filter/INPUT
+（這條鏈有改動）	(chain ini punya perubahan)
+規則數	Aturan
+總覽	Ringkasan
+規則	Aturan
+防護	Perlindungan
+封鎖與允許	Blokir & Daftar izin
+紀錄	Log
+備份與歷史	Cadangan & Riwayat
+設定與說明	Pengaturan & Bantuan
+剛剛	Baru saja
+分鐘前	menit lalu
+小時前	jam lalu
+天前	hari lalu
+允許	Izinkan
+丟棄	Buang
+拒絕	Tolak
+記錄	Catat
+返回	Kembali
+計數	Hitung
+跳轉	Lompat
+可能的誤報：	Kemungkinan positif palsu:
+建議做法	Tindakan yang disarankan
+不再提示這一條	Jangan tampilkan lagi
+尚未取得管理員授權，無法讀取規則	Otorisasi administrator belum diperoleh; tidak dapat membaca aturan
+正在讀取規則…	Membaca aturan...
+INPUT 第	INPUT #
+防火牆沒有任何規則	Firewall tidak punya aturan
+所有連入本機的連線都會被允許。建議套用「基本規則」：只開放需要的服務。	Semua koneksi ke host ini diizinkan. Disarankan menerapkan "Aturan dasar": buka hanya layanan yang Anda butuhkan.
+防火牆有明確的問題需要處理	Firewall punya masalah jelas yang perlu diperbaiki
+發現	Ditemukan
+個問題，請看下面的建議（每一條都有白話說明與建議做法）。	masalah; lihat rekomendasi di bawah (masing-masing punya deskripsi sederhana dan tindakan yang disarankan).
+防火牆已啟用，有幾點可以更好	Firewall aktif, dengan beberapa hal yang bisa ditingkatkan
+防火牆已啟用，但入站預設是「允許」	Firewall aktif, tetapi bawaan arah masuk adalah "Izinkan"
+沒有被特別擋下的連線都會通過。可以套用基本規則，或看下面的建議。	Koneksi yang tidak diblokir secara khusus akan lolos. Terapkan aturan dasar, atau lihat rekomendasi di bawah.
+防火牆已啟用，保護中	Firewall aktif dan melindungi
+入站預設拒絕，只放行你開放的服務。	Arah masuk ditolak secara bawaan; hanya layanan yang Anda buka yang diizinkan.
+規則由其他防火牆程式把關。	Aturan dijaga oleh program firewall lain.
+這條鏈由其他程式管理，預設唯讀（直接改會在它重新載入時被覆蓋）	Chain ini dikelola program lain dan hanya baca secara bawaan (jika diubah langsung, akan tertimpa saat dimuat ulang)
+已加入待套用的變更（還沒有寫入系統）	Ditambahkan ke perubahan tertunda (belum ditulis ke sistem)
+這條鏈由其他程式管理，預設唯讀	Chain ini dikelola program lain dan hanya baca secara bawaan
+已停用：規則收進「停用區」，套用後從系統移除；要用時可以啟用放回原位	Dinonaktifkan: aturan dipindah ke "area nonaktif" dan dihapus dari sistem setelah diterapkan; aktifkan untuk mengembalikannya
+這條規則無法放回（鏈名不符）	Aturan ini tidak dapat dikembalikan (nama chain tidak cocok)
+已啟用：放回原來的位置（待套用）	Diaktifkan: dikembalikan ke posisi semula (tertunda)
+系統目前沒有這條鏈	Sistem saat ini tidak memiliki chain tersebut
+只記錄	Hanya catat
+全部	Semua
+TCP	TCP
+UDP	UDP
+ICMP	ICMP
+自動（建議）	Otomatis (disarankan)
+最前面	Pertama
+最後面	Terakhir
+指定位置	Posisi tertentu
+目的埠格式不對（例如 22、80,443、8000-8100 或 ssh）	Format port tujuan tidak valid (mis. 22, 80,443, 8000-8100 atau ssh)
+來源埠格式不對	Format port sumber tidak valid
+來源要是單一 IP 或網段（例如 192.168.1.0/24）；多個來源請分成多條規則	Sumber harus berupa satu IP atau subnet (mis. 192.168.1.0/24); gunakan aturan terpisah untuk beberapa sumber
+目的要是單一 IP 或網段	Tujuan harus berupa satu IP atau subnet
+進階規則（唯讀）	Aturan lanjutan (hanya baca)
+這條規則含有無法用欄位表達的選項（例如特殊模組或目標），為了不改變它原本的意思，這裡只能檢視、停用或刪除，不能用表單編輯。\n\n你可以用「複製為指令」取得它的 iptables 指令。	Aturan ini punya opsi yang tidak dapat diwakili oleh kolom isian (seperti modul atau target khusus). Agar maknanya tetap, di sini aturan hanya dapat dilihat, dinonaktifkan, atau dihapus, tidak dapat diedit dengan formulir.\n\nGunakan "Salin sebagai perintah" untuk mendapatkan perintah iptables-nya.
+這條鏈由其他程式管理，預設唯讀；請到該程式修改	Chain ini dikelola program lain dan hanya baca secara bawaan; ubah di program tersebut
+系統沒有這條鏈	Sistem tidak memiliki chain tersebut
+無法更新這條規則	Tidak dapat memperbarui aturan ini
+無法插入規則	Tidak dapat menyisipkan aturan
+編輯規則	Edit aturan
+新增規則	Aturan baru
+套用到	Berlaku untuk
+連入本機的封包	Paket yang masuk ke host ini
+從本機連出的封包	Paket yang keluar dari host ini
+經過本機轉送的封包	Paket yang diteruskan melalui host ini
+Docker 官方建議放使用者規則的地方	Tempat yang disarankan Docker untuk aturan pengguna
+動作	Tindakan
+協定	Protokol
+目的埠（ICMP 不用填）	Port tujuan (tidak perlu untuk ICMP)
+目的埠（服務名稱、80,443、8000-8100）	Port tujuan (nama layanan, 80,443, 8000-8100)
+來源（空白＝任何；IP 或網段）	Sumber (kosong = apa saja; IP atau subnet)
+相反	Bukan
+連入的網路介面（空白＝任何）	Antarmuka jaringan masuk (kosong = apa saja)
+速率限制（空白＝不限；例如 5/sec）	Batas laju (kosong = tanpa batas; mis. 5/sec)
+備註（出現在規則裡，之後好維護）	Catatan (ditampilkan di aturan, untuk memudahkan perawatan)
+放在哪裡（規則由上往下比對，先符合的先生效）	Letakkan di mana (aturan dicocokkan dari atas ke bawah; yang cocok pertama berlaku)
+位置	Posisi
+例如：辦公室 SSH	mis. SSH kantor
+維持在原來的位置（可在列表上下移動）	Pertahankan posisi semula (gunakan naik/turun di daftar)
+記錄命中（限速每分鐘 6 筆，加前綴，可在「紀錄」頁查看）	Catat saat cocok (dibatasi 6 per menit, dengan awalan; lihat di halaman "Log")
+白話說明	Deskripsi sederhana
+等價指令	Perintah yang setara
+儲存到待套用	Simpan ke tertunda
+加入待套用	Tambahkan ke tertunda
+已加入待套用的變更（還沒有寫入系統），請按下方「查看差異並套用」	Ditambahkan ke perubahan tertunda (belum ditulis ke sistem); klik "Tinjau perbedaan dan terapkan" di bawah
+取消	Batal
+不會立刻改動系統：先加入待套用，看過差異並預檢之後才寫入。	Tidak ada yang berubah langsung: aturan ditambahkan ke daftar tertunda dulu, dan baru ditulis setelah Anda meninjau perbedaan dan pemeriksaan awal.
+15 秒	15 dtk
+30 秒	30 dtk
+60 秒	60 dtk
+120 秒	120 dtk
+不設	Tidak ada
+沒有需要套用的變更	Tidak ada perubahan untuk diterapkan
+已寫回系統的 iptables（沒有設自動還原）	Ditulis kembali ke iptables sistem (tanpa pemulihan otomatis)
+預檢發現風險	Pemeriksaan awal menemukan risiko
+預檢發現風險，沒有套用。請看橘色說明，確認後勾選「我了解」再套用	Pemeriksaan awal menemukan risiko; belum diterapkan. Baca catatan oranye, lalu centang "Saya mengerti" dan terapkan
+規則在你編輯期間被其他程式改動了	Aturan diubah oleh program lain saat Anda mengedit
+為了避免蓋掉別人的修改，沒有寫入任何東西。已重新讀取目前的規則，請再編輯一次。\n\n（Docker、ufw、firewalld、fail2ban 等程式可能在背景更新規則。）	Tidak ada yang ditulis, agar tidak menimpa perubahan orang lain. Aturan saat ini sudah dimuat ulang; silakan edit lagi.\n\n(Program seperti Docker, ufw, firewalld, dan fail2ban dapat memperbarui aturan di latar belakang.)
+套用失敗	Penerapan gagal
+無法執行 helper	Tidak dapat menjalankan helper
+套用前先看看會改什麼	Lihat apa yang akan berubah sebelum diterapkan
+條鏈有變更；寫回前會自動備份，只動這些鏈，其他規則一概不碰。	chain berubah; cadangan dibuat otomatis sebelum menulis, hanya chain ini yang disentuh, dan semua aturan lain dibiarkan.
+預檢：這個變更可能讓你連不回來	Pemeriksaan awal: perubahan ini dapat mengunci Anda
+我了解這個風險，仍要套用（30 秒內沒按「保留」仍會自動還原）	Saya mengerti risikonya dan tetap ingin menerapkan (tetap dipulihkan otomatis jika Anda tidak menekan "Pertahankan" dalam 30 detik)
+預檢通過：不會切斷你目前的連線（SSH、遠端桌面）	Pemeriksaan awal lolos: koneksi Anda saat ini (SSH, desktop jarak jauh) tidak akan terputus
+顯示白話說明	Tampilkan deskripsi sederhana
+顯示等價指令	Tampilkan perintah yang setara
+建議（針對這次新增或修改的規則）	Rekomendasi (untuk aturan yang baru ditambahkan atau diubah)
+另外還有	Ada juga
+項提醒：	pemberitahuan lain:
+套用後倒數：	Hitung mundur setelah diterapkan:
+沒按「保留」就自動還原	Pulihkan otomatis jika "Pertahankan" tidak ditekan
+不會自動還原（不建議）	Tanpa pemulihan otomatis (tidak disarankan)
+正在寫回…	Menulis...
+請先勾選「我了解」	Centang "Saya mengerti" dulu
+套用（可還原）	Terapkan (dapat dipulihkan)
+已套用，請確認網路與連線正常	Diterapkan; periksa apakah jaringan dan koneksi Anda normal
+時間到，已自動還原	Waktu habis; dipulihkan otomatis
+已保留變更	Perubahan dipertahankan
+秒	dtk
+新規則已經寫入。如果網路和你的連線都正常，請按「保留」。\n\n沒有在倒數結束前按保留，系統會自動回復到套用前的規則——即使這個視窗當掉、連線中斷也會還原。	Aturan baru sudah ditulis. Jika jaringan dan koneksi Anda normal, tekan "Pertahankan".\n\nJika Anda tidak menekan Pertahankan sebelum hitung mundur selesai, sistem otomatis memulihkan aturan sebelum diterapkan, bahkan jika jendela ini macet atau koneksi terputus.
+保留變更	Pertahankan perubahan
+已保留	Dipertahankan
+現在就還原	Pulihkan sekarang
+規則已回復到套用前的狀態。你的修改沒有保留；可以重新編輯再試一次。	Aturan telah dipulihkan ke kondisi sebelum diterapkan. Perubahan Anda tidak dipertahankan; Anda dapat mengedit dan mencoba lagi.
+新的規則已經生效並保留。若之後出問題，可以在「備份與歷史」回復到任何一個舊版本。	Aturan baru aktif dan dipertahankan. Jika ada masalah nanti, Anda dapat memulihkan versi lama mana pun di "Cadangan & Riwayat".
+基本規則（開箱即用）	Aturan dasar (langsung pakai)
+一組常用的入站規則：允許本機內部通訊、已建立的連線、DHCP、ping（限速）與 SSH，丟棄無效封包，其餘入站預設拒絕。已經存在的規則不會重複加入；套用前會先給你看差異，並有 30 秒自動還原。	Satu set aturan masuk yang umum: izinkan lalu lintas loopback lokal, koneksi yang sudah terjalin, DHCP, ping (dibatasi laju), dan SSH, buang paket tidak valid, dan tolak semua arah masuk lainnya secara bawaan. Aturan yang sudah ada tidak ditambahkan dua kali; Anda melihat perbedaannya sebelum diterapkan, dengan pemulihan otomatis 30 detik.
+將加入 INPUT 最前面的規則（IPv4）	Aturan yang akan ditambahkan di bagian atas INPUT (IPv4)
+這些規則已經都存在，不需要新增	Semua aturan ini sudah ada; tidak ada yang perlu ditambahkan
+嚴格範本會把 SSH 也關掉	Templat strict juga menutup SSH
+入站預設政策會改成「拒絕」	Kebijakan masuk bawaan akan menjadi "Tolak"
+沒有列出的連線都會被擋下，包括遠端登入。	Koneksi yang tidak terdaftar akan diblokir, termasuk login jarak jauh.
+沒有列在規則裡的連入都會被丟棄；如果這台主機提供別的服務（網站、資料庫…），要另外開放。	Koneksi masuk yang tidak terdaftar di aturan akan dibuang; jika host ini menyediakan layanan lain (situs web, basis data...), buka secara terpisah.
+你目前連線的來源位址會自動加入「一律允許」，所以不會把你鎖在門外；套用後仍有 30 秒自動還原。	Alamat sumber koneksi Anda saat ini otomatis ditambahkan ke "Selalu izinkan", jadi Anda tidak akan terkunci; setelah diterapkan tetap ada pemulihan otomatis 30 detik.
+套用後有 30 秒自動還原；沒按「保留」就回復，不會把你鎖在門外。	Setelah diterapkan ada pemulihan otomatis 30 detik; jika Anda tidak menekan "Pertahankan" akan dipulihkan, jadi Anda tidak akan terkunci.
+加入待套用並看差異	Tambahkan ke tertunda dan lihat perbedaan
+這些規則都已經存在	Aturan ini sudah ada
+SSH 遠端登入	Login jarak jauh SSH
+遠端管理用	Untuk administrasi jarak jauh
+網站 HTTP	Situs web HTTP
+網站 HTTPS	Situs web HTTPS
+DNS	DNS
+檔案分享 SMB	Berbagi berkas SMB
+高風險，建議只開區網	Risiko tinggi; buka hanya untuk LAN
+遠端桌面 RDP	Desktop jarak jauh RDP
+高風險，建議只開特定 IP	Risiko tinggi; buka hanya untuk IP tertentu
+VNC	VNC
+高風險	Risiko tinggi
+MQTT	MQTT
+列印 IPP	Pencetakan IPP
+MySQL	MySQL
+資料庫，建議不要對全網開放	Basis data; jangan buka untuk semua orang
+任何人	Siapa saja
+只有區網	Hanya LAN
+只有指定 IP	Hanya IP tertentu
+新手精靈	Panduan pemula
+選一件你想做的事，我會一步一步帶你，最後給你看將產生的規則與差異，確認後才會寫入。	Pilih satu hal yang ingin Anda lakukan dan saya akan memandu langkah demi langkah; di akhir Anda melihat aturan hasil dan perbedaannya, dan tidak ada yang ditulis sampai Anda mengonfirmasi.
+我要開放一個服務	Buka sebuah layanan
+我想擋掉某個 IP	Blokir sebuah IP
+我想只讓公司網路連進來	Izinkan hanya jaringan kantor saya
+例如讓別人連到你的網站、SSH 或遠端桌面。	Misalnya, agar orang lain dapat mengakses situs web, SSH, atau desktop jarak jauh Anda.
+例如有人一直嘗試登入，或不想讓某個位址連到這台主機。	Misalnya, ada yang terus mencoba login, atau Anda tidak ingin sebuah alamat menjangkau host ini.
+只允許指定的網段（例如 192.168.10.0/24）連到常用服務。	Izinkan hanya subnet yang ditentukan (mis. 192.168.10.0/24) mengakses layanan umum.
+1. 開放哪個服務？	1. Layanan mana yang dibuka?
+2. 讓誰連進來？	2. Siapa yang boleh terhubung?
+要擋掉哪個 IP 或網段？	IP atau subnet mana yang diblokir?
+會在 INPUT 最前面加一條「丟棄」規則（對方不會收到任何回應）。如果想要有時限的封鎖（例如 1 小時後自動解除），請到「封鎖與允許」頁，使用 Pomelo 的封鎖清單。	Menambahkan aturan "Buang" di bagian atas INPUT (pihak lain tidak mendapat respons). Untuk blokir berjangka (mis. dicabut otomatis setelah 1 jam), gunakan daftar blokir Pomelo di halaman "Blokir & Daftar izin".
+允許哪個網段？	Subnet mana yang diizinkan?
+會加一條規則：只有這個網段能連到 SSH、HTTP、HTTPS（22、80、443）。其他來源連這些埠不會被這條規則放行；要完全擋掉其他人，請搭配「基本規則」把入站預設改成拒絕。	Menambahkan aturan: hanya subnet ini yang dapat mengakses SSH, HTTP, dan HTTPS (22, 80, 443). Sumber lain tidak diloloskan oleh aturan ini; untuk memblokir semua orang lain sepenuhnya, gunakan juga "Aturan dasar" untuk menetapkan bawaan arah masuk ke tolak.
+下一步：看規則與建議	Berikutnya: tinjau aturan dan rekomendasi
+上一步	Kembali
+位元組	byte
+讀不到檔案，或超過 4 MB 上限	Tidak dapat membaca berkas, atau melebihi batas 4 MB
+格式不對	Format tidak valid
+匯入時有	Saat impor,
+條規則被拒絕（不認得的選項、格式不對、唯讀的鏈），不會寫入；其餘通過驗證的部分在下面。	aturan ditolak (opsi tidak dikenali, format salah, chain hanya baca); tidak ada yang akan ditulis. Bagian yang lolos validasi ada di bawah.
+驗證完成：將改動	Validasi selesai: akan mengubah
+行	baris
+（有規則被拒絕，不會寫入）	(beberapa aturan ditolak; tidak ada yang akan ditulis)
+匯入與匯出規則	Impor dan ekspor aturan
+格式	Format
+iptables-save（相容所有工具）	iptables-save (kompatibel dengan semua alat)
+Pomelo JSON（含白話說明）	JSON Pomelo (dengan deskripsi sederhana)
+檔案路徑	Lokasi berkas
+匯出目前規則	Ekspor aturan saat ini
+匯入並先看差異	Impor dan tinjau perbedaan
+匯出：目前系統的規則（IPv4 與 IPv6、所有表；不含計數）。\n匯入：先驗證格式（大小上限 4 MB、規則上限 20000 條），不認得的選項、模組或目標會被拒絕而不是亂寫；通過的部分只會改動檔案裡出現的鏈，顯示差異後才寫入，寫入前自動備份，並有 30 秒自動還原。	Ekspor: aturan sistem saat ini (IPv4 dan IPv6, semua tabel; penghitung tidak disertakan).\nImpor: format divalidasi dulu (batas ukuran 4 MB, batas 20000 aturan); opsi, modul, atau target yang tidak dikenali ditolak, bukan ditulis sembarangan; bagian yang lolos hanya mengubah chain yang ada di berkas, ditulis setelah Anda melihat perbedaannya, dicadangkan otomatis sebelum menulis, dan punya pemulihan otomatis 30 detik.
+10 分鐘	10 menit
+1 小時	1 jam
+24 小時	24 jam
+永久	Permanen
+完成	Selesai
+失敗	Gagal
+封鎖一個 IP	Blokir sebuah IP
+IP 或網段	IP atau subnet
+封鎖多久（到期自動解除，由 ipset 處理，不需常駐程式）	Durasi blokir (dicabut otomatis saat kedaluwarsa, ditangani ipset; tanpa daemon)
+系統沒有安裝 ipset：會退回成逐條 iptables 規則（沒有逾時，數量多時較慢）。建議安裝 ipset 套件。	ipset belum terpasang: beralih ke satu aturan iptables per entri (tanpa batas waktu, lebih lambat jika entri banyak). Disarankan memasang paket ipset.
+封鎖	Blokir
+好	OK
+回復到這份備份？	Pulihkan cadangan ini?
+會把 iptables 的規則整個回復成這份備份的內容（IPv4 與 IPv6）。回復前會先自動備份目前的狀態，所以隨時可以再換回來。\n\n注意：Docker、ufw 等程式在備份之後新增的規則會一併消失，直到它們重新載入。	Ini memulihkan aturan iptables sepenuhnya ke isi cadangan ini (IPv4 dan IPv6). Kondisi saat ini dicadangkan otomatis lebih dulu, jadi Anda dapat kembali kapan saja.\n\nCatatan: aturan yang ditambahkan Docker, ufw, dan program sejenis setelah cadangan ini akan hilang sampai program tersebut memuat ulang.
+回復	Pulihkan
+防火牆管理員	Pengelola Firewall
+iptables 的好用介面	Antarmuka yang ramah untuk iptables
+未連線	Tidak terhubung
+nft 與 legacy 並存！	nft dan legacy berdampingan!
+系統現有規則（就地編輯）	Aturan sistem (diedit di tempat)
+條鏈有待套用的變更（還沒有寫入系統）	chain dengan perubahan tertunda (belum ditulis ke sistem)
+放棄	Buang
+已放棄待套用的變更	Perubahan tertunda dibuang
+查看差異並套用	Tinjau perbedaan dan terapkan
+全部動作	Semua tindakan
+其他	Lainnya
+已複製指令	Perintah disalin
+新增規則…	Aturan baru...
+基本規則…	Aturan dasar...
+匯入／匯出…	Impor/Ekspor...
+編輯…	Edit...
+複製這條規則…	Duplikat aturan ini...
+停用（收進停用區）	Nonaktifkan (pindah ke area nonaktif)
+上移	Naik
+下移	Turun
+移到最前面	Pindah ke atas
+移到最後面	Pindah ke bawah
+刪除	Hapus
+複製為指令	Salin sebagai perintah
+顯示命中紀錄	Tampilkan log kecocokan
+系統現有的 iptables 規則：由上往下比對，先符合的先生效；就地讀取、就地寫回	Aturan iptables sistem saat ini: dicocokkan dari atas ke bawah, yang cocok pertama berlaku; dibaca dan ditulis di tempat
+＋ 新增規則	+ Aturan baru
+編輯	Edit
+複製	Duplikat
+停用	Nonaktifkan
+↑	↑
+↓	↓
+搜尋規則、埠、IP…	Cari aturan, port, IP...
+顯示空的鏈	Tampilkan chain kosong
+需要管理員授權才能讀取 iptables 規則	Otorisasi administrator diperlukan untuk membaca aturan iptables
+第一次會跳出密碼視窗（polkit）；授權後在這個視窗開著的期間不會再問。	Dialog kata sandi (polkit) muncul pertama kali; setelah diotorisasi, tidak akan ditanya lagi selama jendela ini tetap terbuka.
+授權並讀取	Otorisasi dan baca
+沒有符合的規則	Tidak ada aturan yang cocok
+清除上面的篩選或搜尋看看	Coba hapus filter atau pencarian di atas
+預設	Bawaan
+由	Oleh 
+ 管理（唯讀）	 (hanya baca)
+Docker 建議放使用者規則	Docker menyarankan aturan pengguna di sini
+條規則	aturan
+封包經過	Paket melewati
+進階	Lanjutan
+新增／修改	Baru / diubah
+位置變更	Dipindah
+唯讀	Hanya baca
+尚未命中	Belum ada kecocokan
+Docker 管理的鏈：DOCKER-USER 可以放自己的規則，其他 Docker 鏈請不要改動	Chain yang dikelola Docker: Anda dapat menaruh aturan sendiri di DOCKER-USER; jangan ubah chain Docker lainnya
+由其他程式管理：直接修改會在它重新載入時被覆蓋，建議到該工具設定（預設唯讀）	Dikelola program lain: perubahan langsung akan tertimpa saat dimuat ulang; atur di alat tersebut (hanya baca secara bawaan)
+進階規則：含有無法用欄位表達的選項，原樣保留；可以停用、刪除或移動，但不能用表單編輯	Aturan lanjutan: punya opsi yang tidak dapat diwakili oleh kolom isian dan dibiarkan apa adanya; dapat dinonaktifkan, dihapus, atau dipindah, tetapi tidak dapat diedit dengan formulir
+這條規則沒有發現明確的風險	Tidak ditemukan risiko yang jelas pada aturan ini
+在規則上點一下，再按「編輯」，或直接按兩下	Klik sebuah aturan, lalu tekan "Edit", atau klik dua kali
+在規則上點一下，再按「刪除」	Klik sebuah aturan, lalu tekan "Hapus"
+套用基本規則…	Terapkan aturan dasar...
+開放埠、允許 IP	Buka port, izinkan IP
+改埠、來源、動作	Ubah port, sumber, tindakan
+刪除規則	Hapus aturan
+可先看差異	Tinjau perbedaan dulu
+狀態	Status
+政策、命中、並存	Kebijakan, kecocokan, koeksistensi
+基本規則	Aturan dasar
+一鍵套用常用組	Terapkan satu set umum dengan satu klik
+匯入／匯出	Impor/Ekspor
+iptables 與 JSON	iptables dan JSON
+被擋下的連線	Koneksi yang diblokir
+三步內完成	Selesai dalam tiga langkah
+開放一個埠	Buka sebuah port
+選服務、選誰能連、確認 → 完成	Pilih layanan, pilih siapa yang boleh terhubung, konfirmasi → selesai
+輸入 IP、選時間 → 完成	Masukkan IP, pilih durasi → selesai
+選格式 → 存成檔案	Pilih format → simpan ke berkas
+入站 INPUT	Masuk INPUT
+預設：允許（注意）	Bawaan: Izinkan (hati-hati)
+預設：拒絕	Bawaan: Tolak
+轉送 FORWARD	Teruskan FORWARD
+預設：允許	Bawaan: Izinkan
+預設：拒絕（Docker 常見）	Bawaan: Tolak (umum pada Docker)
+出站 OUTPUT	Keluar OUTPUT
+命中的封包	Paket cocok
+filter 表累計	total tabel filter
+被封鎖的 IP	IP yang diblokir
+Pomelo 防護開啟	Perlindungan Pomelo aktif
+Pomelo 防護關閉	Perlindungan Pomelo nonaktif
+同時有 iptables-nft 與 iptables-legacy 兩套規則集，兩邊都會評估（常見問題）。	Set aturan iptables-nft dan iptables-legacy sama-sama ada dan keduanya dievaluasi (masalah yang umum).
+ 正在運作，兩邊的規則都會生效。	 sedang berjalan; aturan di kedua sisi berlaku.
+同時有 iptables-nft 與 iptables-legacy 兩套規則集，兩邊都會評估。 	Set aturan iptables-nft dan iptables-legacy sama-sama ada dan keduanya dievaluasi. 
+這些規則由其他程式管理，預設唯讀：	Aturan ini dikelola program lain dan hanya baca secara bawaan:
+。直接改它們的鏈，下次它們重新載入就會被覆蓋，建議到該工具設定。	. Mengubah chain mereka secara langsung akan tertimpa saat dimuat ulang berikutnya; atur di alat tersebut.
+防護已套用（部分功能受限）	Perlindungan diterapkan (sebagian fitur terbatas)
+防護已套用	Perlindungan diterapkan
+洪水限速、連線數限制、自動封鎖——在核心內執行（iptables＋ipset），不需要常駐程式；只使用自己的 POMELO_* 鏈	Pembatasan laju flood, batas koneksi, blokir otomatis — semuanya berjalan di kernel (iptables + ipset), tanpa daemon; hanya memakai chain POMELO_* miliknya sendiri
+Pomelo 防護：開啟中	Perlindungan Pomelo: aktif
+Pomelo 防護：尚未開啟	Perlindungan Pomelo: belum aktif
+INPUT 最前面有一條跳轉到 POMELO_INPUT；可以一鍵移除乾淨	INPUT punya lompatan ke POMELO_INPUT di bagian atas; dapat dihapus bersih dengan satu klik
+開啟後才會建立 POMELO_* 鏈與 ipset；不會動你現有的規則	Chain POMELO_* dan ipset baru dibuat setelah Anda mengaktifkannya; aturan Anda yang ada tidak disentuh
+寬鬆	Longgar
+標準	Standar
+嚴格	Ketat
+自訂	Kustom
+保護等級	Tingkat perlindungan
+更新並套用	Perbarui dan terapkan
+開啟防護	Aktifkan perlindungan
+一鍵移除	Hapus dengan satu klik
+已移除 Pomelo 的防護鏈與 ipset，系統其他規則沒有動	Chain perlindungan dan ipset Pomelo dihapus; aturan sistem lain tidak disentuh
+沒有安裝 ipset：自動封鎖與封鎖清單需要它（逾時、數萬筆）。洪水限速與連線數限制不受影響。請安裝 ipset 套件。	ipset belum terpasang: blokir otomatis dan daftar blokir membutuhkannya (batas waktu, puluhan ribu entri). Pembatasan flood dan batas koneksi tidak terpengaruh. Silakan pasang paket ipset.
+洪水與畸形封包	Flood dan paket cacat
+丟棄無效與畸形封包	Buang paket tidak valid dan cacat
+連線狀態不正常的封包，以及 SYN+FIN、全部旗標、無旗標等掃描與攻擊用的 TCP 組合	Paket dengan status koneksi tidak wajar, dan kombinasi TCP yang dipakai untuk pemindaian dan serangan seperti SYN+FIN, semua flag, atau tanpa flag
+反欺騙	Anti-spoofing
+丟棄不可能的來源：loopback、保留位址、自己的位址從外面進來	Buang sumber yang mustahil: loopback, alamat cadangan, dan alamat Anda sendiri yang datang dari luar
+SYN 洪水限速（每個來源 IP）	Batas SYN flood (per IP sumber)
+同一個 IP 每秒新連線超過下面的數字就丟棄（容許瞬間突發）	Buang koneksi baru dari satu IP yang melebihi jumlah di bawah per detik (lonjakan singkat ditoleransi)
+ping 速率限制	Batas laju ping
+每秒超過上限的 ping 直接丟棄；必要的 ICMP 錯誤通知與 IPv6 鄰居探索不受影響	Buang ping yang melebihi batas per detik; pemberitahuan galat ICMP penting dan neighbor discovery IPv6 tidak terpengaruh
+門檻（建議值已依等級設好，自訂時再調整）	Ambang batas (nilai rekomendasi diatur menurut tingkat; ubah saat kustom)
+SYN／秒	SYN/dtk
+突發	Lonjakan
+ping／秒	ping/dtk
+同時連線上限	Maks koneksi bersamaan
+啟用連線數限制	Aktifkan batas koneksi
+自動封鎖（類似 fail2ban，在核心內執行）	Blokir otomatis (seperti fail2ban, berjalan di kernel)
+同一個 IP 連線太頻繁就封鎖	Blokir IP yang terlalu sering terhubung
+在時間窗內對指定埠建立超過次數的新連線 → 加入有逾時的封鎖清單（ipset），到期自動解除	Lebih dari jumlah koneksi baru yang ditentukan ke port yang terdaftar dalam jendela waktu → ditambahkan ke daftar blokir berjangka (ipset), dicabut otomatis saat kedaluwarsa
+掃描／暴力連線偵測	Deteksi pemindaian / brute force
+同一個 IP 每分鐘新連線超過上限就封鎖（沒有 psd 模組，所以用新連線速率近似）	Blokir IP yang koneksi barunya per menit melebihi batas (tanpa modul psd, jadi diperkirakan dari laju koneksi baru)
+埠	Port
+次數	Jumlah
+在	Dalam
+秒內	dtk
+掃描上限/分	Batas pemindaian/menit
+封鎖時間	Durasi blokir
+重犯加重（×6、×24）	Naikkan saat berulang (×6, ×24)
+私有網段不自動封鎖（防誤傷）	Jangan blokir otomatis subnet pribadi (menghindari dampak sampingan)
+目前設定的白話說明	Deskripsi sederhana pengaturan saat ini
+關於 DDoS：本機防火牆只能降低到達本機的洪水對本機的影響、擋掉可以識別的異常來源。\n如果攻擊把你的網路頻寬塞滿（volumetric DDoS），封包在到達這台主機之前就已經把線路占滿，本機防火牆無能為力——需要上游處理：聯絡 ISP、使用雲端或 CDN 的 DDoS 防護、在路由器上限速。這個工具不能「防止 DDoS」。	Tentang DDoS: firewall lokal hanya dapat mengurangi dampak banjir yang sampai ke host ini, dan memblokir sumber tidak wajar yang dapat dikenali.\nJika serangan memenuhi bandwidth jaringan Anda (DDoS volumetrik), paket menjenuhkan jalur sebelum sampai ke host ini dan firewall lokal tidak dapat berbuat apa-apa; Anda perlu bantuan dari hulu: hubungi ISP, gunakan perlindungan DDoS cloud atau CDN, atau batasi laju di router. Alat ini tidak dapat "mencegah DDoS".
+分鐘	menit
+小時	jam
+天	hari
+已複製	Disalin
+已匯出封鎖清單到	Daftar blokir diekspor ke
+封鎖一個 IP…	Blokir sebuah IP...
+匯出封鎖清單	Ekspor daftar blokir
+從白名單移除	Hapus dari daftar izin
+解除封鎖	Cabut blokir
+改成永久封鎖	Jadikan permanen
+加入白名單（並解除封鎖）	Tambahkan ke daftar izin (dan cabut blokir)
+複製 IP	Salin IP
+用 ipset 實作：數萬筆也快，到期自動解除；白名單優先於封鎖，不會被自動封鎖	Dibangun di atas ipset: cepat dengan puluhan ribu entri, dicabut otomatis saat kedaluwarsa; daftar izin lebih diutamakan daripada blokir dan tidak pernah diblokir otomatis
+＋ 封鎖一個 IP	+ Blokir sebuah IP
+封鎖清單	Daftar blokir
+允許清單（白名單）	Daftar izin
+掃描／連線過於頻繁（自動）	Pemindaian / terlalu banyak koneksi (otomatis)
+連線過於頻繁（自動）	Terlalu banyak koneksi (otomatis)
+剩	tersisa
+自動：掃描	Otomatis: pemindaian
+手動	Manual
+自動	Otomatis
+目前沒有被封鎖的 IP	Saat ini tidak ada IP yang diblokir
+手動封鎖、Pomelo 防護的自動封鎖（連線太頻繁）與日誌式自動封鎖都會出現在這裡。可以右鍵：解除封鎖、改永久、加入白名單、複製 IP。	Blokir manual, blokir otomatis Perlindungan Pomelo (terlalu banyak koneksi), dan blokir otomatis berbasis log semuanya muncul di sini. Klik kanan untuk mencabut blokir, menjadikan permanen, menambahkan ke daftar izin, atau menyalin IP.
+加入允許的 IP 或網段	Tambahkan IP atau subnet yang diizinkan
+加入	Tambah
+移除	Hapus
+白名單是空的	Daftar izin kosong
+白名單的 IP 永遠不會被封鎖。開啟防護時，你目前連線的來源會自動加入。\n\n白名單用 ipset 實作，在 Pomelo 防護的最前面放行；要讓某個 IP 連到特定埠，請到「規則」頁新增規則。	IP dalam daftar izin tidak pernah diblokir. Saat perlindungan diaktifkan, sumber koneksi Anda saat ini ditambahkan otomatis.\n\nDaftar izin dibangun di atas ipset dan diloloskan di bagian paling atas Perlindungan Pomelo; untuk membiarkan sebuah IP mengakses port tertentu, tambahkan aturan di halaman "Aturan".
+被擋下（也可選擇被允許）的連線；只有在這一頁開著時才會每 5 秒讀一次核心日誌，離開就不再讀	Koneksi yang diblokir (opsional juga yang diizinkan); log kernel dibaca setiap 5 detik hanya selama halaman ini terbuka, dan tidak dibaca sama sekali saat Anda pergi
+篩選：IP、埠、動作、前綴…	Filter: IP, port, tindakan, awalan...
+匯出 CSV	Ekspor CSV
+重新讀取	Muat ulang
+時間	Waktu
+動作／前綴	Tindakan/awalan
+來源	Sumber
+目的埠	Port tujuan
+介面	Antarmuka
+沒有符合篩選的紀錄	Tidak ada entri log yang cocok dengan filter
+還沒有紀錄	Belum ada log
+要看到連線，請在規則上勾選「記錄命中」（新增規則表單），或在「防護」頁開啟記錄。記錄用 iptables 的 LOG 目標，加了速率限制（每分鐘 6 筆）與前綴，不會把磁碟寫爆；容器內的網路命名空間預設不會輸出核心日誌，要在實機上看。	Untuk melihat koneksi, centang "Catat saat cocok" pada sebuah aturan (di formulir aturan baru), atau aktifkan pencatatan di halaman "Perlindungan". Pencatatan memakai target LOG iptables, dengan pembatasan laju (6 per menit) dan awalan agar tidak memenuhi disk; namespace jaringan di dalam kontainer secara bawaan tidak mengeluarkan log kernel, jadi periksa di mesin sungguhan.
+每次寫回前都自動備份（iptables-save 的完整輸出，保留最近 30 份）；可以回復到任何一個舊版本	Cadangan dibuat otomatis sebelum setiap penulisan (keluaran lengkap iptables-save, 30 terbaru disimpan); Anda dapat memulihkan versi lama mana pun
+立即備份	Cadangkan sekarang
+備份	Cadangan
+變更紀錄（誰、何時、改了什麼）	Riwayat perubahan (siapa, kapan, apa yang diubah)
+還沒有備份	Belum ada cadangan
+寫回規則	Tulis aturan kembali
+按了保留	Menekan Pertahankan
+時間到，自動還原	Waktu habis, dipulihkan otomatis
+回復備份	Pulihkan cadangan
+封鎖 IP	Blokir IP
+套用防護	Terapkan perlindungan
+移除防護	Hapus perlindungan
+同步存到系統規則檔	Juga simpan ke berkas aturan sistem
+已同步存檔	Tersimpan ke berkas
+沒有同步存檔	Tidak disimpan ke berkas
+已啟用開機還原	Pemulihan saat boot aktif
+沒有啟用	Tidak diaktifkan
+開機時 pomelo-firewall.service 會把現在的規則還原（載入失敗時維持現狀並記錄）。	Saat boot, pomelo-firewall.service memulihkan aturan saat ini (jika pemuatan gagal, kondisi saat ini dipertahankan dan kegagalan dicatat).
+已清除「不再提示」的記憶	Ingatan "Jangan tampilkan lagi" dihapus
+目前的系統	Sistem saat ini
+iptables-nft：iptables 指令寫進 nftables 核心，和 nft、firewalld、ufw 看到同一份規則	iptables-nft: perintah iptables menulis ke kernel nftables, melihat aturan yang sama dengan nft, firewalld, dan ufw
+iptables-legacy：舊式 xtables 規則集，和 nftables 是各自獨立的兩套	iptables-legacy: set aturan xtables lama, terpisah dari nftables (dua set yang berbeda)
+已安裝	Terpasang
+沒有（自動封鎖需要）	Tidak ada (dibutuhkan untuk blokir otomatis)
+持久化	Persistensi
+沒有偵測到（iptables-persistent／iptables-services）	Tidak terdeteksi (iptables-persistent / iptables-services)
+並存的防火牆	Firewall yang berdampingan
+沒有偵測到 ufw 或 firewalld	ufw atau firewalld tidak terdeteksi
+！iptables-nft 與 iptables-legacy 兩邊都有規則：兩套規則集同時生效，容易互相矛盾	! iptables-nft dan iptables-legacy sama-sama punya aturan: kedua set aturan berlaku bersamaan dan mudah saling bertentangan
+讓規則在重新開機後還在	Pertahankan aturan setelah reboot
+系統已經有持久化機制：寫回後可以「同步存到系統的規則檔」。存檔前會先備份舊檔，不會靜默覆蓋；如果有 Docker、k3s、ufw 等管理的鏈就不會存（避免重開機後衝突）。	Sistem sudah punya mekanisme persistensi: setelah menulis, Anda dapat "juga menyimpan ke berkas aturan sistem". Berkas lama dicadangkan sebelum menyimpan, tidak pernah ditimpa secara diam-diam; jika ada chain yang dikelola Docker, k3s, ufw, dan sejenisnya, tidak ada yang disimpan (untuk menghindari konflik setelah reboot).
+系統沒有偵測到持久化機制。可以讓 Pomelo 在開機時還原（會新增並啟用 pomelo-firewall.service；預設不啟用，同意才建立）。	Mekanisme persistensi tidak terdeteksi di sistem. Pomelo dapat memulihkan aturan saat boot (ini membuat dan mengaktifkan pomelo-firewall.service; tidak diaktifkan secara bawaan dan dibuat hanya dengan persetujuan Anda).
+啟用開機還原	Aktifkan pemulihan saat boot
+與 ufw、firewalld、Docker 並存：\n• 它們在 nftables 之上運作，iptables-nft 的規則和它們一起評估——任何一邊丟棄，封包就被丟棄。\n• 它們管理的鏈（ufw-*、DOCKER*、KUBE-*、f2b-* 等）在這裡標示「由某某管理」，預設唯讀；直接改，下次它們重新載入就會被覆蓋。ufw 請用 ufw allow，firewalld 請用 firewall-cmd --permanent --add-port=…。\n• DOCKER-USER 是 Docker 官方建議放使用者規則的地方，可以編輯。\n• Pomelo 不會停用任何一個。	Berdampingan dengan ufw, firewalld, dan Docker:\n• Mereka berjalan di atas nftables, dan aturan iptables-nft dievaluasi bersama aturan mereka: jika salah satu sisi membuang paket, paket itu dibuang.\n• Chain yang mereka kelola (ufw-*, DOCKER*, KUBE-*, f2b-*, dll.) diberi label "dikelola oleh ..." di sini dan hanya baca secara bawaan; perubahan langsung akan tertimpa saat mereka memuat ulang berikutnya. Untuk ufw gunakan ufw allow; untuk firewalld gunakan firewall-cmd --permanent --add-port=...\n• DOCKER-USER adalah tempat yang secara resmi disarankan Docker untuk aturan pengguna, dan dapat diedit.\n• Pomelo tidak menonaktifkan satu pun dari mereka.
+鎖住自己時（在本機終端機或救援模式）：\n  pomelo-firewall --reset        只移除 Pomelo 的防護鏈與 ipset\n  pomelo-firewall --revert       立刻還原到寫回前的備份\n  pomelo-firewall --restore 名稱  回復到某份備份（備份在 /var/lib/pomelo-firewall/backups/）\n  iptables -P INPUT ACCEPT; iptables -F INPUT   最後手段	Jika Anda terkunci (di terminal lokal atau mode penyelamatan):\n  pomelo-firewall --reset        Hanya menghapus chain perlindungan dan ipset Pomelo\n  pomelo-firewall --revert       Pulihkan segera ke cadangan sebelum penulisan\n  pomelo-firewall --restore nama  Pulihkan cadangan (cadangan ada di /var/lib/pomelo-firewall/backups/)\n  iptables -P INPUT ACCEPT; iptables -F INPUT   Pilihan terakhir
+清除「不再提示」的記憶	Hapus ingatan "Jangan tampilkan lagi"
+載入中…	Memuat...
+預檢發現風險，沒有套用	Pemeriksaan awal menemukan risiko; belum diterapkan
+無法解析的規則	Aturan tidak dapat diurai
+不認得的模組	Modul tidak dikenali
+不認得的目標	Target tidak dikenali
+不認得的選項	Opsi tidak dikenali
+目標名稱不合法	Nama target tidak valid
+不支援這個目標	Target ini tidak didukung
+協定不合法	Protokol tidak valid
+指定埠時協定必須是 TCP 或 UDP	Port mensyaratkan protokol TCP atau UDP
+目的埠格式不對（例如 22 或 80,443 或 8000:8100）	Format port tujuan tidak valid (mis. 22 atau 80,443 atau 8000:8100)
+TCP 旗標只能用在 TCP	Flag TCP hanya dapat dipakai dengan TCP
+ICMP 類型只能用在 ICMP	Tipe ICMP hanya dapat dipakai dengan ICMP
+目的位址格式不對（IP 或 網段/前綴）	Format alamat tujuan tidak valid (IP atau subnet/prefiks)
+來源位址格式不對（IP 或 網段/前綴）	Format alamat sumber tidak valid (IP atau subnet/prefiks)
+來源與目的必須同為 IPv4 或同為 IPv6	Sumber dan tujuan harus sama-sama IPv4 atau sama-sama IPv6
+網路介面名稱不合法	Nama antarmuka jaringan tidak valid
+連線狀態不合法	Status koneksi tidak valid
+限速格式不對（例如 5/sec、30/min）	Format pembatasan laju tidak valid (mis. 5/sec, 30/min)
+備註只能用文字、數字與 . _ - : , / ( ) + @ # =	Catatan hanya boleh berisi huruf, angka, dan . _ - : , / ( ) + @ # =
+ipset 名稱不合法	Nama ipset tidak valid
+記錄前綴不合法	Awalan log tidak valid
+reject-with 不合法	reject-with tidak valid
+規則太長	Aturan terlalu panjang
+已建立或相關的連線（回應封包）	Koneksi yang sudah terjalin atau terkait (paket balasan)
+已建立的連線	Koneksi yang sudah terjalin
+新的連線	Koneksi baru
+無效封包	Paket tidak valid
+相關連線	Koneksi terkait
+連入本機	Masuk ke host ini
+從本機連出	Keluar dari host ini
+轉送	Teruskan
+丟棄（不回應）	Buang (tanpa respons)
+拒絕（回覆對方）	Tolak (membalas pengirim)
+回到上一層鏈繼續比對： 	Kembali ke chain sebelumnya dan lanjut mencocokkan: 
+記錄到系統日誌： 	Catat ke log sistem: 
+記錄（nflog）： 	Catat (nflog): 
+跳到鏈	Lompat ke chain
+只計數（沒有動作）： 	Hanya hitung (tanpa tindakan): 
+本機內部（loopback）通訊	Lalu lintas loopback lokal
+連線狀態	Status koneksi
+ping 要求	permintaan ping
+ 連線要求（SYN）	 permintaan koneksi (SYN)
+旗標	Flag
+不是來自 	Bukan dari 
+來自 	Dari 
+目的不是 	Tujuan bukan 
+目的是 	Tujuannya 
+不是從	Bukan dari antarmuka 
+從	Dari antarmuka 
+介面進入	(masuk)
+不是由	Bukan keluar lewat antarmuka 
+介面送出	(keluar)
+來源埠	Port sumber
+目的	Tujuan
+不在	Tidak ada di
+ipset 清單 	Daftar ipset 
+速率限制	Batas laju
+所有封包	Semua paket
+無法用欄位表達	Tidak dapat diwakili oleh kolom isian
+設定太長	Pengaturan terlalu panjang
+設定行太長	Baris pengaturan terlalu panjang
+設定格式不對	Format pengaturan tidak valid
+設定值太長	Nilai pengaturan terlalu panjang
+設定值不是數字：	Nilai pengaturan bukan angka:
+不認得的設定項目：	Item pengaturan tidak dikenali:
+無法建立備份	Tidak dapat membuat cadangan
+防護規則載入失敗（沒有改動任何東西）	Gagal memuat aturan perlindungan (tidak ada yang diubah)
+沒有安裝 ipset：已套用洪水與連線限制，但自動封鎖需要 ipset（請安裝 ipset 套件）	ipset belum terpasang: batas flood dan koneksi diterapkan, tetapi blokir otomatis membutuhkan ipset (silakan pasang paket ipset)
+這個系統的 IPv6 防火牆不可用（核心沒有 ip6tables 表），只套用了 IPv4	Firewall IPv6 tidak tersedia di sistem ini (kernel tidak punya tabel ip6tables); hanya IPv4 yang diterapkan
+原因含有不允許的字元	Alasan mengandung karakter yang tidak diizinkan
+需要 ipset	ipset diperlukan
+無法建立待確認標記	Tidak dapat membuat penanda menunggu konfirmasi
+無法啟動還原計時器	Tidak dapat memulai penghitung waktu pemulihan
+你目前的連線來源	Sumber koneksi Anda saat ini
+套用後這個來源連入會被擋下；現有連線通常不會立刻斷，但斷線後就連不回來。	Setelah diterapkan, koneksi masuk dari sumber ini akan diblokir; koneksi yang sudah ada biasanya tidak langsung terputus, tetapi setelah terputus Anda tidak akan bisa terhubung kembali.
+無法確定套用後是否還能連入（規則含有無法判斷的條件）。	Tidak dapat dipastikan apakah Anda masih bisa terhubung setelah diterapkan (aturan punya kondisi yang tidak dapat dievaluasi).
+SYN 速率要在 1 到 100000 之間	Laju SYN harus antara 1 dan 100000
+連線數上限不合理	Batas koneksi tidak masuk akal
+ICMP 速率不合理	Laju ICMP tidak masuk akal
+連線限制的埠格式不對	Format port untuk batas koneksi tidak valid
+自動封鎖的埠格式不對	Format port untuk blokir otomatis tidak valid
+自動封鎖：次數 2–1000、時間 5–86400 秒	Blokir otomatis: jumlah 2–1000, waktu 5–86400 detik
+封鎖時間不合理	Durasi blokir tidak masuk akal
+掃描偵測：每分鐘 5–100000 次	Deteksi pemindaian: 5–100000 per menit
+新連線速率不合理	Laju koneksi baru tidak masuk akal
+以下防護在核心內執行，不需要常駐程式；只作用在連入本機的封包。	Perlindungan berikut berjalan di kernel, tanpa daemon, dan hanya berlaku untuk paket yang masuk ke host ini.
+丟棄無效封包（連線狀態不正常的封包）	Buang paket tidak valid (paket dengan status koneksi tidak wajar)
+丟棄畸形 TCP 封包（SYN+FIN、全部旗標、無旗標等掃描與攻擊用的組合）	Buang paket TCP cacat (SYN+FIN, semua flag, tanpa flag, dan kombinasi lain yang dipakai untuk pemindaian dan serangan)
+反欺騙：丟棄不可能的來源位址（loopback、保留位址、自己的位址從外面進來）	Anti-spoofing: buang alamat sumber yang mustahil (loopback, alamat cadangan, alamat Anda sendiri yang datang dari luar)
+SYN 洪水：同一個 IP 每秒新連線超過	SYN flood: satu IP membuat lebih dari
+次就丟棄	koneksi baru per detik akan dibuang
+容許瞬間	toleransi lonjakan
+ping 速率限制：每秒超過	Batas laju ping: buang bila melebihi
+個就丟棄	ping per detik
+同一個 IP 同時連線數超過	Satu IP memiliki lebih dari
+就拒絕新連線	koneksi bersamaan akan ditolak koneksi barunya
+同一個 IP 每秒新連線超過	Satu IP membuat lebih dari
+自動封鎖（埠	Blokir otomatis – port
+所有 TCP	semua TCP
+次新連線／	koneksi baru /
+秒就封鎖	detik → blokir selama
+，重犯加重 ×6、×24	, naik ×6, ×24 bila berulang
+掃描／暴力連線：每分鐘新連線超過	Pemindaian / brute force: blokir bila koneksi baru per menit melebihi
+次就封鎖	kali
+私有網段與本機不會被自動封鎖（防誤傷）	Subnet pribadi dan host ini tidak pernah diblokir otomatis (menghindari dampak sampingan)
+基本（建議）	Dasar (disarankan)
+允許本機內部、已建立的連線、ping（限速）、DHCP 與 SSH；丟棄無效封包；入站預設拒絕。	Izinkan loopback lokal, koneksi yang sudah terjalin, ping (dibatasi laju), DHCP, dan SSH; buang paket tidak valid; tolak arah masuk secara bawaan.
+桌面電腦	Desktop
+同「基本」，但不開放 SSH：只有你連出去的連線與回應能進來。	Sama seperti "Dasar", tetapi SSH tidak dibuka: hanya koneksi yang Anda mulai dan balasannya yang masuk.
+網站伺服器	Server web
+同「基本」，另外開放 HTTP（80）與 HTTPS（443）。	Sama seperti "Dasar", ditambah HTTP (80) dan HTTPS (443).
+只允許本機內部與已建立的連線，其餘一律拒絕（連 SSH 與 ping 都不開；會自動保留你目前連線的來源）。	Izinkan hanya loopback lokal dan koneksi yang sudah terjalin, dan tolak yang lainnya (SSH dan ping juga tidak dibuka; sumber koneksi Anda saat ini dipertahankan otomatis).
+，	, 
+、	, 
+（	 (
+）	)
+ICMP（ping 等）	ICMP (ping dll.)
+ICMPv6（鄰居探索、ping 等）	ICMPv6 (neighbor discovery, ping dll.)
+遠端桌面 RDP	Desktop jarak jauh RDP
+列印 IPP	Pencetakan IPP
+列印 9100	Pencetakan 9100
+預設拒絕	Bawaan Tolak
+預設允許	Bawaan Izinkan
+開啟 Pomelo 防火牆	Buka firewall Pomelo
+管理防火牆	Kelola firewall
+白話規則、風險建議、30 秒自動還原；不取代 ufw／firewalld	Aturan berbahasa sederhana, saran risiko, urung otomatis dalam 30 detik; tidak menggantikan ufw/firewalld
+按「開啟 Pomelo 防火牆」：用白話介面管理 iptables（就地寫回現有規則，不取代 ufw／firewalld），套用前會預檢、顯示差異，並有 30 秒自動還原。這個程式本身不改防火牆。	Tekan “Buka firewall Pomelo”: kelola iptables dengan bahasa sederhana (mengubah aturan yang ada di tempat, tidak menggantikan ufw/firewalld); ada pemeriksaan awal, tampilan perbedaan, dan pemulihan otomatis setelah 30 detik. Program ini sendiri tidak mengubah firewall.

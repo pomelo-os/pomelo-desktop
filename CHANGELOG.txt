@@ -1,6 +1,45 @@
 Pomelo 更新紀錄
 
+0.43 開發中（2026-12-14 起）：
+- 文字排版與由右到左（RTL）介面（2026-12-14；libpomelo/shape.c 取代 textfb.c、widgets.c、pomelo.c、pomelo.h；pomelo-panel、launcher、files、greeter、notify、control-center；docs/多語系與文字排版.md；packaging）：
+  · 排版：字串含阿拉伯文、希伯來文、天城文（印地文）、孟加拉文、泰文或組合附加符號時，自動走 FriBidi（雙向、括號鏡射）＋HarfBuzz（連寫、連字、聲調與母音疊位）＋字型後援（Noto Sans Arabic／Hebrew／Devanagari／Bengali／Thai，找不到再用 DejaVu 等，最後依字元涵蓋率挑）；拉丁、希臘、西里爾、預組合越南文、中日韓走原本的快速路徑（每次多約 0.1 µs，量測見文件）。不用 pango。程式照常呼叫 cairo_show_text／cairo_text_extents，不用改。新 API：pm_is_rtl、pm_set_rtl、pm_text_caret_x、pm_text_index_at、pm_text_move、pm_text_is_rtl_at、pm_rtl_begin、pm_rtl_x、pm_unmirror_begin、pm_icon_mirrors、pm_ctm_mirrored。
+  · RTL 鏡射：LANG 為 ar、he、fa、ur…（或 POMELO_FORCE_RTL=1）時，pm_ui_* 元件（約 35 個用 pm_ui_run 的程式）、pm_ask 對話框、選單、選單列與 Dock、啟動器、檔案管理員、登入畫面、通知（貼左上）、控制中心（貼左）整個視窗鏡射：字不翻、圖片與圖示不翻（方向性圖示白名單）、勾勾不翻、› ‹ → ← 互換、滑鼠座標換算。
+  · 打包：libpomelo 多依賴 libharfbuzz0b、libfribidi0（deb 自動算出；rpm 自動）；libpomelo0 建議 fonts-noto-core（Fedora／Rocky 對應五個 google-noto-sans-*-fonts）；建置容器與 gen-spec 加 harfbuzz-devel、fribidi-devel。Rocky 9.8 的 harfbuzz 2.7.4／fribidi 1.0.10 夠用（已在容器裡編譯 shape.c 無警告）。沒有新增 GNOME／pango 相依。
+  · 測試：make -C libpomelo test（shape-test 1700 項，含快速路徑與 cairo 逐像素相同、連寫字形、連字、BiDi 順序、索引 API 來回、無字型不當機）；Xvfb 截圖看過 6 種文字的樣本圖與 11 個程式的 RTL 或各語言介面、10 個程式淺色與深色的迴歸（libpomelo/tests/shots-i18n/）。
+  · 使用者決定的五項（2026-12-14 第二輪）：① 時間序列圖表（pm_ui_graph、pm_ui_bars）在 RTL 維持左到右（最舊在左），座標軸文字與圖例仍跟介面方向；② 新增選項「使用東阿拉伯數字」（語言與輸入法頁，介面語言為 ar 時才出現；設定鍵 language.arabic_digits，環境變數 POMELO_ARABIC_INDIC_DIGITS=1 測試用；預設仍是 0–9，只在畫出來時換，不動字串資料，因此畫面上的檔名與路徑裡的數字也會換）；③ RTL 介面下所有字串一律走完整路徑（「Hello!」標點依 BiDi），快取命中約 6.2 µs／次，與快速路徑相當；④ 面板手畫的喇叭、Wi-Fi、有線網路、退出鍵、電池在 RTL 不翻；⑤ pomelo-edit 的 RTL／雙向編輯：段落方向自動（第一個強方向字元）、Ctrl+左／右 Shift 手動切換、RTL 段落靠右對齊、左右鍵依畫面方向、點擊與拖曳選取、雙向混排的多段選取底色、打字時游標位置；純 LTR 文字行為與效能不變（libpomelo 新 API：pm_text_set_base、pm_text_has_rtl、pm_text_para_rtl、pm_text_char_box）。測試：pomelo-edit/tests/edit-rtl.sh 18 項（xdotool 假事件）與 shape-test 新增項。已知限制：LTR／RTL 交界處少停一格（沒有分裂游標）、Ctrl+左右仍是邏輯順序、尋找底色在混排時只畫一個矩形。
+  · 尚未做：文書、試算表、簡報、終端機的 RTL 游標與選取（只有顯示正確）、終端機 RTL、其餘手畫版面的程式的鏡射、拖放與檔案對話窗的座標、阿拉伯文等輸入法；翻譯的 ar、he、hi、bn 截圖用的是臨時假翻譯；母語者尚未確認；沒有在六個發行版實際安裝、沒有在 Rocky 實際執行排版。
+- 新增 11 種介面語言，共 24 種（2026-12-15；libpomelo/i18n、pomelo-language、pomelo-session、pomelo-assistant/quick-lex；docs/多語系.md）：
+  · 新語言：pt_PT、tr、pl、nl、uk、ms、fil、hi、bn、ar、he，各約 11,465 條；全部機器翻譯，待母語者校對（檔頭有標註）。pt_PT 以 pt_BR 為底改寫，沒列的句子退回 pt_BR；只給 pt 時先找 pt_PT 再找 pt_BR（libpomelo/settings.c）。
+  · 地區：bn→bn_BD、ar→ar_SA、fil→fil_PH、ms→ms_MY、hi→hi_IN、he→he_IL；語言設定列出 29 個地區碼，切換語言時若鍵盤還是預設美式，會改成建議鍵盤（us,ru／us,ara／us,il…，Alt+Shift 切換）。修正 pomelo-session 把 fil 截成 fi（芬蘭文）的問題，LANGUAGE 改成「fil_PH:fil」。
+  · 所有 24 種語言追加 13 條新字串（12 個鍵盤名稱、「使用東阿拉伯數字」）。
+  · 小柚快速指令：新增 11 種語言的詞庫，並把既有 de es fr id it ja ko pt_BR ru th vi 補到接近英文的覆蓋率（每種約 300–420 句可走快速通道，原本 3–25 句）；比對前做 NFC 與變體正規化（阿拉伯文去母音符號與 tatweel、alef 變體、希伯來文去 niqqud、各種數字轉 ASCII、土耳其 İ／ı）。quick-cases 加入各語言測試句。
+  · 已知問題：詞庫讓 quick-lex-data.h 約 15 MB、小柚執行檔約 22 MB（原 5.9 MB），完整重建約 2 分鐘，需要瘦身；風險等級「高」在所有語言被翻成「高度」（既有問題，原文「高」沒有情境標記）；土耳其、波蘭、烏克蘭文的 ı ş ğ ę і 等字在簡單繪字路徑沒有字型遞補而顯示方框（shape.c 的 cp_complex 只在 U+0590 以上才走遞補）。
+
 0.42 更新（2026-11-18）：
+- 網路探索「外部檢測」第一階段（2026-12-14；pomelo-netscan、libpomelo、docs/網路探索.md、pomelo-assistant/kb、packaging/packages.txt）：
+  · 替被授權的客戶網站與伺服器做被動、低風險檢測：Port、TLS／憑證、HTTP 標頭與 Cookie、敏感檔案、DNS 與郵件驗證、依版本的 CVE、選用的 SSH 唯讀主機檢查（寫死的白名單、嚴格主機金鑰、只用金鑰）；風險分數、HTML／JSON 報告、與上次比較；規則是資料檔，可在 ~/.config 追加。內網掃描行為不變（仍只接受私有位址）。沒有任何主動檢測，不做猜密碼、利用弱點、壓力測試、規避防火牆。
+  · 授權閘門：每個客戶有授權資料（有效期限，過期不能執行）與範圍檔；每次執行要本人按確認（命令列需 --i-am-authorized）；非本機目標先做控制權驗證（網站驗證檔／DNS TXT／SSH，快取最長 24 小時），驗證通過前只會送出驗證請求；檢測等級 L0／L1（沒有 L1 模組）；稽核紀錄不能關閉。完整的設定頁（模組組合、速率與並行有硬上限、驗證偏好、報告、SSH、稽核保留）。命令列與畫面版對等，沒有 DISPLAY 也能跑，結束碼 0／1／2／3／64／130。
+  · libpomelo：pm_ui_tick_ms 在 tick 之外呼叫時會把已排定的下一次 tick 提前（背景工作開始後立刻更新進度）；其他程式行為不變。
+  · 測試：make test 通過（test-netscan 335 項、SNMPv3 18、AP 4 與新的 test-ext 103 項）；靶場容器與 nmap、nuclei 對照；SSH 白名單在 Ubuntu 24.04 容器實測；Xvfb 截圖看過（shots/80–100）。對照中發現並修正兩個問題（單一 IP 範圍比對的未定義位移、phpinfo 漏報）。13 種語言各補 529 句（機器翻譯，未經母語者校閱）。沒有驗證：真實網站與 DNS、rpm 系主機、六個發行版的安裝。
+- 主機醫生「安全強化」（2026-12-14；pomelo-doctor/hardening、docs/主機醫生.md、libpomelo/i18n、packaging/scripts）：
+  · 第一層（裝好就生效、刪檔就還原）：/etc/sysctl.d/90-pomelo-hardening.conf（核心網路與檔案保護；不碰轉送／橋接／rp_filter，Docker、k3s、QEMU 橋接、VPN 伺服器不受影響；deb conffile／rpm %config(noreplace)，安裝後腳本 sysctl -p 失敗不影響安裝）。螢幕閒置鎖定本來就預設 10 分鐘，不重做。
+  · 第二層：左邊新分頁「安全強化」（--page hardening），「基本」「建議」兩級：自動安全性更新、SSH 禁止 root 登入、~/.ssh 與系統目錄權限、更嚴格的 sysctl、防火牆預設擋進來的連線、停用 cups-browsed、家目錄 750。每項先列檔案、原因、副作用與目前狀態；確認視窗按「同意處理」後再經 pkexec（polkit 動作 tw.fedora.pomelo.doctor-harden）；套用前自動備份、一鍵還原、寫入歷史（history.log 的 H 行）；偵測到 SSH 連線或 Docker／虛擬機網路時防火牆項目預設不勾並警告。第三層（SSH 密碼登入、磁碟加密、嚴格防火牆）只提醒、沒有按鈕。
+  · 命令列：--hardening [--json]（唯讀）、--harden 基本|建議、--unharden（非互動必須加 --yes）；小柚只能查詢與開啟頁面，不能代按同意。
+  · 測試：make -C pomelo-doctor test（含 test-hard：引擎 178 項、CLI 32 項，用假根目錄與假指令）；headless 截圖看過；翻譯為機器翻譯、尚未經母語者校閱；沒有在真機實測 pkexec、防火牆、sshd 與重開機後的效果。
+- 檔案管理員：空白處按住拖曳可框選多個檔案（按著 Ctrl 或 Shift 加選，拖到邊緣自動捲動；2026-12-14；pomelo-files）。
+- 原始碼包瘦身與可自己重建的 SRPM（2026-11-27；packaging/make-source.py、build-srpm.sh、gen-spec.py、build-all.sh、docs/用SRPM重建.md）：
+  · 原始碼包 pomelo-0.42-source.tar.gz 不再放測試截圖（各程式的 shots/）、備份與暫存檔（*.orig、*.bak*、*.old、*.part、__pycache__）、開發記錄檔、已套用過的開發補丁（patches/）、test/tmp/、最上層 screenshots/、預覽圖與由 .md 轉出的 .html／.pdf；原始碼、Makefile、翻譯、docs（含手冊的圖）、測試腳本與測試資料（fixtures/）、packaging（含第三方原始碼與補丁）、LICENSE、README 都保留。116 MB 縮成約 30 MB（安裝包內容不變）。過濾規則在 packaging/make-source.py，build-all.sh 第 4 段呼叫它並印出排除的類別與數量。
+  · 新增 SRPM：dist/srpm/pomelo-0.42-1.src.rpm 與 dist/srpm/pomelo.spec（一份 spec、全部子套件；Release 是 1%{?dist}，在自己的發行版重建會展開成 1.fc44、1.el9）。在 Fedora 44／45、Rocky／RHEL 9 上 rpmbuild --rebuild（或 mock）就能從原始碼重建，不需要網路：私有的 wlroots（含補丁）、Rocky 的 xcb-imdkit、wayland、pixman 與建置用的 meson 原始碼都在 packaging/third-party/。packaging/build-srpm.sh 產生 SRPM（build-all.sh 會呼叫）。
+- 虛擬機器：關機回饋與建好後可修改的設定（2026-11-27；pomelo-vm、libpomelo/i18n）：
+  · 關機：實測（KVM、使用者的 pomelo-desktop-apt.img 用唯讀疊加層開機）從管理視窗、指令列、客體內的電源選單關機 7 次都成功（3～21 秒，QEMU 隨之結束，有 POWERDOWN／SHUTDOWN 事件），沒有重現「關機一定失敗」，原因無法確定。已修的真問題：暫停中的客體收不到電源鍵（現在先 cont 再送）；按「關機」之後沒有任何進度，使用者以為沒反應（現在顯示等待秒數，預設 60 秒，vm.conf 的 shutdown_wait 可改，逾時才提示「再試一次」或強制關機；清單與標題顯示「關機中…」）；`pomelo-vm --stop 名稱 --wait [秒]` 等到真的結束，逾時回傳 2。沒有加 qemu-guest-agent。
+  · 建好後能改：硬碟檔位置（改用別的映像檔，只改設定不動檔案；檢查存在、讀寫權限、格式、不是別台或自己光碟在用）、搬移硬碟檔（先複製、驗證格式與大小、才刪原檔，空間不足會擋）、改回自己的 disk.qcow2、光碟換／退出加檔案檢查、處理器架構與 UEFI／BIOS（二次確認並說明原因）、加大硬碟前檢查空間；硬碟不能縮小。執行中：光碟可熱換／退出（QMP），其餘唯讀並寫明「關機後才能修改」。每次改設定前備份 vm.conf（bak1～bak5），「還原成上一份設定」按鈕。
+  · 測試：pomelo-vm/tests/shutdown-test.sh（假 QMP，9 項，修前 5 項失敗）；GUI 用 Xvfb 截圖看過（設定頁、確認、錯誤、關機等待與逾時、執行中唯讀）。新字串 60 句補 13 種語言。沒有驗證：真的搬移大檔、ARM／BIOS 切換後開機、使用者那台虛擬機器的實際狀況。
+- 主機醫生檢測的問題、病毒掃描、隔離與定期掃描、「同意處理」按鈕（2026-11-27；pomelo-assistant、pomelo-doctor、libpomelo）：
+  · 小柚：「處理主機醫生檢測的問題」「幫我修正主機醫生找到的問題」「主機醫生有什麼問題」等說法走快速通道，先跑檢查列方案，剛診斷完還有方案時接到 host_fix（仍經確認視窗）；只有列出方案編號的項目能處理，其餘寫「需要你自己處理」與「可能原因、可以試試」，安全類發現只查詢或開頁面。
+  · 小柚新工具 virus_scan：「掃描家目錄／下載資料夾／外接裝置／指定資料夾的病毒」在背景掃描（不擋對話、顯示進度與已用時間、可停止、掃完回報，掃描唯讀不需確認）；找到的檔案只列檔名與病毒名，「隔離」要確認（搬到隔離區、可還原，小柚不提供永久刪除）；「每週掃一次家目錄」「每天晚上掃描下載資料夾」建立使用者層級 systemd 定時器（先確認、低優先權、掃完通知），可查看與取消（取消也要確認）。沒裝 ClamAV 或沒有病毒碼時說明並開病毒掃描頁；病毒碼過舊提醒；如實說明只能找已知病毒碼。簡中、英文與日韓德法西的常見說法一併收進快速通道。
+  · 主機醫生：新增命令列 pomelo-doctor --scan-virus（唯讀、--machine、--notify）、--quarantine-virus、--virus-schedule／-list／-remove；畫面版的隔離改用同一份程式。中途停止會整組結束掃描程式。
+  · 主機醫生視窗：能自動修正的項目才畫按鈕，文字統一「同意處理」（需要管理員密碼的標在按鈕旁，確認畫面仍保留）；不能修正的不畫按鈕，顯示「需要你自己處理」，並在發現下面寫建議。libpomelo 新增 pm_check_hint：沒有建議文字的檢查項目補上「可能原因、可以試試」的備用建議（約 80 句）。小柚確認視窗的按鈕也改成「同意處理」。
+  · 測試：make av-test（28 項）、pomelo-doctor/test/virus-cli-test.sh（29 項）、quick-cases 加 100 多句（繁中、英、簡中、日韓德法西，含 dnf 對照）；新字串 213 句補 13 種語言。沒有用真的 ClamAV 與真的 systemd 定時器測過。
 - 原生 Wayland 階段 4 第 1 步（2026-11-20，見 docs/Wayland轉移計畫.md「階段 4 進度」、docs/Wayland階段4缺口清單.md）：只動 libpomelo 與 compositor，各程式還沒轉；X11 工作階段行為不變。
   · 拖放：原生程式可以拖出與接收（libpomelo 新 API：pmwl_dnd_target／pmwl_dnd_fetch／pmwl_dnd_files、pmwl_drag_start／pmwl_drag_start_files，pm_ui_on_drop 原生也能用、新 pm_ui_drag_files）；compositor 補了拖放（拖曳圖示跟著游標、Esc 取消）與 XWayland 程式（Firefox、LibreOffice…）→ 原生程式的拖放橋（新檔 xdnd.c）；原生 → XWayland 的放下要 wlroots 的第二個 patch（packaging/docker/wlroots-0.17.1-client-list-no-override-redirect.patch），重新編 wlroots 才生效。
   · 其他共用能力：剪貼簿任何格式（圖片、檔案清單）、primary selection（選取＋中鍵貼上）、游標形狀、視窗標題／app id／最小大小／全螢幕／最大化、按鍵放開與 evdev 掃描碼、側鍵、水平與精細捲動、輸入法預編輯與用途、相對滑鼠與快捷鍵抑制（遠端桌面、虛擬機器）、防止閒置、子畫面；新事件要視窗用 pmwl_want 開，舊程式不受影響。

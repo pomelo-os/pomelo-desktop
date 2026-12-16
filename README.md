@@ -165,7 +165,15 @@ Pomelo 不相依、也不建議安裝任何 GNOME 元件（gnome-keyring、polic
 | Fedora 44、45 | .rpm（0.42-1.fc44、0.42-1.fc45） | `sudo dnf install ./*.rpm` |
 | Rocky Linux 9.8（AlmaLinux 9、RHEL 9） | .rpm（0.42-1.el9） | 先 `sudo dnf install epel-release && sudo dnf config-manager --set-enabled crb`，再 `sudo dnf install ./*.rpm` |
 
-每個發行版的安裝包都附有自己的「使用手冊.md」（由 `docs/使用手冊.md.in` 產生）。
+每個發行版的安裝包都附有自己的「使用手冊.md」（由 `docs/使用手冊.md.in` 產生，繁體中文）。有翻譯的語言另附「使用手冊.<語言碼>.md／.html／.pdf」（由 `docs/使用手冊.<語言碼>.md.in` 產生；目前有英文 `en`，機器翻譯、未經母語人士校閱，與繁中不一致時以繁中為準）；挑檔案看檔名的語言碼，沒有你的語言就看繁中版。安裝包裡沒有程式會讀這份手冊，所以沒有「依介面語言自動挑檔」的入口。
+
+#### 裝完後建議做的三件事
+
+1. **先更新系統。**乾淨安裝後常有已經公開、而且更新已經出了的漏洞。打開「軟體中心」→ 系統更新，全部更新（或 `sudo apt upgrade`／`sudo dnf upgrade`）。
+2. **到「系統醫生」→「安全強化」套用「建議」等級。**每一項都會先說明要改哪個檔、為什麼、可能的副作用；你勾選、按「同意處理」、輸入管理員密碼才會動手，改之前自動備份，隨時可以一鍵還原。
+3. **處理它列出的提醒項目。**SSH 密碼登入、磁碟加密、嚴格防火牆規則只提醒、不會代你改，要你自己決定（例如伺服器請改成只用金鑰登入）。
+
+這幾步做完，風險會明顯降低，但不能保證完全安全；之後仍要定期更新。命令列：`pomelo-doctor --hardening`。
 
 ### 建置套件（用 Docker，不需要在本機裝開發套件）
 
@@ -322,6 +330,7 @@ pomelo-*/               各元件，每個資料夾有自己的 Makefile，可�
                         make -C pomelo-files（需先安裝 libpomelo-dev）
 packaging/packages.txt  套件清單與相依關係
 packaging/build-deb.sh  打包腳本（.deb）；build-rpm.sh（.rpm）；build-all.sh（用 Docker 建所有發行版）
+packaging/build-srpm.sh 產生原始碼 RPM（SRPM）與 pomelo.spec；gen-spec.py 是產生 spec 的程式
 ```
 
 ## 限制
@@ -347,4 +356,16 @@ Rocky Linux／RHEL 9 的 pomelo-input 套件附了一份沒有修改的 xcb-imdk
 [packaging/third-party](packaging/third-party)。
 
 `packaging/build-all.sh` 除了各發行版的安裝包，也會產生原始碼包 `pomelo-<版本>-source.tar.gz`；
-散布安裝包時請把原始碼包放在一起（GPL 的要求）。
+散布安裝包時請把原始碼包放在一起（GPL 的要求）。原始碼包只放建置、測試、翻譯、文件需要的檔案
+（測試截圖、備份與暫存檔、開發記錄、已套用的補丁不放進去；規則在 `packaging/make-source.py`）。
+
+### 自己用 SRPM 重建 .rpm（Fedora、Rocky／RHEL 9）
+
+發行時附一份原始碼 RPM `pomelo-<版本>-1.src.rpm` 與可以直接閱讀的 `pomelo.spec`（一份 spec 含全部子套件）：
+
+```sh
+sudo dnf builddep pomelo-0.42-1.src.rpm        # Rocky／RHEL 9 要先啟用 EPEL 與 CRB
+rpmbuild --rebuild pomelo-0.42-1.src.rpm       # 或：mock -r fedora-44-x86_64 pomelo-0.42-1.src.rpm
+```
+
+所有第三方原始碼（wlroots、xcb-imdkit 等）都在 SRPM 裡，重建不需要網路。步驟與疑難排解見 [docs/用SRPM重建.md](docs/用SRPM重建.md)。

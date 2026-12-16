@@ -1,0 +1,11 @@
+[Unit]
+Description=Pomelo Host Doctor: weekly full health check
+ConditionPathExists=/usr/bin/pomelo-doctor
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pomelo-doctor --check --quiet
+Nice=19
+IOSchedulingClass=idle
+CPUSchedulingPolicy=idle
+TimeoutStartSec=15min

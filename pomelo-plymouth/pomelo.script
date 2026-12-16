@@ -1,0 +1,92 @@
+# Pomelo 開機畫面：中間是小柚（兩手輕輕擺、天線一閃一閃），下面「Pomelo」字樣，背景跟登入畫面一樣。
+# 圖由 mkassets 產生（小柚用 pomelo-assistant 的 robot.c 畫）；大小照螢幕高度縮放，4K 螢幕也不會太小。
+
+FRAMES = 32;
+sx = Window.GetX();
+sy = Window.GetY();
+sw = Window.GetWidth();
+sh = Window.GetHeight();
+
+bg = Sprite(Image("bg.png").Scale(sw, sh));
+bg.SetPosition(sx, sy, -100);
+
+# 小柚：螢幕高度的 30%，放在偏上一點的位置
+first = Image("robot-0.png");
+rh = Math.Int(sh * 0.30);
+rw = Math.Int(first.GetWidth() * rh / first.GetHeight());
+for (i = 0; i < FRAMES; i++)
+  robot[i] = Image("robot-" + i + ".png").Scale(rw, rh);
+robot_sprite = Sprite(robot[0]);
+ry = sy + sh * 0.40 - rh / 2;
+robot_sprite.SetPosition(sx + sw / 2 - rw / 2, ry, 10);
+robot_sprite.SetOpacity(0);
+
+# 「Pomelo」：小柚下面
+logo_image = Image("logo.png");
+lh = Math.Int(sh * 0.06);
+lw = Math.Int(logo_image.GetWidth() * lh / logo_image.GetHeight());
+logo = Sprite(logo_image.Scale(lw, lh));
+logo_y = ry + rh + sh * 0.015;
+logo.SetPosition(sx + sw / 2 - lw / 2, logo_y, 10);
+logo.SetOpacity(0);
+
+# 每次畫面更新（約每秒 50 次）：前 0.3 秒淡入，之後每 3 次換下一張小柚
+tick = 0;
+fun refresh_callback ()
+{
+  tick++;
+  fade = Math.Min(1, tick / 15);
+  robot_sprite.SetOpacity(fade);
+  logo.SetOpacity(fade);
+  f = Math.Int(tick / 3);
+  f = f - Math.Int(f / FRAMES) * FRAMES;
+  robot_sprite.SetImage(robot[f]);
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# 加密磁碟要輸入密碼：字樣下面一排圓點（沒有裝文字外掛，提示文字畫不出來；打的字數看得到就好）
+bullet_image = Image("bullet.png");
+MAXB = 24;
+fun display_password_callback (prompt, bullets)
+{
+  n = Math.Min(bullets, MAXB);
+  bw = bullet_image.GetWidth();
+  x0 = sx + sw / 2 - n * bw * 1.6 / 2;
+  y = logo_y + lh + sh * 0.04;
+  for (i = 0; i < MAXB; i++) {
+    if (!global.bullet_sprite[i]) global.bullet_sprite[i] = Sprite(bullet_image);
+    if (i < n) {
+      global.bullet_sprite[i].SetPosition(x0 + i * bw * 1.6, y, 20);
+      global.bullet_sprite[i].SetOpacity(1);
+    } else {
+      global.bullet_sprite[i].SetOpacity(0);
+    }
+  }
+}
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+fun display_normal_callback ()
+{
+  for (i = 0; i < MAXB; i++)
+    if (global.bullet_sprite[i]) global.bullet_sprite[i].SetOpacity(0);
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+
+# 訊息：光碟試用系統關機時，casper（Ubuntu）、live-tools（Debian）會送英文的「Please remove the …, press ENTER」，
+# 然後等使用者按鍵。認出這句就顯示預先畫好的中文提示（eject.png，文字外掛不一定畫得出中文）；其他訊息不顯示
+eject_image = Image("eject.png");
+eh = Math.Int(sh * 0.08);
+ew = Math.Int(eject_image.GetWidth() * eh / eject_image.GetHeight());
+eject = Sprite(eject_image.Scale(ew, eh));
+eject.SetPosition(sx + sw / 2 - ew / 2, logo_y + lh + sh * 0.05, 20);
+eject.SetOpacity(0);
+fun display_message_callback (text)
+{
+  if (text.SubString(0, 13) == "Please remove") eject.SetOpacity(1);
+}
+Plymouth.SetDisplayMessageFunction(display_message_callback);
+fun hide_message_callback (text)
+{
+  eject.SetOpacity(0);
+}
+Plymouth.SetHideMessageFunction(hide_message_callback);

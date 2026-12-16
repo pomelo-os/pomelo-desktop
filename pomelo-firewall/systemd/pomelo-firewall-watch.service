@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# 選用（預設關閉）：日誌式自動封鎖。事件驅動——阻塞在 journalctl -f 的輸出上，閒置時 0 喚醒；
+# 同一個 IP 在 60 秒內 SSH 登入失敗 5 次就封鎖 1 小時（ipset）；私有網段與白名單不封。
+[Unit]
+Description=Pomelo firewall: ban IPs with repeated failed SSH logins (journal watcher)
+After=systemd-journald.socket
+
+[Service]
+ExecStart=/usr/libexec/pomelo/pomelo-firewall-helper watch 5 60 1h
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+MemoryMax=64M
+CPUQuota=20%
+
+[Install]
+WantedBy=multi-user.target

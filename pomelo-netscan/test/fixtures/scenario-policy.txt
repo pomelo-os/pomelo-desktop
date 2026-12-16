@@ -1,0 +1,9 @@
+name|辦公網路（範本合併）
+version|1
+rule|scope=all|deny=23,21,69,512-514|sev=high|note=明文協定
+rule|scope=all|deny=5900|sev=high|note=VNC
+rule|scope=all|deny=3389|sev=mid|note=遠端桌面只應開在授權設備
+rule|scope=all|deny=3306,5432,1433,1521,27017,6379,9200,11211|sev=high|note=資料庫埠只應開在伺服器
+rule|scope=cat:server|allow=22,80,443,3306,5432,1433,1521,27017,6379,9200,3389,5900,25,53,389,445,2049,8080,8443|sev=low|note=伺服器可以開資料庫與管理埠
+rule|scope=cat:printer|allow=631,9100,515,80,443,161,udp:161,5353,udp:5353,137,udp:137,3702|sev=mid|note=印表機只需要列印與管理網頁
+rule|scope=cat:camera|allow=554,80,443,8000,8080,8443,8554,37777|sev=mid|note=攝影機只需要串流與管理網頁

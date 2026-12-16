@@ -1,0 +1,10 @@
+[Unit]
+Description=Pomelo Host Doctor: weekly full health check
+
+[Timer]
+OnCalendar=weekly
+RandomizedDelaySec=6h
+Persistent=false
+
+[Install]
+WantedBy=timers.target

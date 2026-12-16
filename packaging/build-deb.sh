@@ -9,7 +9,7 @@
 # 套件版本是「版本+發行版」（例如 0.25+ubuntu22.04），升級 Ubuntu 後裝新版本的套件時 apt 會正常更新。
 set -e
 
-VERSION=${VERSION:-0.42}
+VERSION=${VERSION:-0.43}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
 # 在暫存的副本裡編譯：同時建好幾個發行版的套件也不會互相干擾

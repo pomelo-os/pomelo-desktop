@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=Pomelo GPU Monitor: periodic health check with desktop notification (read only)
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+# 只讀取；有警示（溫度、顯示記憶體、降頻…）才送桌面通知，同一個警示 30 分鐘內一次
+ExecStart=/usr/bin/pomelo-gpu --notify-check

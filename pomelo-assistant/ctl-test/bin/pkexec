@@ -1,0 +1,5 @@
+#!/bin/sh
+# 假的 pkexec（測試用）：只記錄，不執行
+echo "pkexec $*" >> "$CTL_LOG"
+echo "（假的 pkexec）"
+exit 0

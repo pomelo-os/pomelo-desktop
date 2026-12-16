@@ -1,0 +1,797 @@
+不認得的參數	Parâmetro desconhecido
+找不到 easy-rsa，請先安裝	easy-rsa não encontrado; instale-o primeiro
+找不到 openvpn，請先安裝	openvpn não encontrado; instale-o primeiro
+已經有 PKI 了；要重建請先解除安裝並刪除全部資料	Já existe uma PKI; para recriá-la, desinstale e apague todos os dados
+CA 密碼至少 8 個字元	A senha da CA deve ter pelo menos 8 caracteres
+無法建立 PKI 目錄	Não foi possível criar o diretório da PKI
+easy-rsa 初始化失敗	Falha ao inicializar o easy-rsa
+建立 CA 失敗	Falha ao criar a CA
+建立伺服器憑證失敗	Falha ao criar o certificado do servidor
+建立撤銷清單失敗	Falha ao criar a lista de revogação
+無法產生 tls-crypt 金鑰	Não foi possível gerar a chave tls-crypt
+無法產生設定檔	Não foi possível gerar o arquivo de configuração
+無法建立設定目錄	Não foi possível criar o diretório de configuração
+無法寫入設定檔	Não foi possível gravar o arquivo de configuração
+無法寫入公開資訊	Não foi possível gravar as informações públicas
+還沒有設定伺服器	O servidor ainda não foi configurado
+讀不到 CA 憑證	Não foi possível ler o certificado da CA
+找不到這個客戶端的憑證	Certificado deste cliente não encontrado
+找不到這個客戶端的私鑰（可能已刪除）	Chave privada deste cliente não encontrada (pode ter sido apagada)
+讀不到 tls-crypt 金鑰	Não foi possível ler a chave tls-crypt
+無法產生客戶端設定檔	Não foi possível gerar o arquivo de configuração do cliente
+客戶端名稱不合法（只能用字母數字與 - _ .）	Nome de cliente inválido (use apenas letras, números e - _ .)
+需要 CA 密碼	É necessária a senha da CA
+這個 CA 有密碼，需要輸入 CA 密碼	Esta CA tem senha; informe a senha da CA
+已經有同名的客戶端	Já existe um cliente com esse nome
+簽發憑證失敗（CA 密碼不對？）	Falha ao emitir o certificado (senha da CA incorreta?)
+沒有這個客戶端	Esse cliente não existe
+這個客戶端已經撤銷	Este cliente já foi revogado
+續期失敗	Falha ao renovar
+撤銷舊憑證失敗	Falha ao revogar o certificado antigo
+更新撤銷清單失敗	Falha ao atualizar a lista de revogação
+撤銷失敗（CA 密碼不對？）	Falha ao revogar (senha da CA incorreta?)
+systemctl 執行失敗	Falha ao executar o systemctl
+無法寫入 sysctl 設定	Não foi possível gravar a configuração do sysctl
+無法寫入 systemd 單元	Não foi possível gravar a unidade do systemd
+套用防火牆設定失敗；已備份原本的設定	Falha ao aplicar o firewall; a configuração original foi salva
+無法設定 SELinux 連接埠標籤	Não foi possível definir o rótulo SELinux da porta
+需要輸入伺服器名稱確認	É preciso digitar o nome do servidor para confirmar
+需要完整路徑與 gpg	São necessários o caminho completo e o gpg
+封存密碼至少 8 個字元	A senha do arquivo deve ter pelo menos 8 caracteres
+無法切換身分	Não foi possível trocar de usuário
+無法建立輸出檔（已存在或沒有權限）	Não foi possível criar o arquivo de saída (já existe ou sem permissão)
+加密封存失敗	Falha ao criptografar o arquivo
+不認得的軟體庫代號	Código de repositório desconhecido
+需要 gpg 才能核對金鑰指紋；請先安裝 gnupg（Debian／Ubuntu）或 gnupg2（Fedora／Rocky）	É preciso o gpg para conferir a impressão digital da chave; instale o gnupg (Debian／Ubuntu) ou o gnupg2 (Fedora／Rocky)
+需要 curl 才能下載金鑰；請先安裝 curl	É preciso o curl para baixar a chave; instale o curl
+無法建立暫存資料夾	Não foi possível criar a pasta temporária
+下載簽章金鑰失敗（網路或 TLS 驗證失敗）；稍後重試	Falha ao baixar a chave de assinatura (rede ou verificação TLS); tente de novo mais tarde
+金鑰指紋與預期不符，已中止，沒有新增軟體庫	A impressão digital da chave não confere; cancelado, nenhum repositório foi adicionado
+無法寫入軟體庫設定	Não foi possível gravar a configuração do repositório
+軟體庫已新增，但更新套件清單失敗	Repositório adicionado, mas falhou a atualização da lista de pacotes
+需要透過 pkexec 執行	É preciso executar via pkexec
+無法判斷使用者	Não foi possível identificar o usuário
+使用者名稱不合法	Nome de usuário inválido
+設定 Tailscale 操作者失敗	Falha ao definir o operador do Tailscale
+用法：pomelo-vpn-admin 子命令 …	Uso: pomelo-vpn-admin subcomando …
+需要管理員權限	São necessárias permissões de administrador
+不認得的子命令	Subcomando desconhecido
+用法：pomelo-vpn [選項]\n  （沒有選項）           開啟圖形介面\n  --status [--json]      顯示 VPN 狀態（結束碼 0 正常、1 注意、2 問題、3 尚未設定）\n  --page 名稱            開啟指定頁面：overview、openvpn、tailscale、install\n  --clients              列出 OpenVPN 客戶端\n  --add-client 名稱 --out 檔   新增客戶端並存成 .ovpn（權限 0600，不覆蓋既有檔案）\n  --revoke 名稱          撤銷客戶端\n  --diagnose             為什麼連不上：逐項檢查\n  --help                 顯示這段說明\n	Uso: pomelo-vpn [opções]\n  (sem opções)           abre a interface gráfica\n  --status [--json]      mostra o estado da VPN (saída 0 ok, 1 atenção, 2 problema, 3 não configurado)\n  --page nome            abre a página: overview, openvpn, tailscale, install\n  --clients              lista os clientes OpenVPN\n  --add-client nome --out arq   cria um cliente e salva como .ovpn (permissão 0600, não sobrescreve)\n  --revoke nome          revoga um cliente\n  --diagnose             por que não conecta: verifica item por item\n  --help                 mostra esta ajuda\n
+正常	Normal
+注意	Atenção
+問題	Problema
+未設定	Não configurado
+OpenVPN：%s，%s %d，子網路 %s，已連線 %d 台，客戶端 %d 個（已撤銷 %d）\n	OpenVPN: %s, %s %d, sub-rede %s, %d conectados, %d clientes (%d revogados)\n
+運作中	Em execução
+已停止	Parado
+對外位址：%s\n	Endereço externo: %s\n
+OpenVPN：已安裝，尚未設定	OpenVPN: instalado, ainda não configurado
+OpenVPN：尚未安裝	OpenVPN: não instalado
+Tailscale：%s %s %s，對等裝置 %d 台\n	Tailscale: %s %s %s, %d dispositivos pares\n
+狀態不明	Estado desconhecido
+Tailscale：尚未安裝	Tailscale: não instalado
+尚未設定 OpenVPN 伺服器	O servidor OpenVPN ainda não foi configurado
+已撤銷	Revogado
+已連線	Conectado
+離線	Offline
+客戶端名稱不合法（只能用字母數字與 - _ .，最長 32 字元）	Nome de cliente inválido (use apenas letras, números e - _ .; máx. 32 caracteres)
+請用 --out 指定要存的檔案（內含私鑰，不會印在螢幕上）	Use --out para indicar o arquivo (contém a chave privada; não será exibida na tela)
+CA 密碼：	Senha da CA:
+失敗：	Falhou:
+輸出檔已經存在，沒有覆蓋	O arquivo de saída já existe; não foi sobrescrito
+無法寫入輸出檔	Não foi possível gravar o arquivo de saída
+已建立客戶端 %s，設定檔存到 %s（權限 0600）\n	Cliente %s criado; configuração salva em %s (permissão 0600)\n
+客戶端名稱不合法	Nome de cliente inválido
+已撤銷 %s，連線中的也已中斷\n	%s revogado; conexões ativas encerradas\n
+監聽的連接埠	Porta de escuta
+通訊協定：TCP（穿越嚴格網路比較容易，但速度與延遲較差）	Protocolo: TCP (passa melhor por redes restritas, mas é mais lento e tem mais latência)
+通訊協定：UDP（預設，速度最好）	Protocolo: UDP (padrão, o mais rápido)
+使用 tun（路由模式）虛擬網卡	Usa placa virtual tun (modo roteado)
+每個客戶端各拿一個位址（現代做法）	Cada cliente recebe seu próprio endereço (forma moderna)
+VPN 子網路；伺服器自己是第一個位址	Sub-rede da VPN; o servidor usa o primeiro endereço
+信任的 CA 憑證（只有這個 CA 簽的客戶端才能連）	CA confiável (só clientes assinados por esta CA podem conectar)
+伺服器憑證	Certificado do servidor
+伺服器私鑰（權限只有 root 能讀）	Chave privada do servidor (só o root pode ler)
+不使用 DH 參數檔，改用橢圓曲線金鑰交換	Sem arquivo de parâmetros DH; usa troca de chaves por curva elíptica
+橢圓曲線金鑰交換使用的曲線	Curva usada na troca de chaves por curva elíptica
+加密並驗證控制通道：沒有金鑰的人連握手都不行，能擋掃描與阻斷服務	Criptografa e autentica o canal de controle: sem a chave nem o handshake funciona, o que barra varreduras e ataques de negação de serviço
+撤銷清單：被撤銷的客戶端憑證不能再連線	Lista de revogação: certificados de clientes revogados não conectam mais
+TLS 1.2 以上（支援 1.3），不接受更舊的版本	TLS 1.2 ou superior (suporta 1.3); versões mais antigas são recusadas
+對方憑證必須是「客戶端」用途	O certificado do outro lado deve ser de "cliente"
+一定要出示有效的客戶端憑證	É obrigatório apresentar um certificado de cliente válido
+TLS 1.2 只允許橢圓曲線加上 AEAD 加密套件	No TLS 1.2, só curva elíptica com cifras AEAD
+資料通道只用 AES-256-GCM（沒有硬體加速的手機用 ChaCha20）	Canal de dados só com AES-256-GCM (ChaCha20 em celulares sem aceleração por hardware)
+相容模式：額外允許 AES-256-CBC（舊客戶端用；較不安全）	Modo de compatibilidade: permite também AES-256-CBC (para clientes antigos; menos seguro)
+相容模式：沒有協商能力的舊客戶端回退到 AES-256-CBC	Modo de compatibilidade: clientes antigos sem negociação voltam para AES-256-CBC
+封包驗證用 SHA-256	Autenticação de pacotes com SHA-256
+每小時更換一次資料通道金鑰	Troca a chave do canal de dados a cada hora
+每 10 秒確認一次，60 秒沒回應視為斷線	Verifica a cada 10 s; 60 s sem resposta conta como desconectado
+客戶端離開時通知伺服器，立即釋放連線	Avisa o servidor ao sair, liberando a conexão na hora
+允許客戶端之間互相通訊（你選了這個）	Permite que os clientes se comuniquem entre si (você escolheu isto)
+讓客戶端經由 VPN 存取這個區網網段	Permite que os clientes acessem esta sub-rede da rede local pela VPN
+客戶端所有網路流量都走 VPN（需要 NAT 與 DNS）	Todo o tráfego do cliente passa pela VPN (requer NAT e DNS)
+推送 DNS 伺服器給客戶端	Envia servidores DNS aos clientes
+啟動後降權：不再以 root 身分執行	Depois de iniciar, perde privilégios: deixa de rodar como root
+降權使用的群組	Grupo usado após perder privilégios
+降權後仍保有金鑰	Mantém as chaves após perder privilégios
+重新啟動時保留虛擬網卡	Mantém a placa virtual ao reiniciar
+每 5 秒寫出連線狀態（管理畫面用這個檔案顯示誰在線上）	A cada 5 s grava o estado das conexões (a tela de administração usa este arquivo para mostrar quem está online)
+狀態檔格式（以 Tab 分隔，方便解析）	Formato do arquivo de estado (separado por Tab, fácil de analisar)
+只在本機的 UNIX 通訊端（不開網路埠），撤銷客戶端時用來立即中斷連線	Soquete UNIX só local (não abre porta de rede), usado para derrubar a conexão na hora ao revogar um cliente
+日誌詳細程度（一般）	Detalhe do log (normal)
+重複的日誌訊息最多連續顯示 20 次	Mensagens de log repetidas aparecem no máximo 20 vezes seguidas
+沒有收到任何輸出。	Nenhuma saída recebida.
+無法連到網路或軟體庫。請確認網路連線（可以先打開瀏覽器試試），再按一次「下載並安裝」重試。	Não foi possível acessar a rede ou o repositório. Verifique a conexão (teste abrindo o navegador) e toque em "Baixar e instalar" de novo.
+找不到這個套件。Rocky Linux／RHEL 的 openvpn、easy-rsa、qrencode 在 EPEL 軟體庫裡，請先按「啟用 EPEL 與 CRB」。	Pacote não encontrado. No Rocky Linux／RHEL, openvpn, easy-rsa e qrencode estão no repositório EPEL; primeiro toque em "Ativar EPEL e CRB".
+找不到這個套件。請先更新套件清單（apt update／dnf makecache），或確認軟體庫設定沒有被停用。	Pacote não encontrado. Atualize a lista de pacotes (apt update／dnf makecache) ou verifique se o repositório não está desativado.
+另一個安裝程式正在使用套件系統（例如系統更新）。等它結束後再試一次。	Outro instalador está usando o sistema de pacotes (por exemplo, uma atualização do sistema). Espere terminar e tente de novo.
+沒有取得管理員授權（密碼視窗被取消）。	Autorização de administrador não obtida (a janela de senha foi cancelada).
+安裝沒有成功。下面是輸出的最後幾行，可以複製給懂的人看。	A instalação falhou. Abaixo estão as últimas linhas da saída; você pode copiá-las para quem entende.
+為了安全，已經中止，沒有新增這個軟體庫。可能是網路被竄改或軟體庫換了金鑰；請不要手動繼續。	Por segurança, foi cancelado e o repositório não foi adicionado. A rede pode ter sido adulterada ou o repositório trocou de chave; não continue manualmente.
+%s 完成	%s concluído
+安裝沒有成功	A instalação falhou
+目前有其他工作在進行，或這個系統無法安裝這個套件	Há outra tarefa em andamento, ou este sistema não consegue instalar este pacote
+要下載並安裝「%s」。\n來源：%s\n授權：%s\n只會安裝這個套件與它必要的相依套件，不裝建議套件。需要管理員密碼。\n\n將執行的指令（等同）：	Vai baixar e instalar "%s".\nOrigem: %s\nLicença: %s\nSó instala este pacote e as dependências necessárias, sem os recomendados. Requer a senha de administrador.\n\nComando que será executado (equivalente):
+下載並安裝	Baixar e instalar
+這個系統的套件管理員無法安裝這個套件	O gerenciador de pacotes deste sistema não consegue instalar este pacote
+目前有其他工作在進行	Há outra tarefa em andamento
+解除安裝	Desinstalar
+要解除安裝這個軟體嗎？已經設定好的伺服器與憑證不會被刪除（它們在 /etc 與 /var/lib，要刪除請用「OpenVPN」頁的解除安裝）。	Desinstalar este software? O servidor e os certificados já configurados não serão apagados (estão em /etc e /var/lib; para apagá-los use "Desinstalar" na página "OpenVPN").
+正在啟用 EPEL…	Ativando o EPEL…
+EPEL 與 CRB 已啟用	EPEL e CRB ativados
+啟用沒有成功	A ativação falhou
+啟用 EPEL 沒有成功	Falha ao ativar o EPEL
+正在啟用 CRB…	Ativando o CRB…
+啟用 EPEL 與 CRB	Ativar EPEL e CRB
+Rocky Linux 9 的預設軟體庫沒有 openvpn、easy-rsa、qrencode，它們在 EPEL（Fedora 社群維護的額外套件庫，免費開源）。\n要先安裝 epel-release，再啟用 CRB（開發工具庫，EPEL 的相依需要）。需要管理員密碼。\n\n將執行的指令（等同）：	Os repositórios padrão do Rocky Linux 9 não têm openvpn, easy-rsa nem qrencode; eles estão no EPEL (pacotes extras mantidos pela comunidade Fedora, gratuitos e abertos).\nPrimeiro instala o epel-release e depois ativa o CRB (repositório de ferramentas de desenvolvimento, necessário às dependências do EPEL). Requer a senha de administrador.\n\nComando que será executado (equivalente):
+啟用	Ativar
+正在新增 Tailscale 官方軟體庫…	Adicionando o repositório oficial do Tailscale…
+新增軟體庫沒有成功	Falha ao adicionar o repositório
+正在安裝 Tailscale…	Instalando o Tailscale…
+這個系統沒有官方軟體庫資料	Este sistema não tem dados de repositório oficial
+Tailscale 官方沒有提供這個發行版版本的軟體庫，或我們還沒收錄。請到 tailscale.com/download 依照官方說明安裝；裝好後回到這裡就能設定。	O Tailscale não oferece repositório oficial para esta versão da distribuição, ou ainda não a incluímos. Siga as instruções oficiais em tailscale.com/download; depois volte aqui para configurar.
+這是第三方軟體庫（%s）：由 Tailscale 公司維護，不是你的發行版官方庫。\n下載簽章金鑰時一律使用 HTTPS，並核對指紋必須是：\n%s\n不符就中止，什麼都不會新增。（指紋核對日期 2026-11-18，來源 pkgs.tailscale.com）\n\n將新增的檔案：	Este é um repositório de terceiros (%s): mantido pela empresa Tailscale, não é o repositório oficial da sua distribuição.\nA chave de assinatura é sempre baixada por HTTPS, e a impressão digital deve ser:\n%s\nSe não conferir, cancela e nada é adicionado. (Impressão digital conferida em 2026-11-18, fonte pkgs.tailscale.com)\n\nArquivos que serão adicionados:
+新增 Tailscale 官方軟體庫並安裝	Adicionar o repositório oficial do Tailscale e instalar
+我了解這是第三方軟體庫	Entendo que é um repositório de terceiros
+新增並安裝	Adicionar e instalar
+已移除 Tailscale 軟體庫	Repositório do Tailscale removido
+移除沒有成功	A remoção falhou
+正在移除軟體庫…	Removendo o repositório…
+移除 Tailscale 軟體庫	Remover repositório do Tailscale
+會刪除 Tailscale 的軟體庫設定與簽章金鑰；已安裝的 Tailscale 不受影響，但之後不會再從這個軟體庫收到更新。	Apaga a configuração do repositório e a chave de assinatura do Tailscale. O Tailscale já instalado não é afetado, mas deixará de receber atualizações por este repositório.
+移除軟體庫	Remover repositório
+Fedora 軟體庫（版本可能比官方舊）	Repositório do Fedora (a versão pode ser mais antiga que a oficial)
+Tailscale 官方軟體庫（pkgs.tailscale.com，第三方）	Repositório oficial do Tailscale (pkgs.tailscale.com, terceiros)
+EPEL 軟體庫（需先啟用）	Repositório EPEL (precisa ser ativado antes)
+Fedora 軟體庫	Repositório do Fedora
+發行版官方軟體庫	Repositório oficial da distribuição
+下載與安裝	Baixar e instalar
+OpenVPN 伺服器需要的軟體都在這裡：按「下載並安裝」就會從你的發行版軟體庫取回，需要管理員密碼。每一項都會先顯示來源與將執行的指令，由你確認。	Tudo o que o servidor OpenVPN precisa está aqui: toque em "Baixar e instalar" para buscar no repositório da sua distribuição (requer a senha de administrador). Cada item mostra antes a origem e o comando que será executado, para você confirmar.
+Rocky Linux：先啟用 EPEL 與 CRB	Rocky Linux: ative primeiro o EPEL e o CRB
+openvpn、easy-rsa、qrencode 在 EPEL 軟體庫裡；沒有啟用的話安裝會找不到套件。	openvpn, easy-rsa e qrencode estão no repositório EPEL; sem ativá-lo, a instalação não encontra os pacotes.
+正在檢查已安裝的軟體…	Verificando o que está instalado…
+已安裝	Instalado
+未安裝	Não instalado
+選用	Opcional
+來源：%s　授權：%s　大小：%s	Origem: %s　Licença: %s　Tamanho: %s
+Tailscale 的用戶端（tailscale、tailscaled）是開源軟體（BSD-3-Clause），但它要靠 Tailscale 公司的協調伺服器才能運作：需要登入帳號（有免費方案），這是第三方雲端服務。不想用雲端的話，可以在 Tailscale 設定裡改用自架的開源登入伺服器 Headscale（這裡只提供輸入欄位，不會幫你安裝 Headscale）。	O cliente do Tailscale (tailscale, tailscaled) é software aberto (BSD-3-Clause), mas depende do servidor de coordenação da empresa Tailscale: exige login em uma conta (há plano gratuito) e é um serviço de nuvem de terceiros. Se não quiser nuvem, nas configurações do Tailscale dá para usar o Headscale, servidor de login aberto e próprio (aqui só há os campos para informá-lo; não instalamos o Headscale).
+關於 Tailscale 與它的服務	Sobre o Tailscale e seu serviço
+開啟 Tailscale 官網	Abrir o site do Tailscale
+目前還沒有圖形化的離線包匯入。可以先在有網路的電腦下載套件檔，放到資料夾後在終端機用 sudo apt install ./*.deb 或 sudo dnf install ./*.rpm 安裝；裝好後回到這裡就會顯示「已安裝」。	Ainda não há importação gráfica de pacotes offline. Baixe os pacotes em um computador com internet, coloque-os numa pasta e instale no terminal com sudo apt install ./*.deb ou sudo dnf install ./*.rpm; depois volte aqui e aparecerá "Instalado".
+沒有網路時（離線安裝）	Sem rede (instalação offline)
+客戶端	Clientes
+憑證健檢	Saúde dos certificados
+診斷	Diagnóstico
+日誌	Log
+伺服器	Servidor
+完成	Concluído
+操作沒有成功	A operação falhou
+正在執行…	Executando…
+OpenVPN 伺服器	Servidor OpenVPN
+尚未安裝	Não instalado
+尚未設定	Não configurado
+啟動失敗	Falha ao iniciar
+還沒有建立伺服器。用精靈幾個步驟就能設好：憑證、設定檔、防火牆、第一個客戶端。	Ainda não há servidor. O assistente configura em poucos passos: certificados, configuração, firewall e o primeiro cliente.
+需要先安裝 OpenVPN 與 easy-rsa，精靈的第一步會幫你下載。	Antes, instale o OpenVPN e o easy-rsa; o primeiro passo do assistente baixa para você.
+設定 OpenVPN 伺服器	Configurar servidor OpenVPN
+客戶端憑證	Certificados de clientes
+已過期	Expirado
+%.0f 天	%.0f dias
+憑證剩餘	Certificado restante
+子網路 %s　防火牆：%s	Sub-rede %s　Firewall: %s
+已放行	Liberado
+尚未確認	Não confirmado
+管理	Gerenciar
+新增客戶端	Adicionar cliente
+名稱只能用字母、數字與 - _ .（例如 my-phone）。	O nome só pode ter letras, números e - _ . (por exemplo, my-phone).
+客戶端名稱	Nome do cliente
+CA 密碼	Senha da CA
+簽發	Emitir
+服務未啟動	Serviço não iniciado
+需要登入	Requer login
+等待核准	Aguardando aprovação
+已斷線	Desconectado
+不用開連接埠、不用公網 IP，適合自己的裝置互連。需要登入 Tailscale 帳號（第三方雲端服務，有免費方案）。	Não precisa abrir portas nem ter IP público; ideal para conectar seus próprios dispositivos. Requer uma conta Tailscale (serviço de nuvem de terceiros, com plano gratuito).
+下載並安裝 Tailscale	Baixar e instalar o Tailscale
+還沒登入。按下面的按鈕用精靈登入，並選擇要不要通告子網路由或當出口節點。	Você ainda não fez login. Toque no botão abaixo para entrar pelo assistente e escolher se anuncia rotas de sub-rede ou atua como nó de saída.
+Tailscale 目前沒有連線。	O Tailscale não está conectado.
+登入與設定	Login e configuração
+這台的 Tailscale IP	IP Tailscale deste computador
+對等裝置	Dispositivos pares
+通告中	Anunciando
+出口節點	Nó de saída
+無	Nenhum
+子網路由／出口	Rotas de sub-rede／saída
+正在使用出口節點：	Usando nó de saída:
+版本：	Versão:
+VPN 總覽	Visão geral da VPN
+正在讀取狀態…	Lendo o estado…
+該選哪一種？	Qual escolher?
+OpenVPN 伺服器：你自己架、自己管理憑證，適合讓外面的人連回你的網路；需要有固定網址與連接埠轉發。	Servidor OpenVPN: você mesmo o monta e gerencia os certificados; serve para que pessoas de fora se conectem à sua rede; requer endereço fixo e redirecionamento de porta.
+Tailscale：不用開連接埠、不用公網 IP，適合自己的裝置互連；但依賴 Tailscale 的服務（需登入帳號）。	Tailscale: não precisa abrir portas nem ter IP público; ideal para conectar seus próprios dispositivos; mas depende do serviço do Tailscale (requer conta).
+注意事項	Avisos
+建議：	Sugestão:
+正在續期…	Renovando…
+正在撤銷並更新撤銷清單…	Revogando e atualizando a lista de revogação…
+正在刪除…	Apagando…
+輸入 CA 密碼	Digite a senha da CA
+這個 CA 有密碼；簽發、撤銷都需要它。密碼不會存放。	Esta CA tem senha; ela é necessária para emitir e revogar. A senha não é guardada.
+確定	OK
+要撤銷「%s」嗎？\n撤銷後這個客戶端永遠不能再連線（憑證進入撤銷清單），目前的連線會立刻中斷。想再用要重新建立新的客戶端。	Revogar "%s"?\nDepois de revogado, este cliente nunca mais conecta (o certificado entra na lista de revogação) e a conexão atual é derrubada na hora. Para voltar a usar, crie um cliente novo.
+撤銷客戶端	Revogar cliente
+撤銷	Revogar
+要刪除「%s」嗎？\n等於撤銷，並刪除伺服器上保存的私鑰（之後無法重新匯出它的設定檔）。	Apagar "%s"?\nEquivale a revogar e apaga a chave privada guardada no servidor (depois não será possível exportar de novo o arquivo de configuração dele).
+刪除客戶端	Apagar cliente
+刪除	Apagar
+要為「%s」續期嗎？\n會簽發新憑證並撤銷舊的；新的設定檔需要重新發給使用者。	Renovar "%s"?\nEmite um novo certificado e revoga o antigo; o novo arquivo de configuração precisa ser entregue de novo ao usuário.
+續期	Renovar
+匯出沒有成功	A exportação falhou
+正在匯出…	Exportando…
+顯示 QR 碼	Mostrar QR code
+警告：這個 QR 碼包含你的私鑰，任何人掃到就等於拿到你的 VPN 帳號。\n只在沒有別人看得到螢幕的地方顯示；60 秒後自動隱藏。	Aviso: este QR code contém sua chave privada; quem o escanear passa a ter sua conta VPN.\nMostre só onde ninguém veja a tela; some sozinho após 60 segundos.
+我了解，四周沒有別人	Entendo, não há ninguém por perto
+顯示	Mostrar
+這個客戶端目前沒有連線	Este cliente não está conectado
+名稱只能用字母、數字與 - _ .（例如 my-phone）。每個人、每台裝置各用一個，遺失時才能只撤銷它。	O nome só pode ter letras, números e - _ . (por exemplo, my-phone). Use um por pessoa e por dispositivo, para revogar só o que for perdido.
+連線狀態檔讀不到：只顯示憑證資料	Arquivo de estado ilegível: mostrando só os dados do certificado
+還沒有客戶端。按「新增客戶端」建立第一個。	Ainda não há clientes. Toque em "Adicionar cliente" para criar o primeiro.
+撤銷於 %s	Revogado em %s
+虛擬 IP %s　來源 %s　連線 %s　↓%s ↑%s	IP virtual %s　Origem %s　Conexão %s　↓%s ↑%s
+憑證到期 %s	Certificado expira em %s
+憑證已過期	Certificado expirado
+匯出設定檔	Exportar configuração
+重新匯出設定檔	Exportar configuração de novo
+顯示 QR 碼…	Mostrar QR code…
+複製虛擬 IP	Copiar IP virtual
+續期…	Renovar…
+撤銷…	Revogar…
+刪除…	Apagar…
+提示：在客戶端上按右鍵可以重新匯出、顯示 QR、複製虛擬 IP、續期、撤銷或刪除。	Dica: clique com o botão direito num cliente para exportar de novo, mostrar o QR, copiar o IP virtual, renovar, revogar ou apagar.
+續期沒有成功	A renovação falhou
+正在續期伺服器憑證…	Renovando o certificado do servidor…
+正在更新撤銷清單…	Atualizando a lista de revogação…
+續期需要用 CA 簽發。	A renovação precisa de assinatura da CA.
+更新撤銷清單需要用 CA 簽發。	Atualizar a lista de revogação precisa de assinatura da CA.
+最早到期的客戶端憑證：%s（%s）	Certificado de cliente que expira primeiro: %s (%s)
+還有幾天	Dias restantes
+讀不到憑證資訊（需要管理員建立過伺服器）。	Não foi possível ler os dados do certificado (um administrador precisa ter criado o servidor).
+建議做法	Recomendação
+憑證都在有效期內	Todos os certificados estão válidos
+有憑證需要處理	Há certificados para tratar
+到期前 30 天會在總覽以橘色提醒。CA 憑證預設 10 年、伺服器與客戶端憑證預設 3 年。	Avisamos em laranja na visão geral 30 dias antes de vencer. Por padrão, a CA vale 10 anos; os certificados de servidor e de clientes, 3 anos.
+憑證過期後，客戶端會連不上。伺服器憑證與撤銷清單可以直接續期（客戶端不用更新）；CA 過期必須重建並重新發給所有客戶端。	Com o certificado vencido, os clientes não conectam. O certificado do servidor e a lista de revogação podem ser renovados na hora (clientes não precisam atualizar); se a CA vencer, é preciso recriá-la e reenviar a todos os clientes.
+續期伺服器憑證	Renovar certificado do servidor
+更新撤銷清單	Atualizar lista de revogação
+看起來都正常	Tudo parece normal
+有幾項需要注意	Alguns itens pedem atenção
+有問題需要處理	Há problemas para resolver
+重新檢查	Verificar de novo
+你的帳號沒有權限讀取系統日誌。請把你加入 systemd-journal 群組，或在終端機執行：\nsudo journalctl -r -n 500 -u openvpn-server@pomelo	Sua conta não tem permissão para ler o log do sistema. Adicione-se ao grupo systemd-journal ou execute no terminal:\nsudo journalctl -r -n 500 -u openvpn-server@pomelo
+正在讀取日誌…	Lendo o log…
+重新整理	Atualizar
+複製	Copiar
+最近 500 行（新的在上面），錯誤以紅色標示	Últimas 500 linhas (as mais novas em cima); erros em vermelho
+已匯出加密封存	Arquivo criptografado exportado
+兩次密碼不一致，或少於 8 個字元	As senhas não coincidem ou têm menos de 8 caracteres
+正在加密並匯出…	Criptografando e exportando…
+儲存加密備份	Salvar backup criptografado
+設定封存密碼	Definir senha do arquivo
+備份包含 CA 私鑰與所有客戶端私鑰，會用 gpg（AES-256）加密。密碼不會存放在任何地方，忘記就無法還原。	O backup inclui a chave privada da CA e as de todos os clientes, e é criptografado com gpg (AES-256). A senha não é guardada em lugar nenhum; se esquecer, não dá para restaurar.
+密碼（至少 8 個字元）	Senha (mín. 8 caracteres)
+再輸入一次	Digite de novo
+加密並匯出	Criptografar e exportar
+已解除安裝伺服器	Servidor desinstalado
+解除安裝沒有成功	A desinstalação falhou
+正在解除安裝…	Desinstalando…
+正在刪除全部…	Apagando tudo…
+名稱不符，沒有刪除	O nome não confere; nada foi apagado
+刪除全部資料	Apagar todos os dados
+這會刪除 CA 與所有客戶端憑證、私鑰與伺服器設定，無法復原；所有客戶端都會失效。請輸入伺服器名稱「pomelo」確認。	Isto apaga a CA, todos os certificados e chaves de clientes e a configuração do servidor, sem volta; todos os clientes deixam de funcionar. Digite o nome do servidor "pomelo" para confirmar.
+伺服器名稱	Nome do servidor
+全部刪除	Apagar tudo
+設定開機自動啟動…	Ativar início automático…
+取消開機自動啟動…	Desativar início automático…
+服務	Serviço
+狀態：%s　%s:%d／%s　子網路 %s	Estado: %s　%s:%d／%s　Sub-rede %s
+啟動	Iniciar
+停止	Parar
+重新啟動	Reiniciar
+重新載入	Recarregar
+開機自動啟動	Iniciar com o sistema
+設定與備份	Configuração e backup
+編輯網路設定…	Editar configuração de rede…
+備份 PKI 與設定…	Backup da PKI e da configuração…
+編輯網路設定會重新產生設定檔並重新啟動服務；如果對外位址、連接埠或通訊協定改了，要重新匯出客戶端的設定檔。備份是用 gpg 密碼加密的單一檔案；也可以改用「備份」程式把 /etc/openvpn/pomelo-pki 與 /var/lib/pomelo-vpn 納入備份（需要管理員）。	Editar a configuração de rede gera o arquivo de configuração de novo e reinicia o serviço; se mudar o endereço externo, a porta ou o protocolo, é preciso exportar de novo a configuração dos clientes. O backup é um único arquivo criptografado com senha gpg; você também pode usar o programa "Backup" para incluir /etc/openvpn/pomelo-pki e /var/lib/pomelo-vpn (requer administrador).
+會停止服務，並還原由 pomelo-vpn 做的防火牆、NAT 與轉送設定。	Para o serviço e desfaz o firewall, o NAT e o encaminhamento configurados pelo pomelo-vpn.
+解除安裝（保留憑證與客戶端紀錄）	Desinstalar (manter certificados e clientes)
+解除安裝伺服器	Desinstalar servidor
+會停止並關閉服務、還原防火牆與 NAT 設定、刪除伺服器設定檔。CA 與客戶端憑證會保留，之後重新設定就能繼續用。	Para e desativa o serviço, desfaz o firewall e o NAT e apaga o arquivo de configuração do servidor. A CA e os certificados dos clientes são mantidos; se configurar de novo, continuam valendo.
+解除安裝並刪除全部…	Desinstalar e apagar tudo…
+用精靈幾個步驟建立憑證、設定檔、防火牆與第一個客戶端。	Crie em poucos passos os certificados, a configuração, o firewall e o primeiro cliente.
+先安裝 OpenVPN 與 easy-rsa；精靈的第一步會幫你下載。	Primeiro instale o OpenVPN e o easy-rsa; o primeiro passo do assistente baixa para você.
+開始設定	Começar
+設定	Configurações
+偵測公網 IP 用的服務	Serviço para detectar o IP público
+只有在精靈裡按「偵測公網 IP」並確認後才會連線，只用 HTTPS，對方只看得到連線來源位址。要改用自己信任的服務可以在這裡修改（必須是 https:// 開頭）。	Só se conecta quando você toca em "Detectar IP público" no assistente e confirma; usa apenas HTTPS, e o outro lado só vê o endereço de origem da conexão. Para usar um serviço de sua confiança, mude aqui (deve começar com https://).
+儲存	Salvar
+已儲存	Salvo
+關於安全與隱私	Segurança e privacidade
+這個程式不常駐、不自己連到外部網站（除非你按了偵測或下載）。所有會改變系統的動作都經由管理員驗證（polkit）的輔助程式 pomelo-vpn-admin，它只接受固定的子命令與驗證過的參數。CA 密碼、auth key 只經管道傳遞，不上命令列、不寫檔、不進日誌。	Este programa não fica residente nem se conecta sozinho a sites externos (a menos que você acione a detecção ou o download). Toda ação que muda o sistema passa pelo auxiliar pomelo-vpn-admin, com autenticação de administrador (polkit), que só aceita subcomandos fixos e parâmetros validados. A senha da CA e a auth key passam só por pipe: não vão para a linha de comando, nem para arquivos, nem para o log.
+版本與授權	Versão e licença
+Pomelo VPN %s　GPL-3.0-or-later　OpenVPN（GPL-2.0 加 OpenSSL 例外）、easy-rsa（GPL-2.0）、Tailscale 用戶端（BSD-3-Clause）	Pomelo VPN %s　GPL-3.0-or-later　OpenVPN (GPL-2.0 com exceção OpenSSL), easy-rsa (GPL-2.0), cliente Tailscale (BSD-3-Clause)
+裝置	Dispositivos
+網路檢查	Teste de rede
+選項	Opções
+登入完成	Login concluído
+需要管理員權限。按「允許我操作 Tailscale（只需要一次）」後再試一次。	São necessárias permissões de administrador. Toque em "Permitir que eu opere o Tailscale (só uma vez)" e tente de novo.
+連不到 tailscaled 服務。按「啟動 Tailscale 服務」。	Não foi possível alcançar o serviço tailscaled. Toque em "Iniciar serviço do Tailscale".
+登入沒有完成：	O login não foi concluído:
+設定不合法	Configuração inválida
+等待登入完成…	Aguardando o login…
+套用失敗：	Falha ao aplicar:
+設定不合法（主機名稱只能用小寫字母、數字與 -）	Configuração inválida (o nome do host só pode ter minúsculas, números e -)
+正在套用 Tailscale 設定…	Aplicando a configuração do Tailscale…
+開啟 IP 轉送沒有成功	Falha ao ativar o encaminhamento de IP
+正在開啟 IP 轉送…	Ativando o encaminhamento de IP…
+已允許你操作 Tailscale	Você agora pode operar o Tailscale
+設定沒有成功	A configuração falhou
+正在設定…	Configurando…
+Tailscale 服務已啟動	Serviço do Tailscale iniciado
+啟動沒有成功	A inicialização falhou
+正在啟動 Tailscale 服務…	Iniciando o serviço do Tailscale…
+正在登出…	Saindo…
+正在做網路檢查（約 10 秒）…	Fazendo o teste de rede (cerca de 10 s)…
+正在切換出口節點…	Trocando o nó de saída…
+正在取消出口節點…	Cancelando o nó de saída…
+登出 Tailscale	Sair do Tailscale
+登出後這台電腦會離開你的 Tailscale 網路，需要重新登入才能再連線。	Depois de sair, este computador deixa a sua rede Tailscale e precisa fazer login de novo para reconectar.
+登出	Sair
+Tailscale 服務沒有運作	O serviço do Tailscale não está funcionando
+tailscaled 沒有在跑，Tailscale 無法連線。	O tailscaled não está rodando; o Tailscale não consegue conectar.
+讀不到 Tailscale 狀態	Não foi possível ler o estado do Tailscale
+tailscale status 沒有回應。	O tailscale status não respondeu.
+有注意事項：%s	Há avisos: %s
+已連線，這台的 Tailscale IP 是 %s。	Conectado; o IP Tailscale deste computador é %s.
+Tailscale 已連線	Tailscale conectado
+這台電腦在你的 Tailscale 網路裡，有 %d 台對等裝置。	Este computador está na sua rede Tailscale, com %d dispositivos pares.
+還沒登入，請用下面的精靈登入。	Você ainda não fez login; use o assistente abaixo.
+等待管理員核准這台裝置	Aguardando o administrador aprovar este dispositivo
+到 Tailscale 管理後台核准後就會連線。	Depois de aprovar no painel de administração do Tailscale, ele conecta.
+Tailscale 已斷線	Tailscale desconectado
+你按過斷線。按「連線」就會重新加入。	Você desconectou. Toque em "Conectar" para entrar de novo.
+Tailscale 正在啟動	Tailscale iniciando
+稍等幾秒。	Aguarde alguns segundos.
+步驟 1：登入	Passo 1: login
+按「登入」後會產生一個登入網址，用瀏覽器打開並登入 Tailscale 帳號即可。這個帳號與協調服務由 Tailscale 公司提供（有免費方案）；這台電腦會把裝置資訊註冊在它的伺服器上。	Ao tocar em "Entrar", é gerado um endereço de login; abra-o no navegador e entre com sua conta Tailscale. Essa conta e o serviço de coordenação são da empresa Tailscale (há plano gratuito); este computador registra as informações do dispositivo nos servidores dela.
+如實說明	Transparência
+Tailscale 用戶端是開源的，但登入與裝置協調依賴 Tailscale 公司的雲端服務。想完全自己掌控，可以在下面的進階選項填入自架的登入伺服器（Headscale，開源）；本程式不會幫你安裝 Headscale。	O cliente do Tailscale é aberto, mas o login e a coordenação dos dispositivos dependem do serviço de nuvem da empresa Tailscale. Para ter controle total, informe nas opções avançadas abaixo um servidor de login próprio (Headscale, aberto); este programa não instala o Headscale.
+請在瀏覽器打開這個網址登入	Abra este endereço no navegador para entrar
+正在取得登入網址…	Obtendo o endereço de login…
+在瀏覽器開啟	Abrir no navegador
+等待登入完成…（%ld 秒後逾時）	Aguardando o login… (expira em %ld s)
+取消	Cancelar
+等了 5 分鐘沒有登入，已取消。可以再按一次登入。	Esperou 5 minutos sem login; cancelado. Você pode tocar em Entrar de novo.
+允許我操作 Tailscale（只需要一次）	Permitir que eu opere o Tailscale (só uma vez)
+啟動 Tailscale 服務	Iniciar serviço do Tailscale
+改用 auth key 登入（進階，不用開瀏覽器）	Entrar com auth key (avançado, sem abrir o navegador)
+auth key 只經管道交給 tailscale，不放在命令列、不寫入檔案；用完立刻清除。注意：auth key 等於登入權限，外洩的人可以把裝置加到你的網路，請用「一次性」且有時效的 key。	A auth key passa só por pipe para o tailscale; não vai para a linha de comando nem para arquivos, e é apagada logo após o uso. Atenção: a auth key equivale a acesso de login; quem a vazar pode adicionar dispositivos à sua rede. Use uma key "de uso único" e com prazo.
+進階：使用自架的登入伺服器（Headscale）	Avançado: usar um servidor de login próprio (Headscale)
+登入	Entrar
+步驟 2：選項	Passo 2: opções
+每一項都有白話說明；不確定就維持預設。可以隨時回到這裡修改。	Cada opção tem uma explicação simples; se não tiver certeza, deixe o padrão. Você pode voltar aqui e mudar quando quiser.
+接受其他裝置通告的子網路由	Aceitar rotas de sub-rede anunciadas por outros dispositivos
+讓這台電腦能直接存取別的裝置分享出來的網段（例如家裡的區網）。風險：網路裡的其他管理員可以影響你的路由。	Permite que este computador acesse diretamente redes compartilhadas por outros dispositivos (por exemplo, a rede local de casa). Risco: outros administradores da rede podem influenciar suas rotas.
+使用 Tailscale 的 DNS（MagicDNS）	Usar o DNS do Tailscale (MagicDNS)
+可以用裝置名稱連線，但會改變這台電腦的 DNS 設定。	Permite conectar pelo nome do dispositivo, mas muda a configuração de DNS deste computador.
+啟用 Tailscale SSH	Ativar o Tailscale SSH
+讓 Tailscale 代為驗證 SSH 連線，不用管理金鑰。風險：能連到這台的人可以依 ACL 規則登入；請確認 ACL。	Deixa o Tailscale autenticar as conexões SSH, sem gerenciar chaves. Risco: quem alcançar este computador pode entrar conforme as regras de ACL; confira a ACL.
+當作出口節點	Atuar como nó de saída
+讓其他裝置的所有上網流量經由這台電腦出去。需要 IP 轉送與管理後台核准；風險：別人的流量會從你家的網路出去。	Faz todo o tráfego de internet de outros dispositivos sair por este computador. Requer encaminhamento de IP e aprovação no painel de administração; risco: o tráfego de outras pessoas sairá pela sua rede de casa.
+通告子網路由：讓你的 Tailscale 裝置能存取這台電腦所在的區網	Anunciar rotas de sub-rede: permite que seus dispositivos Tailscale acessem a rede local deste computador
+沒有偵測到私有區網網段	Nenhuma sub-rede de rede local privada detectada
+需要兩件事	São necessárias duas coisas
+通告路由與出口節點都要在 Tailscale 管理後台核准才會生效（Machines → 該裝置 → Edit route settings）。	As rotas anunciadas e o nó de saída precisam ser aprovados no painel de administração do Tailscale (Machines → o dispositivo → Edit route settings) para valer.
+① 要開啟 IP 轉送（按「套用」時會一併幫你寫入 /etc/sysctl.d/99-pomelo-tailscale.conf）。② 路由與出口節點要在 Tailscale 管理後台核准才會生效。	① Ativar o encaminhamento de IP (ao tocar em "Aplicar", também gravamos /etc/sysctl.d/99-pomelo-tailscale.conf). ② As rotas e o nó de saída precisam ser aprovados no painel de administração do Tailscale para valer.
+本機主機名稱（可留空）	Nome do host local (pode ficar vazio)
+套用	Aplicar
+略過	Pular
+步驟 3：完成	Passo 3: concluído
+這台電腦已加入 Tailscale 網路	Este computador entrou na rede Tailscale
+IPv4：%s\nIPv6：%s\nMagicDNS 名稱：%s\n版本：%s　狀態：%s	IPv4: %s\nIPv6: %s\nNome MagicDNS: %s\nVersão: %s　Estado: %s
+下一步：到管理後台核准	Próximo passo: aprovar no painel de administração
+你通告的子網路由或出口節點要到 Tailscale 管理後台（Machines 頁面）核准才會生效。也建議檢查 ACL（存取控制），決定哪些裝置可以互相連線。	As rotas de sub-rede ou o nó de saída que você anunciou só valem depois de aprovados no painel de administração do Tailscale (página Machines). Também convém revisar a ACL (controle de acesso), que define quais dispositivos podem se conectar entre si.
+提示	Dica
+建議到 Tailscale 管理後台檢查 ACL（存取控制），決定哪些裝置可以互相連線；也可以在後台設定金鑰到期時間。	Convém revisar a ACL (controle de acesso) no painel de administração do Tailscale, que define quais dispositivos podem se conectar entre si; lá também dá para definir a expiração das chaves.
+前往管理頁	Ir para o painel
+IPv4 %s　IPv6 %s　版本 %s%s%s	IPv4 %s　IPv6 %s　Versão %s%s%s
+　網路 	　Rede 
+出口節點：已通告　	Nó de saída: anunciado　
+已核准的子網路由：	Rotas de sub-rede aprovadas:
+斷線	Desconectar
+正在斷線…	Desconectando…
+連線	Conectar
+正在連線…	Conectando…
+重新驗證	Autenticar de novo
+網路裡還沒有其他裝置。	Ainda não há outros dispositivos na rede.
+直連	Direta
+中繼	Relay
+使用中的出口節點	Nó de saída em uso
+可當出口節點	Pode ser nó de saída
+線上	Online
+最後看到 	Visto por último 
+不再使用出口	Parar de usar saída
+使用這個出口	Usar esta saída
+複製 IP	Copiar IP
+複製名稱	Copiar nome
+不再使用這個出口節點	Parar de usar este nó de saída
+使用這個出口節點	Usar este nó de saída
+MTU 提示：若網頁能開但大檔案卡住，可能是路徑 MTU 太小；Tailscale 預設 1280，一般不用調整。	Dica de MTU: se as páginas abrem mas arquivos grandes travam, o MTU do caminho pode ser pequeno; o padrão do Tailscale é 1280 e em geral não precisa mudar.
+執行網路檢查	Executar teste de rede
+網路檢查會測試 UDP 是否通、有沒有 IPv4／IPv6、到最近中繼伺服器（DERP）的延遲。需要連到 Tailscale 的伺服器。	O teste de rede verifica se o UDP passa, se há IPv4／IPv6 e a latência até o servidor de relay (DERP) mais próximo. Requer acesso aos servidores do Tailscale.
+可用	Disponível
+不可用	Indisponível
+最近的中繼：%s（%d ms）	Relay mais próximo: %s (%d ms)
+UDP 不通	UDP não passa
+沒有 UDP 就只能走中繼，速度會慢。請確認防火牆沒有擋 UDP（尤其 41641），或路由器沒有封鎖。	Sem UDP só dá para usar relay, e a velocidade cai. Verifique se o firewall não bloqueia UDP (principalmente 41641) ou se o roteador não o bloqueia.
+tailscaled 最近 300 行（新的在上面）	Últimas 300 linhas do tailscaled (as mais novas em cima)
+還沒有安裝 Tailscale	O Tailscale ainda não está instalado
+按「下載並安裝」取得軟體；之後回到這裡登入與設定。	Toque em "Baixar e instalar" para obter o software; depois volte aqui para entrar e configurar.
+先了解	Antes de começar
+Tailscale 不用開連接埠、不用公網 IP，適合自己的裝置互連。但它依賴 Tailscale 公司的協調伺服器（免費方案，第三方雲端服務，需要登入帳號）；用戶端本身是開源的。也可以改用自架的 Headscale。	O Tailscale não precisa abrir portas nem ter IP público; ideal para conectar seus próprios dispositivos. Mas depende do servidor de coordenação da empresa Tailscale (plano gratuito, serviço de nuvem de terceiros, requer conta); o cliente em si é aberto. Também dá para usar o Headscale, próprio.
+前往下載與安裝	Ir para Baixar e instalar
+按下面的按鈕啟動 tailscaled 並設成開機自動啟動。	Toque no botão abaixo para iniciar o tailscaled e ativá-lo na inicialização.
+確認軟體	Confirmar software
+網路設定	Configuração de rede
+安全等級	Nível de segurança
+建立憑證與設定	Criar certificados e configuração
+防火牆與轉送	Firewall e encaminhamento
+啟動服務	Iniciar serviço
+建立客戶端	Criar cliente
+上一步	Voltar
+離開精靈	Sair do assistente
+偵測到公網位址 %s（若它每隔一陣子會變，建議改用固定網域名稱或 DDNS）	IP público detectado: %s (se mudar de tempos em tempos, use um nome de domínio fixo ou DDNS)
+偵測失敗：連不到偵測服務。你可以自己輸入位址，或到瀏覽器搜尋「我的 IP」。	Falha na detecção: não foi possível acessar o serviço. Digite o endereço você mesmo ou pesquise "meu IP" no navegador.
+正在偵測公網位址…	Detectando o IP público…
+會用 HTTPS 連到這個公開服務查詢你的公網位址：\n%s\n\n對方只會看到你的連線來源位址（本來就會被看到的那個位址），不會傳出任何個人資料或這台電腦的資訊。服務網址可以在「設定」頁修改。	Vai se conectar por HTTPS a este serviço público para consultar seu IP público:\n%s\n\nO outro lado só vê o endereço de origem da sua conexão (aquele que já é visível de qualquer forma); nenhum dado pessoal nem informação deste computador é enviado. O endereço do serviço pode ser mudado na página "Configurações".
+偵測公網 IP	Detectar IP público
+連線並偵測	Conectar e detectar
+決定客戶端要連到哪裡、用什麼方式連，以及連進來後能存取什麼。預設值都是安全的，通常只要填對外位址。	Defina onde e como os clientes se conectam e o que podem acessar. Os padrões são seguros; em geral basta preencher o endereço externo.
+對外位址	Endereço externo
+例如 vpn.example.com 或 203.0.113.5	Por exemplo, vpn.example.com ou 203.0.113.5
+偵測公網 IP…	Detectar IP público…
+客戶端會連到這個位址。建議用固定的網域名稱（DDNS 也可以）。我們不會自動連到外部網站查詢你的位址。	Os clientes se conectam a este endereço. Prefira um nome de domínio fixo (DDNS também serve). Não nos conectamos sozinhos a sites externos para consultar seu endereço.
+這台電腦的位址	Endereço deste computador
+找不到網路介面	Interface de rede não encontrada
+這台電腦用的是私有位址（%s），應該是在路由器後面。外面的客戶端要連進來，必須在路由器設定「連接埠轉發」：把 %s %s 轉發到 %s。設定好後，可以請朋友或用手機行動網路（不要用家裡 Wi-Fi）測試連線。	Este computador usa um endereço privado (%s), então deve estar atrás de um roteador. Para clientes de fora conectarem, configure no roteador o "redirecionamento de porta": encaminhe %s %s para %s. Depois, teste com um amigo ou com a rede móvel do celular (não use o Wi-Fi de casa).
+在路由器後面（NAT）	Atrás de um roteador (NAT)
+通訊協定與連接埠	Protocolo e porta
+UDP（建議）	UDP (recomendado)
+TCP 443（穿越嚴格網路）	TCP 443 (passa por redes restritas)
+連接埠	Porta
+TCP 比 UDP 慢、延遲較高（TCP 包 TCP 會互相干擾重送），只在 UDP 被擋時才建議使用。	O TCP é mais lento e tem mais latência (TCP dentro de TCP causa interferência e retransmissões); só use se o UDP for bloqueado.
+這個連接埠已經被占用	Esta porta já está em uso
+本機有別的程式正在使用這個連接埠，OpenVPN 會啟動失敗。換一個連接埠，或先停掉那個程式。	Outro programa deste computador está usando esta porta, e o OpenVPN não vai iniciar. Troque a porta ou pare esse programa.
+VPN 子網路	Sub-rede da VPN
+VPN 客戶端會從這個網段拿到位址（私有網段，/16 到 /29）	Os clientes da VPN recebem endereços desta faixa (faixa privada, de /16 a /29)
+這個網段與本機的 %s 重疊，客戶端會分不清封包該往哪走。建議改用 %s。	Esta faixa se sobrepõe a %s deste computador, e os clientes não saberão para onde enviar os pacotes. Sugestão: usar %s.
+VPN 子網路衝突	Conflito na sub-rede da VPN
+改用建議的網段	Usar a faixa sugerida
+客戶端連進來後可以存取	O que os clientes podem acessar ao conectar
+只有這台電腦	Só este computador
+整個區網	Toda a rede local
+所有流量走 VPN	Todo o tráfego pela VPN
+最安全：客戶端只能存取這台電腦上的服務，到不了你的區網。	O mais seguro: o cliente só acessa os serviços deste computador, sem chegar à sua rede local.
+客戶端可以存取你選的區網網段（需要 IP 轉送與 NAT，下一步幫你設定）。	O cliente pode acessar as faixas da rede local que você escolher (requer encaminhamento de IP e NAT, configurados no próximo passo).
+找不到私有區網網段；請改選其他模式	Nenhuma faixa de rede local privada encontrada; escolha outro modo
+客戶端的所有網路流量（包含上網）都會經過這台電腦。需要 IP 轉送與 NAT，也建議設定 DNS，並確認這台電腦的頻寬夠用。	Todo o tráfego de rede do cliente (inclusive a internet) passa por este computador. Requer encaminhamento de IP e NAT; convém também definir o DNS e garantir que este computador tenha banda suficiente.
+DNS	DNS
+本機路由器	Roteador local
+自己輸入	Digitar
+不推送	Não enviar
+所有流量走 VPN 卻不推送 DNS，客戶端的網域查詢可能還是走原本的網路，有洩漏的風險。建議推送 DNS。	Com todo o tráfego pela VPN e sem enviar DNS, as consultas de domínio do cliente podem continuar pela rede original, com risco de vazamento. Recomendamos enviar o DNS.
+允許客戶端互相通訊	Permitir que os clientes se comuniquem
+開啟後，任何一個客戶端都能存取其他客戶端。預設關閉比較安全。	Se ativado, qualquer cliente pode acessar os outros. Desativado é mais seguro e é o padrão.
+需要修正	Precisa corrigir
+下一步	Próximo
+建立 VPN 伺服器需要 OpenVPN 與 easy-rsa（憑證工具）。缺少的話，在這裡按一下就會下載並安裝。	Para criar o servidor VPN são necessários o OpenVPN e o easy-rsa (ferramenta de certificados). Se faltarem, toque aqui para baixar e instalar.
+openvpn、easy-rsa、qrencode 在 EPEL 軟體庫裡。	openvpn, easy-rsa e qrencode estão no repositório EPEL.
+沒有網路也可以先把套件檔放在資料夾裡自己安裝（見「下載與安裝」頁最下方的說明）。	Sem rede, você pode colocar os pacotes numa pasta e instalar por conta própria (veja a explicação no fim da página "Baixar e instalar").
+預設的「現代」等級已經是目前建議的做法，大多數人不用改。下面可以看到將產生的設定檔，每一行都有白話說明。	O nível "Moderno" padrão já é a prática recomendada hoje, e a maioria não precisa mudar. Abaixo você vê o arquivo de configuração que será gerado, com uma explicação simples em cada linha.
+現代（建議）	Moderno (recomendado)
+相容舊客戶端	Compatível com clientes antigos
+TLS 1.2 以上（支援 1.3）、tls-crypt 控制通道加密、AES-256-GCM 與 ChaCha20-Poly1305、橢圓曲線憑證、客戶端憑證必備、撤銷清單、降權執行。	TLS 1.2 ou superior (suporta 1.3), criptografia do canal de controle com tls-crypt, AES-256-GCM e ChaCha20-Poly1305, certificados de curva elíptica, certificado de cliente obrigatório, lista de revogação, execução sem privilégios.
+不安全：相容舊客戶端	Inseguro: compatível com clientes antigos
+額外允許 AES-256-CBC（舊版 OpenVPN 或某些路由器的用戶端才需要）。CBC 沒有內建驗證，安全性比 GCM 低。只有在確定有舊客戶端連不上時才選，並計畫之後升級。	Permite também AES-256-CBC (só necessário para versões antigas do OpenVPN ou clientes de alguns roteadores). O CBC não tem autenticação embutida e é menos seguro que o GCM. Escolha só se tiver certeza de que clientes antigos não conectam, e planeje atualizar depois.
+憑證曲線	Curva do certificado
+secp384r1（建議）	secp384r1 (recomendada)
+prime256v1（較快）	prime256v1 (mais rápida)
+替 CA 私鑰加上密碼（進階）	Proteger a chave privada da CA com senha (avançado)
+好處：就算有人拿到伺服器上的檔案，也不能擅自簽發憑證。代價：之後每次新增或撤銷客戶端都要輸入這個密碼。密碼不會存放在任何地方，忘記就無法再簽發。最安全的做法是把 CA 私鑰離線保存。	Vantagem: mesmo que alguém obtenha os arquivos do servidor, não consegue emitir certificados. Custo: depois, toda vez que adicionar ou revogar um cliente, será preciso digitar a senha. A senha não é guardada em lugar nenhum; se esquecer, não dá mais para emitir. O mais seguro é guardar a chave privada da CA offline.
+CA 密碼（至少 8 個字元）	Senha da CA (mín. 8 caracteres)
+預設不加密 CA 私鑰，方便之後新增客戶端。私鑰只有 root 讀得到（權限 0600，目錄 0700）。	Por padrão a chave privada da CA não é criptografada, o que facilita adicionar clientes depois. Só o root a lê (permissão 0600, diretório 0700).
+將產生的設定檔（/etc/openvpn/server/pomelo.conf）	Arquivo de configuração que será gerado (/etc/openvpn/server/pomelo.conf)
+請先回上一步完成網路設定	Volte ao passo anterior e conclua a configuração de rede
+憑證與設定檔都建立好了。	Certificados e arquivo de configuração criados.
+正在寫入伺服器設定…	Gravando a configuração do servidor…
+正在建立 CA 與憑證（需要幾秒鐘）…	Criando a CA e os certificados (leva alguns segundos)…
+會用新的設定重新產生伺服器設定檔。已經發出去的客戶端憑證不受影響；如果對外位址、連接埠或通訊協定改了，客戶端的 .ovpn 需要重新匯出。	O arquivo de configuração do servidor será gerado de novo com os novos valores. Os certificados de clientes já entregues não são afetados; se o endereço externo, a porta ou o protocolo mudarem, o .ovpn dos clientes precisa ser exportado de novo.
+接下來會在受保護的資料夾（/etc/openvpn/pomelo-pki，只有管理員讀得到）建立你自己的 CA、伺服器憑證、tls-crypt 金鑰與撤銷清單，再寫出伺服器設定檔。	Em seguida, numa pasta protegida (/etc/openvpn/pomelo-pki, legível só por administradores), serão criados sua própria CA, o certificado do servidor, a chave tls-crypt e a lista de revogação; depois o arquivo de configuração do servidor é gravado.
+對外位址：%s\n連接埠：%d／%s　子網路：%s\n客戶端可存取：%s\n安全等級：%s　曲線：%s　CA 密碼：%s	Endereço externo: %s\nPorta: %d／%s　Sub-rede: %s\nAcesso dos clientes: %s\nNível de segurança: %s　Curva: %s　Senha da CA: %s
+現代	Moderno
+有	Sim
+沒有	Não
+建議	Recomendado
+CA 私鑰等於整個 VPN 的鑰匙，外洩就全盤失守。建立完成後，請用「備份 PKI」做一份加密備份，放在這台電腦以外的地方；更安全的做法是把 CA 私鑰離線保存。	A chave privada da CA é a chave de toda a VPN; se vazar, tudo está comprometido. Depois de criar, faça um backup criptografado com "Backup da PKI" e guarde fora deste computador; o mais seguro é guardar a chave privada da CA offline.
+套用並重新產生設定檔	Aplicar e gerar configuração de novo
+建立憑證與設定檔	Criar certificados e configuração
+建立中…	Criando…
+沒有成功	Não deu certo
+重試	Tentar de novo
+正在重新啟動服務…	Reiniciando o serviço…
+設定已更新；若位址或連接埠改了，請重新匯出客戶端設定檔	Configuração atualizada; se o endereço ou a porta mudaram, exporte de novo a configuração dos clientes
+防火牆與轉送已設定好（改動前已自動備份）。	Firewall e encaminhamento configurados (backup feito automaticamente antes das mudanças).
+正在設定防火牆與轉送…	Configurando firewall e encaminhamento…
+建議指令	Comandos sugeridos
+如果你想自己設定，可以照下面的指令做（不會自動執行）。按「複製」放到剪貼簿。	Se preferir configurar você mesmo, siga os comandos abaixo (não são executados automaticamente). Toque em "Copiar" para levar à área de transferência.
+要讓外面的人連進來，防火牆要放行 VPN 連接埠；要讓客戶端存取區網或走 VPN 上網，還需要開啟 IP 轉送與 NAT。這一步可以一鍵設定。	Para que o pessoal de fora conecte, o firewall precisa liberar a porta da VPN; para os clientes acessarem a rede local ou navegarem pela VPN, também é preciso ativar o encaminhamento de IP e o NAT. Esta etapa pode ser feita com um clique.
+沒有偵測到啟用中的防火牆管理員（將使用 iptables 自己的規則）	Nenhum gerenciador de firewall ativo detectado (serão usadas regras próprias do iptables)
+偵測到的防火牆：%s	Firewall detectado: %s
+① 開放 %d/%s（讓客戶端連進來）	① Liberar %d/%s (para os clientes conectarem)
+② 開啟 IP 轉送（寫入 /etc/sysctl.d/99-pomelo-vpn.conf）	② Ativar o encaminhamento de IP (grava /etc/sysctl.d/99-pomelo-vpn.conf)
+③ NAT 與轉送規則：只加在自己的鏈（POMELO_VPN_*）或標記區塊，可隨時還原	③ Regras de NAT e encaminhamento: só em cadeias próprias (POMELO_VPN_*) ou blocos marcados, reversíveis a qualquer momento
+安全與並存	Segurança e convivência
+改動前會自動備份（iptables-save、ufw 與 firewalld 設定）。規則由 pomelo-vpn 管理，會在防火牆管理員（pomelo-firewall）的 NAT 表顯示為「由 pomelo-vpn 管理（唯讀）」，不會和它衝突。不確定時可以改成只顯示指令自己做。	Antes de mudar, é feito backup automático (iptables-save, configurações do ufw e do firewalld). As regras são gerenciadas pelo pomelo-vpn e aparecem na tabela NAT do gerenciador de firewall (pomelo-firewall) como "gerenciado pelo pomelo-vpn (somente leitura)", sem conflito. Em caso de dúvida, escolha só mostrar os comandos para você fazer.
+你用的是非標準連接埠；在 Fedora／Rocky 的 SELinux 下，下一步啟動前會先替它加上 openvpn_port_t 標籤。	Você usa uma porta fora do padrão; no Fedora／Rocky com SELinux, antes de iniciar no próximo passo será adicionado a ela o rótulo openvpn_port_t.
+一鍵設定	Configurar com um clique
+顯示建議指令	Mostrar comandos sugeridos
+設定中…	Configurando…
+略過，下一步	Pular, próximo
+服務沒有啟動。	O serviço não iniciou.
+無法設定開機自動啟動。	Não foi possível ativar o início automático.
+正在啟動 OpenVPN 伺服器…	Iniciando o servidor OpenVPN…
+正在設定開機自動啟動…	Configurando o início automático…
+正在檢查 SELinux 標籤…	Verificando os rótulos do SELinux…
+啟動 OpenVPN 伺服器，並設成開機自動啟動。啟動後會自動檢查：服務、連接埠、虛擬網卡。	Inicia o servidor OpenVPN e o ativa na inicialização. Depois verifica automaticamente: serviço, porta e placa virtual.
+啟動伺服器	Iniciar servidor
+啟動中…	Iniciando…
+服務正在運作	O serviço está em execução
+連接埠正在監聽	A porta está escutando
+虛擬網卡 tun 已建立	Placa virtual tun criada
+服務沒有成功啟動	O serviço não iniciou
+看一下下面的日誌。常見原因：連接埠被占用、設定語法錯誤、tun 裝置不可用、SELinux 擋住。	Veja o log abaixo. Causas comuns: porta em uso, erro de sintaxe na configuração, dispositivo tun indisponível, bloqueio do SELinux.
+需要 qrencode	Precisa do qrencode
+產生 QR 碼需要先安裝 qrencode（到「下載與安裝」頁）。	Para gerar o QR code é preciso instalar antes o qrencode (na página "Baixar e instalar").
+設定檔太大，無法用 QR 碼	Configuração grande demais para QR code
+這份設定檔含有憑證與金鑰，超過 QR 碼能容納的大小。請改用「存成檔案」再傳到手機（用 USB、AirDrop 類的近距離傳輸或加密的通訊軟體）。	Este arquivo de configuração tem certificados e chaves e passa do tamanho que um QR code comporta. Use "Salvar como arquivo" e envie ao celular (por USB, transferência por proximidade ou um aplicativo de mensagens criptografado).
+用手機掃描	Escanear com o celular
+建立客戶端失敗	Falha ao criar o cliente
+正在簽發客戶端憑證…	Emitindo o certificado do cliente…
+儲存客戶端設定檔	Salvar configuração do cliente
+覆蓋	Sobrescrever
+檔案已經存在	O arquivo já existe
+這個檔案已經存在，要覆蓋嗎？	Este arquivo já existe. Sobrescrever?
+已存到 %s（權限 0600）	Salvo em %s (permissão 0600)
+無法存檔（路徑不可寫入或是特殊檔案）	Não foi possível salvar (caminho sem permissão de escrita ou arquivo especial)
+已匯入到這台電腦的 VPN 客戶端（網路設定的 VPN 區）	Importado para o cliente VPN deste computador (seção VPN das configurações de rede)
+匯入沒有成功	A importação falhou
+無法建立暫存檔	Não foi possível criar o arquivo temporário
+正在匯入…	Importando…
+警告：這個 QR 碼包含你的私鑰，任何人掃到就等於拿到你的 VPN 帳號。\n只在沒有別人看得到螢幕、也沒有攝影機拍到的地方顯示；60 秒後會自動隱藏。	Aviso: este QR code contém sua chave privada; quem o escanear passa a ter sua conta VPN.\nMostre só onde ninguém veja a tela nem haja câmeras filmando; some sozinho após 60 segundos.
+每個人、每台裝置各用一個客戶端，這樣某一台遺失時可以只撤銷它。名稱只能用字母、數字與 - _ .。	Use um cliente por pessoa e por dispositivo, para revogar só o que for perdido. O nome só pode ter letras, números e - _ .
+例如 my-phone	Por exemplo, my-phone
+名稱不合法	Nome inválido
+簽發憑證需要 CA 密碼	Emitir o certificado requer a senha da CA
+簽發憑證並產生設定檔	Emitir certificado e gerar configuração
+客戶端「%s」已建立	Cliente "%s" criado
+下面的設定檔是單一檔案，內含 CA、憑證、私鑰與 tls-crypt 金鑰。它等於這個客戶端的 VPN 帳號：請妥善保管，不要貼在聊天室或寄給不信任的人。	O arquivo de configuração abaixo é único e contém a CA, o certificado, a chave privada e a chave tls-crypt. Equivale à conta VPN deste cliente: guarde com cuidado, não cole em chats nem envie a quem não é de confiança.
+存成檔案…	Salvar como arquivo…
+匯入到這台電腦的 VPN 客戶端	Importar para o cliente VPN deste computador
+手機：安裝 OpenVPN Connect（iOS／Android）或 OpenVPN for Android，匯入這個 .ovpn。電腦：安裝 OpenVPN 客戶端（Linux 用 NetworkManager 的 VPN 匯入；Windows 與 macOS 用 OpenVPN Connect）。	Celular: instale o OpenVPN Connect (iOS／Android) ou o OpenVPN for Android e importe este .ovpn. Computador: instale um cliente OpenVPN (no Linux, use a importação de VPN do NetworkManager; no Windows e no macOS, o OpenVPN Connect).
+略過，稍後再建立	Pular, criar depois
+OpenVPN 伺服器設定好了。下面是摘要與建議的下一步。	O servidor OpenVPN está configurado. Abaixo, o resumo e os próximos passos sugeridos.
+對外位址：%s　連接埠：%d／%s\n子網路：%s　安全等級：%s\n客戶端：%d 個	Endereço externo: %s　Porta: %d／%s\nSub-rede: %s　Nível de segurança: %s\nClientes: %d
+OpenVPN 伺服器運作中	Servidor OpenVPN em execução
+伺服器尚未運作	O servidor ainda não está funcionando
+建議的下一步	Próximos passos sugeridos
+備份 CA 與伺服器設定（OpenVPN 頁 → 伺服器 → 備份 PKI）。CA 私鑰只存在這台電腦上，壞了就得重發所有客戶端。	Faça backup da CA e da configuração do servidor (página OpenVPN → Servidor → Backup da PKI). A chave privada da CA só existe neste computador; se ele falhar, será preciso reemitir todos os clientes.
+1　備份 CA	1　Fazer backup da CA
+在路由器把 %s %d 轉發到 %s，然後用手機行動網路測試連線。	No roteador, encaminhe %s %d para %s e teste a conexão pela rede móvel do celular.
+2　在路由器設定連接埠轉發	2　Configurar o redirecionamento de porta no roteador
+3　定期撤銷不用的客戶端	3　Revogar periodicamente clientes sem uso
+2　定期撤銷不用的客戶端	2　Revogar periodicamente clientes sem uso
+人離開或裝置遺失時，到「OpenVPN → 客戶端」撤銷對應的客戶端，連線中的也會立刻中斷。	Quando alguém sair ou um dispositivo for perdido, vá em "OpenVPN → Clientes" e revogue o cliente correspondente; as conexões ativas também caem na hora.
+前往 OpenVPN 管理頁	Ir para a página do OpenVPN
+總覽	Visão geral
+OpenVPN	OpenVPN
+Tailscale	Tailscale
+%ld 秒前	há %ld s
+%ld 分鐘前	há %ld min
+%ld 小時前	há %ld h
+%ld 天前	há %ld dias
+已複製	Copiado
+找不到可用的剪貼簿工具	Nenhuma ferramenta de área de transferência disponível
+用手機掃描這個 QR 碼，會開啟登入頁面。	Escaneie este QR code com o celular para abrir a página de login.
+警告：這個 QR 碼包含你的私鑰，任何人掃到就等於拿到你的 VPN 帳號。請只在沒有別人看得到的地方使用。	Aviso: este QR code contém sua chave privada; quem o escanear passa a ter sua conta VPN. Use só onde ninguém veja.
+%ld 秒後自動隱藏	Oculta em %ld s
+關閉	Fechar
+伺服器精靈	Assistente do servidor
+工作進行中…	Tarefa em andamento…
+不常駐、不自己連網	Não fica residente nem se conecta sozinho
+只在需要時才執行	Só executa quando necessário
+載入中…	Carregando…
+VPN	VPN
+OpenVPN 伺服器與客戶端程式（建立 VPN 伺服器必要）	Servidor e cliente OpenVPN (necessário para criar um servidor VPN)
+憑證工具：建立 CA、伺服器與客戶端憑證（必要）	Ferramenta de certificados: cria a CA e os certificados do servidor e dos clientes (necessária)
+產生手機掃描用的 QR 碼（選用）	Gera o QR code para escanear com o celular (opcional)
+Tailscale 用戶端（tailscale 與 tailscaled）	Cliente do Tailscale (tailscale e tailscaled)
+OpenVPN 服務啟動失敗	Falha ao iniciar o serviço OpenVPN
+伺服器沒有跑起來，客戶端現在連不上。看一下日誌找原因。	O servidor não está rodando e os clientes não conseguem conectar agora. Veja o log para achar a causa.
+服務啟動失敗	Falha ao iniciar o serviço
+openvpn 沒有成功啟動，常見原因是連接埠被占用、設定語法錯誤或 tun 裝置不可用。	O openvpn não iniciou; as causas comuns são porta em uso, erro de sintaxe na configuração ou dispositivo tun indisponível.
+到「OpenVPN」頁看日誌；或按「診斷」。	Veja o log na página "OpenVPN", ou toque em "Diagnóstico".
+OpenVPN 伺服器已停止	Servidor OpenVPN parado
+伺服器已經設定好，但目前沒有在跑，客戶端連不上。	O servidor está configurado, mas não está rodando, e os clientes não conectam.
+服務已停止	Serviço parado
+伺服器沒有在運作，所以沒有人能連進來。	O servidor não está funcionando, então ninguém consegue conectar.
+按「啟動」讓它運作。	Toque em "Iniciar" para ativá-lo.
+OpenVPN 伺服器運作中，%d 台已連線	Servidor OpenVPN em execução, %d conectados
+一切正常，客戶端可以連進來。	Tudo normal; os clientes podem conectar.
+CA 憑證已過期	Certificado da CA expirado
+CA 過期後所有客戶端都連不上。	Com a CA expirada, nenhum cliente conecta.
+需要重建 CA 並重新發給所有客戶端。	É preciso recriar a CA e reenviar a todos os clientes.
+CA 憑證將在 %ld 天內到期	O certificado da CA expira em %ld dias
+到期前重建 CA 並重新發給所有客戶端。	Recrie a CA antes de vencer e reenvie a todos os clientes.
+伺服器憑證已過期	Certificado do servidor expirado
+客戶端會因為伺服器憑證過期而拒絕連線。	Os clientes vão recusar a conexão porque o certificado do servidor expirou.
+到「OpenVPN」頁的憑證健檢，續期伺服器憑證。	Vá em Saúde dos certificados na página "OpenVPN" e renove o certificado do servidor.
+伺服器憑證將在 %ld 天內到期	O certificado do servidor expira em %ld dias
+憑證過期後客戶端會拒絕連線。	Com o certificado vencido, os clientes recusam a conexão.
+到期前到憑證健檢續期伺服器憑證。	Renove o certificado do servidor em Saúde dos certificados antes de vencer.
+撤銷清單（CRL）已過期	Lista de revogação (CRL) expirada
+撤銷清單過期後，伺服器會拒絕所有客戶端。	Com a lista de revogação vencida, o servidor recusa todos os clientes.
+到憑證健檢更新撤銷清單。	Atualize a lista de revogação em Saúde dos certificados.
+撤銷清單將在 %ld 天內到期	A lista de revogação expira em %ld dias
+有客戶端憑證將在 %ld 天內到期	Há certificados de clientes que expiram em %ld dias
+憑證過期的客戶端會連不上。	Clientes com certificado vencido não conectam.
+到客戶端清單，替它續期並重新匯出設定檔。	Vá à lista de clientes, renove e exporte de novo a configuração.
+防火牆沒有開放 %d/%s	O firewall não libera %d/%s
+這台電腦的防火牆還沒放行 VPN 連接埠，外面的客戶端連不進來。	O firewall deste computador ainda não libera a porta da VPN, e os clientes de fora não conseguem conectar.
+到精靈的「防火牆與轉送」一頁，一鍵放行。	Vá à página "Firewall e encaminhamento" do assistente e libere com um clique.
+這台電腦在路由器後面，需要在路由器設定連接埠轉發	Este computador está atrás de um roteador; é preciso configurar o redirecionamento de porta nele
+在路由器把 %s %d 轉發到這台電腦（%s）。	No roteador, encaminhe %s %d para este computador (%s).
+這台電腦用的是私有位址，網際網路上的客戶端要靠路由器轉發才找得到它。	Este computador usa um endereço privado, então clientes da internet só o encontram por redirecionamento de porta no roteador.
+IP 轉送沒有開啟	O encaminhamento de IP não está ativado
+客戶端要存取區網或走 VPN 上網，這台電腦必須開啟 IP 轉送。	Para os clientes acessarem a rede local ou navegarem pela VPN, este computador precisa ter o encaminhamento de IP ativado.
+到精靈的「防火牆與轉送」一頁，一鍵開啟。	Vá à página "Firewall e encaminhamento" do assistente e ative com um clique.
+系統時間沒有校準	O horário do sistema não está sincronizado
+憑證驗證依賴時間，時間不對會讓客戶端連不上。	A validação de certificados depende da hora; hora errada impede os clientes de conectar.
+開啟網路校時（timedatectl set-ntp true）。	Ative a sincronização de hora pela rede (timedatectl set-ntp true).
+使用「相容舊客戶端」安全等級	Usando o nível de segurança "Compatível com clientes antigos"
+允許 AES-256-CBC 這類較舊的加密，安全性較低。	Permite cifras mais antigas, como AES-256-CBC, que são menos seguras.
+所有客戶端都更新後，改回「現代」。	Quando todos os clientes estiverem atualizados, volte para "Moderno".
+伺服器運作中，%d 台已連線；但下面的事項建議處理，否則客戶端可能連不上。	Servidor em execução, %d conectados; mas convém tratar os itens abaixo, senão os clientes podem não conectar.
+Tailscale 運作中	Tailscale em execução
+這台電腦已加入你的 Tailscale 網路，有 %d 台對等裝置。	Este computador está na sua rede Tailscale, com %d dispositivos pares.
+尚未設定 VPN	VPN não configurada
+想讓外面的人連回你的網路，或讓自己的裝置互連？從下面開始設定。	Quer que pessoas de fora acessem sua rede, ou conectar seus próprios dispositivos? Comece a configurar abaixo.
+Tailscale 需要登入	O Tailscale precisa de login
+Tailscale 已安裝但還沒登入，不會連線。	O Tailscale está instalado, mas sem login não conecta.
+到「Tailscale」頁登入。	Faça login na página "Tailscale".
+Tailscale 裝置等待核准	Dispositivo Tailscale aguardando aprovação
+管理員還沒在 Tailscale 後台核准這台裝置。	O administrador ainda não aprovou este dispositivo no painel do Tailscale.
+到 Tailscale 管理後台核准。	Aprove no painel de administração do Tailscale.
+還沒有設定 OpenVPN 伺服器	O servidor OpenVPN ainda não foi configurado
+沒有可以診斷的伺服器。	Não há servidor para diagnosticar.
+用精靈建立一個。	Crie um com o assistente.
+openvpn 伺服器的 systemd 單元是 active。	A unidade systemd do servidor openvpn está active.
+systemd 回報這個服務失敗。	O systemd informa que o serviço falhou.
+看日誌找原因：埠被占用、設定錯誤或 tun 不可用。	Veja no log: porta em uso, erro de configuração ou tun indisponível.
+服務沒有運作	O serviço não está funcionando
+伺服器沒有在跑，沒有人連得進來。	O servidor não está rodando, e ninguém consegue conectar.
+按「啟動」。	Toque em "Iniciar".
+連接埠 %d/%s 正在監聽	A porta %d/%s está escutando
+有程式在這個埠等客戶端。	Há um programa nesta porta esperando clientes.
+沒有程式在監聽 %d/%s	Nada escutando em %d/%s
+伺服器沒有開啟這個埠。	O servidor não abriu esta porta.
+先啟動服務；若已啟動仍沒有，看日誌（可能被別的程式占用）。	Inicie o serviço; se já iniciou e continua assim, veja o log (a porta pode estar em uso por outro programa).
+防火牆已放行 VPN 連接埠	O firewall libera a porta da VPN
+沒有防火牆擋住，或已由 Pomelo 放行。	Nenhum firewall bloqueia, ou o Pomelo já liberou.
+防火牆沒有放行 %d/%s	O firewall não libera %d/%s
+偵測到的防火牆尚未放行 VPN 連接埠。	O firewall detectado ainda não libera a porta da VPN.
+到精靈的「防火牆與轉送」一頁一鍵放行。	Vá à página "Firewall e encaminhamento" do assistente e libere com um clique.
+在路由器把 %s %d 轉發到 %s。	No roteador, encaminhe %s %d para %s.
+這台電腦在路由器後面（NAT）	Este computador está atrás de um roteador (NAT)
+外面的客戶端要經過路由器的連接埠轉發才找得到這台電腦。	Os clientes de fora só o encontram por redirecionamento de porta no roteador.
+這台電腦有直接的對外位址（或已確認不在 NAT 後面）	Este computador tem endereço externo direto (ou confirmou-se que não está atrás de NAT)
+不需要路由器的連接埠轉發。	Não é preciso redirecionar porta no roteador.
+不需要 IP 轉送	Encaminhamento de IP desnecessário
+客戶端只存取這台電腦。	Os clientes só acessam este computador.
+IP 轉送已開啟	Encaminhamento de IP ativado
+封包可以在 VPN 與區網之間轉送。	Os pacotes podem passar entre a VPN e a rede local.
+客戶端能連上但上不了網或到不了區網。	Os clientes conectam, mas não navegam nem chegam à rede local.
+到精靈的「防火牆與轉送」一頁一鍵開啟。	Vá à página "Firewall e encaminhamento" do assistente e ative com um clique.
+NAT 與轉送規則已設定	Regras de NAT e encaminhamento configuradas
+來自 VPN 子網路的封包會偽裝成這台電腦的位址送出。	Os pacotes da sub-rede da VPN saem disfarçados com o endereço deste computador.
+NAT 規則沒有確認	Regra de NAT não confirmada
+沒有看到由 Pomelo 設定的 NAT 規則。	Não foi encontrada nenhuma regra de NAT configurada pelo Pomelo.
+到精靈的「防火牆與轉送」一頁設定。	Vá à página "Firewall e encaminhamento" do assistente e configure.
+有憑證快到期	Há certificados perto de vencer
+有憑證已過期	Há certificados vencidos
+憑證過期後客戶端會連不上。	Com o certificado vencido, os clientes não conectam.
+到憑證健檢處理。	Trate em Saúde dos certificados.
+系統時間正確	O horário do sistema está correto
+憑證驗證依賴時間，時間差太多會連不上。	A validação de certificados depende da hora; muita diferença impede a conexão.
+開啟網路校時。	Ative a sincronização de hora pela rede.
+tun 虛擬網卡存在	A placa virtual tun existe
+伺服器已建立 VPN 網卡。	O servidor criou a placa da VPN.
+找不到 tun 虛擬網卡	Placa virtual tun não encontrada
+服務沒有建立 VPN 網卡（可能沒跑起來，或這個環境沒有 /dev/net/tun）。	O serviço não criou a placa da VPN (pode não estar rodando, ou este ambiente não tem /dev/net/tun).
+看日誌；在虛擬機或容器內要允許 tun 裝置。	Veja o log; em máquina virtual ou contêiner, é preciso permitir o dispositivo tun.
+CA 憑證	Certificado da CA
+重建 CA，並重新發給所有客戶端。	Recrie a CA e reenvie a todos os clientes.
+續期伺服器憑證（客戶端不用更新）。	Renove o certificado do servidor (os clientes não precisam atualizar).
+撤銷清單（CRL）	Lista de revogação (CRL)
+更新撤銷清單。	Atualize a lista de revogação.
+已在 %s 過期	Expirou em %s
+%s 到期（還有 %ld 天）	Expira em %s (faltam %ld dias)
+沒有可以診斷的對象。	Não há o que diagnosticar.
+到「下載與安裝」安裝。	Instale em "Baixar e instalar".
+tailscaled 正在運作	O tailscaled está em execução
+tailscaled 沒有運作	O tailscaled não está em execução
+tailscaled 是 Tailscale 的背景服務。	O tailscaled é o serviço em segundo plano do Tailscale.
+啟動 tailscaled 服務（systemctl enable --now tailscaled）。	Inicie o serviço tailscaled (systemctl enable --now tailscaled).
+確認 tailscaled 有在跑。	Confirme que o tailscaled está rodando.
+已登入並連線	Login feito e conectado
+這台電腦在你的 Tailscale 網路裡。	Este computador está na sua rede Tailscale.
+還沒登入 Tailscale 帳號（或登入用的 Headscale 登入伺服器）。	Ainda não há login na conta Tailscale (ou no servidor de login Headscale).
+按「登入」。	Toque em "Entrar".
+網路設定了裝置核准，管理員還沒核准。	A rede exige aprovação de dispositivos, e o administrador ainda não aprovou.
+你按過斷線，或登出了。	Você desconectou ou saiu.
+按「連線」。	Toque em "Conectar".
+狀態是 Starting 或未知。	O estado é Starting ou desconhecido.
+Tailscale 回報警告	O Tailscale informou um aviso
+依警告內容處理；多數是網路或 DNS 問題。	Trate conforme o aviso; a maioria é problema de rede ou de DNS.
+對等裝置都靠中繼（relay）連線	Os dispositivos pares conectam todos por relay
+沒有直連時速度較慢；常見原因是防火牆擋住 UDP 41641 或雙方都在嚴格的 NAT 後面。	Sem conexão direta a velocidade é menor; causas comuns: o firewall bloqueia UDP 41641 ou ambos os lados estão atrás de um NAT restrito.
+在防火牆放行 UDP 41641，並執行網路檢查。	Libere UDP 41641 no firewall e execute o teste de rede.
+有對等裝置直連	Há dispositivos pares com conexão direta
+UDP 打洞成功，速度最好。	Hole punching UDP bem-sucedido; velocidade máxima.
+通告了子網路由但 IP 轉送沒有開啟	Rotas de sub-rede anunciadas, mas o encaminhamento de IP não está ativado
+其他裝置經由這台電腦存取區網時封包不會被轉送。	Quando outros dispositivos acessarem a rede local por este computador, os pacotes não serão encaminhados.
+到選項頁一鍵開啟 IP 轉送。	Ative o encaminhamento de IP com um clique na página Opções.
+對外位址不是合法的網域名稱或 IP	O endereço externo não é um nome de domínio nem um IP válido
+連接埠必須在 1 到 65535 之間	A porta deve estar entre 1 e 65535
+VPN 子網路必須是私有網段（10／172.16／192.168），大小在 /16 到 /29 之間	A sub-rede da VPN deve ser privada (10／172.16／192.168), com tamanho entre /16 e /29
+區網網段必須是私有網段	A faixa da rede local deve ser privada
+要讓客戶端存取區網，請至少選一個區網網段	Para os clientes acessarem a rede local, escolha ao menos uma faixa da rede local
+DNS 必須是 IPv4 位址	O DNS deve ser um endereço IPv4
+VPN 子網路與區網網段重疊	A sub-rede da VPN se sobrepõe à faixa da rede local
+只允許 root 連到上面的通訊端（其他本機使用者不能操作伺服器）	Somente o root pode usar o socket acima (outros usuários locais não controlam o servidor)
+CA 私鑰或 PKI 目錄的權限不安全	As permissões da chave privada da CA ou da pasta PKI não são seguras
+CA 私鑰外洩等於整個 VPN 失守；它必須是 root 擁有、權限 0600，PKI 目錄 0700。	Se a chave privada da CA vazar, toda a VPN fica comprometida; ela deve pertencer ao root com modo 0600 (pasta 0700).
+在終端機執行：sudo chmod 700 /etc/openvpn/pomelo-pki && sudo chmod 600 /etc/openvpn/pomelo-pki/pki/private/*.key	No terminal execute: sudo chmod 700 /etc/openvpn/pomelo-pki && sudo chmod 600 /etc/openvpn/pomelo-pki/pki/private/*.key
+開啟 VPN 伺服器	Abrir servidor VPN
+開啟「VPN 伺服器」的診斷頁，照建議處理；憑證過期、CA 私鑰權限不對都會讓客戶端連不上或讓 VPN 失守。	Abra a página de diagnóstico de "Servidor VPN" e siga as dicas; certificado expirado ou permissões erradas da CA impedem conexões ou colocam a VPN em risco.
+VPN 連接埠對外開放是預期的。建議確認已經撤銷不用的客戶端，並備份 CA。	Ter a porta da VPN aberta para a internet é esperado. Revogue clientes sem uso e faça backup da CA.
+想讓外面的人連回來？用精靈建立自己的 VPN 伺服器	Quer que se conectem de fora? Crie seu servidor VPN com o assistente
+建立 VPN 伺服器…	Criar um servidor VPN…

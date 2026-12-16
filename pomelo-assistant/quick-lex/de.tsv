@@ -1,0 +1,937 @@
+# 快速通道說法表：德文（de）。部分支援：只有音量、亮度、開程式、鎖定、Wi-Fi、藍牙、時間這幾類，用來驗證格式可以擴充。
+# 沒有母語者校對：說法的自然度沒有驗證過。
+@level	2
+@pre	bitte
+@pre	kannst du
+@pre	könntest du
+@pre	mach mal
+@suf	bitte
+@suf	mal
+@suf	jetzt
+{lauter|mach lauter|mach es lauter|etwas lauter|ein bisschen lauter|bisschen lauter|lautstärke erhöhen|erhöhe die lautstärke|lautstärke hoch|lautstärke rauf|mach die lautstärke höher|dreh lauter|dreh auf}	大聲一點
+{leiser|mach leiser|mach es leiser|etwas leiser|ein bisschen leiser|bisschen leiser|lautstärke verringern|verringere die lautstärke|lautstärke runter|lautstärke senken|senke die lautstärke|dreh leiser|dreh runter}	小聲一點
+{stell|setze|setz|mach} [die] lautstärke auf $1 [prozent|%] [ein|stellen]	音量調到$1
+lautstärke [auf] $1 [prozent|%]	音量調到$1
+{stumm|stummschalten|schalte stumm|schalte den ton aus|ton aus|mute|ton stumm|schalt stumm}	靜音
+{ton an|stummschaltung aufheben|schalte den ton an|stumm aufheben|ton wieder an}	取消靜音
+{heller|mach heller|mach es heller|bildschirm heller|helligkeit erhöhen|erhöhe die helligkeit|helligkeit hoch|mehr helligkeit}	調亮一點
+{dunkler|mach dunkler|mach es dunkler|bildschirm dunkler|helligkeit verringern|verringere die helligkeit|helligkeit runter|weniger helligkeit|helligkeit senken|senke die helligkeit}	調暗一點
+{stell|setze|setz|mach} [die] helligkeit auf $1 [prozent|%] [ein|stellen]	亮度調到$1
+helligkeit [auf] $1 [prozent|%]	亮度調到$1
+{schalte|mach|stell} [das|die] {wlan|wifi|wi-fi} {an|ein}	打開wifi
+{schalte|mach|stell} [das|die] {wlan|wifi|wi-fi} {aus|ab}	關閉wifi
+{wlan|wifi|wi-fi} {an|ein|einschalten|anschalten}	打開wifi
+{wlan|wifi|wi-fi} {aus|ausschalten|abschalten}	關閉wifi
+{schalte|mach|stell} bluetooth {an|ein}	打開bluetooth
+{schalte|mach|stell} bluetooth {aus|ab}	關閉bluetooth
+bluetooth {an|ein|einschalten|anschalten}	打開bluetooth
+bluetooth {aus|ausschalten|abschalten}	關閉bluetooth
+{sperre|sperr|sperren} [den|meinen|diesen] {bildschirm|computer|rechner|pc}	鎖定螢幕
+{bildschirm sperren|computer sperren|rechner sperren|sperren}	鎖定螢幕
+{wie spät ist es|wie viel uhr ist es|wieviel uhr ist es|wie spät|uhrzeit|wie viel uhr|wieviel uhr|sag mir die uhrzeit|was ist die uhrzeit|wie spät haben wir}	現在幾點
+{öffne|öffnen|starte|starten|starte mal|öffne mal|mach auf|mach|rufe auf|ruf auf} [die|das|den] $1 [auf|an|bitte]	打開$1
+$1 {öffnen|starten|aufmachen|anmachen}	打開$1
+
+# Host-Doktor-Probleme, Virenscan（0.42, 2026-11-27）
+{behebe|löse|repariere|bearbeite} [die] Probleme[,] die der Host-Doktor {gefunden hat|erkannt hat|meldet}	處理主機醫生檢測的問題
+{welche|was für} Probleme hat der Host-Doktor {gefunden|erkannt}	主機醫生有什麼問題
+{scanne|prüfe|durchsuche} [meinen|den] {Home-Ordner|Home-Verzeichnis|Home|persönlichen Ordner} {auf Viren|nach Viren}	掃描家目錄的病毒
+{scanne|prüfe|durchsuche} [meinen|den] {Downloads-Ordner|Download-Ordner|Downloads} {auf Viren|nach Viren}	掃描下載資料夾的病毒
+{scanne|prüfe|durchsuche} [meinen|den] {USB-Stick|externen Datenträger|externe Festplatte|USB} {auf Viren|nach Viren}	掃描外接裝置的病毒
+
+# ---- 擴充（完整支援）：客套話、數字、單位 ----
+@pre	kannst du mir
+@pre	könntest du mir
+@pre	kannst du bitte
+@pre	könntest du bitte
+@pre	würdest du
+@pre	würdest du bitte
+@pre	kannst du mal
+@pre	könntest du mal
+@pre	hey pomi
+@pre	hallo pomi
+@pre	hi pomi
+@pre	ok pomi
+@pre	okay pomi
+@pre	pomi
+@pre	xiaoyou
+@pre	ich möchte gerne
+@pre	ich möchte
+@pre	ich will
+@pre	ich würde gerne
+@pre	ich hätte gerne
+@pre	ich brauche
+@pre	sei so nett und
+@pre	lass uns
+@pre	lasst uns
+@pre	sag mir
+@pre	sag mal
+@pre	sagst du mir
+@pre	weißt du
+@pre	los
+@pre	mal eben
+@pre	bitte mal
+@suf	bitte schön
+@suf	danke
+@suf	für mich
+@suf	sofort
+@suf	schnell
+@suf	doch
+@suf	doch mal
+@suf	wenn du kannst
+@suf	wenn möglich
+@suf	ok
+@suf	okay
+@suf	mal eben
+@suf	mal bitte
+@suf	jetzt gleich
+@suf	gleich
+@num	null	0
+@num	eins	1
+@num	zwei	2
+@num	drei	3
+@num	vier	4
+@num	fünf	5
+@num	sechs	6
+@num	sieben	7
+@num	acht	8
+@num	neun	9
+@num	zehn	10
+@num	elf	11
+@num	zwölf	12
+@num	dreizehn	13
+@num	vierzehn	14
+@num	fünfzehn	15
+@num	sechzehn	16
+@num	siebzehn	17
+@num	achtzehn	18
+@num	neunzehn	19
+@num	zwanzig	20
+@num	dreißig	30
+@num	dreissig	30
+@num	vierzig	40
+@num	fünfzig	50
+@num	sechzig	60
+@num	siebzig	70
+@num	achtzig	80
+@num	neunzig	90
+@num	hundert	100
+@num	einhundert	100
+@num	einundzwanzig	21
+@num	zweiundzwanzig	22
+@num	dreiundzwanzig	23
+@num	vierundzwanzig	24
+@num	fünfundzwanzig	25
+@num	sechsundzwanzig	26
+@num	siebenundzwanzig	27
+@num	achtundzwanzig	28
+@num	neunundzwanzig	29
+@num	einunddreißig	31
+@num	zweiunddreißig	32
+@num	dreiunddreißig	33
+@num	vierunddreißig	34
+@num	fünfunddreißig	35
+@num	sechsunddreißig	36
+@num	siebenunddreißig	37
+@num	achtunddreißig	38
+@num	neununddreißig	39
+@num	einundvierzig	41
+@num	zweiundvierzig	42
+@num	dreiundvierzig	43
+@num	vierundvierzig	44
+@num	fünfundvierzig	45
+@num	sechsundvierzig	46
+@num	siebenundvierzig	47
+@num	achtundvierzig	48
+@num	neunundvierzig	49
+@num	einundfünfzig	51
+@num	zweiundfünfzig	52
+@num	dreiundfünfzig	53
+@num	vierundfünfzig	54
+@num	fünfundfünfzig	55
+@num	sechsundfünfzig	56
+@num	siebenundfünfzig	57
+@num	achtundfünfzig	58
+@num	neunundfünfzig	59
+@num	einundsechzig	61
+@num	zweiundsechzig	62
+@num	dreiundsechzig	63
+@num	vierundsechzig	64
+@num	fünfundsechzig	65
+@num	sechsundsechzig	66
+@num	siebenundsechzig	67
+@num	achtundsechzig	68
+@num	neunundsechzig	69
+@num	einundsiebzig	71
+@num	zweiundsiebzig	72
+@num	dreiundsiebzig	73
+@num	vierundsiebzig	74
+@num	fünfundsiebzig	75
+@num	sechsundsiebzig	76
+@num	siebenundsiebzig	77
+@num	achtundsiebzig	78
+@num	neunundsiebzig	79
+@num	einundachtzig	81
+@num	zweiundachtzig	82
+@num	dreiundachtzig	83
+@num	vierundachtzig	84
+@num	fünfundachtzig	85
+@num	sechsundachtzig	86
+@num	siebenundachtzig	87
+@num	achtundachtzig	88
+@num	neunundachtzig	89
+@num	einundneunzig	91
+@num	zweiundneunzig	92
+@num	dreiundneunzig	93
+@num	vierundneunzig	94
+@num	fünfundneunzig	95
+@num	sechsundneunzig	96
+@num	siebenundneunzig	97
+@num	achtundneunzig	98
+@num	neunundneunzig	99
+@num	erste	1
+@num	ersten	1
+@num	zweite	2
+@num	zweiten	2
+@num	dritte	3
+@num	dritten	3
+@num	vierte	4
+@num	vierten	4
+@num	fünfte	5
+@num	fünften	5
+@unit	minuten	分鐘
+@unit	minute	分鐘
+@unit	min	分鐘
+@unit	sekunden	秒
+@unit	sekunde	秒
+@unit	sek	秒
+@unit	stunden	小時
+@unit	stunde	小時
+@unit	std	小時
+@unit	tage	天
+@unit	tagen	天
+@unit	tag	天
+@unit	kilometer	公里
+@unit	km	公里
+@unit	meter	公尺
+@unit	zentimeter	公分
+@unit	cm	公分
+@unit	millimeter	公釐
+@unit	meilen	英里
+@unit	meile	英里
+@unit	zoll	英吋
+@unit	fuss	英呎
+@unit	yard	碼
+@unit	yards	碼
+@unit	kilogramm	公斤
+@unit	kilo	公斤
+@unit	kilos	公斤
+@unit	kg	公斤
+@unit	gramm	公克
+@unit	pfund	磅
+@unit	unzen	盎司
+@unit	liter	公升
+@unit	celsius	攝氏
+@unit	fahrenheit	華氏
+@unit	grad	度
+@unit	gigabyte	GB
+@unit	megabyte	MB
+@unit	prozent	%
+@unit	taschenrechner	計算機
+@unit	rechner	計算機
+@unit	dateimanager	檔案管理員
+@unit	dateibrowser	檔案管理員
+@unit	texteditor	文字編輯器
+@unit	editor	編輯器
+@unit	softwarecenter	軟體中心
+@unit	bildbetrachter	看圖
+@unit	bildanzeige	看圖
+@unit	musikplayer	播放器
+@unit	mediaplayer	播放器
+@unit	videoplayer	播放器
+@unit	player	播放器
+@unit	zeichenprogramm	繪圖
+@unit	konsole	終端機
+@unit	kommandozeile	終端機
+@unit	webbrowser	瀏覽器
+@unit	internetbrowser	瀏覽器
+@unit	browser	瀏覽器
+@unit	taskmanager	工作管理員
+@unit	systemmonitor	活動監視器
+@unit	bildschirmfoto	截圖
+@unit	screenshot	截圖
+
+# ---- 主機醫生、病毒掃描（補充）----
+{behebe|beheb|löse|repariere|bearbeite|erledige|korrigiere|beseitige|fixe|kümmere dich um} [alle|die] [probleme|fehler|störungen|dinge][,] [die|welche|was] [der|vom] {host-doktor|host doktor|hostdoktor|host-arzt|hostarzt|systemdoktor} {gefunden|erkannt|entdeckt|gemeldet|festgestellt|findet|meldet} [hat]	處理主機醫生檢測的問題
+{behebe|beheb|löse|repariere|bearbeite|erledige|korrigiere|beseitige|fixe} [alle|die] [vom|von] {host-doktor|host doktor|hostdoktor|host-arzt|hostarzt|systemdoktor} {gefundenen|erkannten|gemeldeten|entdeckten|festgestellten} [probleme|fehler|störungen]	處理主機醫生檢測的問題
+{behebe|beheb|löse|repariere|bearbeite|erledige|korrigiere|beseitige|fixe} [alle|die] [probleme|fehler] {vom|des|von dem|von} {host-doktor|host doktor|hostdoktor|host-arzt|hostarzt|systemdoktor}	處理主機醫生檢測的問題
+{host-doktor|host doktor|hostdoktor|host-arzt|hostarzt|systemdoktor} [-] {probleme|fehler|befunde|störungen} {beheben|lösen|reparieren|beseitigen|bearbeiten|erledigen|korrigieren}	處理主機醫生檢測的問題
+{welche|was für} {probleme|fehler|störungen|befunde} {hat|hatte|fand|findet|meldet} [der|vom] {host-doktor|host doktor|hostdoktor|host-arzt|hostarzt|systemdoktor} [gefunden|erkannt|entdeckt|gemeldet|festgestellt]	主機醫生有什麼問題
+{welche|was für} {probleme|fehler|störungen|befunde} {wurden|werden|sind} {vom|von|laut|beim} {host-doktor|host doktor|hostdoktor|host-arzt|hostarzt|systemdoktor} [gefunden|erkannt|entdeckt|gemeldet|festgestellt]	主機醫生有什麼問題
+{was hat|was hatte|was fand|was findet|was meldet|was sagt|was erkennt} [der|vom] {host-doktor|host doktor|hostdoktor|host-arzt|hostarzt|systemdoktor} [gefunden|erkannt|entdeckt|gemeldet|festgestellt]	主機醫生有什麼問題
+{was ist|was stimmt|was läuft} {laut|nach|beim|bei} [dem] {host-doktor|host doktor|hostdoktor|host-arzt|hostarzt|systemdoktor} {kaputt|falsch|nicht|schief|los} [in ordnung]	主機醫生有什麼問題
+{zeig|zeige|liste|nenne|sag|sage|gib} [bitte] [mir] [die|alle] [probleme|fehler|befunde|störungen][,] [die|vom|von] [der] {host-doktor|host doktor|hostdoktor|host-arzt|hostarzt|systemdoktor} {gefunden|erkannt|entdeckt|gemeldet|festgestellt|findet|meldet} [hat]	主機醫生有什麼問題
+{host-doktor|host doktor|hostdoktor|host-arzt|hostarzt|systemdoktor} {probleme|fehler|befunde|ergebnisse|status|bericht}	主機醫生有什麼問題
+{scanne|prüfe|durchsuche|untersuche|überprüfe|checke|durchleuchte|scan} [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {home-ordner|home ordner|home-verzeichnis|home|heimatverzeichnis|heimverzeichnis|persönlichen ordner|persönliche dateien|meine dateien|benutzerordner|eigenen dateien|home-folder|privaten ordner} {auf|nach} {viren|einem virus|malware|schadsoftware|schadprogrammen|trojanern|viren und malware}	掃描家目錄的病毒
+{home-ordner|home ordner|home-verzeichnis|home|persönlichen ordner|persönliche dateien|meine dateien|benutzerordner|eigene dateien} {auf|nach} {viren|malware|schadsoftware|trojanern} {scannen|prüfen|durchsuchen|untersuchen|überprüfen|checken}	掃描家目錄的病毒
+{virenscan|virenprüfung|virencheck|malware-scan|malwarescan|virensuche} {für|von|im|des|vom} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {home-ordner|home ordner|home-verzeichnis|home|persönlichen ordner|persönliche dateien|benutzerordner}	掃描家目錄的病毒
+{scanne|prüfe|durchsuche|untersuche|überprüfe|checke|scan} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {downloads-ordner|downloads ordner|download-ordner|downloadordner|downloadsordner|downloads|downloadverzeichnis|heruntergeladenen dateien|heruntergeladene dateien} {auf|nach} {viren|einem virus|malware|schadsoftware|schadprogrammen|trojanern}	掃描下載資料夾的病毒
+{downloads-ordner|downloads ordner|download-ordner|downloadordner|downloads|heruntergeladene dateien} {auf|nach} {viren|malware|schadsoftware|trojanern} {scannen|prüfen|durchsuchen|untersuchen|überprüfen|checken}	掃描下載資料夾的病毒
+{virenscan|virenprüfung|virencheck|malware-scan|virensuche} {für|von|im|des|vom} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {downloads-ordner|downloads ordner|download-ordner|downloadordner|downloads}	掃描下載資料夾的病毒
+{scanne|prüfe|durchsuche|untersuche|überprüfe|checke|scan} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {usb-stick|usb stick|externen datenträger|externe festplatte|externen festplatte|usb-laufwerk|usb|externes laufwerk|externen speicher|externes gerät|externe platte|stick|speicherstick} {auf|nach} {viren|einem virus|malware|schadsoftware|schadprogrammen|trojanern}	掃描外接裝置的病毒
+{usb-stick|usb stick|externen datenträger|externe festplatte|usb|stick|externes laufwerk} {auf|nach} {viren|malware|schadsoftware|trojanern} {scannen|prüfen|durchsuchen|untersuchen|überprüfen|checken}	掃描外接裝置的病毒
+[automatisch] {scanne|prüfe|durchsuche|untersuche|überprüfe|checke} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {home-ordner|home ordner|home-verzeichnis|home|persönlichen ordner|persönliche dateien} [auf viren|nach viren|auf malware] {jede woche|wöchentlich|einmal pro woche|einmal die woche|allwöchentlich} [auf viren|nach viren|auf malware]	每週掃描家目錄的病毒
+[automatisch] {scanne|prüfe|durchsuche|untersuche|überprüfe|checke} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {downloads-ordner|downloads ordner|download-ordner|downloadordner|downloads} [auf viren|nach viren|auf malware] {jede woche|wöchentlich|einmal pro woche|einmal die woche|allwöchentlich} [auf viren|nach viren|auf malware]	每週掃描下載資料夾的病毒
+[automatisch] {scanne|prüfe|durchsuche|untersuche|überprüfe|checke} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {home-ordner|home ordner|home-verzeichnis|home|persönlichen ordner|persönliche dateien} [auf viren|nach viren|auf malware] {jede nacht|jeden abend|nachts|allabendlich|abends} [auf viren|nach viren|auf malware]	每天晚上掃描家目錄的病毒
+[automatisch] {scanne|prüfe|durchsuche|untersuche|überprüfe|checke} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {downloads-ordner|downloads ordner|download-ordner|downloadordner|downloads} [auf viren|nach viren|auf malware] {jede nacht|jeden abend|nachts|allabendlich|abends} [auf viren|nach viren|auf malware]	每天晚上掃描下載資料夾的病毒
+[automatisch] {scanne|prüfe|durchsuche|untersuche|überprüfe|checke} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {home-ordner|home ordner|home-verzeichnis|home|persönlichen ordner|persönliche dateien} [auf viren|nach viren|auf malware] {jeden tag|täglich|einmal am tag|einmal täglich|jeden morgen} [auf viren|nach viren|auf malware]	每天掃描家目錄的病毒
+[automatisch] {scanne|prüfe|durchsuche|untersuche|überprüfe|checke} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {downloads-ordner|downloads ordner|download-ordner|downloadordner|downloads} [auf viren|nach viren|auf malware] {jeden tag|täglich|einmal am tag|einmal täglich|jeden morgen} [auf viren|nach viren|auf malware]	每天掃描下載資料夾的病毒
+{scanne|prüfe|durchsuche|untersuche|überprüfe|checke|scan} [den|das|die] [ordner] $1 {auf|nach} {viren|einem virus|malware|schadsoftware|trojanern}	掃描 $1 的病毒
+{richte|stelle|lege|erstelle|plane|aktiviere|mach} [bitte] [mir] [einen|ein|eine] {wöchentlichen|wöchentliche|regelmäßigen|regelmäßige|automatischen|automatische} {virenscan|virenprüfung|virencheck|malware-scan|malwarescan} [ein|an|auf|hinzu]	每週掃描家目錄的病毒
+{richte|stelle|lege|erstelle|plane|aktiviere|mach} [bitte] [mir] [einen|ein|eine] {täglichen|tägliche|nächtlichen|nächtliche} {virenscan|virenprüfung|virencheck|malware-scan|malwarescan} [ein|an|auf|hinzu]	每天掃描家目錄的病毒
+{zeige|zeig|liste|öffne|prüfe|welche|was sind|was ist|sieh|schau} [bitte] [mir] [die|meine|den|alle] [geplanten|automatischen|regelmäßigen|wiederkehrenden] {virenscans|virenscan|virenprüfungen|malware-scans|virenscan-zeitpläne|virenscan-zeitplan|virenscan-aufgaben|scan-zeitplan|scan-zeitpläne} [an|anzeigen|ansehen]	查看病毒掃描排程
+{zeige|zeig|liste|welche|was sind|was ist|gibt es} [bitte] [mir] [die|meine|den] [geplanten|automatischen|regelmäßigen] {zeitplan|zeitpläne|aufgaben|timer|termine} {für|der|des|von} [den|die] {virenscans|virenscan|virenprüfung|viren-scans}	查看病毒掃描排程
+{storniere|breche|lösche|entferne|deaktiviere|schalte|stoppe|beende|lösch|entfern|mach|brich} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {geplanten|automatischen|regelmäßigen|wöchentlichen|täglichen|nächtlichen|wiederkehrenden|geplante|automatische|regelmäßige|wöchentliche|tägliche|nächtliche} {virenscan|virenscans|virenprüfung|malware-scan|virenscan-zeitplan|virencheck} [ab|aus|weg]	取消病毒掃描排程
+{storniere|breche|lösche|entferne|deaktiviere|stoppe|beende|lösch|entfern|brich} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] [zeitplan|zeitpläne|aufgabe|timer] {für|des|der|von} [den|die] {virenscans|virenscan|virenprüfung} [ab|aus]	取消病毒掃描排程
+{stoppe|stopp|beende|breche ab|brich ab|brich|breche|halte an|unterbrich|abbrechen|stoppen|beenden} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] [virus] {scan|scans|scanvorgang|virenscan|suche|prüfung|scannen|virensuche} [ab|an|jetzt]	停止掃描病毒
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] [virus] {scan|virenscan|scanvorgang|suche|virensuche} {stoppen|beenden|abbrechen|anhalten|unterbrechen}	停止掃描病毒
+{isoliere|isolier|stelle unter quarantäne|verschiebe in quarantäne|steck in quarantäne} {alle|alles|alle davon|sie alle|alle dateien|alle diese} [in quarantäne|unter quarantäne]	全部隔離
+{alle|alles|alle davon|sie alle|alle dateien|alle diese} {isolieren|in quarantäne|unter quarantäne stellen|in quarantäne verschieben|in quarantäne stecken|in quarantäne setzen}	全部隔離
+{isoliere|isolier|quarantäne für|stelle unter quarantäne|verschiebe in quarantäne} [datei|element|nummer|nr.|nr|#] $1 [in quarantäne]	隔離 $1
+
+# ---- 打招呼、閒聊 ----
+{hallo|hi|hey|hallo zusammen|moin|servus|grüß dich|grüß gott|guten tag|huhu|hallöchen|hallo da|hi da|hey du|hallo du|salut|hallihallo|grüezi|hallo pomi|hi pomi|hey pomi|hallo wie geht's|hey hallo|hallo hallo}	你好
+{wie geht es dir|wie geht's|wie gehts|wie geht's dir|wie gehts dir|wie geht es ihnen|wie läuft's|wie läufts|alles gut|alles klar|na wie geht's|wie steht's|wie fühlst du dich|geht es dir gut|na alles klar|wie geht es dir heute|wie geht's dir heute|wie ist dein befinden}	你好嗎
+{guten morgen|morgen|moin moin|schönen guten morgen|einen schönen guten morgen|guten morgen pomi|morgen pomi}	早安
+{guten nachmittag|schönen nachmittag|mahlzeit|guten tag nachmittags}	午安
+{guten abend|schönen abend|schönen guten abend|guten abend pomi|abend}	晚上好
+{gute nacht|nacht|nacht nacht|schlaf gut|ich gehe schlafen|ich geh schlafen|ich gehe ins bett|ich geh ins bett|ich leg mich schlafen|ich gehe jetzt schlafen|schlaf schön|gute nacht pomi|ich gehe jetzt ins bett|ich bin müde und gehe schlafen|ich geh jetzt schlafen|ich geh jetzt ins bett}	晚安
+{wer bist du|was bist du|wie heißt du|wie ist dein name|wie lautet dein name|stell dich vor|stelle dich vor|dich vorstellen|mit wem spreche ich|mit wem rede ich|wer bist du denn|wer bist du eigentlich|wer spricht da|wie darf ich dich nennen|wie nennt man dich|was für ein assistent bist du|wer bist du genau|wie heißt du denn|wie heißt du eigentlich|stell dich mir vor}	你是誰
+{was kannst du|was kannst du alles|was kannst du tun|was kannst du machen|was machst du|was machst du so|was kannst du für mich tun|was kannst du für mich machen|wie kannst du mir helfen|wie kannst du helfen|was sind deine funktionen|was sind deine fähigkeiten|was kann ich dich fragen|was kann ich dich bitten|was kann ich dir sagen|wobei kannst du mir helfen|wobei kannst du helfen|wozu bist du gut|was beherrschst du|was kann ich von dir verlangen|was kannst du denn}	你會做什麼
+{welches modell bist du|welches modell nutzt du|welches modell benutzt du|welches modell verwendest du|welches ki-modell bist du|welche ki bist du|welches sprachmodell bist du|auf welchem modell basierst du|welches modell läuft|welches modell steckt hinter dir|welches modell steckt dahinter|was für ein modell bist du|was für ein modell nutzt du|welche version bist du|welche ki bist du genau|welches modell ist das}	你是哪個模型
+{bist du chatgpt|bist du gpt|bist du chat gpt|bist du chatgpt von openai|basierst du auf chatgpt|bist du eigentlich chatgpt}	你是 ChatGPT 嗎
+{danke|danke schön|dankeschön|vielen dank|danke dir|danke sehr|besten dank|herzlichen dank|vielen herzlichen dank|tausend dank|danke vielmals|danke pomi|danke dir pomi|thx|merci|ich danke dir|danke danke|danke dafür|vielen dank pomi|dank dir|ich bedanke mich|danke fürs helfen|danke für deine hilfe|vielen dank für die hilfe}	謝謝
+{tschüss|tschüs|auf wiedersehen|wiedersehen|bis später|bis dann|bis bald|bis gleich|bis morgen|ciao|tschau|mach's gut|machs gut|bye|bye bye|das war's|das wars|das ist alles|sonst nichts|nichts weiter|vergiss es|schon gut|lass gut sein|egal|nicht so wichtig|nichts mehr|tschö|tschau tschau|bis zum nächsten mal|adieu|auf wiederhören|ich bin weg|das wäre alles|das war alles|vergiss es wieder|lass es|lass es sein}	再見
+{entschuldigung|entschuldige|entschuldige bitte|verzeihung|sorry|tut mir leid|es tut mir leid|tut mir echt leid|das tut mir leid|mein fehler|pardon|verzeih|verzeih mir|sry|oh sorry|ups sorry|sorry pomi|entschuldige pomi|entschuldigung pomi}	對不起
+{ich liebe dich|ich hab dich lieb|ich habe dich lieb|ich mag dich|ich hab dich gern|ich liebe dich pomi|ich hab dich lieb pomi|hab dich lieb|liebe dich|ich habe dich gern|ich find dich toll}	我愛你
+{gut gemacht|gute arbeit|super|toll|klasse|prima|großartig|spitze|genial|fantastisch|wunderbar|du bist toll|du bist super|du bist klasse|du bist großartig|du bist genial|du bist klug|du bist schlau|du bist die beste|du bist der beste|du bist stark|du bist cool|du bist der hammer|du bist ein schatz|du bist spitze|gut gemacht pomi|prima gemacht|das hast du toll gemacht|das hast du gut gemacht|bravo|top|stark|krass|cool|nice|wow|weiter so|hervorragend|ausgezeichnet|perfekt|mega|sehr gut|das ist toll|das ist super|das ist klasse}	你好棒
+{wie alt bist du|wie alt bist du denn|wie alt bist du eigentlich|wie alt bist du pomi|was ist dein alter|wann wurdest du geboren|wann bist du geboren|wie lange gibt es dich schon|wie alt bist du jetzt|dein alter}	你幾歲
+{sitz|setz dich|setz dich hin|setz dich bitte|hinsetzen|setz dich mal hin|sitzen|mach sitz|nimm platz|platz nehmen|sitz hin|pomi sitz|setz dich bitte hin|nimm bitte platz|setze dich|setze dich hin|sitz bitte|sitz pomi|setz dich doch|setz dich doch hin|hinsetzen pomi|sitz da|setz dich da hin}	坐下
+{leg dich hin|leg dich|leg dich hin und schlaf|leg dich schlafen|leg dich mal hin|hinlegen|mach ein nickerchen|mach ein schläfchen|nimm ein nickerchen|schlaf|schlaf ein|schlaf jetzt|schlaf mal|geh schlafen|geh schlafen pomi|geh ins bett|geh in dein bett|schlafen|platz|ruh dich aus|ruh dich mal aus|ruhe dich aus|nimm dir eine auszeit|mach ein päuschen|mach dein nickerchen|mach ein mittagsschläfchen|leg dich ins bett|hinlegen pomi|ein nickerchen machen|ein schläfchen machen|geh pennen|leg dich nieder}	躺下
+{steh auf|stell dich hin|steh|aufstehen|steh mal auf|stehe auf|aufstehen pomi|auf die beine|wach auf|wach auf pomi|werd wach|steh auf pomi|erhebe dich|erheb dich|steh gerade|komm hoch|steh doch auf|aufwachen|steh bitte auf|stell dich auf|steh wieder auf|stell dich gerade hin}	站起來
+{lauf herum|geh spazieren|geh spazieren pomi|spazieren gehen|mach einen spaziergang|einen spaziergang machen|geh ein bisschen spazieren|geh ein wenig spazieren|lauf mal|spazier mal|laufen|spazieren|geh ein stück|geh herum|lauf umher|lauf mal herum|geh mal spazieren|mach einen kleinen spaziergang|dreh eine runde|dreh mal eine runde|geh eine runde|geh ein paar schritte|spaziere|spaziere ein bisschen|lauf spazieren|geh umher|lauf rum|lauf mal rum|spaziergang|laufe herum|lauf ein bisschen herum|lauf ein bisschen}	走走
+
+
+# ---- 螢幕保護程式、設定頁、資料夾 ----
+{starte|aktiviere|schalte|schalt|mach|zeige|zeig|öffne|öffnen|starten|aktivieren|einschalten|anmachen|anschalten} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bildschirmschoner|screensaver} [an|ein|starten|aktivieren]	啟動螢幕保護程式
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bildschirmschoner|screensaver} {starten|an|aktivieren|einschalten|anmachen|anschalten|ein|zeigen}	啟動螢幕保護程式
+{bildschirmschoner|screensaver} [-] {einstellungen|optionen|konfiguration|settings}	螢幕保護程式設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bildschirmschoner|screensaver} [-] {einstellungen|optionen|konfiguration|settings}	螢幕保護程式設定
+{einstellungen|optionen} {für|zum|des|vom|zu} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bildschirmschoner|screensaver}	螢幕保護程式設定
+{beende|deaktiviere|schalte|stopp|stoppe|schließe|mach|beenden|deaktivieren|ausschalten|abschalten|ausmachen} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bildschirmschoner|screensaver} [aus|ab|zu|beenden]	關閉螢幕保護程式
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bildschirmschoner|screensaver} {beenden|deaktivieren|ausschalten|abschalten|ausmachen|aus|stoppen|ab}	關閉螢幕保護程式
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {sound|ton|audio|klang|lautstärke|tonausgabe|sound und ton}[-] {einstellungen|einstellung|optionen|settings}	打開音效設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {sound|ton|audio|klang|lautstärke|tonausgabe|sound und ton}	打開音效設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {sound|ton|audio|klang|lautstärke|tonausgabe|sound und ton}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開音效設定
+{sound|ton|audio|klang|lautstärke|tonausgabe|sound und ton}[-] {einstellungen|einstellung|optionen|settings}	打開音效設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {wlan|wi-fi|wifi|netzwerk|internet|wlan und netzwerk|netzwerk und internet}[-] {einstellungen|einstellung|optionen|settings}	打開網路設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {wlan|wi-fi|wifi|netzwerk|internet|wlan und netzwerk|netzwerk und internet}	打開網路設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {wlan|wi-fi|wifi|netzwerk|internet|wlan und netzwerk|netzwerk und internet}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開網路設定
+{wlan|wi-fi|wifi|netzwerk|internet|wlan und netzwerk|netzwerk und internet}[-] {einstellungen|einstellung|optionen|settings}	打開網路設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] bluetooth[-] {einstellungen|einstellung|optionen|settings}	打開藍牙設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] bluetooth	打開藍牙設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] bluetooth[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開藍牙設定
+bluetooth[-] {einstellungen|einstellung|optionen|settings}	打開藍牙設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bildschirm|anzeige|display|monitor|bildschirme|anzeigen}[-] {einstellungen|einstellung|optionen|settings}	打開顯示器設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bildschirm|anzeige|display|monitor|bildschirme|anzeigen}	打開顯示器設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bildschirm|anzeige|display|monitor|bildschirme|anzeigen}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開顯示器設定
+{bildschirm|anzeige|display|monitor|bildschirme|anzeigen}[-] {einstellungen|einstellung|optionen|settings}	打開顯示器設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] tastatur[-] {einstellungen|einstellung|optionen|settings}	打開鍵盤設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] tastatur	打開鍵盤設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] tastatur[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開鍵盤設定
+tastatur[-] {einstellungen|einstellung|optionen|settings}	打開鍵盤設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {maus|touchpad|trackpad|maus und touchpad|maus & touchpad|maus und trackpad}[-] {einstellungen|einstellung|optionen|settings}	打開滑鼠設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {maus|touchpad|trackpad|maus und touchpad|maus & touchpad|maus und trackpad}	打開滑鼠設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {maus|touchpad|trackpad|maus und touchpad|maus & touchpad|maus und trackpad}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開滑鼠設定
+{maus|touchpad|trackpad|maus und touchpad|maus & touchpad|maus und trackpad}[-] {einstellungen|einstellung|optionen|settings}	打開滑鼠設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {erscheinungsbild|design|aussehen|optik|themen|thema|theme}[-] {einstellungen|einstellung|optionen|settings}	打開外觀設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {erscheinungsbild|design|aussehen|optik|themen|thema|theme}	打開外觀設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {erscheinungsbild|design|aussehen|optik|themen|thema|theme}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開外觀設定
+{erscheinungsbild|design|aussehen|optik|themen|thema|theme}[-] {einstellungen|einstellung|optionen|settings}	打開外觀設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {hintergrund|hintergrundbild|desktophintergrund|desktop-hintergrund|hintergrundbilder|wallpaper|bildschirmhintergrund|desktopbild}[-] {einstellungen|einstellung|optionen|settings}	打開桌布設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {hintergrund|hintergrundbild|desktophintergrund|desktop-hintergrund|hintergrundbilder|wallpaper|bildschirmhintergrund|desktopbild}	打開桌布設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {hintergrund|hintergrundbild|desktophintergrund|desktop-hintergrund|hintergrundbilder|wallpaper|bildschirmhintergrund|desktopbild}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開桌布設定
+{hintergrund|hintergrundbild|desktophintergrund|desktop-hintergrund|hintergrundbilder|wallpaper|bildschirmhintergrund|desktopbild}[-] {einstellungen|einstellung|optionen|settings}	打開桌布設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {benachrichtigung|benachrichtigungen|mitteilungen|meldungen}[-] {einstellungen|einstellung|optionen|settings}	打開通知設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {benachrichtigung|benachrichtigungen|mitteilungen|meldungen}	打開通知設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {benachrichtigung|benachrichtigungen|mitteilungen|meldungen}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開通知設定
+{benachrichtigung|benachrichtigungen|mitteilungen|meldungen}[-] {einstellungen|einstellung|optionen|settings}	打開通知設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {energie|strom|akku|batterie|energiesparen|energieverwaltung|stromversorgung|energieoptionen|energiesparmodus}[-] {einstellungen|einstellung|optionen|settings}	打開電源設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {energie|strom|akku|batterie|energiesparen|energieverwaltung|stromversorgung|energieoptionen|energiesparmodus}	打開電源設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {energie|strom|akku|batterie|energiesparen|energieverwaltung|stromversorgung|energieoptionen|energiesparmodus}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開電源設定
+{energie|strom|akku|batterie|energiesparen|energieverwaltung|stromversorgung|energieoptionen|energiesparmodus}[-] {einstellungen|einstellung|optionen|settings}	打開電源設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {sprache|sprachen|eingabe|eingabemethoden|spracheingabe|sprache und eingabe|sprache & eingabe|region und sprache}[-] {einstellungen|einstellung|optionen|settings}	打開語言設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {sprache|sprachen|eingabe|eingabemethoden|spracheingabe|sprache und eingabe|sprache & eingabe|region und sprache}	打開語言設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {sprache|sprachen|eingabe|eingabemethoden|spracheingabe|sprache und eingabe|sprache & eingabe|region und sprache}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開語言設定
+{sprache|sprachen|eingabe|eingabemethoden|spracheingabe|sprache und eingabe|sprache & eingabe|region und sprache}[-] {einstellungen|einstellung|optionen|settings}	打開語言設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {datum und uhrzeit|datum & uhrzeit|datum und zeit|uhrzeit und datum|zeit und datum|datum/uhrzeit|uhr|zeit|uhrzeit|datum}[-] {einstellungen|einstellung|optionen|settings}	打開日期與時間設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {datum und uhrzeit|datum & uhrzeit|datum und zeit|uhrzeit und datum|zeit und datum|datum/uhrzeit|uhr|zeit|uhrzeit|datum}	打開日期與時間設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {datum und uhrzeit|datum & uhrzeit|datum und zeit|uhrzeit und datum|zeit und datum|datum/uhrzeit|uhr|zeit|uhrzeit|datum}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開日期與時間設定
+{datum und uhrzeit|datum & uhrzeit|datum und zeit|uhrzeit und datum|zeit und datum|datum/uhrzeit|uhr|zeit|uhrzeit|datum}[-] {einstellungen|einstellung|optionen|settings}	打開日期與時間設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] drucker[-] {einstellungen|einstellung|optionen|settings}	打開印表機設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] drucker	打開印表機設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] drucker[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開印表機設定
+drucker[-] {einstellungen|einstellung|optionen|settings}	打開印表機設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {benutzer|benutzerkonten|konten|konto|nutzer|benutzerverwaltung|accounts}[-] {einstellungen|einstellung|optionen|settings}	打開使用者設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {benutzer|benutzerkonten|konten|konto|nutzer|benutzerverwaltung|accounts}	打開使用者設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {benutzer|benutzerkonten|konten|konto|nutzer|benutzerverwaltung|accounts}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開使用者設定
+{benutzer|benutzerkonten|konten|konto|nutzer|benutzerverwaltung|accounts}[-] {einstellungen|einstellung|optionen|settings}	打開使用者設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] dock[-] {einstellungen|einstellung|optionen|settings}	打開dock設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] dock	打開dock設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] dock[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開dock設定
+dock[-] {einstellungen|einstellung|optionen|settings}	打開dock設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] menüleiste[-] {einstellungen|einstellung|optionen|settings}	打開選單列設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] menüleiste	打開選單列設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] menüleiste[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開選單列設定
+menüleiste[-] {einstellungen|einstellung|optionen|settings}	打開選單列設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] suche[-] {einstellungen|einstellung|optionen|settings}	打開搜尋設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] suche	打開搜尋設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] suche[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開搜尋設定
+suche[-] {einstellungen|einstellung|optionen|settings}	打開搜尋設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {speicher|speicherplatz|festplatte|laufwerke|datenträger}[-] {einstellungen|einstellung|optionen|settings}	打開儲存空間設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {speicher|speicherplatz|festplatte|laufwerke|datenträger}	打開儲存空間設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {speicher|speicherplatz|festplatte|laufwerke|datenträger}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開儲存空間設定
+{speicher|speicherplatz|festplatte|laufwerke|datenträger}[-] {einstellungen|einstellung|optionen|settings}	打開儲存空間設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {softwareaktualisierung|software-update|softwareupdate|updates|update|aktualisierungen|systemaktualisierung|systemupdate|software-aktualisierung}[-] {einstellungen|einstellung|optionen|settings}	打開軟體更新設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {softwareaktualisierung|software-update|softwareupdate|updates|update|aktualisierungen|systemaktualisierung|systemupdate|software-aktualisierung}	打開軟體更新設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {softwareaktualisierung|software-update|softwareupdate|updates|update|aktualisierungen|systemaktualisierung|systemupdate|software-aktualisierung}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開軟體更新設定
+{softwareaktualisierung|software-update|softwareupdate|updates|update|aktualisierungen|systemaktualisierung|systemupdate|software-aktualisierung}[-] {einstellungen|einstellung|optionen|settings}	打開軟體更新設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {kamera|webcam}[-] {einstellungen|einstellung|optionen|settings}	打開攝影機設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {kamera|webcam}	打開攝影機設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {kamera|webcam}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開攝影機設定
+{kamera|webcam}[-] {einstellungen|einstellung|optionen|settings}	打開攝影機設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] bildschirmzeit[-] {einstellungen|einstellung|optionen|settings}	打開螢幕使用時間設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] bildschirmzeit	打開螢幕使用時間設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] bildschirmzeit[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開螢幕使用時間設定
+bildschirmzeit[-] {einstellungen|einstellung|optionen|settings}	打開螢幕使用時間設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {allgemein|allgemeines}[-] {einstellungen|einstellung|optionen|settings}	打開一般設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {allgemein|allgemeines}	打開一般設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {allgemein|allgemeines}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開一般設定
+{allgemein|allgemeines}[-] {einstellungen|einstellung|optionen|settings}	打開一般設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {arbeitsflächen|arbeitsfläche|mehrere desktops|desktops|virtuelle desktops|arbeitsbereiche}[-] {einstellungen|einstellung|optionen|settings}	打開工作區設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {arbeitsflächen|arbeitsfläche|mehrere desktops|desktops|virtuelle desktops|arbeitsbereiche}	打開工作區設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {arbeitsflächen|arbeitsfläche|mehrere desktops|desktops|virtuelle desktops|arbeitsbereiche}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開工作區設定
+{arbeitsflächen|arbeitsfläche|mehrere desktops|desktops|virtuelle desktops|arbeitsbereiche}[-] {einstellungen|einstellung|optionen|settings}	打開工作區設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {anmeldung|anmeldebildschirm|login|loginbildschirm|anmeldeseite}[-] {einstellungen|einstellung|optionen|settings}	打開登入畫面設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {anmeldung|anmeldebildschirm|login|loginbildschirm|anmeldeseite}	打開登入畫面設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {anmeldung|anmeldebildschirm|login|loginbildschirm|anmeldeseite}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開登入畫面設定
+{anmeldung|anmeldebildschirm|login|loginbildschirm|anmeldeseite}[-] {einstellungen|einstellung|optionen|settings}	打開登入畫面設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {anwendungsmenü|programmmenü|app-menü}[-] {einstellungen|einstellung|optionen|settings}	打開應用程式選單設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {anwendungsmenü|programmmenü|app-menü}	打開應用程式選單設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {anwendungsmenü|programmmenü|app-menü}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開應用程式選單設定
+{anwendungsmenü|programmmenü|app-menü}[-] {einstellungen|einstellung|optionen|settings}	打開應用程式選單設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {schlüsselbund|schlüsselring|passwörter|passwortverwaltung}[-] {einstellungen|einstellung|optionen|settings}	打開鑰匙圈設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {schlüsselbund|schlüsselring|passwörter|passwortverwaltung}	打開鑰匙圈設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {schlüsselbund|schlüsselring|passwörter|passwortverwaltung}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開鑰匙圈設定
+{schlüsselbund|schlüsselring|passwörter|passwortverwaltung}[-] {einstellungen|einstellung|optionen|settings}	打開鑰匙圈設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {assistent|assistenten|pomi|pomis|kleiner helfer|helfer}[-] {einstellungen|einstellung|optionen|settings}	打開小幫手設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {assistent|assistenten|pomi|pomis|kleiner helfer|helfer}	打開小幫手設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {assistent|assistenten|pomi|pomis|kleiner helfer|helfer}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開小幫手設定
+{assistent|assistenten|pomi|pomis|kleiner helfer|helfer}[-] {einstellungen|einstellung|optionen|settings}	打開小幫手設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {host-doktor|hostdoktor|host doktor|host-arzt|systemdoktor}[-] {einstellungen|einstellung|optionen|settings}	打開主機醫生設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {host-doktor|hostdoktor|host doktor|host-arzt|systemdoktor}	打開主機醫生設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {host-doktor|hostdoktor|host doktor|host-arzt|systemdoktor}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開主機醫生設定
+{host-doktor|hostdoktor|host doktor|host-arzt|systemdoktor}[-] {einstellungen|einstellung|optionen|settings}	打開主機醫生設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {firewall|brandmauer}[-] {einstellungen|einstellung|optionen|settings}	打開防火牆設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {firewall|brandmauer}	打開防火牆設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {firewall|brandmauer}[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開防火牆設定
+{firewall|brandmauer}[-] {einstellungen|einstellung|optionen|settings}	打開防火牆設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] vpn[-] {einstellungen|einstellung|optionen|settings}	打開vpn設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] vpn	打開vpn設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] vpn[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開vpn設定
+vpn[-] {einstellungen|einstellung|optionen|settings}	打開vpn設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] kalender[-] {einstellungen|einstellung|optionen|settings}	打開行事曆設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] kalender	打開行事曆設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] kalender[-] {einstellungen|einstellung|optionen|settings} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開行事曆設定
+kalender[-] {einstellungen|einstellung|optionen|settings}	打開行事曆設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {gesundheitscheck|gesundheitsprüfung|check-up|checkup|systemcheck|gesundheitstest|gesundheitsüberprüfung|systemgesundheit|health check|healthcheck|gesundheits-check} [-] [{einstellungen|seite}]	打開健康檢查
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {gesundheitscheck|gesundheitsprüfung|check-up|systemcheck|gesundheitstest|healthcheck} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開健康檢查
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|systemeinstellungen|system-einstellungen|optionen|systemsteuerung|einstellungsmenü|einstellungen-app|einstellungsseite}	打開設定
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|systemeinstellungen|system-einstellungen|optionen|systemsteuerung|einstellungsmenü} {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開設定
+{einstellungen|systemeinstellungen|system-einstellungen|systemsteuerung}	打開設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] $1[-] {einstellungen|einstellung|optionen|settings}	打開$1設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {einstellungen|einstellung|optionen} {für|von|zu|zum|zur|des|der|vom|fürs} $1	打開$1設定
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {downloads|download|downloadsordner|heruntergeladene dateien} [-] [ordner|verzeichnis]	打開下載資料夾
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {downloads|download|downloadsordner|heruntergeladene dateien} [-] [ordner|verzeichnis] {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開下載資料夾
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {dokumente|dokumenten|meine dokumente|eigene dateien|dokumentenordner} [-] [ordner|verzeichnis]	打開文件
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {dokumente|dokumenten|meine dokumente|eigene dateien|dokumentenordner} [-] [ordner|verzeichnis] {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開文件
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {desktopordner|schreibtischordner|schreibtisch|desktop-ordner|ordner desktop} [-] [ordner|verzeichnis]	打開桌面資料夾
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {desktopordner|schreibtischordner|schreibtisch|desktop-ordner|ordner desktop} [-] [ordner|verzeichnis] {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開桌面資料夾
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bilder|fotos|bilderordner|bildordner|fotoordner|meine bilder|meine fotos} [-] [ordner|verzeichnis]	打開圖片資料夾
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bilder|fotos|bilderordner|bildordner|fotoordner|meine bilder|meine fotos} [-] [ordner|verzeichnis] {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開圖片資料夾
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {musik|musikordner|meine musik|musikverzeichnis} [-] [ordner|verzeichnis]	打開音樂資料夾
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {musik|musikordner|meine musik|musikverzeichnis} [-] [ordner|verzeichnis] {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開音樂資料夾
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {videos|filme|videoordner|meine videos|meine filme|videoverzeichnis} [-] [ordner|verzeichnis]	打開影片資料夾
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {videos|filme|videoordner|meine videos|meine filme|videoverzeichnis} [-] [ordner|verzeichnis] {öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|ansehen|anschauen|sehen|auf|aufzurufen|zu öffnen}	打開影片資料夾
+
+
+# ---- 開程式 ----
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] [app|anwendung|programm|applikation] $1	打開$1
+{öffne|starte|führe|rufe|ruf|lass|bring} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] $1 [app|anwendung|programm|applikation] [auf|aus|laufen|hoch]	打開$1
+$1 [app|anwendung|programm|applikation] {öffnen|starten|aufmachen|anmachen|ausführen|aufrufen|laufen lassen|hochfahren}	打開$1
+{öffne|mach|starte} [bitte] [ein|eine] {neues|neue|weiteres|weitere|zweites|zweite} $1 [fenster|instanz] [auf]	再開一個$1
+{gehe|geh|navigiere|besuche|öffne|ruf|rufe} [bitte] [zu|auf|nach] $1.$2 [auf]	!打開$1.$2
+
+# ---- 音量、亮度、靜音 ----
+{stelle|stell|setze|setz|ändere|ändre|mach|schalte|regle|bring|dreh} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {lautstärke|lautstärke des tons|tonlautstärke|volume|ton} [bitte] {auf|bei|zu|bis auf|runter auf|hoch auf} $1 [prozent|%] [ein|stellen|einstellen|setzen]	音量調到$1
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {lautstärke|volume|ton} {auf|bei|zu|=|:} $1 [prozent|%] [ein|stellen|einstellen|setzen]	音量調到$1
+{lautstärke|volume|ton} $1 [prozent|%]	音量$1
+{dreh|stell|schalte|mach|setze|bring|erhöhe} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {lautstärke|ton} {hoch|lauter|rauf|höher|nach oben|auf}	大聲一點
+{erhöhe|erhöh|steigere|verstärke|vergrößere|hebe} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {lautstärke|ton} [ein bisschen|etwas|ein wenig|leicht|ein stück|bitte|an]	大聲一點
+{dreh|dreht|drehe} [bitte] [es|den ton|die musik|das] {lauter|auf|hoch|rauf}	大聲一點
+{mach|machs|mach's|stell|dreh} [bitte] [es|das|die musik|den ton|den sound|alles|ihn] {etwas|ein bisschen|ein wenig|bisschen|viel|noch|ein stück|deutlich} [lauter]	大聲一點
+{lauter|noch lauter|etwas lauter|bisschen lauter|ein bisschen lauter|mehr lautstärke|zu leise|es ist zu leise|das ist zu leise|ich höre nichts|ich kann nichts hören|ich verstehe nichts|ich hör nichts|lautstärke hoch|lautstärke rauf|lautstärke erhöhen|lauter bitte|sprich lauter|sprich lauter bitte|mach lauter|mach es lauter|dreh auf|dreh lauter|mehr ton|mehr sound|ton lauter|volume hoch|volume up|zu still|viel lauter|bisschen mehr lautstärke}	大聲一點
+{dreh|stell|schalte|mach|bring|setze} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {lautstärke|ton} {runter|leiser|herunter|niedriger|nach unten|runter bitte|ab}	小聲一點
+{verringere|verringer|senke|senk|reduziere|reduzier|vermindere|drossle|mindere|verkleinere} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {lautstärke|ton} [ein bisschen|etwas|ein wenig|leicht|ein stück|bitte|an]	小聲一點
+{dreh|dreht|drehe} [bitte] [es|den ton|die musik|das] {leiser|runter|herunter}	小聲一點
+{mach|machs|mach's|stell|dreh} [bitte] [es|das|die musik|den ton|den sound|alles|ihn] {etwas|ein bisschen|ein wenig|bisschen|viel|noch|ein stück|deutlich} [leiser]	小聲一點
+{leiser|noch leiser|etwas leiser|bisschen leiser|ein bisschen leiser|weniger lautstärke|zu laut|es ist zu laut|das ist zu laut|lautstärke runter|lautstärke senken|lautstärke verringern|leiser bitte|sprich leiser|mach leiser|mach es leiser|dreh leiser|dreh runter|nicht so laut|nicht so laut bitte|viel leiser|weniger ton|volume runter|volume down|bisschen weniger lautstärke|ist mir zu laut|das ist viel zu laut}	小聲一點
+{stummschalten|stumm schalten|stumm|stumm bitte|ton stumm|ton aus|ton ausschalten|ton abschalten|ton ausmachen|sound aus|sound ausschalten|mute|muten|halt die klappe|sei still|sei leise|ruhe|ruhe bitte|still|schalte stumm|schalt stumm|schalte den ton aus|schalt den ton aus|mach den ton aus|mach stumm|stell stumm|stelle stumm|stell auf stumm|stelle auf stumm|auf stumm|auf lautlos|lautlos|lautlos schalten}	靜音
+{stumm|stummschalten|stumm schalten|mute|lautlos|ausschalten|abschalten|ausmachen|stellen|schalten} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {ton|sound|audio|lautsprecher|computer|rechner|pc|laptop|system|lautstärke|musik} {stumm|aus|ab|lautlos|stummschalten|stumm schalten|ausschalten|abschalten|ausmachen|stellen}	靜音
+{schalte|schalt|mach|stell|stelle|stoppe|deaktiviere} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {ton|sound|audio|lautsprecher|computer|rechner|pc|laptop|system|lautstärke} {stumm|aus|ab|lautlos}	靜音
+{ton|sound|audio|lautsprecher} {stummschalten|stumm schalten|ausschalten|abschalten|ausmachen|stumm|aus}	靜音
+{ton an|ton wieder an|stummschaltung aufheben|stummschaltung beenden|stummschaltung ausschalten|stummschaltung deaktivieren|stumm aufheben|stumm abschalten|ton einschalten|ton anschalten|ton anmachen|ton aktivieren|sound an|sound einschalten|sound anmachen|unmute|entstummen|ton zurück|ton bitte|ton wieder einschalten|schalte den ton an|schalt den ton an|mach den ton an|mach den ton wieder an|schalte den ton wieder an|stumm ausschalten|stumm deaktivieren|ton an bitte|sound wieder an|lautlos aufheben|lautlos ausschalten|lautlos beenden|nicht mehr stumm}	取消靜音
+{schalte|schalt|mach|stell|stelle|aktiviere} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {ton|sound|audio|lautsprecher|computer|rechner|pc|laptop|system} {an|ein|wieder an|wieder ein}	取消靜音
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {stummschaltung|stumm-schaltung|stumm|lautlosmodus} {aufheben|beenden|ausschalten|deaktivieren|aus|abschalten|ausmachen}	取消靜音
+{ton|sound|audio|lautsprecher} {einschalten|anschalten|anmachen|aktivieren|an|ein|wieder an}	取消靜音
+{stelle|stell|setze|setz|ändere|ändre|mach|schalte|regle|bring|dreh} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {helligkeit|bildschirmhelligkeit|display-helligkeit|displayhelligkeit|helligkeit des bildschirms|helligkeit vom bildschirm} [bitte] {auf|bei|zu|bis auf|runter auf|hoch auf} $1 [prozent|%] [ein|stellen|einstellen|setzen]	亮度調到$1
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {helligkeit|bildschirmhelligkeit|displayhelligkeit} {auf|bei|zu|=|:} $1 [prozent|%] [ein|stellen|einstellen|setzen]	亮度調到$1
+{helligkeit|bildschirmhelligkeit|displayhelligkeit} $1 [prozent|%]	亮度$1
+{mach|machs|mach's|stell|stelle|dreh|schalte|bring} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bildschirm|display|monitor|schirm|anzeige|screen} {heller|aufhellen|etwas heller|ein bisschen heller|bisschen heller}	調亮一點
+{erhöhe|erhöh|steigere|verstärke|vergrößere|hebe|dreh|stell} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {helligkeit|bildschirmhelligkeit} [ein bisschen|etwas|ein wenig|leicht|ein stück|bitte|an|hoch|rauf|höher|nach oben]	調亮一點
+{dreh|stell|schalte|mach|bring|setze} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {helligkeit|bildschirmhelligkeit} {hoch|heller|rauf|höher|nach oben|auf}	調亮一點
+{heller|noch heller|etwas heller|bisschen heller|ein bisschen heller|mehr helligkeit|helligkeit hoch|helligkeit rauf|helligkeit erhöhen|bildschirm heller|display heller|heller bitte|mach heller|mach es heller|zu dunkel|es ist zu dunkel|das ist zu dunkel|der bildschirm ist zu dunkel|mein bildschirm ist zu dunkel|ist mir zu dunkel|viel heller|helligkeit hochdrehen|ich sehe nichts|ich kann nichts sehen|ich seh nichts|aufhellen|bildschirm aufhellen}	調亮一點
+{mach|machs|mach's|stell|stelle|dreh|schalte|bring} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bildschirm|display|monitor|schirm|anzeige|screen} {dunkler|abdunkeln|etwas dunkler|ein bisschen dunkler|bisschen dunkler|gedimmt}	調暗一點
+{dimme|dimm|dunkle|verdunkle|dämpfe|dämme} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bildschirm|display|monitor|schirm|anzeige|screen|helligkeit} [ab|etwas|ein bisschen|ein wenig]	調暗一點
+{verringere|verringer|senke|senk|reduziere|reduzier|vermindere|drossle|verkleinere|dreh|stell} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {helligkeit|bildschirmhelligkeit} [ein bisschen|etwas|ein wenig|leicht|ein stück|bitte|ab|runter|herunter|niedriger|nach unten]	調暗一點
+{dreh|stell|schalte|mach|bring|setze} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {helligkeit|bildschirmhelligkeit} {runter|dunkler|herunter|niedriger|nach unten|ab}	調暗一點
+{dunkler|noch dunkler|etwas dunkler|bisschen dunkler|ein bisschen dunkler|weniger helligkeit|helligkeit runter|helligkeit senken|helligkeit verringern|helligkeit reduzieren|bildschirm dunkler|display dunkler|dunkler bitte|mach dunkler|mach es dunkler|zu hell|es ist zu hell|das ist zu hell|der bildschirm ist zu hell|mein bildschirm ist zu hell|ist mir zu hell|viel dunkler|helligkeit runterdrehen|abdunkeln|bildschirm abdunkeln|dimmen|bildschirm dimmen|display dimmen|blendet|es blendet|der bildschirm blendet}	調暗一點
+
+
+# ---- 開關：深色模式、勿擾、Wi-Fi、藍牙 ----
+{schalte|schalt|mach|stell|stelle|aktiviere|aktivier|knips|nutze|benutze|verwende|wechsle zu|wechsel zu|geh in|gehe in|wechsle in} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {dunkelmodus|dunklen modus|dark mode|darkmode|nachtmodus|dunkles design|dunkles thema|dunkles theme|dunkle design|dunkle thema|dunklen darstellung|dunkle darstellung|dunkelmodus|nachtdesign} [an|ein|auf|um]	開深色模式
+{dunkelmodus|dunkler modus|dark mode|darkmode|nachtmodus|dunkles design|dunkles thema|dunkles theme|dunkle darstellung} {an|ein|einschalten|anschalten|anmachen|aktivieren|an bitte|aktiv|starten}	開深色模式
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {dunkelmodus|dunklen modus|dark mode|darkmode|nachtmodus|dunkles design|dunkles thema|dunkle darstellung} {einschalten|anschalten|anmachen|aktivieren|an|ein|verwenden|benutzen|nutzen|nehmen|starten}	開深色模式
+{schalte|schalt|mach|stell|stelle|deaktiviere|deaktivier|beende|stoppe} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {dunkelmodus|dunklen modus|dark mode|darkmode|nachtmodus|dunkles design|dunkles thema|dunkles theme|dunkle darstellung} {aus|ab|zu}	關閉深色模式
+{deaktiviere|deaktivier|beende|stoppe} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {dunkelmodus|dunklen modus|dark mode|darkmode|nachtmodus|dunkles design|dunkles thema|dunkle darstellung}	關閉深色模式
+{dunkelmodus|dunkler modus|dark mode|darkmode|nachtmodus|dunkles design|dunkles thema|dunkle darstellung} {aus|ausschalten|abschalten|ausmachen|deaktivieren|beenden|aus bitte|inaktiv}	關閉深色模式
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {dunkelmodus|dunklen modus|dark mode|darkmode|nachtmodus|dunkles design|dunkles thema|dunkle darstellung} {ausschalten|abschalten|ausmachen|deaktivieren|aus|beenden|stoppen}	關閉深色模式
+{schalte|schalt|mach|stell|stelle|wechsle|wechsel|geh|gehe|aktiviere|nutze|benutze|verwende|schalt} [bitte] [auf|zu|zum|in|den|das|die|zurück zum|zurück auf|zurück in] {hellen modus|helles design|helles thema|helles theme|hellmodus|lichtmodus|light mode|lightmode|tagmodus|tagesmodus|hellen darstellung|helle darstellung|helles aussehen} [um|an|ein|um bitte]	切換到淺色模式
+{hellen modus|helles design|helles thema|hellmodus|lichtmodus|light mode|lightmode|tagmodus|tagesmodus|helle darstellung} {an|ein|einschalten|anschalten|anmachen|aktivieren|verwenden|benutzen|nutzen|nehmen|starten}	切換到淺色模式
+{schalte|schalt|mach|stell|stelle|aktiviere|aktivier} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {nicht stören|bitte nicht stören|nicht-stören-modus|nicht stören modus|nicht stören-modus|nicht stören funktion|do not disturb|dnd|ruhemodus|störe nicht|nicht stören modus|nicht-stören|bitte-nicht-stören-modus|bitte nicht stören modus} [an|ein|auf|um]	打開勿擾模式
+{nicht stören|bitte nicht stören|nicht-stören-modus|nicht stören modus|do not disturb|dnd|ruhemodus|nicht-stören} {an|ein|einschalten|anschalten|anmachen|aktivieren|aktiv|starten}	打開勿擾模式
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {nicht stören|bitte nicht stören|nicht-stören-modus|nicht stören modus|do not disturb|dnd|ruhemodus} {einschalten|anschalten|anmachen|aktivieren|an|ein|starten}	打開勿擾模式
+{schalte|schalt|mach|stell|stelle|deaktiviere|deaktivier|beende|stoppe} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {nicht stören|bitte nicht stören|nicht-stören-modus|nicht stören modus|do not disturb|dnd|ruhemodus|nicht-stören} [aus|ab|zu]	關閉勿擾模式
+{nicht stören|bitte nicht stören|nicht-stören-modus|nicht stören modus|do not disturb|dnd|ruhemodus} {aus|ausschalten|abschalten|ausmachen|deaktivieren|beenden|aus bitte}	關閉勿擾模式
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {nicht stören|bitte nicht stören|nicht-stören-modus|nicht stören modus|do not disturb|dnd|ruhemodus} {ausschalten|abschalten|ausmachen|deaktivieren|aus|beenden|stoppen}	關閉勿擾模式
+{schalte|schalt|mach|stell|stelle|aktiviere|aktivier|knips|starte} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] $1 {an|ein}	打開$1
+{schalte|schalt|mach|stell|stelle|deaktiviere|deaktivier|knips|stoppe|beende} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] $1 {aus|ab|zu}	關閉$1
+{aktiviere|aktivier|aktivieren|einschalten|anschalten|anmachen} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] $1	打開$1
+{deaktiviere|deaktivier|deaktivieren|ausschalten|abschalten|ausmachen} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] $1	關閉$1
+{verbinde|verbinden|verbinde mich|verbind mich|verbinde dich|geh online|gehe online} [mich|dich] [mit|zu|ins|im|zum] [dem|das|dem] {wlan|wifi|wi-fi|wlan-netz|wifi-netz|internet|netz|wlan-netzwerk|funknetz|drahtlosnetzwerk} [verbinden|auf]	打開wifi
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {wlan|wifi|wi-fi|wlan-netz|wifi-netz|funknetz} {anschalten|einschalten|anmachen|aktivieren|an|ein|verwenden|nutzen|starten}	打開wifi
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {wlan|wifi|wi-fi|wlan-netz|wifi-netz|funknetz} {ausschalten|abschalten|ausmachen|deaktivieren|aus|beenden|trennen}	關閉wifi
+{aktiviere|aktivier|starte|nutze|benutze|verwende} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {wlan|wifi|wi-fi|wlan-netz|wifi-netz|funknetz}	打開wifi
+{deaktiviere|deaktivier|beende|stoppe|trenne|trenn} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {wlan|wifi|wi-fi|wlan-netz|wifi-netz|funknetz}	關閉wifi
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] bluetooth {anschalten|einschalten|anmachen|aktivieren|an|ein|verwenden|nutzen|starten}	打開bluetooth
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] bluetooth {ausschalten|abschalten|ausmachen|deaktivieren|aus|beenden|trennen}	關閉bluetooth
+{aktiviere|aktivier|starte|nutze|benutze|verwende} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] bluetooth	打開bluetooth
+{deaktiviere|deaktivier|beende|stoppe|trenne|trenn} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] bluetooth	關閉bluetooth
+{schalte|schalt|mach|stell|stelle} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] bluetooth {an|ein|wieder an|wieder ein}	打開bluetooth
+{schalte|schalt|mach|stell|stelle} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] bluetooth {aus|ab|wieder aus}	關閉bluetooth
+bluetooth {wieder an|wieder ein|bitte an}	打開bluetooth
+bluetooth {wieder aus|bitte aus}	關閉bluetooth
+
+# ---- 鎖定、電源 ----
+{sperre|sperr|sperren|verriegle|schließe} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] [bildschirm|computer|rechner|pc|laptop|notebook|sitzung|desktop|alles|display|bildschirm hier|bildschirm für mich|sitzung hier] [ab|zu]	鎖定螢幕
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {bildschirm|computer|rechner|pc|laptop|notebook|sitzung|desktop|display} {sperren|abschließen|verriegeln|absperren|zusperren}	鎖定螢幕
+{sperren|sperre|sperr|lock|abschließen|bildschirmsperre|bildschirm abschließen|bildschirm sperren|computer abschließen|sperrbildschirm|sperrbildschirm anzeigen|zeig den sperrbildschirm|bildschirmsperre aktivieren|schloss|schliess ab|schließ ab|sperr ab|sperr zu|sperre ihn|sperr ihn} [bitte]	鎖定螢幕
+{melde|meld} [mich|dich|mich bitte] {ab|ab bitte} [von|vom|aus|bei] [dem|meinem|diesem|meinen|dieser|der|diesen] [computer|rechner|pc|konto|sitzung|system|benutzerkonto|account]	登出
+{abmelden|ausloggen|logout|log out|logoff|log off|sign out|abmeldung|melde mich ab|meld mich ab|logge mich aus|logg mich aus|logg aus|logge aus|logg dich aus|abmelden bitte|ausloggen bitte|mich abmelden|mich ausloggen|ich will mich abmelden|ich möchte mich abmelden|ich will mich ausloggen|sitzung beenden|sitzung abmelden|beende die sitzung|beende meine sitzung|benutzer abmelden|konto abmelden}	登出
+{fahre|fahr|schalte|schalt|mach|stelle|stell} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {computer|rechner|pc|laptop|notebook|system|maschine|kiste|gerät|desktop|alles} {herunter|runter|aus|ab|komplett aus|vollständig herunter|komplett herunter}	關機
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {computer|rechner|pc|laptop|notebook|system|maschine|kiste|gerät|desktop} {herunterfahren|runterfahren|ausschalten|abschalten|ausmachen|abstellen|ausknipsen|shutdown}	關機
+{herunterfahren|runterfahren|ausschalten|abschalten|ausmachen|shutdown|power off|poweroff|fahr herunter|fahr runter|fahre herunter|fahre runter|komplett ausschalten|ganz ausschalten|vollständig herunterfahren|komplett herunterfahren|abschalten bitte|ausschalten bitte|ich geh offline|feierabend|schalt ab|schalt aus|schalte aus|schalte ab|mach aus|mach den computer aus|mach den rechner aus|mach den pc aus|schalt den computer aus|schalt den rechner aus|fahr den computer herunter|fahr den rechner herunter}	關機
+{starte|starten|start|fahre|fahr|boote|boot|lade|lad} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {computer|rechner|pc|laptop|notebook|system|maschine|kiste|gerät|desktop} {neu|neu hoch|neu auf|wieder hoch|noch einmal neu|noch mal neu|nochmal neu|erneut}	重新開機
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {computer|rechner|pc|laptop|notebook|system|maschine|kiste|gerät|desktop} {neustarten|neu starten|rebooten|neu booten|neu hochfahren|restarten|reboot}	重新開機
+{neustart|neu starten|neustarten|reboot|rebooten|restart|restarten|starte neu|starte neu bitte|starte den computer neu|starte den rechner neu|starte den pc neu|starte das system neu|starte dich neu|neu booten|neu hochfahren|fahr neu hoch|fahre neu hoch|boote neu|boot neu|system neustart|computer neustart|rechner neustart|pc neustart|mach einen neustart|führe einen neustart durch|einen neustart durchführen|einen neustart machen|neustart bitte|neu starten bitte|bitte neustart}	重新開機
+{versetze|versetz|schicke|schick|schalte|schalt|setze|setz|bring|stell|stelle|leg|lege} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {computer|rechner|pc|laptop|notebook|system|maschine|kiste|gerät} {in|auf|zum} {den|die|das|einen|ein} [energiesparmodus|ruhezustand|standby|schlafmodus|bereitschaft|schlaf|ruhemodus|energiesparen|sleep|suspend|stand-by|ruhe] [modus|zustand]	讓電腦睡眠
+{versetze|versetz|schicke|schick|leg|lege|bring} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {computer|rechner|pc|laptop|notebook|system|maschine|kiste|gerät} {schlafen|in den schlaf|in den ruhezustand|ins bett|zur ruhe|in bereitschaft}	讓電腦睡眠
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {computer|rechner|pc|laptop|notebook|system|maschine|kiste|gerät} {in den ruhezustand versetzen|in den standby versetzen|in den schlafmodus versetzen|in den energiesparmodus versetzen|schlafen legen|schlafen schicken|in den standby schicken|in den ruhezustand schicken|in den energiesparmodus schicken|in standby versetzen|in standby schicken|in bereitschaft versetzen}	讓電腦睡眠
+{screenshot|bildschirmfoto|bildschirmaufnahme|bildschirmbild|schnappschuss|screen shot|bildschirmaufzeichnung} {vom|von|des|der|vom ganzen|vom gesamten|vom kompletten|von dem|von dem ganzen|von dem gesamten|vom vollen|vom vollständigen} [ganzen|gesamten|kompletten|vollen|vollständigen] {bildschirm|schirm|desktop|display|monitor|screen|vollbild|vollbildschirm}	截全螢幕
+{vollbild-screenshot|vollbildscreenshot|vollbild screenshot|ganzer bildschirm screenshot|komplett screenshot|vollbildaufnahme|vollbild-aufnahme|bildschirmfoto vom ganzen bildschirm} [machen|erstellen|aufnehmen]	截全螢幕
+{screenshot|bildschirmfoto|bildschirmaufnahme|bildschirmbild|schnappschuss|screen shot} {von|vom|des|der|von einem|von dem|vom aktuellen|vom aktiven|von diesem|von meinem} [fenster|programm|app|programmfenster|anwendung|aktuellen fenster|aktiven fenster|diesem fenster]	截這個視窗
+{fenster-screenshot|fensterscreenshot|fenster screenshot|fensteraufnahme|fenster-aufnahme|fensterfoto|screenshot vom fenster|screenshot von diesem fenster|aktuelles fenster screenshot} [machen|erstellen|aufnehmen]	截這個視窗
+{screenshot|bildschirmfoto|bildschirmaufnahme|screen shot|schnappschuss} {von|vom|eines|einer|von einem|von einer} {bereich|bereichs|ausschnitt|ausschnitts|auswahl|teil|teils|teilbereich|teilbereichs|bildschirmbereich|bildschirmausschnitt|bildschirmteil}	區域截圖
+{bereichs-screenshot|bereichsscreenshot|auswahl-screenshot|auswahlscreenshot|teil-screenshot|teilscreenshot|ausschnitt-screenshot|ausschnittscreenshot|bereichsaufnahme|ausschnittaufnahme|teilaufnahme|auswahlaufnahme} [machen|erstellen|aufnehmen]	區域截圖
+{mache|mach|erstelle|erstell|nimm|nehme|schieße|schieß|knipse|knips|fertige|erzeuge|erzeug|speichere|speicher} [bitte] [mir] [ein|einen|eine|das|den|die] {screenshot|bildschirmfoto|bildschirmaufnahme|bildschirmbild|schnappschuss|screen shot|bildschirmaufzeichnung|aufnahme|snapshot|bildschirmfoto|bildschirmkopie|bildschirmabzug|screenshots} [machen|erstellen|aufnehmen|erzeugen|speichern|anfertigen|schießen|knipsen]	截圖
+
+{mach|mache|erstelle|nimm|nehme|knips|knipse|fertige|schieß|schieße} [bitte] [mir] [ein|einen|eine|das|den] {screenshot|bildschirmfoto|bildschirmaufnahme|schnappschuss} {vom|von|des} [ganzen|gesamten|kompletten|vollen] {bildschirm|schirm|desktop|display|monitor|vollbild} [machen|erstellen|aufnehmen]	截全螢幕
+{mach|mache|erstelle|nimm|nehme|knips|knipse|fertige|schieß|schieße} [bitte] [mir] [ein|einen|eine|das|den] {screenshot|bildschirmfoto|bildschirmaufnahme|schnappschuss} {vom|von|eines|des} [aktuellen|aktiven|diesem|diesen] {fenster|fensters|programm|programmfenster|app|anwendung} [machen|erstellen|aufnehmen]	截這個視窗
+{screenshot|bildschirmfoto|bildschirmaufnahme|schnappschuss} {vom|von|des|eines} [aktuellen|aktiven|diesem|diesen] {fenster|fensters|programm|programmfenster|app|anwendung}	截這個視窗
+{mach|mache|erstelle|nimm|nehme|knips|knipse|fertige|schieß|schieße} [bitte] [mir] [ein|einen|eine|das|den] {screenshot|bildschirmfoto|bildschirmaufnahme|schnappschuss} {von|vom|eines|einer|des} [einem|einer|dem] {bereich|bereichs|ausschnitt|ausschnitts|auswahl|teil|teils|teilbereich|teilbereichs|bildschirmbereich|bildschirmausschnitt} [machen|erstellen|aufnehmen]	區域截圖
+{mach|mache|erstelle|nimm|nehme|knips|knipse|fertige|schieß|schieße} [bitte] [mir] [ein|einen|eine|das|den] {bereichs-screenshot|bereichsscreenshot|auswahl-screenshot|auswahlscreenshot|teil-screenshot|teilscreenshot|ausschnitt-screenshot|ausschnittscreenshot|bereichsaufnahme|ausschnittaufnahme|teilaufnahme|auswahlaufnahme|bereichsfoto|ausschnittfoto} [machen|erstellen|aufnehmen]	區域截圖
+{screenshot|bildschirmfoto|bildschirmaufnahme|schnappschuss} {von|vom|eines|einer|von einem|von einer|des} {bereich|bereichs|ausschnitt|ausschnitts|auswahl|teil|teils|teilbereich|teilbereichs|bildschirmbereich|bildschirmausschnitt}	區域截圖
+{mach|mache|erstelle|nimm|nehme|knips|knipse|fertige|schieß|schieße|speichere|speicher} [bitte] [mir] [ein|einen|eine|das|den] {screenshot|bildschirmfoto|bildschirmaufnahme|bildschirmbild|schnappschuss|snapshot|bildschirmkopie|aufnahme} [machen|erstellen|aufnehmen|erzeugen|speichern|anfertigen|schießen|knipsen]	截圖
+{screenshot|bildschirmfoto|bildschirmaufnahme|schnappschuss|snapshot|bildschirmkopie|bildschirm abfotografieren|bildschirm fotografieren|bildschirm knipsen|bildschirm aufnehmen|bildschirm festhalten|bildschirminhalt festhalten|bildschirminhalt speichern|bildschirm speichern}	截圖
+
+
+# ---- 提醒、計時 ----
+{erinnere|erinner|weck|wecke|ruf|rufe|sag|sage|melde|meld|benachrichtige|pinge|ping|alarmiere} {mich|mir|mich bitte} {in|nach} {einer halben stunde|eine halbe stunde|halber stunde|ner halben stunde|einer halben std|30 minuten} {daran|an|dazu|damit|um|zu|dass} [,] $1	半小時後提醒我$1
+{erinnere|erinner|weck|wecke|ruf|rufe|sag|sage|melde|meld|benachrichtige|pinge|ping|alarmiere} {mich|mir} {in|nach} {einer halben stunde|eine halbe stunde|halber stunde|ner halben stunde|einer halben std}	半小時後叫我
+{erinnere|erinner|weck|wecke|ruf|rufe|sag|sage|melde|meld|benachrichtige|pinge|ping|alarmiere} {mich|mir} {in|nach} {einer stunde|eine stunde|1 stunde|ner stunde|einer std|1 std} {daran|an|dazu|damit|um|zu|dass} [,] $1	一小時後提醒我$1
+{erinnere|erinner|weck|wecke|ruf|rufe|sag|sage|melde|meld|benachrichtige|pinge|ping|alarmiere} {mich|mir} {in|nach} {einer stunde|eine stunde|1 stunde|ner stunde|einer std|1 std}	一小時後叫我
+{erinnere|erinner|weck|wecke|ruf|rufe|sag|sage|melde|meld|benachrichtige|pinge|ping|alarmiere} {mich|mir} {in|nach} {einer minute|eine minute|1 minute|ner minute|einer min|1 min} {daran|an|dazu|damit|um|zu|dass} [,] $1	一分鐘後提醒我$1
+{erinnere|erinner|weck|wecke|ruf|rufe|sag|sage|melde|meld|benachrichtige|pinge|ping|alarmiere} {mich|mir|mich bitte} {in|nach} $1 {daran|an|dazu|damit|um|zu|dass} [,] $2	$1後提醒我$2
+{erinnere|erinner|weck|wecke|ruf|rufe|sag|sage|melde|meld|benachrichtige|pinge|ping|alarmiere} {mich|mir|mich bitte} {in|nach} $1	$1後叫我
+{erinnere|erinner} {mich|mir} {daran|dran} [,] $2 {in|nach} $1	$1後提醒我$2
+{erinnere|erinner} {mich|mir} {in|nach} {einer halben stunde|eine halbe stunde|halber stunde}	半小時後叫我
+{in|nach} {einer halben stunde|eine halbe stunde|halber stunde} {erinnern|wecken|rufen|bescheid sagen|melden|benachrichtigen|alarmieren}	半小時後叫我
+{in|nach} {einer stunde|eine stunde|1 stunde} {erinnern|wecken|rufen|bescheid sagen|melden|benachrichtigen|alarmieren}	一小時後叫我
+{in|nach} $1 {erinnern|wecken|rufen|bescheid sagen|melden|benachrichtigen|alarmieren|klingeln|piepen}	$1後叫我
+{stelle|stell|setze|setz|starte|start|mach|erstelle|richte|stelle mir|stell mir|setz mir|starte mir|mach mir} [bitte] [mir] [einen|ein|eine] [timer|wecker|erinnerung|countdown|alarm|stoppuhr|kurzzeitwecker|eieruhr] {für|auf|von|in|nach|mit} {einer halben stunde|eine halbe stunde|halbe stunde|halber stunde} [ein|an|auf|ein bitte]	半小時後叫我
+{stelle|stell|setze|setz|starte|start|mach|erstelle|richte|stelle mir|stell mir|setz mir|starte mir|mach mir} [bitte] [mir] [einen|ein|eine] [timer|wecker|erinnerung|countdown|alarm|stoppuhr|kurzzeitwecker|eieruhr] {für|auf|von|in|nach|mit} {einer stunde|eine stunde|1 stunde|ner stunde|einer std|1 std} [ein|an|auf]	一小時後叫我
+{stelle|stell|setze|setz|starte|start|mach|erstelle|richte|stelle mir|stell mir|setz mir|starte mir|mach mir} [bitte] [mir] [einen|ein|eine] [timer|wecker|erinnerung|countdown|alarm|stoppuhr|kurzzeitwecker|eieruhr] {für|auf|von|in|nach|mit} $1 [ein|an|auf|ein bitte]	$1後叫我
+{timer|wecker|countdown|eieruhr|kurzzeitwecker} {für|auf|von|in|nach|mit} $1	$1後叫我
+$1 {timer|wecker|countdown}	$1後叫我
+
+# ---- 時間、日期、天氣 ----
+{welches datum ist morgen|welches datum haben wir morgen|den wievielten haben wir morgen|der wievielte ist morgen|was ist morgen für ein datum|datum morgen|morgiges datum|das morgige datum|das datum von morgen|datum von morgen|welches datum ist morgen genau|wie ist das datum morgen|wie lautet das datum morgen|morgen datum|datum für morgen|der wievielte ist es morgen|welches datum morgen|das datum morgen|welcher tag ist morgen datum|welches datum hat morgen|welches datum hat der morgige tag|welches datum hat morgen genau|das datum für morgen}	明天幾號
+[wie ist|wie wird|wie|was ist|was für ein|zeig mir|zeige mir|sag mir|prüfe|check|wie sieht] [das|der|die] wetter {in|bei|für|an|auf|von|im|zu} $1 [heute|jetzt|gerade|draußen|aktuell|momentan]	$1天氣
+{wie ist|wie wird|wie|was ist|was für ein|zeig mir|zeige mir|sag mir|prüfe|check|wie sieht|wie steht} [das|der|die|es] {wetter|mit dem wetter} [heute|jetzt|gerade|draußen|aktuell|momentan|bei uns|hier|da draußen|draußen aktuell]	天氣如何
+{wetter|wetterbericht|wettervorhersage|wetter heute|wetter jetzt|wetter aktuell|das wetter|wetter hier|wetter draußen|aktuelles wetter|wetter bitte|wettervorhersage heute|wetterlage|wetterprognose|wetteraussichten|wetter anzeigen|wetter zeigen|zeig mir das wetter|zeige mir das wetter|wie ist das wetter|wie ist das wetter heute|wie ist das wetter draußen|wie ist das wetter hier|wie ist das wetter jetzt|wie ist das wetter gerade|wie ist das wetter aktuell|wie ist das wetter momentan}	天氣如何
+{regnet es|ist es kalt|ist es heiß|ist es warm|ist es sonnig|scheint die sonne|ist es kühl|ist es windig|ist es bewölkt|schneit es|ist es nass|ist es trocken|ist es schwül|ist es stürmisch|ist es neblig|ist es frostig|ist es eisig|ist es gewittrig|donnert es|gibt es regen|gibt es schnee|gibt es gewitter|gibt es sturm|gibt es nebel|gibt es wind|gibt es sonne|gibt es wolken} [draußen|heute|jetzt|gerade|aktuell|momentan|hier|bei uns]	天氣如何
+{wie heiß|wie kalt|wie warm|wie kühl|wie windig|wie nass|wie trocken} ist es [draußen|heute|jetzt|gerade|aktuell|momentan|hier|bei uns]	天氣如何
+
+{welches datum haben wir|welches datum ist heute|welches datum ist es|den wievielten haben wir|der wievielte ist heute|welcher tag ist heute|was ist heute für ein tag|was für ein tag ist heute|was ist heute für ein datum|datum heute|heutiges datum|das heutige datum|das datum|datum|der wievielte ist es|wie ist das datum|wie lautet das datum|sag mir das datum|zeig mir das datum|datum anzeigen|heute|was ist heute|welcher tag|welchen tag haben wir|welchen tag haben wir heute|was haben wir heute|aktuelles datum|das aktuelle datum|welches datum haben wir heute|welches datum}	今天是幾月幾號星期幾
+{welcher wochentag ist heute|welcher wochentag ist es|welchen wochentag haben wir|welchen wochentag haben wir heute|welcher wochentag|wochentag|was ist heute für ein wochentag|welcher tag der woche ist heute|welcher tag der woche|tag der woche|wochentag heute|an welchem wochentag sind wir|an welchem tag der woche sind wir|welcher wochentag haben wir heute|sag mir den wochentag|zeig mir den wochentag}	今天星期幾
+{welches datum ist morgen|welches datum haben wir morgen|den wievielten haben wir morgen|der wievielte ist morgen|was ist morgen für ein datum|datum morgen|morgiges datum|das morgige datum|das datum von morgen|datum von morgen|wie ist das datum morgen|datum für morgen|der wievielte ist es morgen|das datum morgen|das datum für morgen}	明天幾號
+{welcher tag ist morgen|welcher wochentag ist morgen|welchen wochentag haben wir morgen|welchen tag haben wir morgen|was ist morgen für ein tag|was ist morgen für ein wochentag|was für ein tag ist morgen|wochentag morgen|welcher tag der woche ist morgen|was ist morgen|morgiger wochentag|der morgige wochentag|wochentag von morgen|an welchem wochentag sind wir morgen}	明天星期幾
+{welches datum war gestern|welches datum hatten wir gestern|den wievielten hatten wir gestern|der wievielte war gestern|was war gestern für ein datum|datum gestern|gestriges datum|das gestrige datum|das datum von gestern|datum von gestern|wie war das datum gestern|datum für gestern|der wievielte war es gestern|das datum gestern}	昨天是幾月幾號
+{welches jahr ist es|welches jahr haben wir|in welchem jahr sind wir|welches jahr schreiben wir|welches jahr ist heute|das jahr|jahr|aktuelles jahr|das aktuelle jahr|welches jahr ist jetzt|in welchem jahr leben wir|wie ist das jahr|sag mir das jahr|jahreszahl|welche jahreszahl haben wir}	今年是哪一年
+
+{welcher monat ist es|welchen monat haben wir|in welchem monat sind wir|welcher monat ist heute|welcher monat ist jetzt|welcher monat|monat|aktueller monat|der aktuelle monat|in welchem monat leben wir|wie ist der monat|sag mir den monat|welchen monat schreiben wir|welchen monat haben wir heute}	現在幾月
+
+
+# ---- 查狀態 ----
+{wie viel|wieviel|wie viele gb|wie viele gigabyte} [freien|freier|verfügbaren|verfügbarer|noch] {speicherplatz|festplattenspeicher|plattenplatz|platz|speicher|festplattenplatz|platz auf der festplatte|speicherplatz auf der festplatte|platz auf der platte|platz auf dem laufwerk} [habe ich|ist|bleibt|ist noch|hab ich|gibt es|ist übrig|bleibt übrig|ist frei|ist verfügbar|steht zur verfügung|habe ich noch|hab ich noch] [noch] [frei|übrig|verfügbar|auf dem computer|auf meinem computer|auf der festplatte|auf dem rechner|auf meiner festplatte|zur verfügung]	硬碟還有多少空間
+{wie viel|wieviel} {platz|speicherplatz|speicher} {habe ich|hab ich|ist|bleibt|gibt es} [noch] [auf|im|in] [der|dem|meiner|meinem|meinen] [festplatte|computer|rechner|pc|laptop|platte|system|ssd] [übrig|frei|noch]	硬碟還有多少空間
+{festplatte|festplattenspeicher|speicherplatz|plattenplatz|festplattenplatz|laufwerk|platte|disk|datenträger|ssd|freier speicher|freier speicherplatz|speicher} {platz|speicherplatz|auslastung|belegung|kapazität|status|füllstand|frei|nutzung|verbrauch|verfügbar|übrig|belegt|zustand|stand}	硬碟還有多少空間
+{speicherplatz|festplattenplatz|plattenplatz|freier platz|freier speicher|festplattenspeicher|festplattenstatus|festplattenauslastung|speicherstatus|speicherauslastung|speicherbelegung|speichernutzung|speicherverbrauch|speicherstand|speicherfüllstand|speicherkapazität|speicherzustand|disk space|disk usage|diskspace|df}	硬碟還有多少空間
+{ist|ist mein|ist meine|ist die|ist der|ist das} {festplatte|platte|laufwerk|ssd|speicher|disk|datenträger|computer|rechner|pc} [schon|fast|bald|bereits|ganz] {voll|belegt|zu|gefüllt|vollgelaufen|am limit|am ende|knapp}	硬碟還有多少空間
+{wie voll ist|wie voll ist meine|wie voll ist die|wie voll ist der|wie voll ist das|wie belegt ist|wie belegt ist meine|wie belegt ist die} {festplatte|platte|laufwerk|ssd|speicher|disk|datenträger}	硬碟還有多少空間
+{wird|geht|läuft|ist} {mir|uns|es} [der|mein|meine|die|das] [speicherplatz|festplattenplatz|platz|speicher|platte|festplatte] {knapp|aus|zu ende|voll|alle|weg}	硬碟還有多少空間
+{habe ich|hab ich|geht mir|gehen mir|haben wir|haben die|geht uns} [noch] {genug|genügend|ausreichend|zu wenig|wenig|kaum|bald keinen} {speicherplatz|festplattenplatz|platz|speicher|plattenplatz|festplatte} [frei|übrig|aus|mehr]	硬碟還有多少空間
+{wie viel|wieviel|wie viele gb|wie viele gigabyte} {arbeitsspeicher|ram|speicher|hauptspeicher|memory} {wird|ist|habe ich|hab ich|sind|wird gerade|ist gerade|ist noch|ist noch frei|ist frei|ist verfügbar|bleibt|belegt|benutzt|verwendet|genutzt|verbraucht|im einsatz|in benutzung|in gebrauch|in nutzung|in verwendung|im gebrauch|im verbrauch|übrig} [noch] [belegt|benutzt|verwendet|genutzt|verbraucht|frei|übrig|verfügbar|im einsatz|in benutzung|in gebrauch|in nutzung|in verwendung|im gebrauch|im verbrauch|ich]	記憶體用了多少
+{wie viel|wieviel|wie viele gb|wie viele gigabyte} {freien|freier|verfügbaren|verfügbarer|restlichen|übrigen|noch freien|noch verfügbaren|noch freier|noch verfügbarer} {arbeitsspeicher|ram|speicher|hauptspeicher|memory} [habe ich|hab ich|gibt es|ist da|ist übrig|ist frei|ist verfügbar|bleibt|ist noch frei|ist noch verfügbar|ist noch übrig|bleibt noch]	記憶體用了多少
+{arbeitsspeicher|ram|hauptspeicher|memory|ram-speicher|arbeitsspeicher-auslastung|ram-auslastung|speicherauslastung ram} {auslastung|nutzung|belegung|verbrauch|status|füllstand|frei|übrig|belegt|verfügbar|stand|zustand|kapazität|verwendung|gebrauch|benutzung|einsatz|anzeige|info|informationen|übersicht}	記憶體用了多少
+{ram|arbeitsspeicher|speicher|hauptspeicher} [auslastung|nutzung|belegung|status] [prüfen|checken|anzeigen|zeigen|ansehen|anschauen|testen|abfragen|ermitteln|herausfinden]	記憶體用了多少
+{wie ist|wie steht|wie sieht|was ist|was zeigt|zeig mir|zeige mir|sag mir|prüfe|check|wie voll ist|wie geladen ist|wie viel ist|wie ist es um} [mein|meinen|meine|der|die|den|das|um den|um die|um meinen|um meine] {akku|batterie|akkustand|batteriestand|ladestand|akkuladung|batterieladung|akkustatus|batteriestatus|akkuladezustand|ladezustand|akkulaufzeit|batterielaufzeit} [steht|aus|bestellt|geladen|gestellt|bestellt aus|ist|gefüllt|voll|noch|an]	電量還剩多少
+
+{wie viel|wieviel} {akku|batterie|strom|ladung|akkuladung|batterieladung|akkustand|batteriestand|ladestand|prozent akku|akku in prozent} [habe ich|hab ich|ist|bleibt|ist noch|ist übrig|hat der laptop|hat mein laptop|hat der computer|hat mein computer] [noch] [übrig|da|geladen|frei|vorhanden]	電量還剩多少
+{akku|batterie|akkustand|batteriestand|akkuladung|batterieladung|ladestand|akkustatus|batteriestatus|ladezustand|akkulaufzeit|batterielaufzeit|akkuanzeige|restlaufzeit|akkuinfo|akku prozent|akku in prozent} [prüfen|zeigen|anzeigen|checken]	電量還剩多少
+{wie ist|wie steht|wie sieht|was ist|zeig mir|zeige mir|sag mir|prüfe|check|wie voll ist|wie geladen ist} [mein|meine|der|die|den|das|um den|um meinen] {akku|batterie|akkustand|batteriestand|ladestand|akkuladung|batterieladung|akkustatus|akkulaufzeit} [steht|geladen|gefüllt|voll|noch|an]	電量還剩多少
+{ist|wie lange hält|wie lange reicht|wie lange läuft} [mein|der|die|das|meine|meinen] {akku|batterie|laptop|notebook} [noch] {leer|voll|geladen|fast leer|bald leer|schwach|am ende|knapp|aufgeladen|ok|in ordnung|ausreichend|genug|noch gut|noch da}	電量還剩多少
+{wie ist|wie lautet|was ist|zeig|zeige|zeig mir|zeige mir|sag mir|nenne mir|gib mir|prüfe|check|ermittle|finde heraus|wo finde ich} [bitte] [meine|die|mein|der|unsere] {ip|ip-adresse|ip adresse|ipadresse|ip-nummer|lokale ip|lokale ip-adresse|lan-ip|netzwerkadresse|internetadresse|rechneradresse|adresse im netzwerk|adresse im netz} [an|ab|aus|heraus]	我的IP是多少
+{meine ip|meine ip-adresse|meine ip adresse|meine ipadresse|meine lokale ip|meine netzwerkadresse|ip|ip adresse|ip-adresse|ipadresse|ip nummer|lokale ip|lokale ip-adresse|ifconfig|ip addr|ip a|my ip|what is my ip|whats my ip|ip-nummer|ip anzeigen|ip zeigen|ip prüfen|ip checken}	我的IP是多少
+{wie heißt|wie heisst|wie nennt sich|wie wird genannt|wie ist der name von|wie ist der name vom} [dieser|dieses|diese|mein|meine|meinen|der|die|das] {computer|rechner|pc|laptop|notebook|maschine|gerät|system|kiste} [eigentlich|überhaupt|denn|nochmal|noch mal]	電腦名稱
+{hostname|rechnername|computername|pc-name|rechner-name|computer-name|geräte-name|gerätename|host-name|host name|rechner name|computer name|pc name|name des computers|name des rechners|name des pcs|name dieses computers|name dieses rechners|name dieses pcs}	電腦名稱
+
+{wie lautet|wie ist|was ist|zeig mir|zeige mir|sag mir|nenne mir|prüfe|wie heißt} [der|die|das|mein|meine|dieser|dieses] {name|rechnername|computername|pc-name|hostname|host-name|netzwerkname|gerätename|name des computers|name des rechners|name meines computers|name dieses computers|name dieses rechners} [ist|lautet|heißt|dieses computers|dieses rechners|meines computers]	電腦名稱
+{wie heißt|wie nennt sich} [dieser|dieses|mein|meine|der|die|das] {computer|rechner|pc|laptop|notebook|maschine|gerät|system} [eigentlich|überhaupt|denn]	電腦名稱
+{hostname|rechnername|computername|pc-name|rechner-name|computer-name|geräte-name|host name|rechner name|computer name|pc name|name des computers|name des rechners|name dieses computers}	電腦名稱
+{welche|was für eine|welches|was für ein} {version|betriebssystem|system|distro|distribution|linux|linux-version|os|systemversion|betriebssystemversion|distro-version|linux-distribution} {ist das|habe ich|hab ich|nutze ich|benutze ich|verwende ich|läuft|ist installiert|läuft hier|ist es|ist dies|haben wir|ist drauf|ist das hier|läuft bei mir}	系統版本
+{systemversion|betriebssystemversion|os-version|linux-version|distro-version|version des systems|version vom system|version des betriebssystems|version dieses systems|systeminfo|betriebssystem|distribution|distro|os version|os|linux version|welche linux-version|systemversion anzeigen|systemversion prüfen|version von linux|version meines systems|version meines betriebssystems}	系統版本
+{wie lange|seit wann} {läuft|ist|war|ist schon|läuft schon|ist an|ist eingeschaltet|ist angeschaltet|ist hochgefahren|ist gebootet|ist online|ist in betrieb|ist am laufen|ist wach|ist aktiv} [schon|jetzt|bereits|nun|eigentlich] {der|die|das|mein|meine|dieser|dieses|dieser} [computer|rechner|pc|laptop|notebook|maschine|system|gerät|kiste] [schon|jetzt|bereits|nun|eigentlich|an|eingeschaltet|angeschaltet|hochgefahren|gebootet|online|in betrieb|am laufen|wach|aktiv|läuft|ist an|ist eingeschaltet]	電腦開機多久了
+{seit wann läuft|seit wann ist an|seit wann ist eingeschaltet|seit wann ist hochgefahren} [der|die|das|mein|meine|dieser|dieses] [computer|rechner|pc|laptop|notebook|maschine|system|gerät|kiste] [schon|jetzt|eigentlich|an|eingeschaltet|hochgefahren]	電腦開機多久了
+{wie lange|seit wann} {läuft|ist} {der|die|das|mein|meine|dieser} {computer|rechner|pc|laptop|notebook|maschine|system} [schon|jetzt|eigentlich] [an|eingeschaltet|hochgefahren|in betrieb]	電腦開機多久了
+{uptime|laufzeit|betriebszeit|systemlaufzeit|systemuptime|rechnerlaufzeit|computerlaufzeit|wie ist die uptime|was ist die uptime|zeig die uptime|zeig mir die uptime|uptime anzeigen|laufzeit anzeigen|systemlaufzeit anzeigen|wie lange läuft das system|wie lange läuft der rechner|wie lange läuft der computer|wie lange läuft das system schon|seit wann läuft das system|seit wann läuft der rechner|seit wann läuft der computer|zeit seit dem start|zeit seit dem booten|zeit seit dem letzten neustart|wann habe ich zuletzt neu gestartet|wann wurde zuletzt neu gestartet|wann war der letzte neustart|seit dem letzten neustart}	電腦開機多久了
+{cpu|prozessor|prozessorauslastung|cpu-auslastung|prozessor-auslastung|cpu auslastung|prozessor auslastung|cpu last|prozessorlast|cpu-last} [auslastung|last|nutzung|status|belastung|verbrauch|prüfen|anzeigen|zeigen|check|checken|stand]	CPU 使用率
+{ist die cpu|ist der prozessor|ist der rechner|ist der computer|ist mein rechner|ist mein computer|ist mein prozessor|ist meine cpu} [gerade|jetzt|im moment|momentan|aktuell] {ausgelastet|belastet|beschäftigt|busy|voll|am limit|am anschlag|stark ausgelastet|stark belastet|hoch ausgelastet|hoch belastet|überlastet|am arbeiten}	CPU 使用率
+{system|computer|rechner|pc|maschine|laptop|notebook} {status|übersicht|statistik|statistiken|info|informationen|zusammenfassung|ressourcen|ressourcenverbrauch|ressourcennutzung|auslastung|zustand|daten|details|überblick|lage|stand}	系統狀態
+{systemstatus|systemübersicht|systemstatistik|systeminfo|systeminformationen|systemzusammenfassung|systemressourcen|systemauslastung|systemzustand|systemdaten|systemdetails|systemüberblick|systemlage|systemstand|rechnerstatus|computerstatus|pc-status|rechnerübersicht|computerübersicht|pc-übersicht}	系統狀態
+{wie läuft|wie geht es|wie geht's|wie sieht es aus|wie steht es|wie ist es um} [der|die|das|dem|den|mein|meine|meinem|meinen|um den|um die|um das|um mein|um meine] [system|computer|rechner|pc|maschine|laptop|notebook|gerät|kiste] [so|denn|eigentlich|gerade|jetzt|momentan|aktuell|derzeit|zurzeit] [läuft|geht|aus|steht|ist]	系統狀態
+
+{wie ausgelastet ist|wie belastet ist|wie viel cpu|wieviel cpu|wie viel prozent cpu|wie hoch ist die auslastung von|wie hoch ist die cpu-auslastung|wie hoch ist die last von} [die|der|mein|meine|den|das] [cpu|prozessor|rechner|computer|pc] [gerade|jetzt|momentan|aktuell] [ausgelastet|belastet|verbraucht|genutzt|benutzt|in benutzung]	CPU 使用率
+
+# ---- 健康檢查、診斷 ----
+{führe|mach|mache|starte|beginne|erstelle|gib mir|leg los mit|lass laufen|lass|starte einen|führe einen|mach einen} [bitte] [mir] [einen|ein|eine|den|die|das] [vollständigen|kompletten|schnellen|gründlichen|ausführlichen] {gesundheitscheck|gesundheitsprüfung|check-up|checkup|systemcheck|systemdiagnose|diagnose|health check|healthcheck|gesundheitstest|systemprüfung|systemtest|gesundheitsbericht|systembericht|gesundheitsscan|diagnosebericht|rechnercheck|pc-check|computercheck} [durch|aus|machen|starten|durchführen|laufen|ablaufen]	幫我做健康檢查
+{gesundheitscheck|gesundheitsprüfung|check-up|checkup|systemcheck|systemdiagnose|diagnose|health check|healthcheck|gesundheitstest|systemprüfung|gesundheitsbericht|systembericht|gesundheitsscan|rechnercheck|pc-check|computercheck|diagnose starten|diagnose durchführen|check durchführen|check starten|systemcheck starten|systemcheck durchführen} [durchführen|starten|machen|bitte|jetzt]	幫我做健康檢查
+{prüfe|überprüfe|teste|scanne|untersuche|analysiere|checke|check|durchleuchte|diagnostiziere|kontrolliere} [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {computer|rechner|pc|system|maschine|laptop|notebook|gerät|kiste} [auf|mal|durch|einmal|gründlich] [gesundheit|zustand|status|probleme|fehler|mängel|gesundheitszustand|allgemeinzustand]	幫我做健康檢查
+{prüfe|überprüfe|teste|checke|check|kontrolliere|untersuche} [mal] [den|die|das|meinen|meine|mein] [gesundheitszustand|zustand|gesundheit|status] {meines|vom|von|des|von meinem|von meinen|von meiner} {computers|rechners|pcs|systems|laptops|notebooks|computer|rechner|pc|system|laptop|notebook}	幫我做健康檢查
+{ist|wie gesund ist|geht es} {mein|der|dieser|die|meine|das} {computer|rechner|pc|system|laptop|notebook|maschine} {gesund|in ordnung|ok|okay|fit|gut|in guter verfassung|in gutem zustand|in gutem schuss|heil|intakt|funktionsfähig|stabil|sauber|einwandfrei|fehlerfrei|problemlos|in form|auf der höhe|top|okay so|gut drauf|gut in schuss|fit genug}	我的電腦健康嗎
+
+{ist|gibt es} {etwas|was|ein problem|probleme|ein fehler|fehler} {nicht in ordnung|falsch|kaputt|defekt|schief|los|verkehrt} [mit|an|bei] [meinem|dem|diesem] [computer|rechner|pc|system|laptop|notebook]	電腦有沒有問題
+{stimmt etwas nicht|stimmt was nicht|ist etwas kaputt|ist was kaputt|läuft etwas schief|läuft was schief|gibt es probleme|gibt es fehler|hat mein computer probleme|hat mein rechner probleme|hat mein pc probleme} [mit|an|bei] [meinem|dem|diesem] [computer|rechner|pc|system|laptop|notebook]	電腦有沒有問題
+{ist|wie sicher ist|geht es um die sicherheit von} {mein|der|dieser|die|meine|das} {computer|rechner|pc|system|laptop|notebook|maschine} {sicher|geschützt|abgesichert|sicher genug|gut geschützt|vor angriffen sicher|sicher vor hackern|sicher vor viren}	電腦安全嗎
+{prüfe|teste|checke|check|kontrolliere|überprüfe} [mir] [mal] [das|dein|mein|unser|den|die] {netzwerk|internet|verbindung|wlan|wifi|wi-fi|netz|internetverbindung|netzwerkverbindung|wlan-verbindung|wifi-verbindung} [mal|bitte|durch|aus]	幫我檢查網路
+{ist|funktioniert|läuft|geht|klappt} [mein|das|die|der|meine|dein|unser|unsere] {netzwerk|internet|verbindung|wlan|wifi|wi-fi|netz|internetverbindung|netzwerkverbindung|wlan-verbindung} [richtig|gut|ok|okay|in ordnung|normal|korrekt|einwandfrei|stabil|schnell|fehlerfrei|gesund|funktionsfähig|erreichbar|aktiv|online|verfügbar]	幫我檢查網路
+{netzwerkcheck|netzwerktest|netzwerkprüfung|netzwerkdiagnose|internetcheck|internettest|internetprüfung|verbindungstest|verbindungscheck|verbindungsprüfung|wlan-check|wlan-test|wlan-prüfung|netzcheck|netztest|netzprüfung}	幫我檢查網路
+{warum|wieso|weshalb|weswegen} {ist|läuft|arbeitet|reagiert|funktioniert} {mein|der|dieser|die|meine|das} {computer|rechner|pc|system|laptop|notebook|maschine|kiste} [so|sehr|zu|total|echt|richtig|ziemlich|extrem|dermaßen|unglaublich] {langsam|lahm|träge|zäh|schwerfällig|ruckelig|hakelig|am ruckeln|am hängen|am haken|am stocken|am einfrieren|am lahmen|am schleichen|am kriechen|eingefroren|abgestürzt|überlastet|ausgelastet|am limit|am ende}	為什麼電腦這麼卡
+{warum|wieso|weshalb|weswegen} {ruckelt|hängt|stockt|friert|laggt|lahmt|schleicht|kriecht|spinnt|hakt|bremst} {mein|der|dieser|die|meine|das} {computer|rechner|pc|system|laptop|notebook|maschine|kiste} [so|so sehr|so oft|so stark|ständig|dauernd|immer|immer wieder|jedes mal|jedes mal wieder|andauernd|permanent|ununterbrochen|laufend|häufig|oft|regelmäßig|manchmal|gelegentlich|ab und zu|hin und wieder|von zeit zu zeit|zeitweise|zeitweilig|stellenweise|teilweise|streckenweise|phasenweise|periodisch|wiederholt|mehrfach|mehrmals|öfters|öfter|des öfteren]	為什麼電腦這麼卡
+{mein|der|dieser|die|meine|das} {computer|rechner|pc|laptop|notebook|system|maschine|kiste} {ist|läuft|reagiert|arbeitet} [so|sehr|zu|total|echt|richtig|ziemlich|extrem] {langsam|lahm|träge|zäh|schwerfällig|ruckelig|hakelig|ein schnecke|eine schnecke|lahm wie eine schnecke|lahm wie ne schnecke|lahm wie 'ne schnecke}	電腦好慢
+{mein|der|dieser|die|meine|das} {computer|rechner|pc|laptop|notebook|system} {ruckelt|hängt|stockt|friert ein|laggt|lahmt|schleicht|kriecht|spinnt|hakt|bremst|ist am ruckeln|ist am hängen}	電腦好慢
+{warum|wieso|weshalb|weswegen} {dauert|braucht|benötigt} {der|das|mein|meine|dieser|diese} [start|boot|bootvorgang|systemstart|hochfahren|hochlauf|computerstart|rechnerstart|pc-start|boot-vorgang|startvorgang|startzeit|bootzeit|systemstartzeit|hochfahrzeit|startup] [so|sehr|ewig|lange|viel zu lange|viel zu lang|ewig lange|ewig lang|unendlich lange|unendlich lang|total lange|total lang|echt lange|echt lang|richtig lange|richtig lang|ziemlich lange|ziemlich lang|extrem lange|extrem lang]	為什麼開機這麼慢
+{warum|wieso|weshalb|weswegen} {startet|bootet|fährt hoch|fährt herauf} {mein|der|dieser|die|meine|das} {computer|rechner|pc|laptop|notebook|system} [so|sehr|zu|total|echt|richtig|ziemlich|extrem] {langsam|lahm|träge|zäh|schwerfällig|spät} [hoch|an|auf|los|durch]	為什麼開機這麼慢
+{der start ist langsam|der boot ist langsam|der systemstart ist langsam|das hochfahren ist langsam|das hochfahren dauert ewig|der start dauert ewig|der start dauert zu lange|langsamer start|langsamer systemstart|langsamer boot|langsames hochfahren|langsamer bootvorgang|bootvorgang langsam|systemstart langsam|start langsam|boot langsam|computer startet langsam|rechner startet langsam|pc startet langsam|laptop startet langsam|notebook startet langsam|system startet langsam}	為什麼開機這麼慢
+{wie lange hält|wie lange reicht|wann ist voll|wann ist|wann wird|wann läuft} [meine|die|der|mein|das] [festplatte|platte|speicher|speicherplatz|platz|laufwerk|ssd] [noch|bald|irgendwann] [aus|voll|leer|knapp|zu ende|alle|übrig|vorhanden|verfügbar|frei|reicht|hält|durch|weg|erschöpft|belegt|gefüllt|überfüllt]	磁碟還夠用多久
+{wann ist meine festplatte voll|wann ist die festplatte voll|wann ist mein speicher voll|wann ist der speicher voll|wann ist meine platte voll|wann ist die platte voll|wann wird meine festplatte voll|wann wird die festplatte voll|wann geht mir der speicherplatz aus|wann geht mir der platz aus|wann geht mir der speicher aus|wie lange reicht mein speicherplatz|wie lange reicht der speicherplatz|wie lange reicht mein platz|wie lange reicht der platz|wie lange reicht meine festplatte|wie lange reicht die festplatte|wie lange reicht mein speicher|wie lange reicht der speicher|wie lange reicht meine platte|wie lange reicht die platte|wie lange reicht mein laufwerk|wie lange reicht das laufwerk|wie lange reicht meine ssd|wie lange reicht die ssd}	磁碟還夠用多久
+{wie war mein computer diesen monat|wie war der computer diesen monat|wie ging es meinem computer diesen monat|wie lief mein computer diesen monat|wie lief der computer diesen monat|wie lief mein rechner diesen monat|wie lief der rechner diesen monat|gesundheitsverlauf|gesundheitshistorie|gesundheitsverlauf diesen monat|check-up-verlauf|check-up-historie|checkup-verlauf|checkup-historie|verlauf der gesundheitschecks|verlauf der check-ups|historie der gesundheitschecks|historie der check-ups|gesundheitschecks diesen monat|check-ups diesen monat|gesundheitschecks dieses monats|check-ups dieses monats|die gesundheitschecks dieses monats|die check-ups dieses monats|health history|gesundheitsgeschichte|gesundheitsprotokoll}	體檢歷史
+
+{behebe|beheb|löse|repariere|korrigiere|fixe|beseitige|kümmere dich um} [mir] [das|die|mein|meine|den] {anmeldeproblem|anmeldeprobleme|loginproblem|loginprobleme|login-problem|anmeldung|login|anmeldefehler|loginfehler|anmeldeschwierigkeiten}	幫我修正登入問題
+{ich kann mich nicht anmelden|ich kann mich nicht einloggen|ich komme nicht rein|ich komme nicht ins system|anmeldung funktioniert nicht|login funktioniert nicht|login geht nicht|anmeldung geht nicht|anmeldung klappt nicht|einloggen geht nicht|einloggen klappt nicht|anmeldung ist kaputt|login ist kaputt|ich hänge im anmeldebildschirm fest|ich hänge am anmeldebildschirm fest|schwarzer bildschirm nach der anmeldung|schwarzer bildschirm nach dem login|nach dem login schwarzer bildschirm|nach der anmeldung schwarzer bildschirm|es geht zurück zum anmeldebildschirm|ich lande wieder im anmeldebildschirm|kann mich nicht anmelden|kann mich nicht einloggen|komme nicht rein}	電腦登入不了
+{beschleunige|beschleunig|mach schneller|mache schneller|optimiere|optimier|tune|boost|pimp|repariere} [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {computer|rechner|pc|laptop|notebook|system|maschine|kiste|gerät} [schneller|geschwindigkeit|leistung|performance]	讓電腦變快
+{mach|mache} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {computer|rechner|pc|laptop|notebook|system|maschine|kiste} {schneller|flotter|flüssiger|zügiger|fixer|flinker}	讓電腦變快
+{behebe|beheb|löse|repariere|fixe|beseitige|korrigiere} [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {langsamen computer|langsamen rechner|langsamen pc|langsamkeit|langsamkeit des computers|computer-langsamkeit|leistungsproblem|leistungsprobleme|performance-problem|performance-probleme|performanceproblem|performanceprobleme|trägheit|rechner-trägheit|ruckeln|hänger|systemverlangsamung}	幫我修正電腦變慢的問題
+{prüfe|überprüfe|untersuche|diagnostiziere|checke|kontrolliere|zeige|zeig} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {server|host|maschine|computer|rechner|system|pc} {status|zustand|stand|lage}	檢查主機狀態
+{prüfe|überprüfe|untersuche|diagnostiziere|checke|kontrolliere} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {serverstatus|hoststatus|rechnerstatus|computerstatus|systemstatus}	檢查主機狀態
+{behebe|beheb|erledige|löse|mach|führe aus|wende an|setze um|bearbeite|repariere} [bitte] [mir] {alle|alles|sie alle|alle davon|alle vorschläge|die vorschläge|wie vorgeschlagen|alle empfehlungen|alle lösungen|alle korrekturen|alle maßnahmen|alle fixes} [aus|an|um|durch|davon]	全部處理
+{alles|alle|alles beheben|alle beheben|alles erledigen|alle erledigen|alles reparieren|alle reparieren|alles lösen|alle lösen|alles bearbeiten|alle bearbeiten|alles fixen|alle fixen|alles machen|alle machen|alles durchführen|alle durchführen|alles ausführen|alle ausführen|alles anwenden|alle anwenden|alles umsetzen|alle umsetzen|mach alles|mach alle|erledige alles|erledige alle|behebe alles|behebe alle}	全部處理
+{behebe|beheb|erledige|löse|mach|führe aus|wende an|setze um|bearbeite|repariere} [bitte] {option|variante|vorschlag|lösung|maßnahme|punkt|nummer|nr.|nr|#|plan|fix|eintrag} $1	處理方案$1
+{behebe|beheb|erledige|löse|mach|führe aus|wende an|setze um|bearbeite|repariere} [bitte] [den|die|das] $1 {variante|option|vorschlag|lösung|maßnahme|punkt|plan|fix|eintrag}	處理方案$1
+{option|variante|vorschlag|lösung|maßnahme|punkt|nummer|nr.|nr|#|plan|fix} $1 [bitte|nehmen|wählen|machen|ausführen|umsetzen]	處理方案$1
+
+
+# ---- 安全：入侵、登入、防火牆 ----
+{wurde ich gehackt|bin ich gehackt worden|wurde mein computer gehackt|wurde mein rechner gehackt|wurde mein pc gehackt|ist mein computer gehackt|ist mein rechner gehackt|ist mein pc gehackt|hat jemand meinen computer gehackt|hat jemand meinen rechner gehackt|hat jemand mein system gehackt|ist jemand in meinen computer eingebrochen|ist jemand in meinen rechner eingebrochen|ist jemand in mein system eingebrochen|ich glaube ich wurde gehackt|ich denke ich wurde gehackt|ich glaube mein computer wurde gehackt|bin ich gehackt|wurde ich gehackt worden|gibt es hacker auf meinem computer|ist ein hacker auf meinem computer|sind hacker auf meinem computer|hat mich jemand gehackt}	有沒有被入侵
+{prüfe|durchsuche|scanne|suche|teste|untersuche|überprüfe|checke} [mir] [meinen|den|diesen|dieses|dein|mein] [computer|rechner|pc|system|laptop|notebook|maschine] {auf|nach} {einbrüchen|einbruch|eindringlingen|eindringling|malware|trojanern|trojaner|hackern|hacker|viren|virus|schadsoftware|spuren eines einbruchs|einbruchsspuren|anzeichen eines einbruchs|anzeichen von einbrüchen|kompromittierung|kompromittierungen|angriffen|angriff}	有沒有被入侵
+{einbruchsprüfung|einbruchsprüfung durchführen|einbruchscheck|einbruchserkennung|einbruchsscan|einbruchssuche|auf einbrüche prüfen|auf einbruch prüfen|auf eindringlinge prüfen|sicherheitscheck|sicherheitsprüfung|sicherheitsscan|sicherheitstest|trojanercheck|trojanerprüfung|trojanerscan|virencheck|viruscheck|virenprüfung|virenscan|virensuche|auf viren prüfen|auf viren scannen|nach viren suchen}	入侵檢查
+{prüfe|durchsuche|scanne|suche|teste|untersuche|überprüfe|checke} [mir] [meinen|den|diesen|dein|mein] [computer|rechner|pc|system|laptop|notebook|maschine] {auf|nach} {krypto-minern|kryptominern|minern|mining|cryptojacking|mining-software|mining-programmen|coin-minern|bitcoin-minern|krypto-mining|kryptomining|miner|krypto-miner|kryptominer|miner-software|mining-malware|mining-trojanern|miner-trojanern}	檢查有沒有挖礦程式
+{ist|wird|läuft} {mein|der|dieser|die|meine|das|auf meinem|auf dem|auf diesem} {computer|rechner|pc|system|laptop|notebook|maschine} {zum mining benutzt|zum minen benutzt|zum schürfen benutzt|am minen|am schürfen|am krypto-minen|am kryptominen|am mining|beim mining|beim minen|beim schürfen|ein miner|mit einem miner infiziert|infiziert mit miner|am bitcoin-minen|am coin-minen|am krypto-schürfen|am kryptoschürfen}	電腦有沒有被挖礦
+{wer hat sich angemeldet|wer hat sich eingeloggt|wer war eingeloggt|wer hat sich zuletzt angemeldet|wer hat sich zuletzt eingeloggt|wer hat sich kürzlich angemeldet|wer hat sich kürzlich eingeloggt|wer hat sich in letzter zeit angemeldet|wer hat sich in letzter zeit eingeloggt|wer hat sich an meinem computer angemeldet|wer hat sich an meinem rechner angemeldet|wer hat sich an meinem pc angemeldet|wer hat sich auf meinem computer eingeloggt|wer war auf meinem computer|wer war an meinem computer|wer hat auf meinen computer zugegriffen|wer hat auf meinen rechner zugegriffen|wer hat sich per ssh verbunden|wer hat sich per ssh angemeldet|wer hat sich per ssh eingeloggt|wer ist per ssh drauf|wer war per ssh drauf|wer hat sich mit meinem computer verbunden|wer hat sich mit meinem rechner verbunden|wer hat sich mit diesem computer verbunden|wer hat sich mit diesem rechner verbunden|wer hat sich kürzlich verbunden|wer hat sich zuletzt verbunden|wer war zuletzt eingeloggt|wer war zuletzt angemeldet|wer war kürzlich eingeloggt|wer war kürzlich angemeldet|wer war in letzter zeit eingeloggt|wer war in letzter zeit angemeldet}	最近有誰登入
+
+{habe ich|hat mein computer|hat mein rechner|ist auf meinem computer|gibt es auf meinem computer|gibt es auf meinem rechner|sind auf meinem computer|ist auf meinem rechner} [einen|ein|eine|irgendwelche|keine] {trojaner|virus|viren|malware|rootkit|spyware|ransomware|schadsoftware} [drauf|darauf|installiert|versteckt|gefunden]	電腦有沒有木馬
+{zeige|zeig|liste|öffne|prüfe|sieh|schau|check|checke|gib} [bitte] [mir] [die|meine|den|alle|letzten|neuesten|aktuellen] [ssh] {login-verlauf|anmeldeverlauf|login-historie|anmeldehistorie|login-protokoll|anmeldeprotokoll|login-liste|anmeldungen|logins|login-versuche|anmeldeversuche|zugriffsprotokoll|zugriffslog|auth-log|anmeldelog|login-log|login-aufzeichnungen|anmeldeaufzeichnungen} [an|anzeigen|ansehen]	登入紀錄
+{hat jemand|versucht jemand|probiert jemand|hat irgendjemand|versucht irgendjemand|wollte jemand} [versucht|probiert|versucht sich|probiert sich|sich] {einzuloggen|anzumelden|mein passwort zu erraten|mein passwort zu knacken|einzubrechen|in meinen computer einzubrechen|sich einzuhacken|mich zu hacken|reinzukommen|zuzugreifen}	異常登入
+{ist|wie ist|wie steht|was ist|prüfe|check|checke|zeig|zeige|zeig mir|zeige mir|sag mir|wie sieht} [bitte] [die|der|meine|mein|den|das|dein|unsere|unser] {firewall|brandmauer} [an|aus|eingeschaltet|ausgeschaltet|aktiv|aktiviert|läuft|status|zustand|stand|ein]	防火牆開著嗎
+{firewall|brandmauer} {status|zustand|stand|an|aus|aktiv|eingeschaltet|aktiviert|läuft|prüfen}	防火牆開著嗎
+{öffne|öffnen|gib frei|gebe frei|erlaube|schalte frei|schalt frei|entsperre|aktiviere|lass durch|lasse durch|mach auf|mach|setze frei|setz frei} [bitte] [mir] [den|die|das] [tcp|udp] port $1 [in|bei|an|durch|für|auf|über] [der|die|meiner|meine|die|der] [firewall|brandmauer] [frei|auf|offen|durch]	開放$1埠
+{öffne|öffnen|gib frei|gebe frei|erlaube|schalte frei|schalt frei|entsperre|aktiviere|lass durch|lasse durch|mach auf|setze frei|setz frei} [bitte] [den|die|das] [tcp|udp] [port] $1 [frei|auf|offen|durch]	開放$1埠
+{öffne|öffnen|gib frei|gebe frei|erlaube|schalte frei|entsperre|aktiviere|lass durch} [bitte] $1 [tcp|udp] port [in|bei|an|durch|für] [der|die|meiner] [firewall|brandmauer]	開放$1埠
+{port|tcp-port|udp-port|tcp port|udp port} $1 {öffnen|freigeben|erlauben|freischalten|entsperren|aktivieren|durchlassen|freisetzen|aufmachen} [in der firewall|in der brandmauer|bei der firewall]	開放$1埠
+{blockiere|blockier|sperre|sperr|verbiete|verbanne|banne|bann|lehne ab|weise ab|verweigere|schließe aus|verhindere} [bitte] [die|den|das|diese] [ip|ip-adresse|ip adresse|adresse|ip-nummer] $1 [in|bei|an|mit|über|von|per] [der|die|meiner] [firewall|brandmauer]	封鎖 $1
+{blockiere|blockier|sperre|sperr|verbiete|verbanne|banne|bann|lehne ab|weise ab|verweigere|schließe aus|verhindere} [bitte] [die|den|das|diese] [ip|ip-adresse|ip adresse|adresse|ip-nummer] $1	封鎖 $1
+{ip|ip-adresse|adresse} $1 {blockieren|sperren|verbieten|verbannen|bannen|ablehnen|abweisen|verweigern|ausschließen|verhindern}	封鎖 $1
+{entsperre|entblocke|hebe die sperre auf|hebe sperre auf|hebe den bann auf|hebe bann auf|erlaube wieder|lass wieder zu|lasse wieder zu|gib frei|gebe frei|entbanne|entbann|whitelist|setze auf die whitelist|setz auf die whitelist|nimm aus der sperre|nimm von der sperrliste|entferne von der sperrliste|entferne von der blacklist|entferne aus der blacklist} [die|den|das|diese] [ip|ip-adresse|ip adresse|adresse|ip-nummer] $1 [wieder|frei|auf]	解除封鎖 $1
+{welche|was für} {ips|ip-adressen|ip adressen|adressen|hosts|computer|rechner|geräte} {sind|werden|wurden|sind gerade|sind aktuell|sind momentan|sind derzeit|sind zurzeit} {blockiert|gesperrt|gebannt|verboten|abgelehnt|abgewiesen|verweigert|ausgeschlossen|verhindert}	有哪些 IP 被封鎖
+{zeige|zeig|liste|zeige mir|zeig mir|liste mir|öffne|sieh|schau|check|checke|gib|gib mir|nenne|nenne mir} [bitte] [die|alle|meine|den|das] [blockierten|gesperrten|gebannten|geblockten|verbotenen|abgelehnten] {ips|ip-adressen|ip adressen|adressen|sperrliste|blockliste|bannliste|blacklist|sperren|bans|blocks|blockierungen|sperrungen} [an|anzeigen|ansehen]	有哪些 IP 被封鎖
+{öffne|zeige|zeig|geh zu|gehe zu|ruf auf|rufe auf|starte|bring mich zu|mach auf|öffnen|zeigen|aufrufen|starten} [bitte] [mir] [die|das|den|meine|mein|meinen] {firewall|brandmauer} [log|protokoll|logs|seite|app|fenster|bereich|tab|einstellungen|konfiguration|verwaltung|übersicht|dashboard|menü|oberfläche|panel|konsole] [öffnen|aufmachen|anzeigen|zeigen|starten|aufrufen|an]	打開防火牆設定
+
+{zeige|zeig|liste|prüfe|check|gibt es|gab es} [bitte] [mir] [die|meine|alle|letzte|letzten|neuesten] {fehlgeschlagenen logins|fehlgeschlagene logins|fehlgeschlagene anmeldungen|fehlgeschlagene anmeldeversuche|fehlgeschlagenen anmeldeversuche|verdächtige logins|verdächtige anmeldungen|unbefugte logins|ungewöhnliche logins|seltsame logins|fehlversuche|login-fehlversuche} [an|anzeigen]	異常登入
+
+# ---- 備份、VPN、網路 ----
+{habe ich|gibt es|hab ich|existiert|ist|haben wir} [ein|eine|ein aktuelles|ein neues|mein] {backup|datensicherung|sicherung|backups|sicherungen|datensicherungen} [von meinem computer|meiner dateien|meiner daten|eingerichtet|gemacht|erstellt|vorhanden|schon|überhaupt|aktuell|kürzlich]	有沒有備份
+{wann war|wann ist|wann wurde|wann habe ich|wann hab ich|was war|wie war} [das|die|mein|meine|dein|der] {letzte|neueste|jüngste|aktuellste|zuletzt} {backup|datensicherung|sicherung} [gemacht|erstellt|durchgeführt|fertig|erfolgreich|abgeschlossen|gelaufen|gespeichert|ausgeführt]	上次備份是什麼時候
+{wann habe ich zuletzt ein backup gemacht|wann habe ich das letzte mal ein backup gemacht|wann wurde zuletzt gesichert|wann wurde zuletzt ein backup gemacht|wann lief das letzte backup|letztes backup|letzte sicherung|letzte datensicherung|zeitpunkt des letzten backups|datum des letzten backups|wann war die letzte sicherung|wann war die letzte datensicherung}	上次備份是什麼時候
+{backup-status|backupstatus|sicherungsstatus|status der sicherung|status des backups|status meiner sicherung|status meines backups|status der datensicherung|zustand des backups|zustand der sicherung|backup-info|backup-informationen|backup-übersicht|backup-zustand|wie steht es um mein backup|wie steht es um meine backups|wie steht es um die sicherung|wie läuft mein backup|wie laufen meine backups|wie laufen die backups|wie geht es meinem backup|wie geht es meinen backups|wie sieht mein backup aus|wie sehen meine backups aus}	備份狀態
+{sichere|sicher|backup|backupe|erstelle ein backup von|mache ein backup von|mach ein backup von|sichere jetzt|erstelle eine sicherung von|mach eine sicherung von|mache eine sicherung von|führe ein backup durch von|führe eine sicherung durch von|starte ein backup von|starte eine sicherung von|sichere mir} [jetzt|meinen computer|meine dateien|meine daten|alles|diesen computer|meinen pc|meinen laptop|den computer|meine sachen|meine dokumente|das system|mein system|meinen home-ordner|mein home|es|das|dateien|daten|meinen rechner|den rechner]	現在備份
+{führe|mach|mache|starte|erstelle|beginne|löse|starte jetzt|erstelle jetzt|mach jetzt|führe jetzt} [bitte] [mir] [ein|eine|das|mein|ein neues|ein manuelles|ein sofortiges|ein schnelles|ein vollständiges|ein komplettes] {backup|datensicherung|sicherung} [jetzt|sofort|gleich|durch|aus|an|los]	現在備份
+{richte|stelle|erstelle|plane|konfiguriere|aktiviere|lege|leg|mach|mache|schalte|baue|bau} [bitte] [mir] [ein|eine|das|mein|meine|ein automatisches|ein tägliches|ein regelmäßiges|ein nächtliches|ein wöchentliches|automatische|tägliche|regelmäßige|nächtliche|wöchentliche] {backup|backups|datensicherung|sicherung|sicherungen|datensicherungen} [ein|an|auf|für mich|für meinen computer|für meine dateien|automatisch|zeitplan|einstellungen|jetzt|einrichten]	設定備份
+{wie sichere ich|wie kann ich|wie mache ich|wie erstelle ich|wie führe ich|wie macht man|wie sichert man|wie erstellt man|wie legt man|wie lege ich|wie lege ich an|wie richte ich} [meinen computer|meine dateien|meine daten|alles|diesen computer|meinen pc|meinen laptop|den computer|meine sachen|meine dokumente|das system|mein system|meinen home-ordner|mein home|es|das|dateien|daten|ein backup|eine sicherung|eine datensicherung] [sichern|ab|an|auf|durch|ein|machen|erstellen|durchführen|anlegen|einrichten]	怎麼備份
+{wie mache ich ein backup|wie erstelle ich ein backup|wie sichere ich meinen computer|wie sichere ich meine dateien|wie sichere ich meine daten|wie kann ich ein backup machen|wie kann ich ein backup erstellen|wie macht man ein backup|wie erstellt man ein backup|wie sichert man den computer|wie sichert man dateien|wie sichert man daten|wie funktioniert das backup|wie funktioniert die sicherung|wie funktioniert die datensicherung|wie geht backup|wie geht sicherung|wie geht datensicherung|wie geht ein backup|wie geht eine sicherung|wie geht eine datensicherung|wie backupe ich|wie backupt man}	怎麼備份
+{stelle|stell|hole|hol|rette|rett|bringe|bring|mache|mach|gewinne|gewinn|finde|find|suche|such|lade|lad} [bitte] [mir] [die|meine|alle|einige|ein paar|diese|jene|gelöschten|verlorenen|versehentlich gelöschten|vermissten|alten|früheren|gesicherten|dateien|daten|dokumente|fotos|bilder|ordner|versionen] {wieder her|zurück|wiederher|wiederherstellen|rück|wiederherstellung|restore|recover|retten|wiederbeschaffen|wiederholen|wiedergewinnen|wiederfinden|wiederbekommen|zurückholen|zurückbringen|zurückspielen|zurücklegen|zurückladen|zurückkopieren|zurückholen}	還原檔案
+{gelöschte dateien wiederherstellen|gelöschte dateien zurückholen|gelöschte daten wiederherstellen|gelöschte daten zurückholen|gelöschte dokumente wiederherstellen|gelöschte dokumente zurückholen|gelöschte fotos wiederherstellen|gelöschte fotos zurückholen|gelöschte bilder wiederherstellen|gelöschte bilder zurückholen|verlorene dateien wiederherstellen|verlorene dateien zurückholen|verlorene daten wiederherstellen|verlorene daten zurückholen|dateien wiederherstellen|dateien zurückholen|daten wiederherstellen|daten zurückholen|dokumente wiederherstellen|dokumente zurückholen|fotos wiederherstellen|fotos zurückholen|bilder wiederherstellen|bilder zurückholen|datei wiederherstellen|datei zurückholen|backup wiederherstellen|backup zurückspielen|sicherung wiederherstellen|sicherung zurückspielen}	還原檔案
+
+{wie viele|wer} {leute|personen|nutzer|benutzer|clients|geräte|user|teilnehmer|sind} [sind] [gerade|aktuell|momentan] [mit|im|am|auf dem|im moment mit] [dem|meinem|meinen|dem eigenen] vpn [server] [verbunden|online|drin|eingeloggt|aktiv|angemeldet|dran|auf dem vpn]	VPN有幾個人連線
+{ist|wie ist|wie steht|was ist|prüfe|zeig|zeige|check|checke|läuft|funktioniert} [bitte] [der|das|mein|meine|den|dein] vpn [server|-server] [status|zustand|verbunden|aktiv|an|online|in ordnung|ok|okay|bereit|gesund]	VPN伺服器狀態
+{vpn status|vpn-status|vpnstatus|status vom vpn|status des vpn|status meines vpn|zustand des vpn|vpn zustand|vpn-server-status|vpn server status|vpn-verbindung|vpn verbindung prüfen}	VPN伺服器狀態
+{erstelle|erstell|richte|richte ein|baue|bau|installiere|installier|konfiguriere|starte|setze auf|setz auf|lege an|leg an|mach|mache|deploye} [bitte] [mir] [einen|ein|den|meinen|neuen|noch einen|weiteren] [neuen|weiteren] {vpn|vpn-server|vpn server} [ein|an|auf|ein bitte|einrichten|erstellen|aufsetzen|anlegen|installieren]	建立VPN
+{scanne|prüfe|durchsuche|untersuche|überprüfe|checke|suche|zeige|liste|finde|erkunde|kartiere|erfasse} [bitte] [mir] [das|mein|dieses|unser|unser lokales|das lokale|das ganze|das gesamte|das komplette|das aktuelle|das wlan|das wifi] [netzwerk|lan|subnetz|wlan|netz|heimnetz|heimnetzwerk|büronetz] [nach geräten|nach hosts|nach computern|nach clients|jetzt|bitte|durch|ab|an|aus]	掃描網路
+{netzwerkscan|netzwerk-scan|lan-scan|lan scan|netzscan|netz-scan|wlan-scan|wlan scan|subnetz-scan|netzwerk scannen|lan scannen|netz scannen|netzwerk durchsuchen|netzwerkerkennung|netzwerk absuchen|netzwerk prüfen auf geräte|geräte im netzwerk suchen|geräte im netz suchen|geräte im lan suchen|geräte im wlan suchen}	掃描網路
+{welche|was für} {geräte|computer|rechner|hosts|clients|systeme|pcs|handys|dinge} {sind|gibt es|hängen|befinden sich} [gerade|aktuell|momentan] [in|im|an|am|auf|mit] [dem|meinem|meinen|unserem|diesem|dem lokalen] {netzwerk|lan|wlan|wifi|netz|heimnetz|subnetz|router|heimnetzwerk} [verbunden|angeschlossen|online|drin|aktiv]	這個網路有哪些裝置
+{was macht|was treibt|was tut|was läuft auf|was macht gerade|wie ausgelastet ist|wie ist|wie hoch ist|wie warm ist|wie heiß ist|zeig|zeige|zeig mir|zeige mir|prüfe|check|checke|wie viel vram|wie viel speicher} [bitte] [die|der|meine|meiner|deine|dein|den|dem] {gpu|grafikkarte|grafikprozessor|grafik|vram|grafikspeicher} [macht|treibt|tut|gerade|jetzt|auslastung|last|temperatur|status|nutzung|verbrauch|speicher|frei|übrig|belegt|ausgelastet|an|ab|aus|auslastung an|temperatur an]	GPU 使用率
+{wer benutzt|wer nutzt|wer verwendet|was benutzt|was nutzt|was verwendet|welches programm benutzt|welches programm nutzt|welches programm verwendet|welche programme benutzen|welche programme nutzen|welche programme verwenden|welcher prozess benutzt|welcher prozess nutzt|welche prozesse benutzen|welche prozesse nutzen|was läuft auf|was belegt|was beansprucht|was frisst|was verbraucht|wer belegt|wer beansprucht|wer frisst|wer verbraucht} [gerade|aktuell|momentan] [die|der|meine|den|dem] {gpu|grafikkarte|grafikprozessor|grafik}	誰在用顯卡
+{gpu|grafikkarte|grafik|vram} {auslastung|last|temperatur|status|nutzung|verbrauch|speicher|belegung|zustand|stand|prüfen|anzeigen}	GPU 使用率
+
+# ---- 音樂播放 ----
+{spiele|spiel|starte|start|mach|setze fort|lass laufen|lass|höre|hör|leg|lege|schalte|schalt|gib|gib mir|spiele mir|spiel mir|mach mir} [bitte] [mir] [etwas|ein bisschen|was|meine|die|ein|eine|irgendeine|irgendein|irgendwelche|irgendwas] {musik|lieder|songs|titel|musikstücke|stücke|melodien|ein lied|einen song|einen titel|ein musikstück|eine melodie|audio|musik an|musik ab|musik an bitte|musik ab bitte|die musik|meine musik|ein stück|einen track|tracks|track} [ab|an|auf|laufen|zu|vor|bitte]	播放音樂
+{musik|lieder|songs|titel|musik abspielen|musik starten|musik an|musik spielen|musik hören|musik wiedergeben|musik laufen lassen|wiedergabe starten|wiedergabe|abspielen|play|musik play|spiele musik|spiel musik}	播放音樂
+{pause|pausieren|pausiere|kurze pause|mach pause|mach mal pause|mach eine pause|anhalten|halt|warte mal|wartemal|stopp mal|stop mal|stopp kurz|stop kurz}	暫停一下
+{nächster|nächstes|nächste|nächsten|nächstes lied|nächster song|nächster titel|nächster track|nächstes musikstück|nächstes stück|nächste melodie|spiel das nächste|spiele das nächste|spiel den nächsten|spiele den nächsten|spring zum nächsten|springe zum nächsten|überspringe|überspring|skip|skippe|weiter zum nächsten|zum nächsten|zum nächsten lied|zum nächsten song|zum nächsten titel} [lied|song|titel|track|musikstück|stück|melodie|ding|eins|video|film|datei|nummer]	下一首
+{nächstes lied|nächster song|nächster titel|nächster track|nächstes musikstück|nächstes stück|nächstes|nächster|überspringen|überspring|skip|skippen|nächste|nächste nummer|nächsten song|nächsten titel|nächsten track|das nächste lied|den nächsten song|den nächsten titel|den nächsten track|das nächste musikstück|das nächste stück}	下一首
+{vorheriger|vorheriges|vorherige|vorherigen|voriger|voriges|vorige|vorigen|letzter|letztes|letzte|letzten|zurück zum|zurück zu|spiel das vorherige|spiele das vorherige|spiel den vorherigen|spiele den vorherigen|spiel das letzte|spiele das letzte|spiel den letzten|spiele den letzten|spring zum vorherigen|springe zum vorherigen|zum vorherigen|zum letzten} [lied|song|titel|track|musikstück|stück|melodie|ding|eins|video|film|datei|nummer]	上一首
+{vorheriges lied|vorheriger song|vorheriger titel|vorheriger track|vorheriges musikstück|vorheriges stück|vorheriges|vorheriger|zurück|zurückspulen|zurückspringen|vorherige|vorherige nummer|vorherigen song|vorherigen titel|vorherigen track|das vorherige lied|den vorherigen song|den vorherigen titel|den vorherigen track|das vorherige musikstück|das vorherige stück|letztes lied|letzter song|letzter titel|letzter track}	上一首
+
+{pausiere|pause|halte an|halt an|stoppe kurz|stopp kurz|unterbrich|pausier} [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {musik|lied|song|wiedergabe|video|player|audio|titel|track|film|medien|ton} [kurz|mal|bitte]	暫停一下
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {musik|lied|song|wiedergabe|video|player|audio|titel|film} {pausieren|anhalten|unterbrechen|pause|stoppen kurz}	暫停一下
+{setze fort|setz fort|mach weiter|spiel weiter|spiele weiter|fortsetzen|fahre fort|fahr fort} [mit] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] [musik|lied|song|wiedergabe|video|player|audio|titel|film] [weiter|fort]	繼續播放
+{weiterspielen|weiter abspielen|wiedergabe fortsetzen|wiedergabe fortführen|musik weiter|musik fortsetzen|musik weiterspielen|wieder abspielen|nochmal abspielen|erneut abspielen|play weiter|fortsetzen|spiel es weiter|spiels weiter|wiedergabe wieder aufnehmen|wiedergabe weiter}	繼續播放
+{stoppe|stopp|beende|schalte aus|schalt aus|mach aus|höre auf mit|hör auf mit} [bitte] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {musik|lied|song|wiedergabe|player|audio|titel|track|medien|video|film} [ab|aus|bitte|jetzt]	停止播放
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {musik|lied|song|wiedergabe|player|audio|titel|medien|video|film} {stoppen|beenden|ausschalten|abschalten|ausmachen|aus|stopp|abbrechen}	停止播放
+{musik aus|musik stoppen|musik stopp|musik beenden|wiedergabe stoppen|wiedergabe beenden|stopp wiedergabe|lied stoppen|song stoppen|player stoppen|video stoppen|film stoppen|musik ausmachen|musik ausschalten}	停止播放
+
+
+# ---- 桌面（工作區） ----
+{wechsle|wechsel|geh|gehe|spring|springe|schalte|schalt|wechsle bitte|navigiere|blättere} [bitte] [mir] [zum|zur|auf den|auf die|auf das|zu dem|zu der|in den|in die|in das] {nächsten|rechten|nächste|rechte|nächstes|rechtes} {desktop|arbeitsfläche|arbeitsbereich|workspace|bildschirm|space|schreibtisch} [um|wechseln]	切到下一個桌面
+{wechsle|wechsel|geh|gehe|spring|springe|schalte|schalt|wechsle bitte|navigiere|blättere} [bitte] [mir] [zum|zur|auf den|auf die|auf das|zu dem|zu der|in den|in die|in das] {vorherigen|linken|letzten|vorherige|linke|letzte|vorheriges|linkes|voherigen} {desktop|arbeitsfläche|arbeitsbereich|workspace|bildschirm|space|schreibtisch} [um|wechseln]	切到上一個桌面
+{wechsle|wechsel|geh|gehe|spring|springe|schalte|schalt|wechsle bitte|navigiere} [bitte] [mir] [zu|zum|zur|auf|auf den|auf die|in den|in die] {desktop|arbeitsfläche|arbeitsbereich|workspace|bildschirm|space|schreibtisch} $1 [um|wechseln]	切到桌面$1
+{wechsle|wechsel|geh|gehe|spring|springe|schalte|schalt|wechsle bitte|navigiere} [bitte] [mir] [zu|zum|zur|auf|auf den|auf die|in den|in die] $1 {desktop|arbeitsfläche|arbeitsbereich|workspace|space|schreibtisch} [um|wechseln]	切到桌面$1
+{nächster|rechter|nächste|rechte|nächsten|rechten} {desktop|arbeitsfläche|arbeitsbereich|workspace|space|schreibtisch} [bitte|jetzt]	切到下一個桌面
+{vorheriger|linker|letzter|vorherige|linke|letzte|vorherigen|linken} {desktop|arbeitsfläche|arbeitsbereich|workspace|space|schreibtisch} [bitte|jetzt]	上一個桌面
+{verschiebe|verschieb|schiebe|schieb|bewege|beweg|schicke|schick|bringe|bring|setze|setz|stell|stelle|leg|lege|ziehe|zieh} [bitte] [mir] [dieses|das|das aktuelle|mein|meine|dieses aktuelle|diese|den|die] [fenster|programm|app|anwendung] [es|das] {auf|in|zu|zum|zur|nach|auf den|auf die|auf das|in den|in die|in das} [den|die|das|dem|der] {nächsten|rechten|nächste|rechte|nächstes|rechtes} {desktop|arbeitsfläche|arbeitsbereich|workspace|space|schreibtisch}	把這個視窗移到下一個桌面
+{verschiebe|verschieb|schiebe|schieb|bewege|beweg|schicke|schick|bringe|bring|setze|setz|stell|stelle|leg|lege|ziehe|zieh} [bitte] [mir] [dieses|das|das aktuelle|mein|meine|dieses aktuelle|diese|den|die] [fenster|programm|app|anwendung] [es|das] {auf|in|zu|zum|zur|nach|auf den|auf die|auf das|in den|in die|in das} [den|die|das|dem|der] {vorherigen|linken|letzten|vorherige|linke|letzte|vorheriges|linkes} {desktop|arbeitsfläche|arbeitsbereich|workspace|space|schreibtisch}	把這個視窗移到上一個桌面
+{verschiebe|verschieb|schiebe|schieb|bewege|beweg|schicke|schick|bringe|bring|setze|setz|stell|stelle|leg|lege|ziehe|zieh} [bitte] [mir] [dieses|das|das aktuelle|mein|meine|dieses aktuelle|diese|den|die] [fenster|programm|app|anwendung] [es|das] {auf|in|zu|zum|zur|nach|auf den|auf die|auf das|in den|in die|in das} [einen|eine|ein|den|die|das|dem|der] {neuen|neue|neues|frischen|leeren} {desktop|arbeitsfläche|arbeitsbereich|workspace|space|schreibtisch}	把這個視窗移到新桌面
+{verschiebe|verschieb|schiebe|schieb|bewege|beweg|schicke|schick|bringe|bring|setze|setz|stell|stelle|leg|lege|ziehe|zieh} [bitte] [mir] [dieses|das|das aktuelle|mein|meine|dieses aktuelle|diese|den|die] [fenster|programm|app|anwendung] [es|das] {auf|in|zu|zum|zur|nach|auf den|auf die|auf das|in den|in die|in das} {desktop|arbeitsfläche|arbeitsbereich|workspace|space|schreibtisch} $1	把這個視窗移到桌面$1
+{verschiebe|verschieb|schiebe|schieb|bewege|beweg|schicke|schick|bringe|bring|setze|setz|stell|stelle|leg|lege|ziehe|zieh} [bitte] [mir] [dieses|das|das aktuelle|mein|meine|dieses aktuelle|diese|den|die] [fenster|programm|app|anwendung] [es|das] {auf|in|zu|zum|zur|nach|auf den|auf die|auf das|in den|in die|in das} $1 {desktop|arbeitsfläche|arbeitsbereich|workspace|space|schreibtisch}	把這個視窗移到桌面$1
+{auf welchem|in welchem|auf welcher|in welcher|welcher|welche|welchen} {desktop|arbeitsfläche|arbeitsbereich|workspace|space|schreibtisch} {bin ich|sind wir|befinde ich mich|befinden wir uns|ist das|ist es|läuft das|ist dies|ist hier} [gerade|jetzt|aktuell|momentan]	現在在第幾個桌面
+{wie viele|wieviele|wie viel|wieviel|wie viele anzahl} {desktops|arbeitsflächen|arbeitsbereiche|workspaces|spaces|schreibtische|virtuelle desktops} {gibt es|habe ich|hab ich|sind offen|existieren|sind verfügbar|sind eingerichtet|sind in benutzung|laufen|sind aktiv|sind da|sind vorhanden}	有幾個桌面
+{zeige|zeig|öffne|zeige mir|zeig mir|sieh|schau|rufe|ruf|bring|starte|mach auf|gib} [bitte] [mir] [alle|die|meine|den|das|eine] {desktops|arbeitsflächen|arbeitsbereiche|workspaces|spaces|desktop-übersicht|arbeitsflächenübersicht|übersicht|desktopübersicht|workspace-übersicht|mission control|exposé|überblick|übersicht der desktops|übersicht der arbeitsflächen} [an|auf|zeigen|anzeigen|öffnen|aufrufen|starten|ansehen]	桌面總覽
+{füge|füg|erstelle|erstell|mache|mach|öffne|leg|lege|richte|baue|bau|erzeuge|erzeug|füge hinzu|füg hinzu|starte|schaffe|schaff} [bitte] [mir] [einen|eine|ein|noch einen|noch eine|noch ein|weiteren|weitere|weiteres|neuen|neue|neues] [neuen|neue|neues|weiteren|weitere|weiteres] {desktop|arbeitsfläche|arbeitsbereich|workspace|space|schreibtisch} [hinzu|an|auf|ein|dazu|neu]	新增桌面
+{neuer desktop|neue arbeitsfläche|neuer arbeitsbereich|neuer workspace|neuer space|neuer schreibtisch|desktop hinzufügen|arbeitsfläche hinzufügen|desktop erstellen|arbeitsfläche erstellen|desktop anlegen|arbeitsfläche anlegen}	新增桌面
+{zeige|zeig|halte|halt|lasse|lass|mache|mach|setze|setz|pinne|pinn|stecke|steck|stelle|stell|zeig mir|zeige mir} [bitte] [mir] [dieses|das|das aktuelle|mein|meine|dieses aktuelle|diese|den|die] [fenster|programm|app|anwendung] [es|das] {auf|in|über|an|auf allen|in allen|über alle|an allen} {allen|alle|jedem|jeden|jede|sämtlichen|sämtliche} {desktops|arbeitsflächen|arbeitsbereichen|workspaces|spaces|schreibtischen|desktop|arbeitsfläche|arbeitsbereich|workspace|space|schreibtisch} [an|sichtbar|zeigen|anzeigen|halten|bleiben|stehen|erscheinen|sehen|lassen|machen]	讓這個視窗在所有桌面顯示
+
+
+# ---- 視窗、程式 ----
+{schließe|schließ|beende|beend|mach zu|mache zu|kille|töte|stoppe|stopp|beende bitte|schließe bitte} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] $1 [fenster|app|programm|anwendung|applikation] [zu|ab|bitte]	關閉$1
+$1 [fenster|app|programm|anwendung] {schließen|beenden|zumachen|killen|stoppen|abschießen|zu|beenden bitte|schließen bitte}	關閉$1
+{minimiere|minimier|verkleinere|verkleiner|verstecke|versteck|blende aus|leg weg|lege weg|schicke in die taskleiste|schick in die taskleiste|räume weg|räum weg} [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] $1 [fenster|app|programm|anwendung] [ab|aus|weg|bitte]	把$1縮到最小
+$1 [fenster|app|programm|anwendung] {minimieren|verkleinern|verstecken|ausblenden|wegräumen|wegschicken|weglegen}	把$1縮到最小
+{wechsle|wechsel|geh|gehe|springe|spring|schalte|schalt|bringe|bring|fokussiere|fokussier|aktiviere|aktivier|zeige|zeig|hole|hol|rufe|ruf|wähle|wähl} [bitte] [mir] [zu|zum|zur|auf|nach|in|in das|in den|in die|zu dem|zu der] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] $1 [fenster|app|programm|anwendung] [um|nach vorne|nach vorn|vor|hervor|heraus|raus|auf|an|bitte]	切換到$1
+$1 [fenster|app|programm|anwendung] {in den vordergrund|nach vorne|nach vorn|aktivieren|fokussieren|anzeigen|holen|nach vorne holen|nach vorn holen|nach vorne bringen|nach vorn bringen|hervorholen|hervorbringen}	切換到$1
+
+# ---- 檔案 ----
+{finde|find|suche|such|suche nach|such nach|lokalisiere|wo ist|wo liegt|wo finde ich|wo befindet sich|such mir|finde mir|ich suche} [mir] [die|das|den|meine|mein|meinen] [datei|dokument] $1.$2	!找檔案 $1.$2
+{wo ist|wo liegt|wo finde ich|wo befindet sich|wo habe ich|wo hab ich|wo hatte ich} [die|das|den|meine|mein|meinen] {datei|dokument} $1 [gespeichert|abgelegt|hingelegt]	$1檔案在哪裡
+$1.$2 [datei|dokument]	!$1.$2
+{lies|lese|zeige|zeig|zeige mir|zeig mir|öffne|gib aus|gib|drucke|druck|sieh dir an|schau dir an|sieh|schau|lies mir|lese mir|lies vor|lese vor} [bitte] [mir] [den inhalt|inhalt|den text|text|die inhalte|inhalte] [von|der|des|vom|aus] [die|das|den|der|dem|meiner|meinem] [datei|dokument] $1.$2 [an|vor|aus|ab]	!讀一下$1.$2
+{was steht in|was ist in|was steckt in|was enthält|was drin ist in|was drinsteht in|was ist drin in|was befindet sich in|was ist gespeichert in|was ist abgelegt in|was steht drin in|was ist geschrieben in|was steht geschrieben in} [der|die|das|dem|meiner|meinem] [datei|dokument] $1.$2	!$1.$2 裡面寫什麼
+{die|das|den|meine|mein|meinen} [datei|dokument] $1.$2 {löschen|entfernen|wegwerfen|wegschmeißen|vernichten|tilgen|wegräumen|beseitigen|entsorgen|wegschaffen|in den müll werfen|in den papierkorb werfen|in den papierkorb verschieben|in den papierkorb legen|in den papierkorb schieben|in den papierkorb tun|in den papierkorb befördern|in den papierkorb bringen|in den papierkorb schicken|in den mülleimer werfen|in den abfall werfen|in die tonne werfen|in die tonne kloppen|in den müll schmeißen|in den müll stecken}	!把$1.$2 丟到垃圾桶
+{stelle|stell|hole|hol|bringe|bring|rette|rett|mache|mach|gewinne|gewinn|lade|lad|spiele|spiel|hole zurück|hol zurück|bringe zurück|bring zurück|stelle wieder her|stell wieder her|mach rückgängig|mache rückgängig} [bitte] [mir] [die|das|den|meine|mein|meinen] [datei|dokument] $1.$2 [wieder her|zurück|wieder|rückgängig|wiederher]	!還原$1.$2
+{stelle|stell|hole|hol|bringe|bring|rette|rett|gewinne|gewinn|mach} [bitte] [mir] [die|das|den|meine|mein|meinen] {datei|dateien|dokument|dokumente|sachen|dinge|zeug|elemente|einträge} [die|das|den|welche|was] [ich] [gerade|eben|soeben|vorhin|kürzlich|versehentlich|aus versehen|vor einem moment|vor einer sekunde|vor einer minute] [gelöscht|weggeworfen|entfernt|im papierkorb|verloren] [habe|hab|hatte|wurde|wurden] {wieder her|zurück|wiederher|wiederherstellen|zurückholen}	還原剛剛刪掉的文件
+{mache|mach|nimm|nehme|setze|setz|stelle|stell|hol|hole} [bitte] {das löschen rückgängig|die löschung rückgängig|das löschen zurück|die löschung zurück|das entfernen rückgängig|das entfernen zurück|das wegwerfen rückgängig|das wegwerfen zurück}	還原剛剛刪掉的文件
+{löschen rückgängig|lösch rückgängig|löschen zurück|löschung rückgängig|löschen rückgängig machen|löschung rückgängig machen|das letzte löschen rückgängig|das letzte löschen rückgängig machen|das letzte löschen zurücknehmen|löschung zurücknehmen|löschen zurücknehmen|undo löschen|undo delete|rückgängig|rückgängig machen|das löschen rückgängig|das löschen rückgängig machen|das löschen zurücknehmen|die löschung rückgängig|die löschung rückgängig machen|die löschung zurücknehmen|das entfernen rückgängig|das entfernen rückgängig machen|das entfernen zurücknehmen|das letzte entfernen rückgängig machen|das letzte entfernen zurücknehmen}	還原剛剛刪掉的文件
+
+{finde|find|suche|such|suche nach|such nach|zeige|zeig|lokalisiere|such mir|finde mir|ich suche} [bitte] [mir] [die|das|den|eine|meine|alle|einige] {datei|dateien|dokument|dokumente} [namens|mit dem namen|mit namen|die heißt|die heißen|mit dem titel|zu|über|mit|genannt|heißt|benannt] $1	找檔案 $1
+{wo ist|wo liegt|wo finde ich|wo befindet sich|wo sind|wo habe ich|wo hab ich} [die|das|den|meine|mein|meinen] {datei|dateien|dokument|dokumente} $1 [gespeichert|abgelegt|hingelegt]	$1檔案在哪裡
+{finde|find|suche|such|suche nach|such nach|lokalisiere|wo ist|wo liegt|wo finde ich|wo befindet sich|such mir|finde mir|ich suche} [mir] [die|das|den|meine|mein|meinen] [datei|dokument] $1.$2	!找檔案 $1.$2
+{lösche|lösch|entferne|entfern|wirf weg|schmeiß weg|vernichte|beseitige|entsorge|räume weg} [mir] [die|das|den|meine|mein|meinen] [datei|dokument] $1.$2 [weg|ab|aus|in den papierkorb|in den müll]	!把$1.$2 丟到垃圾桶
+{verschiebe|verschieb|schiebe|schieb|wirf|werf|lege|leg|tue|tu|bringe|bring|schicke|schick|schmeiß|stecke|steck} [die|das|den|meine|mein|meinen] [datei|dokument] $1.$2 {in den papierkorb|in den müll|in die tonne|in den mülleimer|in den abfall|in die mülltonne|in den eimer}	!把$1.$2 丟到垃圾桶
+{die|das|den|meine|mein|meinen} [datei|dokument] $1.$2 {löschen|entfernen|wegwerfen|wegschmeißen|vernichten|beseitigen|entsorgen|wegräumen|in den papierkorb werfen|in den papierkorb legen|in den papierkorb schieben|in den papierkorb verschieben|in den müll werfen}	!把$1.$2 丟到垃圾桶
+{lösche|lösch|entferne|entfern|wirf weg|schmeiß weg|vernichte|beseitige|entsorge} [mir] [die|das|den|meine|mein|meinen] $1.$2	!把$1.$2 丟到垃圾桶
+{füge|füg|schreibe|schreib|hänge|häng|setze|setz|trage|trag|notiere|ergänze|speichere} [bitte] $1 {am ende|ans ende|zum ende|am schluss|ans schluss|unten|ganz unten|hinten|am ende von|ans ende von|am ende der|ans ende der|am ende des|ans ende des|in|zu|an} {die|der|das|dem|des|meine|meiner|meinem} {datei|notiz|liste|dokument|text|notizdatei|textdatei} $2 [hinzu|an|ein|dazu|dran|rein|hinein|am ende|ans ende]	在$2最後面加上$1
+{füge|füg|schreibe|schreib|hänge|häng|setze|setz|trage|trag|notiere|ergänze|speichere} [bitte] $1 {am ende|ans ende|zum ende|am schluss|ans schluss|unten|ganz unten|hinten|am ende von|ans ende von|am ende der|ans ende der|am ende des|ans ende des|in|zu|an} $2 {hinzu|an|ein|dazu|dran|rein|hinein}	在$2最後面加上$1
+
+
+# ---- 文件 ----
+{öffne|starte|mache|mach|erstelle|leg an|lege an|eröffne|zeig|zeige|gib mir} [bitte] [ein|eine|das|ein neues|ein leeres|ein weiteres|mein|neues|leeres] {dokument|textdokument|word-dokument|writer-dokument|textdatei|doc} [auf|an|neu|bitte]	開新文件
+{öffne|starte|mache|mach|erstelle|leg an|lege an|eröffne|zeig|zeige|gib mir} [bitte] [ein|eine|das|ein neues|ein leeres|ein weiteres|mein|neues|leeres] {tabelle|tabellenkalkulation|kalkulationstabelle|excel-tabelle|arbeitsmappe|spreadsheet} [auf|an|neu|bitte]	開新試算表
+{öffne|starte|mache|mach|erstelle|leg an|lege an|eröffne|zeig|zeige|gib mir} [bitte] [ein|eine|das|ein neues|ein leeres|ein weiteres|mein|neues|leeres] {präsentation|foliensatz|powerpoint|slideshow|diashow|slides|folien} [auf|an|neu|bitte]	開新簡報
+{öffne|starte|mache|mach|erstelle|leg an|lege an|eröffne|zeig|zeige|gib mir} [ein|eine|das|ein neues|ein leeres|ein weiteres|mein|neues|leeres] {dokument|textdokument|word-dokument|writer-dokument|textdatei|doc} [auf|an|neu] [und|dann|und dann|,|, und|, dann] {schreibe|schreib|setze|setz|tippe|tipp|trage|trag|füge|füg|speichere|speicher|gib} [mir] {meine selbstvorstellung|meine vorstellung|mein steckbrief|meine bio|meine kurzbiografie|eine vorstellung von mir|eine selbstvorstellung|einen steckbrief über mich|etwas über mich|meinen lebenslauf|mich vor} [hinein|rein|darin|dort|ein|auf]	開啟文件 並將我的自我介紹寫進去
+{öffne|starte|mache|mach|erstelle|leg an|lege an|eröffne|zeig|zeige|gib mir} [bitte] [ein|eine|das|ein neues|ein leeres|ein weiteres|mein|neues|leeres] {dokument|textdokument|word-dokument|writer-dokument|textdatei|doc} [auf|an|neu] [und|dann|und dann|,|, und|, dann] {schreibe|schreib|setze|setz|tippe|tipp|trage|trag|füge|füg|speichere|speicher|gib} [mir] {selbstvorstellung|vorstellung|steckbrief|bio|kurzbiografie|eine selbstvorstellung|eine bio|einen steckbrief} [hinein|rein|darin|dort|ein|auf]	開啟文件 並將自我介紹寫進去
+{öffne|starte|mache|mach|erstelle|leg an|lege an|eröffne|zeig|zeige|gib mir} [bitte] [ein|eine|das|ein neues|ein leeres|ein weiteres|mein|neues|leeres] {dokument|textdokument|word-dokument|writer-dokument|textdatei|doc} [auf|an|neu] [und|dann|und dann|,|, und|, dann] {schreibe|schreib|setze|setz|tippe|tipp|trage|trag|füge|füg|speichere|speicher|gib} [mir] [ein|eine|einen|das|den|die|meinen|meine] $1 [hinein|rein|darin|dort|ein|auf]	開啟文件 並將$1寫進去
+{schreibe|schreib|setze|setz|tippe|tipp|trage|trag|füge|füg|speichere|speicher|gib} [bitte] [mir] [ein|eine|meine|meinen|die|den] {meine selbstvorstellung|meine vorstellung|mein steckbrief|meine bio|meine kurzbiografie|eine vorstellung von mir|eine selbstvorstellung|einen steckbrief über mich|etwas über mich|meinen lebenslauf|mich vor} {in|ins|ins neue|in ein|in ein neues|in das|in dieses|in mein|auf|zu} [neues|leeres|neue|ein neues|ein leeres|ein|das|mein] {dokument|textdokument|word-dokument|writer-dokument|textdatei|doc}	寫一份我的自我介紹到文件
+{schreibe|schreib|setze|setz|tippe|tipp|trage|trag|füge|füg|speichere|speicher|gib} [bitte] [mir] [ein|eine|meine|meinen|die|den] {selbstvorstellung|vorstellung|steckbrief|bio|kurzbiografie|eine selbstvorstellung|eine bio|einen steckbrief} {in|ins|ins neue|in ein|in ein neues|in das|in dieses|in mein|auf|zu} [neues|leeres|neue|ein neues|ein leeres|ein|das|mein] {dokument|textdokument|word-dokument|writer-dokument|textdatei|doc}	寫一份自我介紹到文件
+{schreibe|schreib|verfasse|entwirf|erstelle|mache|mach|setze auf|formuliere|bereite vor} [bitte] [mir] [ein|eine|einen|das|den|die|meine|meinen] $1 {in|ins|ins neue|in ein|in ein neues|in das|in dieses|in mein|auf|zu} [neues|leeres|neue|ein neues|ein leeres|ein|das|mein] {dokument|textdokument|word-dokument|writer-dokument|textdatei|doc}	寫一份$1到文件
+{schreibe|schreib|verfasse|entwirf|erstelle|mache|mach|setze auf|formuliere} [bitte] [mir] [ein|eine|einen|das|den|die] $1 {dokument|textdokument|word-dokument|writer-dokument|textdatei|doc}	建立一份$1文件
+{suche|such|suche nach|such nach|recherchiere|google|schau|finde|finde heraus|informiere dich über} [nach|über|zu] $1 [und|dann|und dann|,|, und|, dann] {schreibe|schreib|speichere|speicher|trage|trag|füge|füg|kopiere|kopier|setze|setz} [es|sie|das|die ergebnisse|das ergebnis|die informationen|die infos|alles] {in|ins|ins neue|in ein|in ein neues|in das|in dieses|in mein|auf|zu} [neues|leeres|neue|ein neues|ein leeres|ein|das|mein] {dokument|textdokument|word-dokument|writer-dokument|textdatei|doc}	查詢$1 然後寫到文件內
+{erstelle|mache|mach|leg an|lege an|erzeuge|baue|bau|öffne|eröffne|starte|schreibe|schreib|gib mir|besorge mir|ich brauche|generiere} [bitte] [neues|leeres|neue|ein neues|ein leeres|ein|eine|eine neue|eine leere|das|mein|meine] {dokument|textdokument|word-dokument|writer-dokument|textdatei|leeres dokument|neues dokument|datei|leere datei}	新增空白文件
+{erstelle|mache|mach|leg an|lege an|erzeuge|baue|bau|öffne|eröffne|starte|schreibe|schreib|gib mir|besorge mir|ich brauche|generiere} [bitte] [neues|leeres|neue|ein neues|ein leeres|ein|eine|eine neue|eine leere|das|mein|meine] {tabelle|tabellenkalkulation|kalkulationstabelle|excel-tabelle|arbeitsmappe|spreadsheet} [namens|mit dem namen|genannt|mit dem titel|betitelt|benannt|mit namen] $1	建立空白試算表 $1
+{erstelle|mache|mach|leg an|lege an|erzeuge|baue|bau|öffne|eröffne|starte|schreibe|schreib|gib mir|besorge mir|ich brauche|generiere} [bitte] [neues|leeres|neue|ein neues|ein leeres|ein|eine|eine neue|eine leere|das|mein|meine] {präsentation|foliensatz|powerpoint|slideshow|diashow|slides|folien} [namens|mit dem namen|genannt|mit dem titel|betitelt|benannt|mit namen] $1	建立空白簡報 $1
+{erstelle|mache|mach|leg an|lege an|erzeuge|baue|bau|öffne|eröffne|starte|schreibe|schreib|gib mir|besorge mir|ich brauche|generiere} [bitte] [neues|leeres|neue|ein neues|ein leeres|ein|eine|eine neue|eine leere|das|mein|meine] {tabelle|tabellenkalkulation|kalkulationstabelle|excel-tabelle|arbeitsmappe|spreadsheet}	建立空白試算表
+{erstelle|mache|mach|leg an|lege an|erzeuge|baue|bau|öffne|eröffne|starte|schreibe|schreib|gib mir|besorge mir|ich brauche|generiere} [bitte] [neues|leeres|neue|ein neues|ein leeres|ein|eine|eine neue|eine leere|das|mein|meine] {präsentation|foliensatz|powerpoint|slideshow|diashow|slides|folien}	建立空白簡報
+
+# ---- 套件 ----
+{installiere|installier|lade|lad|hole|hol|besorge|besorg|richte ein|setze auf} {es|das|dies|dieses|alles|irgendwas|etwas|mir|mich}	!無法處理
+{installiere|installier|lade|lad|hole|hol|besorge|besorg|richte ein|setze auf} {alle|sämtliche|jede|jeden|diese|dieses} $1	!無法處理
+{installiere|installier|lade|lad|hole|hol|besorge|besorg|richte ein|richt ein|setze auf|setz auf|füge hinzu|füg hinzu} [mir] $1 und $2 [installieren|herunterladen|laden|holen|besorgen|ein|hinzu]	安裝$1和$2
+{installiere|installier|lade|lad|hole|hol|besorge|besorg|richte ein|setze auf} {es|das|dies|dieses|alles|irgendwas|etwas|mir|mich}	!無法處理
+{installiere|installier|lade|lad|hole|hol|besorge|besorg|richte ein|setze auf} {alle|sämtliche|jede|jeden|diese|dieses} $1	!無法處理
+{installiere|installier|lade|lad|hole|hol|besorge|besorg|richte ein|richt ein|setze auf|setz auf|füge hinzu|füg hinzu} [mir] [das|die|den|ein|eine|einen] [paket|software|programm|app|anwendung] $1 [installieren|herunterladen|laden|holen|besorgen|ein|hinzu]	安裝$1
+{installiere|installier|lade|lad|hole|hol|besorge|besorg|richte ein|setze auf} {es|das|dies|dieses|alles|irgendwas|etwas|mir|mich}	!無法處理
+{installiere|installier|lade|lad|hole|hol|besorge|besorg|richte ein|setze auf} {alle|sämtliche|jede|jeden|diese|dieses} $1	!無法處理
+{installiere|installier|lade|lad|hole|hol|besorge|besorg|richte ein|richt ein|setze auf|setz auf|füge hinzu|füg hinzu} [mir] $1 [installieren|herunterladen|laden|holen|besorgen|ein|hinzu]	安裝$1
+[das|die|den|ein|eine|einen] [paket|software|programm|app|anwendung] $1 {installieren|herunterladen|laden|holen|besorgen|einrichten|aufsetzen}	安裝$1
+$1 {installieren|herunterladen|einrichten|aufsetzen}	安裝$1
+{deinstalliere|deinstallier|entferne|entfern|lösche|lösch|wirf|werfe|räume|räum|schmeiß|schmeiße} [mir] {es|das|dies|dieses|alles|irgendwas|etwas|mich}	!無法處理
+{deinstalliere|deinstallier|entferne|entfern|lösche|lösch|wirf|werfe|räume|räum|schmeiß|schmeiße} [mir] {alle|sämtliche|jede|jeden|diese|dieses} $1	!無法處理
+{deinstalliere|deinstallier|entferne|entfern|lösche|lösch|werfe|wirf|räume|räum|schmeiße|schmeiß|purge} [mir] [das|die|den|ein|eine|einen] [paket|software|programm|app|anwendung] $1 [deinstallieren|entfernen|löschen|weg|raus|runter|ab]	移除$1
+{deinstalliere|deinstallier|entferne|entfern|lösche|lösch|wirf|werfe|räume|räum|schmeiß|schmeiße} [mir] {es|das|dies|dieses|alles|irgendwas|etwas|mich}	!無法處理
+{deinstalliere|deinstallier|entferne|entfern|lösche|lösch|wirf|werfe|räume|räum|schmeiß|schmeiße} [mir] {alle|sämtliche|jede|jeden|diese|dieses} $1	!無法處理
+{deinstalliere|deinstallier|entferne|entfern|lösche|lösch|werfe|wirf|räume|räum|schmeiße|schmeiß|purge} [mir] $1 [deinstallieren|entfernen|löschen|weg|raus|runter|ab|vom computer|von meinem computer|von meinem rechner]	移除$1
+[das|die|den|ein|eine|einen] [paket|software|programm|app|anwendung] $1 {deinstallieren|entfernen|löschen|loswerden|runterwerfen|rauswerfen|abräumen|wegwerfen}	移除$1
+$1 {deinstallieren|entfernen|löschen|loswerden}	移除$1
+{ist|sind|gibt es|existiert|haben wir} $1 {installiert|auf meinem computer|auf diesem computer|auf meinem system|auf meinem rechner|auf meinem pc|auf meinem laptop|auf diesem rechner|auf diesem system|vorhanden|drauf|installiert auf meinem computer|installiert auf diesem computer}	有沒有裝$1
+{habe ich|hab ich|haben wir|ist auf meinem computer|ist auf meinem rechner} $1 {installiert|drauf|auf dem computer|auf meinem computer|auf meinem rechner|auf meinem system|vorhanden}	有沒有裝$1
+{habe ich|hab ich|hatte ich|wurde} $1 {installiert|schon installiert|bereits installiert|jemals installiert}	有沒有裝$1
+{aktualisiere|aktualisier|update|updaten|upgrade|upgrade|erneuere|erneuer|bringe auf den neuesten stand|bring auf den neuesten stand|halte aktuell|halt aktuell} [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] [system|computer|rechner|pc|laptop|notebook|maschine|software|pakete|programme|apps|anwendungen|alles] [auf|jetzt|bitte|aktuell|auf den neuesten stand|auf den aktuellen stand|auf den neusten stand]	install updates
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {system|computer|rechner|pc|laptop|notebook|software|pakete|programme|apps|anwendungen} {aktualisieren|updaten|upgraden|erneuern|auf den neuesten stand bringen|aktuell halten|aktualisieren bitte|updaten bitte}	install updates
+{installiere|installier|spiele ein|spiel ein|führe aus|führ aus|mach|mache|starte|starte jetzt|wende an|wend an|hole|hol|lade|lad|ziehe|zieh|besorge|besorg} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] [verfügbaren|anstehenden|ausstehenden|systemupdates|software-updates|neuesten|neuen|aktuellen|alle|allen|sämtliche|sämtlichen] {updates|aktualisierungen|systemupdates|software-updates|patches|upgrades} [ein|aus|durch|an|runter|herunter|installieren|durchführen|ausführen|starten|machen|anwenden|laden|herunterladen|holen|ziehen|besorgen]	install updates
+{updates|aktualisierungen|systemupdates|software-updates|patches|upgrades|update|aktualisierung|systemupdate|software-update|patch|upgrade} {installieren|durchführen|ausführen|starten|machen|anwenden|laden|herunterladen|holen|ziehen|besorgen|einspielen|einspielen bitte}	install updates
+
+{suche|such|recherchiere|google|finde heraus|schau} [nach|über] $1 [und|dann|,|, und|, dann] {schreibe|schreib|speichere|speicher|trage|trag|kopiere|setze} [es|sie|das|die ergebnisse|alles] {in|ins|in ein|in ein neues|ins neue|auf} [neues|leeres|ein neues|ein] {dokument|textdokument|textdatei|doc} [und|dann|,|, und|, dann] {öffne es|öffne das dokument|öffne|zeige es mir|und öffne es}	查詢$1 然後寫到文件內 並開啟文件
+{erstelle|mache|mach|leg an|öffne|eröffne|starte|schreibe|schreib|gib mir|ich brauche} [bitte] [ein|eine|eine neue|neue|das|mein] {ausgabenliste|ausgabentabelle|ausgabenübersicht|haushaltsbuch|budgettabelle|budgetübersicht|budget|ausgaben|kostenübersicht|haushaltsplan|ausgabenplan|finanzübersicht|kassenbuch|spesenliste} [für diesen monat|für den monat|diesen monat|monatlich|für den aktuellen monat]	建立本月開支表
+
+
+# ---- 行事曆 ----
+
+# ---- 計算、換算 ----
+[was ist|was ergibt|was macht|berechne|rechne|rechne aus|wie viel ist|wieviel ist|wie viel sind|wieviel sind|wie viel macht|wieviel macht|löse|ergebnis von|das ergebnis von|bestimme|ermittle|sag mir|sage mir|gib mir] $1 {mal|multipliziert mit|x|\*|geteilt durch mal|multipliziert mit} $2	$1乘以$2
+[was ist|was ergibt|was macht|berechne|rechne|rechne aus|wie viel ist|wieviel ist|wie viel sind|wieviel sind|wie viel macht|wieviel macht|löse|ergebnis von|das ergebnis von|bestimme|ermittle|sag mir|sage mir|gib mir] $1 {geteilt durch|durch|dividiert durch|geteilt|/|:} $2	$1除以$2
+[was ist|was ergibt|was macht|berechne|rechne|rechne aus|wie viel ist|wieviel ist|wie viel sind|wieviel sind|wie viel macht|wieviel macht|löse|ergebnis von|das ergebnis von|bestimme|ermittle|sag mir|sage mir|gib mir] $1 {plus|und|+|addiert zu|addiert mit} $2	$1+$2
+[was ist|was ergibt|was macht|berechne|rechne|rechne aus|wie viel ist|wieviel ist|wie viel sind|wieviel sind|wie viel macht|wieviel macht|löse|ergebnis von|das ergebnis von|bestimme|ermittle|sag mir|sage mir|gib mir] $1 {minus|abzüglich|weniger|-|ohne} $2	$1-$2
+[was ist|was ergibt|was macht|berechne|rechne|rechne aus|wie viel ist|wieviel ist|wie viel sind|wieviel sind|wie viel macht|wieviel macht|löse|ergebnis von|das ergebnis von|bestimme|ermittle|sag mir|sage mir|gib mir] $1 {prozent|%|prozent von|% von} {von|aus|vom|von der|von dem} $2	$2 的 $1%
+[was ist|was ergibt|was macht|berechne|rechne|rechne aus|wie viel ist|wieviel ist|wie viel sind|wieviel sind|wie viel macht|wieviel macht|löse|ergebnis von|das ergebnis von|bestimme|ermittle|sag mir|sage mir|gib mir] $1 prozent von $2	$2 的 $1%
+[was ist|was ergibt|was macht|berechne|rechne|rechne aus|wie viel ist|wieviel ist|wie viel sind|wieviel sind|wie viel macht|wieviel macht|löse|ergebnis von|das ergebnis von|bestimme|ermittle|sag mir|sage mir|gib mir] $1% von $2	$2 的 $1%
+[was ist|was ergibt|was macht|berechne|rechne|rechne aus|wie viel ist|wieviel ist|wie viel sind|wieviel sind|wie viel macht|wieviel macht|löse|ergebnis von|das ergebnis von|bestimme|ermittle|sag mir|sage mir|gib mir] [die] {quadratwurzel|wurzel} {von|aus} $1	根號 $1
+[was ist|was ergibt|was macht|berechne|rechne|rechne aus|wie viel ist|wieviel ist|wie viel sind|wieviel sind|wie viel macht|wieviel macht|löse|ergebnis von|das ergebnis von|bestimme|ermittle|sag mir|sage mir|gib mir] $1 {zum quadrat|im quadrat|hoch 2|hoch zwei|quadriert|zur zweiten|²}	$1 的平方
+[was ist|was ergibt|was macht|berechne|rechne|rechne aus|wie viel ist|wieviel ist|wie viel sind|wieviel sind|wie viel macht|wieviel macht|löse|ergebnis von|das ergebnis von|bestimme|ermittle|sag mir|sage mir|gib mir] $1 {hoch|hoch als|potenziert mit|zur potenz|zur|in der potenz} $2	$1 的 $2 次方
+{rechne|wandle|konvertiere|übersetze|verwandle|mach|mache|rechne um|wandle um|konvertier|rechne mal um} [bitte] [mir] [um] $1 {in|zu|nach|um in|um zu|um nach} $2 [um]	$1等於多少$2
+wie {viele|viel|wieviele|wieviel} $2 {sind|ist|hat|haben|entsprechen|entspricht|sind das|ist das} $1	$1是幾$2
+wie {viele|viel|wieviele|wieviel} $1 {hat|haben|gibt es in|sind in|ist in|passen in|sind es in|hat ein|hat eine|hat einen|haben ein|haben eine|enthält|enthalten|gehen in|geht in|gehen auf|geht auf|kommen auf|kommt auf|macht|machen|ergeben|ergibt} [ein|eine|einen|einem|einer|1] $2	一$2有幾$1
+wie {viele|viel|wieviele|wieviel} $1 {sind|ist} [in|das|es|es in] [ein|eine|einen|einem|einer|1] $2	一$2有幾$1
+{was ist|was sind|wie viel ist|wie viel sind} $1 in $2	$1是幾$2
+$1 in $2	$1是幾$2
+{nummer|nr.|nr|#} $1	第$1個
+
+
+# ---- 行事曆（補）----
+[was steht|was habe ich|was hab ich|was liegt|was ist los|was gibt es|zeig mir|zeige mir|sag mir|habe ich|hab ich|gibt es|bin ich frei|bin ich beschäftigt|wie sieht mein] [im kalender|in meinem kalender|im terminkalender|auf dem plan|an|auf|im|für] [termine|termin|programm|pläne|plan|ereignisse|verabredungen|agenda|zeitplan|tagesplan|kalender|terminkalender|vorhaben|aufgaben] {heute|heute an|für heute|von heute|heute so|am heutigen tag}	今天有什麼行程
+[was steht|was habe ich|was hab ich|was liegt|was ist los|was gibt es|zeig mir|zeige mir|sag mir|habe ich|hab ich|gibt es|bin ich frei|bin ich beschäftigt|wie sieht mein] [im kalender|in meinem kalender|im terminkalender|auf dem plan|an|auf|im|für] [termine|termin|programm|pläne|plan|ereignisse|verabredungen|agenda|zeitplan|tagesplan|kalender|terminkalender|vorhaben|aufgaben] {morgen|für morgen|von morgen|morgen so|am morgigen tag}	明天有什麼事
+[was steht|was habe ich|was hab ich|was liegt|was ist los|was gibt es|zeig mir|zeige mir|sag mir|habe ich|hab ich|gibt es|bin ich frei|bin ich beschäftigt|wie sieht mein] [im kalender|in meinem kalender|im terminkalender|auf dem plan|an|auf|im|für] [termine|termin|programm|pläne|plan|ereignisse|verabredungen|agenda|zeitplan|tagesplan|kalender|terminkalender|vorhaben|aufgaben] {diese woche|für diese woche|in dieser woche|von dieser woche|diese woche so|für die woche}	這週有什麼行程
+[was steht|was habe ich|was hab ich|was liegt|was ist los|was gibt es|zeig mir|zeige mir|sag mir|habe ich|hab ich|gibt es|bin ich frei|bin ich beschäftigt|wie sieht mein] [im kalender|in meinem kalender|im terminkalender|auf dem plan|an|auf|im|für] [termine|termin|programm|pläne|plan|ereignisse|verabredungen|agenda|zeitplan|tagesplan|kalender|terminkalender|vorhaben|aufgaben] {nächste woche|für nächste woche|in der nächsten woche|von nächster woche|kommende woche|für kommende woche}	下週有什麼事
+[was steht|was habe ich|was hab ich|was liegt|was ist los|was gibt es|zeig mir|zeige mir|sag mir|habe ich|hab ich|gibt es|bin ich frei|bin ich beschäftigt|wie sieht mein] [im kalender|in meinem kalender|im terminkalender|auf dem plan|an|auf|im|für] [termine|termin|programm|pläne|plan|ereignisse|verabredungen|agenda|zeitplan|tagesplan|kalender|terminkalender|vorhaben|aufgaben] {diesen monat|für diesen monat|in diesem monat|von diesem monat|für den monat|diesen monat so}	這個月有什麼行程
+{termine|kalender|terminkalender|tagesplan|agenda|mein tag|mein programm} {heute|für heute}	今天有什麼行程
+{termine|kalender|terminkalender|agenda|mein programm} {morgen|für morgen}	明天有什麼事
+{termine|kalender|terminkalender|agenda|mein programm} {diese woche|für diese woche|in dieser woche}	這週有什麼行程
+{termine|kalender|terminkalender|agenda|mein programm} {nächste woche|für nächste woche|in der nächsten woche}	下週有什麼事
+{termine|kalender|terminkalender|agenda|mein programm} {diesen monat|für diesen monat|in diesem monat}	這個月有什麼行程
+
+{wie spät ist es|wie viel uhr ist es|wieviel uhr ist es|wie spät|uhrzeit|wie viel uhr|wieviel uhr|sag mir die uhrzeit|was ist die uhrzeit|wie spät haben wir|wie spät ist es jetzt|wie spät ist es gerade|die uhrzeit|zeit|wie spät es ist|wie viel uhr es ist|aktuelle uhrzeit|die aktuelle uhrzeit|zeig mir die uhrzeit|uhrzeit anzeigen|uhrzeit bitte|wie ist die uhrzeit|wie lautet die uhrzeit|sag mir die zeit|hast du die uhrzeit|welche uhrzeit haben wir|zeitansage|wie viel uhr haben wir}	現在幾點
+{ruhezustand|standby|energiesparmodus|schlafmodus|suspend|sleep|bereitschaft|in den ruhezustand|in den standby|in den schlafmodus|standby-modus|ruhezustand aktivieren|standby aktivieren|ruhezustand bitte|geh in den ruhezustand|geh in standby|ruhezustand einschalten|schlafen legen|ruhemodus}	讓電腦睡眠
+{gibt es|sind|ist|hab ich|habe ich|siehst du|findest du} [im netzwerk|im netz|im wlan|in meinem netzwerk|in meinem wlan|im heimnetz] [irgendwelche|ein|eine|einige|keine] {unbekannte|fremde|verdächtige|seltsame|unbefugte|merkwürdige|unbekanntes|fremdes|verdächtiges|neue} {geräte|computer|rechner|hosts|clients|systeme|handys|gerät|host|client|handy} [im netzwerk|im netz|im wlan|in meinem netzwerk|in meinem wlan|im heimnetz|verbunden|angeschlossen|online]	有沒有陌生裝置
+{welche|was für eine|welches|was für ein} {version|betriebssystem|system|distro|distribution|linux} [des|vom|von diesem|von meinem] [systems|system|betriebssystems|linux|computers|rechners|pcs] {ist das|ist es|ist installiert|läuft|habe ich|nutze ich|benutze ich|haben wir|läuft hier|ist dies|läuft bei mir}	系統版本
+{firewall|brandmauer}[-] {status|zustand|stand|an|aus|aktiv|eingeschaltet|aktiviert|läuft|prüfen}	防火牆開著嗎
+{öffne|öffnen|starte|starten|zeig|zeige} [bitte] [mir] bitte [die|das|den] $1	打開$1
+{öffne|öffnen|zeig|zeige|starte|geh zu|gehe zu|geh in|ruf auf|rufe auf|navigiere zu|bring mich zu|mach auf|ruf|rufe} [bitte] [mir] [den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] $1 [app|anwendung|programm|applikation] {öffnen|starten|aufmachen|anmachen|ausführen|aufrufen}	打開$1
+{prüfe|durchsuche|scanne|suche|teste|untersuche|überprüfe|checke} [mir] [meinen|den|diesen|dein|mein] [computer|rechner|pc|system|laptop|notebook] {auf|nach} {einbrüche|einbrüchen|einbruch|eindringlinge|eindringlingen|eindringling}	有沒有被入侵
+{wo ist|wo liegt|wo finde ich|wo befindet sich} [die|das|den|meine|mein|meinen] [datei|dokument] $1.$2	!找檔案 $1.$2
+[was ist|was sind|was ergibt|was macht|berechne|rechne|wie viel ist|wie viel sind|wieviel sind|wieviel ist|rechne aus] $1 prozent {von|aus} $2	$2 的 $1%
+
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] $1 [app|anwendung|programm|applikation] {öffnen|starten|aufmachen|anmachen|ausführen|aufrufen|laufen lassen}	打開$1
+
+{etwas|ein bisschen|bisschen|ein wenig|viel|noch|ein stück} lauter {machen|stellen|drehen|werden|sein}	大聲一點
+{etwas|ein bisschen|bisschen|ein wenig|viel|noch|ein stück} leiser {machen|stellen|drehen|werden|sein}	小聲一點
+{etwas|ein bisschen|bisschen|ein wenig|viel|noch|ein stück} heller {machen|stellen|drehen|werden|sein}	調亮一點
+{etwas|ein bisschen|bisschen|ein wenig|viel|noch|ein stück} dunkler {machen|stellen|drehen|werden|sein}	調暗一點
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {lautstärke|ton} {etwas|ein bisschen|bisschen|ein wenig} {erhöhen|hochdrehen|anheben|steigern}	大聲一點
+[den|die|das|der|dem|mein|meine|meinen|meinem|meiner|diesen|diese|dieses|diesem] {lautstärke|ton} {etwas|ein bisschen|bisschen|ein wenig} {verringern|runterdrehen|senken|absenken|reduzieren}	小聲一點
+{was steht|was habe ich|was hab ich|was liegt|was ist los|was gibt es|zeig mir|zeige mir|sag mir|gibt es} {heute|heute an|heute so} [im kalender|im terminkalender|auf dem plan|an|an terminen|im plan|auf dem programm]	今天有什麼行程
+{was steht|was habe ich|was hab ich|was liegt|was ist los|was gibt es|zeig mir|zeige mir|sag mir|gibt es} {morgen|morgen an|morgen so} [im kalender|im terminkalender|auf dem plan|an|an terminen|im plan|auf dem programm]	明天有什麼事
+{was steht|was habe ich|was hab ich|was liegt|was ist los|was gibt es|zeig mir|zeige mir|sag mir|gibt es} {diese woche|diese woche an|in dieser woche} [im kalender|im terminkalender|auf dem plan|an|an terminen|im plan|auf dem programm]	這週有什麼行程
+{was steht|was habe ich|was hab ich|was liegt|was ist los|was gibt es|zeig mir|zeige mir|sag mir|gibt es} {nächste woche|nächste woche an|in der nächsten woche} [im kalender|im terminkalender|auf dem plan|an|an terminen|im plan|auf dem programm]	下週有什麼事
+{was steht|was habe ich|was hab ich|was liegt|was ist los|was gibt es|zeig mir|zeige mir|sag mir|gibt es} {diesen monat|diesen monat an|in diesem monat} [im kalender|im terminkalender|auf dem plan|an|an terminen|im plan|auf dem programm]	這個月有什麼行程
+
+{schalte|schalt|mach|stell|stelle} bitte [das|die] {wlan|wifi|wi-fi} {an|ein}	打開wifi
+{schalte|schalt|mach|stell|stelle} bitte [das|die] {wlan|wifi|wi-fi} {aus|ab}	關閉wifi
+{schalte|schalt|mach|stell|stelle} bitte bluetooth {an|ein}	打開bluetooth
+{schalte|schalt|mach|stell|stelle} bitte bluetooth {aus|ab}	關閉bluetooth
+

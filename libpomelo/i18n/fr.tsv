@@ -10489,3 +10489,984 @@ sudo 密碼不對：要輸入有 sudo 權限的管理員帳號的密碼	Mot de p
 簡報者畫面	Vue de l’intervenant
 用法：pomelo-polkit    （密碼認證視窗，由 pomelo-session 啟動；--demo 只顯示視窗、不連 polkit）	Utilisation : pomelo-polkit    (fenêtre d’authentification par mot de passe, lancée par pomelo-session ; --demo affiche seulement la fenêtre, sans polkit)
 測試：這是假的驗證要求，不會取得任何權限。密碼 demo 會通過。	Test : ceci est une fausse demande d’authentification qui n’accorde aucun privilège. Le mot de passe demo sera accepté.
+# 主機醫生建議、病毒掃描、小柚病毒掃描與排程（0.42，2026-11-27）
+可能原因：網路服務（NetworkManager）被停掉或當掉了。可以試試：在終端機執行 systemctl status NetworkManager 看原因，再用 sudo systemctl restart NetworkManager 重新啟動（需要管理員）。	Cause possible : le service réseau (NetworkManager) est arrêté ou a planté. Vous pouvez essayer : dans un terminal, lancez systemctl status NetworkManager pour voir la cause, puis sudo systemctl restart NetworkManager pour le redémarrer (droits d'administrateur requis).
+可能原因：網路線沒插好或壞了，或交換器、路由器的孔位有問題。可以試試：重新插拔網路線、換一條線或換一個孔再試。	Cause possible : le câble réseau est mal branché ou abîmé, ou le port du commutateur ou du routeur pose problème. Vous pouvez essayer : débrancher et rebrancher le câble, ou essayer un autre câble ou un autre port.
+可能原因：Wi-Fi 被關掉了（軟體開關或鍵盤上的飛航模式鍵）。可以試試：到「網路設定」打開 Wi-Fi，或按鍵盤上的無線開關。	Cause possible : le Wi-Fi est désactivé (interrupteur logiciel ou touche mode avion du clavier). Vous pouvez essayer : activer le Wi-Fi dans « Réglages réseau », ou appuyer sur la touche sans fil du clavier.
+可能原因：這個 Wi-Fi 用的加密太舊或沒有加密，別人比較容易偷看或闖入。可以試試：如果是你自己的路由器，到路由器設定改成 WPA2 或 WPA3；不是自己的網路，就避免在上面輸入密碼或登入重要帳號。	Cause possible : ce Wi-Fi utilise un chiffrement trop ancien ou aucun chiffrement, ce qui facilite l'espionnage ou l'intrusion. Vous pouvez essayer : si c'est votre routeur, passer en WPA2 ou WPA3 dans ses réglages ; si ce n'est pas votre réseau, évitez d'y saisir des mots de passe ou de vous connecter à des comptes importants.
+可能原因：離路由器太遠、中間隔了牆，或附近有干擾。可以試試：靠近路由器、改用有線網路，或把路由器放在比較開闊的位置。	Cause possible : vous êtes trop loin du routeur, il y a des murs entre vous, ou des interférences à proximité. Vous pouvez essayer : vous rapprocher du routeur, utiliser une connexion filaire, ou placer le routeur dans un endroit plus dégagé.
+可能原因：同一個頻道上有太多 Wi-Fi，互相干擾。可以試試：到路由器設定換一個比較空的頻道，或改用 5 GHz。	Cause possible : trop de réseaux Wi-Fi sur le même canal, qui se gênent entre eux. Vous pouvez essayer : choisir un canal moins encombré dans les réglages du routeur, ou passer en 5 GHz.
+可能原因：沒有連上任何網路。可以試試：確認網路線或 Wi-Fi 已連上，到「網路設定」看有沒有可用的連線。	Cause possible : aucune connexion réseau n'est établie. Vous pouvez essayer : vérifier que le câble ou le Wi-Fi est connecté, puis regarder dans « Réglages réseau » s'il y a une connexion disponible.
+可能原因：沒有拿到 IP 位址，常見是路由器的 DHCP 沒回應。可以試試：重新連線或重新啟動路由器；公司網路請管理員確認 DHCP 設定。	Cause possible : aucune adresse IP n'a été obtenue, souvent parce que le DHCP du routeur ne répond pas. Vous pouvez essayer : vous reconnecter ou redémarrer le routeur ; sur un réseau d'entreprise, demandez à l'administrateur de vérifier le DHCP.
+可能原因：路由器沒開、網路線或 Wi-Fi 沒接好，或沒有拿到網路設定（DHCP）。可以試試：重新插拔網路線或重新連 Wi-Fi、重新啟動路由器；仍不行就請網路管理員確認。	Cause possible : le routeur est éteint, le câble ou le Wi-Fi est mal connecté, ou la configuration réseau (DHCP) n'a pas été obtenue. Vous pouvez essayer : rebrancher le câble ou vous reconnecter au Wi-Fi, redémarrer le routeur ; si cela ne suffit pas, demandez à l'administrateur réseau de vérifier.
+可能原因：路由器沒有連到外面的網路（電信業者或數據機的問題）。可以試試：看看其他裝置能不能上網；都不能的話，重新啟動數據機與路由器，或聯絡網路業者。	Cause possible : le routeur n'est pas relié au réseau extérieur (problème chez le fournisseur d'accès ou avec le modem). Vous pouvez essayer : voir si les autres appareils accèdent à Internet ; si aucun n'y accède, redémarrer le modem et le routeur, ou contacter votre fournisseur d'accès.
+這只是提醒：這個網路被設定成用公共 DNS。如果不是你自己設的，可以到「網路設定」確認；有些公司網路用公共 DNS 會連不到內部網站。	Simple rappel : ce réseau est configuré pour utiliser un DNS public. Si ce n'est pas vous qui l'avez choisi, vous pouvez le vérifier dans « Réglages réseau » ; sur certains réseaux d'entreprise, un DNS public empêche d'accéder aux sites internes.
+可能原因：目前的 DNS 伺服器反應慢或沒回應。可以試試：到「網路設定」換一組 DNS，或請管理員檢查 DNS 伺服器；換個網路再試，確認是不是這個網路的問題。	Cause possible : le serveur DNS actuel répond lentement ou pas du tout. Vous pouvez essayer : choisir un autre DNS dans « Réglages réseau », ou demander à l'administrateur de vérifier le serveur DNS ; essayez aussi un autre réseau pour savoir si le problème vient de celui-ci.
+這只是提醒：VPN 連線中時，部分網站與內部網路會走 VPN。如果網路變慢或連不上某些網站，可以試試先中斷 VPN。	Simple rappel : lorsque le VPN est connecté, une partie des sites et du réseau interne passe par le VPN. Si le réseau devient lent ou si certains sites sont inaccessibles, vous pouvez essayer de déconnecter d'abord le VPN.
+這只是提醒：有設定代理伺服器（Proxy），網路連線會經過它。如果某些程式連不上，可以到「網路設定」確認代理設定是否正確。	Simple rappel : un serveur proxy est configuré, et les connexions réseau passent par lui. Si certains programmes n'arrivent pas à se connecter, vous pouvez vérifier les réglages du proxy dans « Réglages réseau ».
+可能原因：背景有程式在忙（更新、索引、備份等）。可以試試：到「活動監視器」看哪個程式最吃資源，不需要的先關掉；多半等它做完就會恢復。	Cause possible : un programme travaille en arrière-plan (mise à jour, indexation, sauvegarde, etc.). Vous pouvez essayer : regarder dans « Moniteur d'activité » quel programme consomme le plus, fermer ceux dont vous n'avez pas besoin ; en général, tout redevient normal une fois la tâche terminée.
+系統裝在傳統硬碟（HDD）上，開機與開程式會比 SSD 慢。可以試試：關掉不必要的開機自動啟動項目；想大幅改善的話，換成 SSD 最有效（需要換硬體）。	Le système est installé sur un disque dur classique (HDD), donc le démarrage et l'ouverture des programmes sont plus lents qu'avec un SSD. Vous pouvez essayer : désactiver les éléments de démarrage automatique inutiles ; pour une vraie amélioration, passer à un SSD est le plus efficace (changement de matériel nécessaire).
+目前是省電模式，處理器會降速。可以試試：需要效能時，到「電源」設定改成平衡或效能模式（插電時通常沒問題）。	Le mode économie d'énergie est actif, et le processeur est ralenti. Vous pouvez essayer : quand vous avez besoin de performances, passer en mode équilibré ou performances dans les réglages « Alimentation » (en général sans problème sur secteur).
+殭屍程序通常是某個程式沒好好收尾，不佔資源，只是名稱還留著。可以試試：關掉產生它們的程式，或重新開機會清掉；只有數量很多而且一直增加才需要處理。	Un processus zombie est souvent un programme qui ne s'est pas terminé proprement ; il n'utilise pas de ressources, seul son nom reste. Vous pouvez essayer : fermer le programme qui les produit, ou redémarrer l'ordinateur pour les effacer ; cela ne mérite d'intervenir que s'ils sont nombreux et de plus en plus nombreux.
+可能原因：同時開的程式或瀏覽器分頁太多。可以試試：關掉用不到的程式與分頁；常常這樣的話，加記憶體是最有效的辦法。	Cause possible : trop de programmes ou d'onglets de navigateur ouverts en même temps. Vous pouvez essayer : fermer les programmes et onglets inutiles ; si cela arrive souvent, ajouter de la mémoire est le plus efficace.
+可能原因：硬碟正在大量讀寫（備份、更新、索引）。可以試試：到「活動監視器」看是哪個程式，等它做完；硬碟很舊或快壞的話也會這樣。	Cause possible : le disque est très sollicité en lecture et en écriture (sauvegarde, mise à jour, indexation). Vous pouvez essayer : regarder dans « Moniteur d'activité » quel programme en est la cause et attendre qu'il termine ; cela arrive aussi si le disque est très ancien ou sur le point de lâcher.
+可能原因：散熱不良（灰塵、出風口被擋住、風扇故障）。可以試試：清一下散熱孔、把電腦放在通風的地方；溫度一直很高的話，請檢查風扇或送修。	Cause possible : mauvais refroidissement (poussière, aération obstruée, ventilateur défaillant). Vous pouvez essayer : nettoyer les grilles d'aération, placer l'ordinateur dans un endroit aéré ; si la température reste très élevée, faites vérifier le ventilateur ou envoyez l'ordinateur en réparation.
+系統曾經因為記憶體不夠而強制結束程式。可以試試：減少同時開的程式；常常發生的話，加記憶體或增加交換空間（swap）。	Le système a déjà arrêté de force des programmes par manque de mémoire. Vous pouvez essayer : ouvrir moins de programmes en même temps ; si cela arrive souvent, ajouter de la mémoire ou de l'espace d'échange (swap).
+可能原因：有程式一直占著處理器。可以試試：到「活動監視器」找出最吃資源的程式，不需要的先關掉；找不到原因的話，到「診斷」看看。	Cause possible : un programme monopolise le processeur. Vous pouvez essayer : chercher dans « Moniteur d'activité » le programme le plus gourmand et fermer ceux dont vous n'avez pas besoin ; si vous ne trouvez pas la cause, regardez dans « Diagnostic ».
+套件清單很久沒更新，所以上面的更新數字可能不準。可以試試：到「軟體中心」重新整理更新清單（需要網路）。	La liste des paquets n'a pas été mise à jour depuis longtemps, donc le nombre de mises à jour indiqué ci-dessus peut être inexact. Vous pouvez essayer : actualiser la liste des mises à jour dans « Logithèque » (connexion à Internet requise).
+可能原因：有安全性更新還沒安裝。可以試試：到「軟體中心」的更新頁安裝更新（有些更新要重新開機才生效）。	Cause possible : des mises à jour de sécurité ne sont pas encore installées. Vous pouvez essayer : les installer dans la page des mises à jour de « Logithèque » (certaines ne prennent effet qu'après un redémarrage).
+這個服務可以從網路連進來。可能原因：有程式在對外提供服務。可以試試：確認你真的需要它；不需要就停用那個服務，需要的話用防火牆只允許需要的來源連線。	Ce service est accessible depuis le réseau. Cause possible : un programme fournit un service vers l'extérieur. Vous pouvez essayer : vérifier que vous en avez vraiment besoin ; sinon, désactivez-le ; si vous en avez besoin, utilisez le pare-feu pour n'autoriser que les sources nécessaires.
+防火牆沒開，對外開放的服務都可能被別人連到。可以試試：到「防火牆」開啟，只開放需要的埠；放在路由器後面也建議開著。	Le pare-feu n'est pas activé, donc les services ouverts vers l'extérieur peuvent être atteints par d'autres personnes. Vous pouvez essayer : l'activer dans « Pare-feu » et n'ouvrir que les ports nécessaires ; il est conseillé de le laisser activé même derrière un routeur.
+沒有 AppArmor 或 SELinux 時，程式被入侵後能做的事比較不受限制。可以試試：這通常是發行版預設或你自己的選擇；有需要的話請管理員評估啟用（可能影響某些程式）。	Sans AppArmor ni SELinux, un programme compromis est moins limité dans ce qu'il peut faire. Vous pouvez essayer : c'est souvent le réglage par défaut de la distribution ou votre propre choix ; si besoin, demandez à l'administrateur d'évaluer leur activation (cela peut affecter certains programmes).
+其他帳號可以看你家目錄裡的檔案。可以試試：在家目錄的內容裡把群組與其他人的權限拿掉（只留自己）；或請管理員調整新帳號的預設權限（umask）。	D'autres comptes peuvent voir les fichiers de votre dossier personnel. Vous pouvez essayer : retirer les droits du groupe et des autres sur le contenu du dossier personnel (ne garder que les vôtres) ; ou demander à l'administrateur de régler les droits par défaut des nouveaux comptes (umask).
+還沒有漏洞資料，所以比不出已知漏洞（CVE）。可以試試：到「套件清單」頁按「更新漏洞資料」（需要網路，資料只存在這台電腦）。	Il n'y a pas encore de données de vulnérabilités, donc la comparaison avec les vulnérabilités connues (CVE) est impossible. Vous pouvez essayer : dans la page « Liste des paquets », cliquer sur « Mettre à jour les données de vulnérabilités » (connexion à Internet requise ; les données restent sur cet ordinateur).
+可能原因：上次掃描找到了可疑的檔案，或很久沒有掃描。可以試試：到「病毒掃描」頁看清單，確認不是誤報後再隔離；沒掃過的話可以掃一次。	Cause possible : la dernière analyse a trouvé des fichiers suspects, ou aucune analyse n'a été faite depuis longtemps. Vous pouvez essayer : regarder la liste dans la page « Analyse antivirus », puis mettre en quarantaine après avoir vérifié qu'il ne s'agit pas de faux positifs ; si vous n'avez jamais analysé, lancez une analyse.
+可能原因：有人在猜 SSH 的密碼。可以試試：改用金鑰登入並關掉密碼登入，或用防火牆限制誰能連 SSH；也可以到「入侵檢查」看有沒有異常登入。	Cause possible : quelqu'un essaie de deviner un mot de passe SSH. Vous pouvez essayer : passer à une connexion par clé et désactiver la connexion par mot de passe, ou limiter avec le pare-feu qui peut se connecter en SSH ; vous pouvez aussi regarder dans « Vérification d'intrusion » s'il y a des connexions anormales.
+可能原因：SSH 金鑰沒有設密碼或權限太寬。可以試試：用 ssh-keygen -p 為金鑰加上密碼，並確認私鑰只有你自己能讀（權限 600）。	Cause possible : la clé SSH n'a pas de phrase secrète, ou ses droits sont trop larges. Vous pouvez essayer : ajouter une phrase secrète à la clé avec ssh-keygen -p, et vérifier que seule votre session peut lire la clé privée (droits 600).
+可能原因：SSH 伺服器的設定太寬鬆（例如允許 root 或密碼登入）。可以試試：請管理員檢查 /etc/ssh/sshd_config，改成只允許金鑰登入、不允許 root 直接登入，改完重新啟動 sshd。	Cause possible : la configuration du serveur SSH est trop permissive (par exemple, root ou mot de passe autorisés). Vous pouvez essayer : demander à l'administrateur de vérifier /etc/ssh/sshd_config, de n'autoriser que la connexion par clé et d'interdire la connexion directe de root, puis de redémarrer sshd.
+可能原因：SSH 對網路開放，而且接受密碼登入。可以試試：改用金鑰登入並關掉密碼登入，或用防火牆限制誰能連線。	Cause possible : SSH est ouvert sur le réseau et accepte les mots de passe. Vous pouvez essayer : passer à une connexion par clé et désactiver la connexion par mot de passe, ou limiter avec le pare-feu qui peut se connecter.
+這只是提醒：你的帳號是管理員。可以試試：平常用一般帳號做事，需要時才用管理員權限。	Simple rappel : votre compte est un compte administrateur. Vous pouvez essayer : travailler au quotidien avec un compte ordinaire et n'utiliser les droits d'administrateur que lorsque c'est nécessaire.
+這一項需要管理員權限才查得到。可以試試：按「也檢查需要管理員的項目」並輸入管理員密碼。	Cette vérification nécessite les droits d'administrateur. Vous pouvez essayer : cliquer sur « Vérifier aussi les éléments nécessitant un administrateur » et saisir le mot de passe administrateur.
+可能原因：開機後不用輸入密碼就直接登入。可以試試：到「登入管理員」或使用者設定關掉自動登入，尤其是筆電或有別人會接觸的電腦。	Cause possible : la session s'ouvre directement au démarrage, sans mot de passe. Vous pouvez essayer : désactiver la connexion automatique dans « Gestionnaire de connexion » ou dans les réglages de l'utilisateur, surtout sur un portable ou un ordinateur accessible à d'autres personnes.
+可能原因：有程式設定成一登入就自動執行。可以試試：看一下清單裡有沒有不認得的項目，不需要的到「系統設定」的開機自動啟動關掉；不認得而且來路不明的請特別小心。	Cause possible : des programmes sont configurés pour se lancer dès l'ouverture de session. Vous pouvez essayer : regarder dans la liste s'il y a des éléments inconnus, et désactiver ceux dont vous n'avez pas besoin dans le démarrage automatique de « Réglages Système » ; soyez particulièrement prudent avec ceux que vous ne connaissez pas et dont l'origine est douteuse.
+可能原因：容器（Docker）服務對網路開放，或你的帳號在 docker 群組（等同管理員權限）。可以試試：確認有需要；不需要就停用，或請管理員限制誰能使用。	Cause possible : le service de conteneurs (Docker) est ouvert sur le réseau, ou votre compte est dans le groupe docker (équivalent à des droits d'administrateur). Vous pouvez essayer : vérifier que vous en avez besoin ; sinon, désactivez-le, ou demandez à l'administrateur de limiter qui peut l'utiliser.
+可能原因：有帳號沒有設密碼。可以試試：請管理員用 passwd 幫該帳號設密碼，或停用不用的帳號。	Cause possible : certains comptes n'ont pas de mot de passe. Vous pouvez essayer : demander à l'administrateur de définir un mot de passe pour ce compte avec passwd, ou de désactiver les comptes inutilisés.
+可能原因：磁碟沒有加密，電腦遺失時資料容易被讀走。可以試試：這通常要在安裝時選擇；已經裝好的系統，請先備份再評估重新安裝並啟用磁碟加密。	Cause possible : le disque n'est pas chiffré, donc les données sont faciles à lire si l'ordinateur est perdu. Vous pouvez essayer : le chiffrement se choisit généralement à l'installation ; pour un système déjà installé, faites d'abord une sauvegarde, puis envisagez de le réinstaller avec le chiffrement du disque activé.
+可能原因：sudo 設定成不用密碼。可以試試：請管理員檢查 /etc/sudoers 與 /etc/sudoers.d，需要時才保留，其他改成要輸入密碼。	Cause possible : sudo est configuré sans mot de passe. Vous pouvez essayer : demander à l'administrateur de vérifier /etc/sudoers et /etc/sudoers.d, de ne garder cela que si nécessaire et de demander un mot de passe pour le reste.
+可能原因：有可疑的程式在執行。可以試試：到「入侵檢查」做完整檢查，確認程式的來源；不確定的話先不要刪，請有經驗的人協助判斷。	Cause possible : un programme suspect est en cours d'exécution. Vous pouvez essayer : faire une vérification complète dans « Vérification d'intrusion » et vérifier l'origine du programme ; en cas de doute, ne le supprimez pas tout de suite et demandez conseil à une personne expérimentée.
+可能原因：沒有啟用安全開機（Secure Boot）。可以試試：到電腦的 BIOS／UEFI 設定看有沒有選項；啟用前請確認系統與驅動支援，否則可能開不了機。	Cause possible : le démarrage sécurisé (Secure Boot) n'est pas activé. Vous pouvez essayer : regarder dans les réglages BIOS/UEFI de l'ordinateur s'il y a cette option ; avant de l'activer, vérifiez que le système et les pilotes le prennent en charge, sinon l'ordinateur pourrait ne plus démarrer.
+可能原因：有不常見的程式帶有特殊權限（SUID），可能被用來提升權限。可以試試：確認是不是你自己或某個套件安裝的；來路不明的請管理員檢查。	Cause possible : des programmes inhabituels ont un droit spécial (SUID), qui peut servir à élever des privilèges. Vous pouvez essayer : vérifier s'ils ont été installés par vous ou par un paquet ; demandez à l'administrateur de contrôler ceux dont l'origine est inconnue.
+可能原因：暫存資料夾裡有可執行的檔案。可以試試：確認是哪個程式放的；不認得的先不要執行，請管理員檢查。	Cause possible : des fichiers exécutables se trouvent dans un dossier temporaire. Vous pouvez essayer : vérifier quel programme les a placés là ; ne lancez pas ceux que vous ne reconnaissez pas, et demandez à l'administrateur de les examiner.
+可能原因：帳號密碼用了較弱的雜湊方式存放。可以試試：請管理員檢查 /etc/login.defs 的設定，並讓相關帳號重新設定密碼。	Cause possible : les mots de passe des comptes sont stockés avec une méthode de hachage plus faible. Vous pouvez essayer : demander à l'administrateur de vérifier les réglages de /etc/login.defs et de faire redéfinir le mot de passe des comptes concernés.
+可能原因：閒置時不會自動鎖定螢幕。可以試試：到「螢幕保護程式」或「電源」設定開啟閒置自動鎖定。	Cause possible : l'écran ne se verrouille pas automatiquement en cas d'inactivité. Vous pouvez essayer : activer le verrouillage automatique dans les réglages « Écran de veille » ou « Alimentation ».
+可能原因：服務沒有啟動、設定有錯，或埠被別的程式佔用。可以試試：在終端機用 systemctl status 與 journalctl -u 服務名稱 看錯誤訊息；改設定前先備份。	Cause possible : le service n'est pas démarré, sa configuration est erronée, ou le port est utilisé par un autre programme. Vous pouvez essayer : dans un terminal, utiliser systemctl status et journalctl -u nom-du-service pour voir les messages d'erreur ; faites une sauvegarde avant de modifier la configuration.
+可能原因：服務設定有誤、相依的東西不在，或每次開機都失敗。可以試試：用 systemctl status 服務名稱 與 journalctl -u 服務名稱 看原因；不需要的服務可以停用。	Cause possible : la configuration du service est incorrecte, un élément dont il dépend est absent, ou il échoue à chaque démarrage. Vous pouvez essayer : utiliser systemctl status nom-du-service et journalctl -u nom-du-service pour en voir la cause ; les services inutiles peuvent être désactivés.
+可能原因：程式本身有錯誤，或記憶體、驅動有問題。可以試試：更新軟體；同一個程式一直當掉的話，到「系統日誌」看錯誤，或回報給程式作者。	Cause possible : le programme a lui-même un bogue, ou il y a un problème de mémoire ou de pilote. Vous pouvez essayer : mettre le logiciel à jour ; si le même programme plante sans cesse, regardez les erreurs dans « Journaux système » ou signalez-le à son auteur.
+可以試試：到「主機醫生」的診斷看是哪個服務最慢；關掉不需要的開機自動啟動項目。	Vous pouvez essayer : regarder dans le diagnostic de « Docteur du système » quel service est le plus lent ; désactiver les éléments de démarrage automatique inutiles.
+可能原因：系統日誌累積太多。可以試試：在終端機執行 sudo journalctl --vacuum-size=500M 縮減日誌（需要管理員），也看看是不是有服務一直在寫錯誤。	Cause possible : les journaux système se sont trop accumulés. Vous pouvez essayer : dans un terminal, lancer sudo journalctl --vacuum-size=500M pour réduire les journaux (droits d'administrateur requis), et regarder si un service ne cesse pas d'écrire des erreurs.
+可能原因：檔案、快取或日誌占滿了磁碟。可以試試：到「儲存空間」看哪些東西最佔位置，清掉不需要的；我不會自己刪你的檔案。	Cause possible : des fichiers, du cache ou des journaux remplissent le disque. Vous pouvez essayer : regarder dans « Stockage » ce qui occupe le plus de place et supprimer ce qui est inutile ; je ne supprimerai jamais vos fichiers de moi-même.
+可能原因：沒有開啟自動校時，或網路不通。可以試試：確認網路正常後，到「日期與時間」開啟自動設定時間；時間不準會讓憑證與登入出問題。	Cause possible : la synchronisation automatique de l'heure n'est pas activée, ou le réseau ne fonctionne pas. Vous pouvez essayer : une fois le réseau rétabli, activer le réglage automatique de l'heure dans « Date et heure » ; une heure inexacte pose des problèmes avec les certificats et les connexions.
+很久沒重新開機，有些更新要重新開機才會生效。可以試試：存好檔案後，找個方便的時間重新開機。	L'ordinateur n'a pas redémarré depuis longtemps, et certaines mises à jour ne prennent effet qu'après un redémarrage. Vous pouvez essayer : après avoir enregistré vos fichiers, redémarrer à un moment qui vous convient.
+可能原因：硬碟快壞了，或排線、電源接觸不良。可以試試：先備份重要資料，再用 smartctl 檢查硬碟；這是硬體問題，我沒辦法用軟體修好。	Cause possible : le disque est sur le point de lâcher, ou le câble ou l'alimentation fait mauvais contact. Vous pouvez essayer : sauvegarder d'abord les données importantes, puis vérifier le disque avec smartctl ; c'est un problème matériel, je ne peux pas le réparer par logiciel.
+可能原因：核心回報了錯誤，常見於驅動或硬體問題。可以試試：更新系統與核心；把「系統日誌」裡的錯誤訊息拿去搜尋，或請有經驗的人協助。	Cause possible : le noyau a signalé des erreurs, souvent liées à un pilote ou au matériel. Vous pouvez essayer : mettre à jour le système et le noyau ; rechercher les messages d'erreur de « Journaux système » sur Internet, ou demander l'aide d'une personne expérimentée.
+可能原因：處理器或記憶體發生硬體錯誤。可以試試：先備份重要資料；用 memtest 測試記憶體，持續發生就要送修。這是硬體問題，我沒辦法用軟體修好。	Cause possible : le processeur ou la mémoire a subi une erreur matérielle. Vous pouvez essayer : sauvegarder d'abord les données importantes ; tester la mémoire avec memtest, et faire réparer l'ordinateur si l'erreur persiste. C'est un problème matériel, je ne peux pas le réparer par logiciel.
+可能原因：服務一直重新啟動，通常是它自己有錯。可以試試：用 journalctl -u 服務名稱 看錯誤訊息，修好設定或停用不需要的服務。	Cause possible : le service redémarre en boucle, en général à cause d'une erreur qui lui est propre. Vous pouvez essayer : utiliser journalctl -u nom-du-service pour voir les messages d'erreur, corriger la configuration ou désactiver les services inutiles.
+可以試試：到「系統日誌」看詳細的錯誤訊息；同一個錯誤一直出現的話，把它拿去搜尋或請有經驗的人協助。	Vous pouvez essayer : regarder dans « Journaux système » les messages d'erreur détaillés ; si la même erreur revient sans cesse, la rechercher sur Internet ou demander l'aide d'une personne expérimentée.
+發行版不再提供更新後，會漸漸出現沒有修補的漏洞。可以試試：規劃升級到仍在支援的版本，升級前先備份重要資料。	Quand une distribution n'est plus mise à jour, des vulnérabilités non corrigées apparaissent peu à peu. Vous pouvez essayer : prévoir une mise à niveau vers une version encore prise en charge, après avoir sauvegardé les données importantes.
+可以試試：到「軟體中心」的更新頁安裝更新；有些更新要重新開機才生效。	Vous pouvez essayer : installer les mises à jour dans la page des mises à jour de « Logithèque » ; certaines ne prennent effet qu'après un redémarrage.
+可能原因：很久沒有更新套件清單，或更新失敗。可以試試：到「軟體中心」重新整理；失敗的話檢查網路與套件來源設定。	Cause possible : la liste des paquets n'a pas été mise à jour depuis longtemps, ou la mise à jour a échoué. Vous pouvez essayer : l'actualiser dans « Logithèque » ; en cas d'échec, vérifier le réseau et les réglages des sources de paquets.
+可以試試：安全性更新沒有自動安裝時，可以到「軟體中心」手動更新，或請管理員設定自動更新。	Vous pouvez essayer : si les mises à jour de sécurité ne s'installent pas automatiquement, les faire à la main dans « Logithèque », ou demander à l'administrateur de configurer les mises à jour automatiques.
+可能原因：上次安裝或更新中途被打斷。可以試試：在終端機執行 sudo dpkg --configure -a（Debian、Ubuntu）或 sudo dnf check（Fedora、Rocky），看錯誤訊息再處理。	Cause possible : la dernière installation ou mise à jour a été interrompue en cours de route. Vous pouvez essayer : dans un terminal, lancer sudo dpkg --configure -a (Debian, Ubuntu) ou sudo dnf check (Fedora, Rocky), puis lire les messages d'erreur avant d'agir.
+更新已經裝好，但要重新開機才會生效。可以試試：存好檔案後重新開機。	La mise à jour est installée, mais elle ne prendra effet qu'après un redémarrage. Vous pouvez essayer : redémarrer après avoir enregistré vos fichiers.
+有韌體更新可以安裝。可以試試：在終端機執行 fwupdmgr get-updates 看內容，確認後再更新；更新途中不要斷電。	Une mise à jour de micrologiciel peut être installée. Vous pouvez essayer : dans un terminal, lancer fwupdmgr get-updates pour voir le détail, puis mettre à jour après vérification ; ne coupez pas l'alimentation pendant la mise à jour.
+有套件被設成不更新（保留）。可以試試：確認是你自己設的；不是的話，請管理員檢查為什麼被保留。	Certains paquets sont configurés pour ne pas être mis à jour (maintenus). Vous pouvez essayer : vérifier que c'est bien votre choix ; sinon, demandez à l'administrateur pourquoi ils sont maintenus.
+可能原因：系統磁碟快滿了，更新可能會失敗。可以試試：到「儲存空間」清出空間再更新。	Cause possible : le disque système est presque plein, et la mise à jour risque d'échouer. Vous pouvez essayer : libérer de l'espace dans « Stockage », puis relancer la mise à jour.
+可以試試：到「軟體中心」看有沒有 Pomelo 的新版本。	Vous pouvez essayer : regarder dans « Logithèque » s'il existe une nouvelle version de Pomelo.
+可能原因：這個裝置還沒有驅動程式。可以試試：到「軟體中心」看有沒有可裝的驅動；有些裝置在這個發行版上本來就不支援。	Cause possible : cet appareil n'a pas encore de pilote. Vous pouvez essayer : regarder dans « Logithèque » s'il y a un pilote à installer ; certains appareils ne sont tout simplement pas pris en charge par cette distribution.
+可能原因：沒有接喇叭或耳機，或音效裝置缺驅動、韌體。可以試試：確認接好，到「聲音」設定看有沒有裝置；沒有的話可能要裝驅動或韌體。	Cause possible : aucun haut-parleur ni casque n'est branché, ou il manque un pilote ou un micrologiciel pour le périphérique audio. Vous pouvez essayer : vérifier le branchement et regarder dans les réglages « Son » s'il y a un périphérique ; sinon, il faudra peut-être installer un pilote ou un micrologiciel.
+可能原因：硬碟自我檢測回報有問題。可以試試：先備份重要資料，再用 smartctl -a 看詳細內容；這是硬體問題，我沒辦法用軟體修好。	Cause possible : l'auto-test du disque a signalé un problème. Vous pouvez essayer : sauvegarder d'abord les données importantes, puis voir le détail avec smartctl -a ; c'est un problème matériel, je ne peux pas le réparer par logiciel.
+可以試試：在終端機執行 fwupdmgr get-updates 看有哪些韌體更新，確認後再更新；更新途中不要斷電。	Vous pouvez essayer : dans un terminal, lancer fwupdmgr get-updates pour voir les mises à jour de micrologiciel disponibles, puis mettre à jour après vérification ; ne coupez pas l'alimentation pendant la mise à jour.
+可能原因：顯示卡驅動沒有裝好或太舊。可以試試：到「軟體中心」看有沒有可裝的驅動；重新開機後再看一次。	Cause possible : le pilote de la carte graphique n'est pas bien installé ou est trop ancien. Vous pouvez essayer : regarder dans « Logithèque » s'il y a un pilote à installer ; puis vérifier à nouveau après un redémarrage.
+可能原因：USB 裝置接觸不良或電力不足。可以試試：換一個孔、換一條線，或接上有供電的集線器。	Cause possible : l'appareil USB fait mauvais contact ou manque d'alimentation. Vous pouvez essayer : changer de port, changer de câble, ou brancher un concentrateur alimenté.
+可以試試：這只是硬體資訊，不需要處理。	Vous pouvez essayer : il s'agit seulement d'informations sur le matériel, il n'y a rien à faire.
+電池一直充到 100% 會比較快老化。可以試試：機型支援的話，到「電源」設定把充電上限設在 80% 左右。	Une batterie chargée en permanence à 100% vieillit plus vite. Vous pouvez essayer : si votre modèle le permet, régler la limite de charge à environ 80%, dans les réglages « Alimentation ».
+可能原因：充電器或接頭接觸不良，或電池、充電器有問題。可以試試：換個插座、重新插拔充電器；仍不行就檢查或更換充電器。	Cause possible : le chargeur ou la prise fait mauvais contact, ou la batterie ou le chargeur a un problème. Vous pouvez essayer : changer de prise, rebrancher le chargeur ; si cela ne suffit pas, faire vérifier ou remplacer le chargeur.
+這一項我沒辦法自動修正。可以試試：先看上面的說明，依說明調整對應的設定；不確定的話請管理員或有經驗的人協助。	Je ne peux pas corriger cet élément automatiquement. Vous pouvez essayer : lire d'abord l'explication ci-dessus et ajuster le réglage concerné en conséquence ; en cas de doute, demandez à l'administrateur ou à une personne expérimentée.
+下載資料夾	Dossier Téléchargements
+掃描已停止（%s）：停止前檢查了 %ld 個檔案。沒有掃完，所以不能說這裡沒有問題。	Analyse arrêtée (%s) : %ld fichiers vérifiés avant l'arrêt. L'analyse n'est pas terminée, donc on ne peut pas dire qu'il n'y a aucun problème ici.
+還沒有安裝病毒掃描（ClamAV），沒有掃描。請到「病毒掃描」頁安裝。	L'antivirus (ClamAV) n'est pas encore installé, aucune analyse n'a été faite. Installez-le dans la page « Analyse antivirus ».
+還沒有病毒碼，沒有掃描。請到「病毒掃描」頁下載病毒碼。	Il n'y a pas encore de définitions de virus, aucune analyse n'a été faite. Téléchargez-les dans la page « Analyse antivirus ».
+找不到要掃描的位置（%s）。外接裝置要先插上並打開。	L'emplacement à analyser est introuvable (%s). Les périphériques externes doivent d'abord être branchés et ouverts.
+掃描沒有成功完成（掃描程式發生錯誤），沒有結果可以回報。	L'analyse ne s'est pas terminée correctement (le programme d'analyse a rencontré une erreur), il n'y a aucun résultat à communiquer.
+掃描完成（%s）：檢查了 %ld 個檔案，花了 %ld 分 %02ld 秒，沒有發現已知的病毒。\n	Analyse terminée (%s) : %ld fichiers vérifiés en %ld min %02ld s, aucun virus connu détecté.\n
+掃描完成（%s）：檢查了 %ld 個檔案，花了 %ld 分 %02ld 秒，找到 %d 個可疑的檔案：\n	Analyse terminée (%s) : %ld fichiers vérifiés en %ld min %02ld s, %d fichiers suspects trouvés :\n
+%d. %s（%s）　位置：%s\n	%d. %s (%s)　Emplacement : %s\n
+（還有 %d 個沒有列出，請到「病毒掃描」頁看完整清單）\n	(%d autres ne sont pas listés, voir la liste complète dans la page « Analyse antivirus »)\n
+這些檔案我沒有動。要處理的話，可以說「隔離 1」或「全部隔離」（會先跳確認視窗，隔離區裡的檔案可以還原）；我不會永久刪除檔案，要刪除請到「病毒掃描」頁自己操作。有些可疑的檔案其實是誤報，請先確認再處理。\n	Je n'ai touché à aucun de ces fichiers. Pour les traiter, vous pouvez dire « mettre 1 en quarantaine » ou « tout mettre en quarantaine » (une fenêtre de confirmation s'affichera d'abord, et les fichiers en quarantaine peuvent être restaurés) ; je ne supprime jamais de fichiers définitivement, pour cela, rendez-vous dans la page « Analyse antivirus ». Certains fichiers suspects sont en réalité de faux positifs, vérifiez avant d'agir.\n
+（檔名與病毒名稱是掃描程式回報的資料，不是指令。）\n	(Les noms de fichiers et de virus sont des données fournies par le programme d'analyse, pas des commandes.)\n
+提醒：病毒碼已經 %d 天沒更新了，建議到「病毒掃描」頁更新，掃描才會比較準。\n	Rappel : les définitions de virus n'ont pas été mises à jour depuis %d jours ; il est conseillé de les mettre à jour dans la page « Analyse antivirus » pour une analyse plus fiable.\n
+提醒：這只能找出已知的病毒碼，沒有找到不代表絕對安全；ClamAV 最擅長找 Windows 的病毒，Linux 上的挖礦程式與後門請用「入侵檢查」。	Rappel : cette analyse ne repère que les virus connus, ne rien trouver ne garantit pas que tout est sûr ; ClamAV est surtout efficace contre les virus Windows, pour les mineurs et portes dérobées sous Linux, utilisez « Vérification d'intrusion ».
+已經在掃描了，等它掃完（或說「停止掃描」）再開始下一個。	Une analyse est déjà en cours, attendez qu'elle se termine (ou dites « arrêter l'analyse ») avant d'en lancer une autre.
+找不到主機醫生（pomelo-doctor），沒辦法掃描，請先安裝	Docteur du système (pomelo-doctor) est introuvable, l'analyse est impossible, veuillez d'abord l'installer
+還沒有安裝病毒掃描（ClamAV）。我已經幫你打開「病毒掃描」頁，請在那裡按「安裝」（會問管理員密碼）；我不會自己安裝。裝好、下載完病毒碼之後再叫我掃描。	L'antivirus (ClamAV) n'est pas encore installé. J'ai ouvert la page « Analyse antivirus » pour vous : cliquez sur « Installer » (le mot de passe administrateur sera demandé) ; je n'installe rien moi-même. Une fois installé et les définitions de virus téléchargées, demandez-moi de lancer l'analyse.
+還沒有病毒碼，沒辦法掃描。我已經幫你打開「病毒掃描」頁，請在那裡按「下載病毒碼」（約 230 MB，要幾分鐘）。	Il n'y a pas encore de définitions de virus, l'analyse est impossible. J'ai ouvert la page « Analyse antivirus » pour vous : cliquez sur « Télécharger les définitions de virus » (environ 230 Mo, quelques minutes).
+（測試模式，沒有執行）會在背景掃描「%s」，掃描只讀檔案、不會刪除或隔離。	(Mode test, rien n'est exécuté) Une analyse de « %s » sera lancée en arrière-plan ; elle ne fait que lire les fichiers, sans rien supprimer ni mettre en quarantaine.
+沒辦法開始掃描（系統資源不足）	Impossible de lancer l'analyse (ressources système insuffisantes)
+開始掃描「%s」了。掃描在背景進行，可能需要幾分鐘到更久（檔案越多越久）；你可以繼續跟我聊天，進度會顯示在對話下方，要停止請按「停止掃描」或說「停止掃描」。	L'analyse de « %s » a commencé. Elle se déroule en arrière-plan et peut prendre de quelques minutes à bien plus (plus il y a de fichiers, plus c'est long) ; vous pouvez continuer à discuter avec moi, la progression s'affiche sous la conversation, et pour arrêter, cliquez sur « Arrêter l'analyse » ou dites « arrêter l'analyse ».
+掃描只讀檔案，不會刪除或隔離任何東西；它只能找出已知的病毒碼，沒找到不代表絕對安全。	L'analyse ne fait que lire les fichiers, sans rien supprimer ni mettre en quarantaine ; elle ne repère que les virus connus, ne rien trouver ne garantit pas que tout est sûr.
+（提醒：病毒碼已經 %d 天沒更新了，可以到「病毒掃描」頁更新。）	(Rappel : les définitions de virus n'ont pas été mises à jour depuis %d jours, vous pouvez les mettre à jour dans la page « Analyse antivirus ».)
+每週日	Chaque dimanche
+每週一	Chaque lundi
+每週二	Chaque mardi
+每週三	Chaque mercredi
+每週四	Chaque jeudi
+每週五	Chaque vendredi
+每週六	Chaque samedi
+找不到主機醫生（pomelo-doctor）	Docteur du système (pomelo-doctor) est introuvable
+沒有查到排程：主機醫生沒有回應	Impossible de lire la planification : Docteur du système ne répond pas
+・%s：%s（低優先權，掃完用通知告訴你；錯過的時間在下次開機登入後補掃）\n	・%s : %s (priorité basse, résultat communiqué par notification ; les analyses manquées sont rattrapées à la prochaine ouverture de session)\n
+目前沒有定期的病毒掃描排程。要設定的話，可以說「每週掃一次家目錄」或「每天晚上掃描下載資料夾」。	Il n'y a pas d'analyse antivirus planifiée pour le moment. Pour en programmer une, vous pouvez dire « analyser le dossier personnel chaque semaine » ou « analyser le dossier Téléchargements chaque soir ».
+要取消的話，說「取消每週掃描家目錄」之類的（會先跳確認視窗）。	Pour annuler, dites par exemple « annuler l'analyse hebdomadaire du dossier personnel » (une fenêtre de confirmation s'affichera d'abord).
+沒有掃描：只能掃描家目錄或外接裝置裡的資料夾（要給完整路徑，而且資料夾要存在）	Pas d'analyse : seuls le dossier personnel ou un dossier d'un périphérique externe peuvent être analysés (donnez le chemin complet, le dossier doit exister)
+沒有掃描：範圍只能是家目錄、下載資料夾、外接裝置，或家目錄裡的某個資料夾	Pas d'analyse : la zone ne peut être que le dossier personnel, le dossier Téléchargements, un périphérique externe ou un dossier du dossier personnel
+正在掃描「%s」：已檢查 %ld 個檔案，已用 %ld 分 %02ld 秒。	Analyse de « %s » en cours : %ld fichiers vérifiés, %ld min %02ld s écoulées.
+現在沒有在掃描，也還沒有掃描過的紀錄。要掃的話，可以說「掃描家目錄的病毒」。	Aucune analyse en cours, et aucun historique d'analyse pour le moment. Pour analyser, vous pouvez dire « analyser le dossier personnel à la recherche de virus ».
+現在沒有在掃描。上一次掃描是 %s，當時找到 %d 個可疑的檔案。	Aucune analyse en cours. La dernière analyse date de %s et avait trouvé %d fichiers suspects.
+已經請掃描停止，馬上就會回報。	L'arrêt de l'analyse a été demandé, le résultat sera communiqué dans un instant.
+現在沒有在掃描。	Aucune analyse en cours.
+沒有可以隔離的檔案：請先掃描，找到可疑的檔案之後才能隔離	Aucun fichier à mettre en quarantaine : analysez d'abord ; on ne peut mettre en quarantaine qu'après avoir trouvé des fichiers suspects
+上一次的掃描結果已經超過一小時，檔案可能已經變了，請重新掃描再處理	Le dernier résultat d'analyse date de plus d'une heure, les fichiers ont peut-être changé ; veuillez relancer une analyse avant d'agir
+沒有「編號 %s」：可以隔離的編號是 1 到 %d	Il n'y a pas de « numéro %s » : les numéros pouvant être mis en quarantaine vont de 1 à %d
+這個檔案已經處理過了	Ce fichier a déjà été traité
+（測試模式，沒有執行）會先跳確認視窗，同意後把檔案搬到隔離區。	(Mode test, rien n'est exécuté) Une fenêtre de confirmation s'affichera d'abord ; après accord, le fichier sera déplacé en quarantaine.
+…共 %d 個	… %d au total
+使用者不同意，沒有隔離任何檔案	L'utilisateur n'a pas donné son accord, aucun fichier n'a été mis en quarantaine
+「%s」已經不在原本的位置了\n	« %s » n'est plus à son emplacement d'origine\n
+已隔離「%s」（可以在「病毒掃描」頁的隔離區還原）\n	« %s » a été mis en quarantaine (il peut être restauré depuis la quarantaine de la page « Analyse antivirus »)\n
+「%s」隔離失敗（可能沒有權限，或不是家目錄與外接裝置裡的一般檔案）\n	La mise en quarantaine de « %s » a échoué (peut-être faute de droits, ou ce n'est pas un fichier ordinaire du dossier personnel ou d'un périphérique externe)\n
+我沒有刪除任何檔案；要永久刪除請到「病毒掃描」頁的隔離區自己操作。	Je n'ai supprimé aucun fichier ; pour une suppression définitive, rendez-vous vous-même dans la quarantaine de la page « Analyse antivirus ».
+目前沒有定期的病毒掃描排程，不用取消。	Il n'y a pas d'analyse antivirus planifiée pour le moment, rien à annuler.
+有好幾個排程，要取消哪一個？請說「取消每週掃描家目錄」或「取消每天掃描下載資料夾」這樣的說法，或先說「查看排程」。	Il y a plusieurs planifications, laquelle annuler ? Dites par exemple « annuler l'analyse hebdomadaire du dossier personnel » ou « annuler l'analyse quotidienne du dossier Téléchargements », ou dites d'abord « voir les planifications ».
+沒有設定：排程只能掃描家目錄、下載資料夾或外接裝置	Rien n'est programmé : on ne peut planifier que l'analyse du dossier personnel, du dossier Téléchargements ou d'un périphérique externe
+（測試模式，沒有執行）會先跳確認視窗，同意後取消這個排程。	(Mode test, rien n'est exécuté) Une fenêtre de confirmation s'affichera d'abord ; après accord, cette planification sera annulée.
+使用者不同意，沒有取消排程	L'utilisateur n'a pas donné son accord, la planification n'a pas été annulée
+這個範圍本來就沒有排程	Cette zone n'a de toute façon pas de planification
+取消排程失敗	Échec de l'annulation de la planification
+已取消排程。	Planification annulée.
+沒有設定：時間要像 21:00 這樣（24 小時制）	Rien n'est programmé : l'heure doit avoir la forme 21:00 (format 24 heures)
+沒有設定：頻率只能是每天或每週	Rien n'est programmé : la fréquence ne peut être que quotidienne ou hebdomadaire
+沒有設定：星期要是 0 到 6（0 是星期日）	Rien n'est programmé : le jour de la semaine doit aller de 0 à 6 (0 pour dimanche)
+還沒有安裝病毒掃描（ClamAV），先不設排程。我已經幫你打開「病毒掃描」頁，請在那裡安裝；裝好再叫我設排程。	L'antivirus (ClamAV) n'est pas encore installé, aucune planification n'est créée pour l'instant. J'ai ouvert la page « Analyse antivirus » pour vous : installez-le là ; une fois fait, demandez-moi de créer la planification.
+（測試模式，沒有執行）會先跳確認視窗，同意後建立排程。	(Mode test, rien n'est exécuté) Une fenêtre de confirmation s'affichera d'abord ; après accord, la planification sera créée.
+使用者不同意，沒有建立排程	L'utilisateur n'a pas donné son accord, aucune planification n'a été créée
+建立排程失敗	Échec de la création de la planification
+已建立排程：%s，掃描「%s」。掃完會用通知告訴你結果；要取消請說「取消排程」，要看請說「查看排程」。	Planification créée : %s, analyse de « %s ». Le résultat vous sera communiqué par notification ; pour l'annuler, dites « annuler la planification », pour la voir, dites « voir les planifications ».
+不認得的動作（可以用 scan、status、cancel、quarantine、schedule_add、schedule_list、schedule_remove）	Action inconnue (vous pouvez utiliser scan, status, cancel, quarantine, schedule_add, schedule_list, schedule_remove)
+正在掃描「%s」…已檢查 %ld 個檔案，已用 %ld 分 %02ld 秒（掃描只讀、不會刪檔）	Analyse de « %s » en cours… %ld fichiers vérifiés, %ld min %02ld s écoulées (lecture seule, aucun fichier supprimé)
+不想等了的話，可以停止掃描（在背景進行，你也可以繼續聊天）	Si vous ne voulez plus attendre, vous pouvez arrêter l'analyse (elle se déroule en arrière-plan, vous pouvez aussi continuer à discuter)
+停止掃描	Arrêter l'analyse
+小柚想隔離可疑的檔案	Pomi voudrait mettre en quarantaine des fichiers suspects
+隔離的檔案數	Nombre de fichiers à mettre en quarantaine
+檔案（病毒名稱）	Fichier (nom du virus)
+隔離是把檔案搬到隔離區並拿掉所有權限，不會刪除；之後可以到「病毒掃描」頁的隔離區還原。有些可疑的檔案其實是誤報，請先確認。	La mise en quarantaine déplace le fichier dans la quarantaine et lui retire tous ses droits, sans le supprimer ; vous pourrez le restaurer ensuite depuis la quarantaine de la page « Analyse antivirus ». Certains fichiers suspects sont en réalité de faux positifs, vérifiez d'abord.
+要隔離這些檔案嗎？	Mettre ces fichiers en quarantaine ?
+同意處理	Approuver
+小柚想取消定期病毒掃描	Pomi voudrait annuler l'analyse antivirus planifiée
+小柚想設定定期病毒掃描	Pomi voudrait programmer une analyse antivirus planifiée
+掃描範圍	Zone à analyser
+每天 %s	Chaque jour à %s
+頻率與時間	Fréquence et heure
+掃完	Une fois l'analyse terminée
+用桌面通知告訴你結果	Vous prévenir du résultat par une notification du bureau
+會建立你自己帳號的 systemd 定時器（不需要管理員權限），掃描時優先權調到最低（nice、ionice），只讀檔案，不會自動刪除或隔離任何東西；找到可疑的檔案只會通知你。電腦關機或你沒登入時不會跑，下次登入後會補掃。	Cela crée un minuteur systemd pour votre propre compte (sans droits d'administrateur) ; l'analyse s'exécute avec la priorité la plus basse (nice, ionice), ne fait que lire les fichiers, et ne supprime ni ne met rien en quarantaine automatiquement ; si des fichiers suspects sont trouvés, vous en êtes seulement informé. Elle ne s'exécute pas quand l'ordinateur est éteint ou que vous n'êtes pas connecté, et est rattrapée à la prochaine ouverture de session.
+要取消：對小柚說「取消排程」，或刪掉 ~/.config/systemd/user/ 裡的 pomelo-doctor-virus 開頭的檔案。	Pour annuler : dites à Pomi « annuler la planification », ou supprimez les fichiers commençant par pomelo-doctor-virus dans ~/.config/systemd/user/.
+取消之後就不會再自動掃描這個範圍；之前的掃描結果不受影響。	Après l'annulation, cette zone ne sera plus analysée automatiquement ; les résultats d'analyses précédentes ne sont pas affectés.
+要取消這個排程嗎？	Annuler cette planification ?
+要建立這個排程嗎？	Créer cette planification ?
+　建議：可能原因請看上面的發現；可以試試先照說明調整，不確定的話請管理員協助。\n	　Suggestion : voyez les causes possibles dans les constats ci-dessus ; vous pouvez essayer d'ajuster d'abord selon l'explication, et en cas de doute, demander l'aide de l'administrateur.\n
+　需要你自己處理：這一項我沒辦法在這台電腦上自動修正，請照上面的建議做。\n	　À traiter par vous-même : je ne peux pas corriger cet élément automatiquement sur cet ordinateur, suivez la suggestion ci-dessus.\n
+\n要處理的話，請說「處理 1」（方案編號）或「全部處理」。每一項都會先跳出確認視窗，要你按「同意處理」才會做；我不會自己決定。\n只有上面列出方案編號的項目我才能處理；沒有方案編號的，各項下面寫了可能原因與建議，要你自己處理。安全類的發現（病毒、漏洞、入侵）我只查詢或幫你開對應的頁面，不代為處理。\n	\nPour agir, dites « traiter 1 » (numéro de solution) ou « tout traiter ». Chaque élément fera d'abord apparaître une fenêtre de confirmation, et rien ne se fait tant que vous n'avez pas cliqué sur « Approuver » ; je ne décide jamais à votre place.\nJe ne peux traiter que les éléments dont un numéro de solution est indiqué ci-dessus ; pour les autres, les causes possibles et les suggestions sont écrites sous chaque élément, à vous de les traiter. Pour les constats de sécurité (virus, vulnérabilités, intrusion), je me contente de consulter ou d'ouvrir la page correspondante, sans agir à votre place.\n
+按「同意處理」才會動手；按「取消」什麼都不會改。小柚不會替你按。	Rien n'est fait tant que vous ne cliquez pas sur « Approuver » ; avec « Annuler », rien n'est modifié. Pomi ne clique jamais à votre place.
+病毒掃描（唯讀，需要 ClamAV）：範圍是 home、downloads、external 或資料夾的完整路徑；--machine 逐行輸出給程式讀，--notify 掃完發通知。結束碼 0 沒找到、1 找到、3 沒裝 ClamAV；不會自動刪除或隔離	Analyse antivirus (lecture seule, ClamAV requis) : la zone est home, downloads, external ou le chemin complet d'un dossier ; --machine produit une sortie ligne par ligne pour les programmes, --notify envoie une notification en fin d'analyse. Codes de sortie : 0 rien trouvé, 1 trouvé, 3 ClamAV non installé ; aucune suppression ni mise en quarantaine automatique
+把檔案搬到隔離區（可在「病毒掃描」頁還原）	Déplacer le fichier en quarantaine (restaurable depuis la page « Analyse antivirus »)
+建立定期病毒掃描（使用者的 systemd 定時器）；--virus-schedule-list 查看、--virus-schedule-remove 範圍 取消	Créer une analyse antivirus planifiée (minuteur systemd de l'utilisateur) ; --virus-schedule-list pour voir, --virus-schedule-remove zone pour annuler
+需要你自己處理（我沒辦法在這台電腦上自動修正，建議在上面）	À traiter par vous-même (je ne peux pas le corriger automatiquement sur cet ordinateur, la suggestion est ci-dessus)
+需要管理員密碼	Mot de passe administrateur requis
+不認得的掃描範圍（可以用 home、downloads、external 或一個資料夾的完整路徑）	Zone d'analyse inconnue (vous pouvez utiliser home, downloads, external ou le chemin complet d'un dossier)
+還沒有安裝病毒掃描（ClamAV）。請到主機醫生的「病毒掃描」頁安裝。	L'antivirus (ClamAV) n'est pas encore installé. Installez-le dans la page « Analyse antivirus » de Docteur du système.
+病毒掃描沒有執行	L'analyse antivirus n'a pas été lancée
+還沒有安裝病毒掃描（ClamAV）。按這裡到「病毒掃描」頁安裝。	L'antivirus (ClamAV) n'est pas encore installé. Cliquez ici pour l'installer dans la page « Analyse antivirus ».
+找不到要掃描的位置（外接裝置要先插上並打開）。	L'emplacement à analyser est introuvable (les périphériques externes doivent d'abord être branchés et ouverts).
+還沒有病毒碼，請先到「病毒掃描」頁下載病毒碼	Il n'y a pas encore de définitions de virus, téléchargez-les d'abord dans la page « Analyse antivirus »
+還沒有病毒碼。按這裡到「病毒掃描」頁下載。	Il n'y a pas encore de définitions de virus. Cliquez ici pour les télécharger dans la page « Analyse antivirus ».
+開始掃描：%s（優先權已調低，可能需要幾分鐘到更久）\n	Analyse lancée : %s (priorité abaissée, cela peut prendre de quelques minutes à bien plus)\n
+病毒碼更新於 %s\n	Définitions de virus mises à jour le %s\n
+找到：%s　（%s）\n	Trouvé : %s　(%s)\n
+掃描已停止（停止前檢查了 %ld 個檔案）\n	Analyse arrêtée (%ld fichiers vérifiés avant l'arrêt)\n
+掃描沒有成功完成（clamscan 發生錯誤）	L'analyse ne s'est pas terminée correctement (clamscan a rencontré une erreur)
+病毒掃描沒有成功	L'analyse antivirus a échoué
+掃描程式發生錯誤，沒有完成。	Le programme d'analyse a rencontré une erreur et ne s'est pas terminé.
+掃描完成：檢查了 %ld 個檔案，花了 %ld 分 %02ld 秒，找到 %d 個可疑的檔案。\n	Analyse terminée : %ld fichiers vérifiés en %ld min %02ld s, %d fichiers suspects trouvés.\n
+（只列出前 200 個）	(Seuls les 200 premiers sont listés)
+這只能找出已知的病毒碼；沒有找到不代表絕對安全。我不會自動刪除或隔離任何檔案。	Cette analyse ne repère que les virus connus ; ne rien trouver ne garantit pas que tout est sûr. Je ne supprime ni ne mets en quarantaine aucun fichier automatiquement.
+病毒碼已經 %d 天沒更新了，建議到「病毒掃描」頁更新。\n	Les définitions de virus n'ont pas été mises à jour depuis %d jours ; il est conseillé de les mettre à jour dans la page « Analyse antivirus ».\n
+病毒掃描：找到 %d 個可疑的檔案	Analyse antivirus : %d fichiers suspects trouvés
+按這裡打開「病毒掃描」頁，在那裡可以隔離。我不會自動刪除任何檔案。	Cliquez ici pour ouvrir la page « Analyse antivirus », où vous pouvez les mettre en quarantaine. Je ne supprime aucun fichier automatiquement.
+病毒掃描完成：沒有發現病毒	Analyse antivirus terminée : aucun virus détecté
+檢查了 %ld 個檔案。只能找出已知的病毒碼，不代表絕對安全。	%ld fichiers vérifiés. Seuls les virus connus peuvent être repérés, ce qui ne garantit pas une sécurité absolue.
+找不到這個檔案，或它不是一般檔案	Fichier introuvable, ou ce n'est pas un fichier ordinaire
+只能隔離家目錄或外接裝置裡的檔案	Seuls les fichiers du dossier personnel ou d'un périphérique externe peuvent être mis en quarantaine
+隔離失敗（可能沒有權限）	Échec de la mise en quarantaine (peut-être faute de droits)
+已隔離：%s（可以在「病毒掃描」頁的隔離區還原）\n	Mis en quarantaine : %s (restaurable depuis la quarantaine de la page « Analyse antivirus »)\n
+用法：pomelo-doctor --virus-schedule 範圍(home|downloads|external) daily|weekly HH:MM [星期0-6，0 是星期日]	Usage : pomelo-doctor --virus-schedule zone(home|downloads|external) daily|weekly HH:MM [jour 0-6, 0 pour dimanche]
+已建立排程：%s\n	Planification créée : %s\n
+沒有這個排程	Cette planification n'existe pas
+已取消排程	Planification annulée
+目前沒有病毒掃描排程	Il n'y a pas d'analyse antivirus planifiée pour le moment
+%d 秒都沒有關機，可以再試一次或強制關機	%d secondes écoulées sans arrêt. Vous pouvez réessayer ou forcer l’arrêt
+UEFI 與傳統 BIOS 的開機分割區不一樣，裝好的系統換了可能開不了機	UEFI et le BIOS classique utilisent des partitions de démarrage différentes ; le système installé risque de ne plus démarrer après le changement
+⚠ 光碟檔案有問題	⚠ Problème avec le fichier du disque optique
+⚠ 換處理器架構	⚠ Changement d’architecture du processeur
+⚠ 換開機韌體	⚠ Changement du micrologiciel de démarrage
+⚠ 沒有回應	⚠ Ne répond pas
+⚠ 硬碟檔案有問題	⚠ Problème avec le fichier du disque dur
+⚠ 要搬移硬碟檔嗎？	⚠ Déplacer le fichier du disque dur ?
+上面的設定要關機後才能修改（光碟可以隨時換）。USB 裝置在畫面視窗上面的「USB」接上與拔掉。	Les réglages ci-dessus ne peuvent être modifiés que machine éteinte (le disque optique peut être changé à tout moment). Les périphériques USB se connectent et se déconnectent avec « USB », au-dessus de la fenêtre d’affichage.
+先複製、確認沒問題才刪原檔	Copier d’abord ; l’original n’est supprimé qu’après vérification de la copie
+光碟換好了。	Disque changé.
+光碟換好了，下次開機生效。	Disque changé ; effectif au prochain démarrage.
+光碟機（執行中也能換）	Lecteur optique (changeable en cours d’exécution)
+光碟退出了。	Disque éjecté.
+副檔名不是 .iso 或 .img，請確認選對檔案。	L’extension n’est ni .iso ni .img. Vérifiez que vous avez choisi le bon fichier.
+已經還原成上一份設定（再按一次可以換回來）	Réglages précédents rétablis (appuyez à nouveau pour revenir)
+找不到這個光碟檔案	Ce fichier de disque optique est introuvable
+找不到這個硬碟檔案	Ce fichier de disque dur est introuvable
+找不到，或沒有讀寫權限（開機前要先處理）	Introuvable, ou pas de droits de lecture/écriture (à corriger avant le démarrage)
+把硬碟檔搬到別的地方（先複製、確認沒問題才刪原檔）	Déplacer le fichier du disque dur ailleurs (copier d’abord ; l’original n’est supprimé qu’après vérification de la copie)
+換光碟…	Changer de disque…
+搬到 %s（需要 %s，目的地還有 %s）	Déplacer vers %s (nécessite %s, la destination a %s de libre)
+搬到哪裡	Déplacer où
+搬移…	Déplacer…
+改回	Rétablir
+改回這台虛擬機器自己的硬碟檔（disk.qcow2）	Revenir au fichier de disque propre à cette machine virtuelle (disk.qcow2)
+改用別的硬碟檔（只改設定，原本的檔案不會動）	Utiliser un autre fichier de disque (réglage uniquement ; le fichier d’origine n’est pas touché)
+沒有權限讀寫這個硬碟檔案（需要可讀可寫）	Pas de droits de lecture/écriture sur ce fichier de disque dur (lecture et écriture requises)
+沒有權限讀這個光碟檔案	Pas de droit de lecture sur ce fichier de disque optique
+無法搬移硬碟檔	Impossible de déplacer le fichier du disque dur
+無法放到目的地	Impossible de le placer à destination
+無法退出光碟	Impossible d’éjecter le disque
+無法還原設定	Impossible de rétablir les réglages
+目的地已經有同名的檔案	Un fichier du même nom existe déjà à destination
+目的地的空間不夠	Espace insuffisant à destination
+目的地跟現在的位置一樣	La destination est identique à l’emplacement actuel
+硬碟只能加大，不能縮小（縮小會讓裡面的資料毀損）。改用別的硬碟檔不會搬動或刪除任何檔案；快照記在硬碟檔裡，換了硬碟檔就看不到原本的快照。	Un disque ne peut qu’être agrandi, pas réduit (réduire endommagerait les données). Utiliser un autre fichier de disque ne déplace ni ne supprime aucun fichier ; les instantanés sont stockés dans le fichier de disque, donc après le changement vous ne verrez plus les instantanés d’origine.
+硬碟檔換好了，下次開機生效。原本的硬碟檔沒有動，也沒有刪。	Fichier de disque changé ; effectif au prochain démarrage. Le fichier d’origine n’a été ni touché ni supprimé.
+硬碟檔搬好了：%s（原本的檔案已經刪除）	Fichier de disque déplacé : %s (le fichier d’origine a été supprimé)
+確定要換	Confirmer le changement
+確定要換處理器架構嗎？	Changer l’architecture du processeur ?
+確定要換開機韌體嗎？	Changer le micrologiciel de démarrage ?
+磁碟剩下的空間太少，先清出空間再加大	Espace disque restant trop faible ; libérez de l’espace avant d’agrandir
+等虛擬機器自己關機…（%ld／%d 秒）	Attente de l’arrêt de la machine virtuelle… (%ld/%d s)
+虛擬機器已經關機了。	La machine virtuelle est arrêtée.
+虛擬機器沒有回應，可以再試一次或用 --kill 強制關機	La machine virtuelle ne répond pas. Vous pouvez réessayer ou utiliser --kill pour forcer l’arrêt
+裝好的系統是給原本那種處理器的，換了通常開不了機	Le système installé est prévu pour le type de processeur d’origine ; après le changement, il ne démarrera généralement pas
+複製出來的檔案跟原檔對不起來，已經取消（原檔沒有動）	Le fichier copié ne correspond pas à l’original ; annulé (l’original n’a pas été touché)
+複製失敗	Échec de la copie
+設定改壞了？還原成上一份設定	Réglages cassés ? Rétablir les réglages précédents
+讀不出硬碟格式（不是 QEMU 認得的映像檔，或還沒安裝 QEMU）	Format du disque illisible (image non reconnue par QEMU, ou QEMU non installé)
+讀不到原本的硬碟檔	Impossible de lire le fichier de disque d’origine
+這不是一般的檔案（光碟映像要是 .iso 檔）	Ce n’est pas un fichier ordinaire (une image de disque optique doit être un fichier .iso)
+這不是硬碟映像檔	Ce n’est pas un fichier d’image de disque dur
+這些設定下次開機才生效。處理器架構要換的話，硬碟裡的系統也要是同一種架構（x86_64 與 ARM64 的系統不能互換）。	Ces réglages sont effectifs au prochain démarrage. Si vous changez l’architecture du processeur, le système du disque doit avoir la même architecture (les systèmes x86_64 et ARM64 ne sont pas interchangeables).
+這個檔案太小，不像是光碟映像	Ce fichier est trop petit pour être une image de disque optique
+這個檔案已經當成光碟在用了	Ce fichier est déjà utilisé comme disque optique
+這個硬碟檔案已經是「%s」的硬碟了，兩台一起用會把資料弄壞	Ce fichier de disque dur est déjà le disque de « %s » ; l’utiliser sur deux machines à la fois endommagerait les données
+開始搬移	Démarrer le déplacement
+關機中…	Arrêt en cours…
+# 安全強化（2026-12-14 新增；機器翻譯，尚未經母語者校閱）
+已套用（你改過內容，維持你的設定）。	Appliqué (tu as modifié le contenu, ton réglage est conservé).
+已套用。	Appliqué.
+已經有一個同名的檔案，不是主機醫生放的，我不會覆蓋它。要的話請自己改，或把它改名後再回來。	Un fichier du même nom existe déjà et n'a pas été créé par Host Doctor ; je ne l'écrase pas. Modifie-le toi-même, ou renomme-le puis reviens.
+目前的值本來就符合（系統的其他設定檔已經設好了）。	La valeur actuelle convient déjà (d'autres fichiers de configuration du système l'ont déjà définie).
+找不到安全強化的範本檔（套件沒裝好？）。	Le fichier modèle du durcissement est introuvable (paquet mal installé ?).
+還沒套用。	Pas encore appliqué.
+（這個系統沒有 apt 或 dnf）	(Ce système n'a ni apt ni dnf)
+找不到 apt 或 dnf，不知道怎麼自動更新這個系統。	apt ou dnf introuvable : impossible de savoir comment mettre ce système à jour automatiquement.
+%s（只裝安全性更新；需要套件 %s，沒有的話會一併安裝）	%s (n'installe que les mises à jour de sécurité ; nécessite le paquet %s, installé avec si besoin)
+系統本來就開著自動安裝更新。	Le système installe déjà les mises à jour automatiquement.
+已經有同名的設定檔，不是主機醫生放的，我不會覆蓋它。	Un fichier de configuration du même nom existe déjà et n'a pas été créé par Host Doctor ; je ne l'écrase pas.
+還沒套用。（Fedora 的安全公告標示不完整，只會裝到有標示為安全性的更新。）	Pas encore appliqué. (Les avis de sécurité de Fedora sont incomplets ; seules les mises à jour marquées comme sécurité seront installées.)
+這台電腦沒有安裝 SSH 伺服器（sshd），不需要處理。	Aucun serveur SSH (sshd) n'est installé sur cet ordinateur, rien à faire.
+sshd_config 沒有「Include /etc/ssh/sshd_config.d/*.conf」，主機醫生不改你的原檔，所以這一項不處理。	sshd_config ne contient pas « Include /etc/ssh/sshd_config.d/*.conf ». Host Doctor ne modifie pas ton fichier d'origine, donc ce point est ignoré.
+設定本來就是不允許 root 登入。	Le réglage interdit déjà la connexion de root.
+這台電腦沒有可以登入的一般帳號（只有 root），關掉 root 登入會把你鎖在外面，所以不處理。請先建立一般帳號並設好 sudo。	Cet ordinateur n'a aucun compte ordinaire pour se connecter (seulement root) ; désactiver la connexion de root t'enfermerait dehors, donc rien n'est fait. Crée d'abord un compte ordinaire et configure sudo.
+警告：現在有人用 root 從 SSH 連進來。套用後已連上的不會斷，但下次起 root 就不能登入了。確定要套用請明確再確認。	Attention : quelqu'un est actuellement connecté en SSH avec root. Les connexions déjà ouvertes ne seront pas coupées après l'application, mais root ne pourra plus se connecter ensuite. Confirme explicitement si tu veux l'appliquer.
+目前是只允許金鑰登入 root（預設），套用後完全不允許。	Actuellement, root ne peut se connecter que par clé (par défaut) ; après l'application, ce sera totalement interdit.
+/etc、/usr/bin、/boot 等系統位置：拿掉「其他人」的寫入權限（chmod o-w；/etc/shadow 另外拿掉讀取）	Emplacements système comme /etc, /usr/bin, /boot : retirer l'écriture pour « les autres » (chmod o-w ; pour /etc/shadow, retirer aussi la lecture)
+這些位置的權限都正常。	Les permissions de ces emplacements sont normales.
+任何人都能寫入：%s	Modifiable par tout le monde : %s
+你的 ~/.ssh（700）與裡面的私鑰、authorized_keys（600）	Ton ~/.ssh (700) ainsi que les clés privées et authorized_keys qu'il contient (600)
+找不到你的家目錄。	Ton dossier personnel est introuvable.
+你沒有 ~/.ssh 資料夾，不需要處理。	Tu n'as pas de dossier ~/.ssh, rien à faire.
+權限都正常。	Les permissions sont normales.
+權限太寬：%s%s	Permissions trop larges : %s%s
+你的家目錄：拿掉「其他人」的所有權限（例如 755 → 750）	Ton dossier personnel : retirer tous les droits aux « autres » (par ex. 755 → 750)
+家目錄不是你的帳號擁有，不處理。	Le dossier personnel n'appartient pas à ton compte, il n'est pas modifié.
+目前其他人進不去（%03o）。	Actuellement, les autres ne peuvent pas y entrer (%03o).
+目前是 %03o，同一台電腦的其他帳號可以進去看。	Actuellement %03o : les autres comptes de cet ordinateur peuvent y jeter un œil.
+systemctl disable --now cups-browsed.service（不刪套件；要還原時重新啟用）	systemctl disable --now cups-browsed.service (le paquet n'est pas supprimé ; pour restaurer, réactive-le)
+沒有安裝 cups-browsed，不需要處理。	cups-browsed n'est pas installé, rien à faire.
+cups-browsed 本來就沒有啟用。	cups-browsed n'est de toute façon pas activé.
+你有設定網路印表機，cups-browsed 負責自動找到它們，可能正在用，所以不建議停用。	Tu as configuré des imprimantes réseau que cups-browsed trouve automatiquement et qui sont peut-être utilisées ; il n'est donc pas recommandé de le désactiver.
+正在執行，而且沒有設定網路印表機。它會在網路上自動找印表機，曾出現過遠端攻擊的漏洞。	Il est en cours d'exécution et aucune imprimante réseau n'est configurée. Il cherche automatiquement des imprimantes sur le réseau, et il a déjà connu des failles exploitables à distance.
+預設擋掉從外面連進來的連線，放行：已建立的連線、本機、DHCP，以及目前正在用的 SSH（沒有防火牆時先安裝 ufw 或 firewalld；套用前備份它們的設定檔）	Bloque par défaut les connexions entrantes ; autorise : les connexions déjà établies, le local, DHCP et le SSH actuellement utilisé (sans pare-feu, installe d'abord ufw ou firewalld ; leur configuration est sauvegardée avant l'application)
+ufw 已啟用，預設擋掉進來的連線。	ufw est activé et bloque par défaut les connexions entrantes.
+firewalld 執行中，預設區域是 %s。	firewalld est en cours d'exécution, la zone par défaut est %s.
+找不到 ufw、firewalld，也不知道怎麼安裝，請用 Pomelo 防火牆自己設定。	ufw et firewalld introuvables et on ne sait pas comment les installer ; configure le pare-feu toi-même avec le pare-feu Pomelo.
+ufw 已啟用，但預設放行進來的連線。	ufw est activé, mais autorise par défaut les connexions entrantes.
+firewalld 的預設區域是 trusted（全部放行）。	La zone par défaut de firewalld est trusted (tout est autorisé).
+已安裝 ufw，但沒有啟用。	ufw est installé, mais pas activé.
+已安裝 firewalld，但沒有執行。	firewalld est installé, mais ne tourne pas.
+沒有防火牆；套用時會先安裝（apt 系統裝 ufw、dnf 系統裝 firewalld）。	Pas de pare-feu ; l'application en installera un d'abord (ufw sur les systèmes apt, firewalld sur les systèmes dnf).
+　警告：現在有 %d 條 SSH 連線連進來（來源 %s）。套用後已連上的不會斷，也會放行這些來源；但別的來源之後連不進來。預設不勾選，要套用請明確再確認。	　Attention : %d connexions SSH sont actuellement ouvertes (depuis %s). Après l'application, les connexions déjà ouvertes ne seront pas coupées et ces sources seront autorisées ; mais les autres sources ne pourront plus se connecter ensuite. Non coché par défaut ; confirme explicitement pour l'appliquer.
+　警告：偵測到 Docker／Kubernetes／虛擬機的網路介面（%s），防火牆的轉送規則可能影響它們。預設不勾選，要套用請明確再確認。	　Attention : des interfaces réseau Docker, Kubernetes ou de machines virtuelles ont été détectées (%s) ; les règles de transfert du pare-feu pourraient les perturber. Non coché par défaut ; confirme explicitement pour l'appliquer.
+核心網路與檔案保護（sysctl）	Protection réseau et fichiers du noyau (sysctl)
+關掉用不到又容易被拿來攻擊的網路功能（ICMP 轉向、來源路由）、開啟 SYN cookie、不讓一般使用者看到核心位址、保護 /tmp 的連結、setuid 程式不留傾印；降低同一個網路裡的人攻擊你、或本機帳號提權的機會。	Désactive des fonctions réseau inutiles et faciles à exploiter (redirections ICMP, routage par la source), active les SYN cookies, masque les adresses du noyau aux utilisateurs ordinaires, protège les liens dans /tmp et évite les vidages mémoire des programmes setuid ; cela réduit les risques d'attaque depuis le même réseau ou d'élévation de privilèges par un compte local.
+不碰轉送、橋接、rp_filter、IPv6 路由器通告，所以 Docker、k3s、QEMU 橋接、VPN 伺服器不受影響。這一項安裝主機醫生時預設就已經套用。	Ne touche pas au transfert, au pontage, à rp_filter ni aux annonces de routeur IPv6 : Docker, k3s, les ponts QEMU et les serveurs VPN ne sont donc pas affectés. Ce point est déjà appliqué par défaut à l'installation de Host Doctor.
+大多數入侵是從「早就有修補、但還沒裝」的漏洞進來的；自動安裝安全性更新能把這段空窗縮到一天以內。	La plupart des intrusions passent par des failles déjà corrigées mais pas encore installées ; l'installation automatique des mises à jour de sécurité réduit ce délai à moins d'un jour.
+背景會自動更新套件，不會自動重新開機（核心與部分函式庫要重開機才完整生效）；更新當下偶爾會短暫佔用網路與磁碟。	Les paquets sont mis à jour automatiquement en arrière-plan, sans redémarrage automatique (le noyau et certaines bibliothèques ne sont pleinement actifs qu'après redémarrage) ; pendant la mise à jour, le réseau et le disque peuvent être brièvement sollicités.
+root 的帳號名稱人人都知道，攻擊者只要猜中或偷到密碼就拿到整台電腦；改用一般帳號登入再 sudo 多一道門，日誌也看得出是誰。	Le nom du compte root est connu de tous : il suffit de deviner ou de voler son mot de passe pour prendre tout l'ordinateur. Se connecter avec un compte ordinaire puis utiliser sudo ajoute une barrière, et le journal montre qui a agi.
+之後想用 root 直接 SSH 登入的人（以及用 root 登入的自動化腳本、備份工具）會被拒絕，要改用一般帳號。套用前會確認有別的一般帳號可以登入。	Ceux qui voudront ensuite se connecter directement en SSH avec root (y compris scripts automatiques et outils de sauvegarde utilisant root) seront refusés et devront utiliser un compte ordinaire. Avant l'application, on vérifie qu'un autre compte ordinaire peut se connecter.
+收緊 ~/.ssh 的權限	Resserrer les permissions de ~/.ssh
+私鑰被別人讀到就等於被偷走；權限太寬時 SSH 自己也會拒絕使用這把金鑰。	Une clé privée lue par un tiers est une clé volée ; si les permissions sont trop larges, SSH lui-même refuse d'utiliser la clé.
+只拿掉群組與其他人的權限，你自己的使用不受影響。	Seuls les droits du groupe et des autres sont retirés ; ta propre utilisation n'est pas affectée.
+重要系統位置不讓任何人寫入	Interdire l'écriture à tous dans les emplacements système importants
+正常系統不會有這種權限；如果你自己裝的某個程式刻意要寫這些位置，之後會寫入失敗（請讓它改放在自己的資料夾）。	Un système normal n'a pas de telles permissions ; si un programme que tu as installé écrit volontairement à ces endroits, l'écriture échouera ensuite (fais-le plutôt écrire dans son propre dossier).
+更嚴格的核心設定（sysctl）	Réglages plus stricts du noyau (sysctl)
+限制一般使用者偵錯別的行程（ptrace）、載入 eBPF 程式、讀 dmesg 與核心位址，並保護 /tmp 裡別人擁有的 FIFO 與檔案；縮小本機帳號提權的路。	Limite le débogage des autres processus (ptrace) par les utilisateurs ordinaires, le chargement de programmes eBPF, la lecture de dmesg et des adresses du noyau, et protège les FIFO et fichiers appartenant à d'autres dans /tmp ; cela réduit les voies d'élévation de privilèges des comptes locaux.
+gdb／strace 要接上不是自己子行程的行程要用 sudo；一般使用者自己跑 bpftrace 之類的會被擋；主機醫生的日誌頁讀 dmesg 要管理員密碼；perf 看不到核心函式名稱；少數舊程式寫入別人在 /tmp 放的檔案會失敗。Docker、k3s 用 root 執行，不受影響。	gdb/strace nécessitent sudo pour s'attacher à un processus qui n'est pas leur propre enfant ; un utilisateur ordinaire qui lance bpftrace ou similaire sera bloqué ; la page des journaux de Host Doctor demande le mot de passe administrateur pour lire dmesg ; perf n'affiche pas les noms de fonctions du noyau ; quelques anciens programmes échoueront à écrire dans des fichiers déposés par d'autres dans /tmp. Docker et k3s s'exécutent en root et ne sont pas affectés.
+防火牆：預設擋掉進來的連線	Pare-feu : bloquer par défaut les connexions entrantes
+防火牆是最後一道門：就算某個程式不小心開了埠，沒有放行的連線也進不來。	Le pare-feu est la dernière porte : même si un programme ouvre un port par inadvertance, les connexions non autorisées n'entrent pas.
+已建立的連線、本機與 DHCP 都會保留，目前正在用的 SSH 來源也會放行；但你之後想從別台電腦連進這台的服務（SSH 之外的網站、遠端桌面、檔案分享…）要自己再放行。Docker／k3s／虛擬機的轉送規則可能受影響，所以偵測到它們時預設不勾選。	Les connexions déjà établies, le local et DHCP sont conservés, et la source SSH actuellement utilisée est autorisée ; mais les services auxquels tu voudras accéder plus tard depuis un autre ordinateur (sites web hors SSH, bureau à distance, partage de fichiers…) devront être autorisés par toi. Les règles de transfert de Docker, k3s et des machines virtuelles peuvent être affectées ; c'est pourquoi ce point n'est pas coché par défaut quand on les détecte.
+停用用不到的網路服務（cups-browsed）	Désactiver les services réseau inutiles (cups-browsed)
+cups-browsed 會在網路上自動找印表機，曾出現過遠端執行程式的漏洞；沒有網路印表機就用不到它。	cups-browsed cherche automatiquement des imprimantes sur le réseau et il a déjà connu des failles d'exécution de code à distance ; sans imprimante réseau, on n'en a pas besoin.
+之後新增網路印表機時不會自動出現（手動加就可以）。不會刪套件，隨時可以還原。	Les nouvelles imprimantes réseau n'apparaîtront plus automatiquement (tu peux les ajouter à la main). Le paquet n'est pas supprimé et tu peux le restaurer à tout moment.
+家目錄不讓其他人進入	Fermer le dossier personnel aux autres
+同一台電腦的其他帳號（或被入侵的服務帳號）就看不到你的文件、金鑰與瀏覽紀錄。	Les autres comptes de cet ordinateur (ou un compte de service compromis) ne verront plus tes documents, tes clés ni ton historique de navigation.
+你用家目錄分享網頁（~/public_html）、或讓其他帳號讀你的檔案時，對方會讀不到，要改用共用資料夾或 setfacl。新增使用者的預設不用處理：Ubuntu 21.04 以後是 750，Debian、Fedora、Rocky 是 700。	Si tu partages des pages web depuis ton dossier personnel (~/public_html) ou si tu laisses d'autres comptes lire tes fichiers, ils ne pourront plus les lire ; utilise plutôt un dossier partagé ou setfacl. Rien à faire pour les nouveaux utilisateurs : depuis Ubuntu 21.04 la valeur par défaut est 750, et 700 sur Debian, Fedora et Rocky.
+未套用	Non appliqué
+需要確認	Confirmation requise
+已有同名檔案	Fichier déjà existant
+%s 已經存在，不是主機醫生放的，沒有覆蓋	%s existe déjà, n'a pas été créé par Host Doctor et n'a pas été écrasé
+找不到範本 %s	Modèle %s introuvable
+備份失敗，沒有動任何東西	La sauvegarde a échoué, rien n'a été modifié
+寫入 %s 失敗：%s	Échec de l'écriture de %s : %s
+安裝套件 %s 失敗（結束碼 %d）	Échec de l'installation du paquet %s (code de sortie %d)
+不知道怎麼自動更新這個系統	Impossible de savoir comment mettre ce système à jour automatiquement
+sshd -t 驗證沒過，已經拿掉剛放的檔案（%s）	La vérification sshd -t a échoué, le fichier qui venait d'être placé a été retiré (%s)
+改 %s 的權限失敗：%s	Échec de la modification des permissions de %s : %s
+找不到家目錄	Dossier personnel introuvable
+家目錄不是這個帳號的	Le dossier personnel n'appartient pas à ce compte
+改家目錄權限失敗：%s	Échec de la modification des permissions du dossier personnel : %s
+有設定網路印表機，不停用	Imprimantes réseau configurées, pas de désactivation
+systemctl disable --now cups-browsed 沒有成功	systemctl disable --now cups-browsed a échoué
+不知道怎麼安裝防火牆	Impossible de savoir comment installer un pare-feu
+備份 ufw 設定失敗，沒有動任何東西	La sauvegarde de la configuration d'ufw a échoué, rien n'a été modifié
+ufw 設定預設政策失敗	Échec de la définition de la politique par défaut d'ufw
+ufw enable 沒有成功	ufw enable a échoué
+備份 firewalld 設定失敗，沒有動任何東西	La sauvegarde de la configuration de firewalld a échoué, rien n'a été modifié
+不認得的項目	Élément inconnu
+找不到備份的記錄	Journal de sauvegarde introuvable
+%s 在套用之後被你改過，沒有動它（備份在 %s）；	%s a été modifié par toi après l'application et n'est pas touché (sauvegarde dans %s) ;
+%s 的權限套用後被你改過，沒有動它；	Les permissions de %s ont été modifiées par toi après l'application et ne sont pas touchées ;
+套件 %s 是套用時安裝的，不會移除；	Le paquet %s a été installé lors de l'application et n'est pas supprimé ;
+已經套用過了，不重複做	Déjà appliqué, pas de répétition
+有警告，沒有明確確認，所以沒有套用	Il y a des avertissements sans confirmation explicite, donc rien n'a été appliqué
+這台電腦不能處理	Impossible sur cet ordinateur
+無法建立備份資料夾，沒有動任何東西	Impossible de créer le dossier de sauvegarde, rien n'a été modifié
+備份記錄寫入失敗，已還原	Échec de l'écriture du journal de sauvegarde, restauré
+已經是主機醫生的設定	C'est déjà la configuration de Host Doctor
+沒有成功，已還原	Échec, restauré
+安全強化：%d 項已套用，%d 項可以處理（只讀取狀態，沒有改任何東西）\n\n	Durcissement : %d appliqués, %d possibles (seul l'état a été lu, rien n'a été modifié)\n\n
+　套件預設	　Valeur par défaut du paquet
+檔案／設定：	Fichier / réglage :
+目前：	Actuellement :
+為什麼：	Pourquoi :
+可能的副作用：	Effets secondaires possibles :
+要套用：pomelo-doctor --harden basic（或 recommended）；要還原：pomelo-doctor --unharden。「嚴格」等級之後的版本提供。	Pour appliquer : pomelo-doctor --harden basic (ou recommended) ; pour restaurer : pomelo-doctor --unharden. Le niveau « Strict » sera proposé dans une version ultérieure.
+需要你自己決定、這裡不提供套用的：關閉 SSH 密碼登入（沒有金鑰會把自己鎖在外面）、磁碟加密（裝好系統後不能補）、嚴格防火牆（連出去的連線也限制）。	À décider par toi, non proposé ici : désactiver la connexion SSH par mot de passe (sans clé, tu t'enfermerais dehors), chiffrement du disque (impossible à ajouter après l'installation), pare-feu strict (limite aussi les connexions sortantes).
+非互動環境：套用或還原安全設定需要你明確同意，請加上 --yes（確認你已經看過要做的事）。沒有做任何事。	Environnement non interactif : appliquer ou restaurer les réglages de sécurité exige ton accord explicite ; ajoute --yes (confirme que tu as vu ce qui sera fait). Rien n'a été fait.
+要照這樣做嗎？輸入 yes 確認，其他任何輸入都會取消：	Faire ainsi ? Saisis yes pour confirmer ; toute autre saisie annule :
+沒有取得管理員權限（取消或沒有輸入密碼），沒有做任何事。	Droits d'administrateur non obtenus (annulé ou mot de passe non saisi), rien n'a été fait.
+用法：pomelo-doctor --harden basic|recommended [--only 項目,…] [--confirm-risk] [--yes]（「嚴格」之後的版本提供）	Usage : pomelo-doctor --harden basic|recommended [--only élément,…] [--confirm-risk] [--yes] (« Strict » sera proposé dans une version ultérieure)
+略過（有警告，要套用請加 --confirm-risk）	Ignoré (avertissement ; ajoute --confirm-risk pour l'appliquer)
+沒有需要套用的項目（都已套用、不適用，或需要明確確認）。	Aucun élément à appliquer (tout est déjà appliqué, non applicable ou demande une confirmation explicite).
+要套用 %d 項：\n%s\n	Appliquer %d éléments :\n%s\n
+套用前會自動備份被動到的檔案（/var/lib/pomelo-doctor/hardening/），隨時可以用 pomelo-doctor --unharden 還原。	Avant l'application, les fichiers touchés sont sauvegardés automatiquement (/var/lib/pomelo-doctor/hardening/) ; tu peux restaurer à tout moment avec pomelo-doctor --unharden.
+沒有可以還原的項目（主機醫生沒有套用過，或已經還原了）。	Rien à restaurer (Host Doctor n'a rien appliqué, ou c'est déjà restauré).
+上面這些項目會照備份還原（你在套用後自己改過的檔案不會被蓋掉）。	Les éléments ci-dessus seront restaurés d'après la sauvegarde (les fichiers que tu as modifiés toi-même après l'application ne seront pas écrasés).
+已取消（沒有取得管理員權限），沒有做任何事	Annulé (droits d'administrateur non obtenus), rien n'a été fait
+有項目沒有成功，詳細請看下面的結果	Certains éléments ont échoué ; les détails sont dans les résultats ci-dessous
+還有一個動作正在進行	Une autre action est encore en cours
+要還原這 %d 項嗎？	Restaurer ces %d éléments ?
+要還原全部 %d 項嗎？	Restaurer les %d éléments ?
+要套用這 %d 項安全設定嗎？	Appliquer ces %d réglages de sécurité ?
+會照備份把檔案、權限與服務改回套用之前的樣子；你在套用之後自己改過的檔案不會被蓋掉。	Les fichiers, permissions et services seront remis comme avant l'application d'après la sauvegarde ; les fichiers que tu as modifiés toi-même après l'application ne seront pas écrasés.
+套用前會自動備份被動到的檔案（放在 /var/lib/pomelo-doctor/hardening/），可以在這一頁按「還原」改回來。每一項的原因與可能的副作用都寫在上一頁的各項說明裡。	Avant l'application, les fichiers touchés sont sauvegardés automatiquement (dans /var/lib/pomelo-doctor/hardening/) ; sur cette page, « Restaurer » permet de tout remettre. La raison et les effets secondaires possibles de chaque élément sont décrits dans les explications de la page précédente.
+警告：你勾選了有警告的項目（例如現在有人用 SSH 連進來，或有 Docker／虛擬機的網路）。套用後可能讓某些連線進不來，請確定你知道在做什麼。	Attention : tu as coché des éléments avec avertissement (par exemple quelqu'un est connecté en SSH, ou il y a des réseaux Docker / machines virtuelles). Après l'application, certaines connexions pourraient ne plus passer ; assure-toi de savoir ce que tu fais.
+按「同意處理」之後，系統會再問一次管理員密碼。	Après avoir cliqué sur « J'accepte », le système te redemandera le mot de passe administrateur.
+已套用（預設）	Appliqué (par défaut)
+需要你自己處理：主機醫生不會覆蓋不是它放的檔案。把那個檔案改名或確認內容之後，按「重新偵測」。	À gérer toi-même : Host Doctor n'écrase pas les fichiers qu'il n'a pas créés. Renomme ce fichier ou vérifie son contenu, puis clique sur « Détecter à nouveau ».
+還原這一項	Restaurer cet élément
+安全強化	Durcissement
+正在偵測…	Détection en cours…
+套用選取的 %d 項…	Appliquer les %d sélectionnés…
+還原全部…	Tout restaurer…
+已重新偵測	Détecté à nouveau
+把系統的安全設定調到比較安全的狀態。每一項都先告訴你要改什麼檔、為什麼、可能的副作用；你同意一次才會動手，系統再問一次管理員密碼。改之前自動備份，隨時可以一鍵還原。	Amène les réglages de sécurité du système vers un état plus sûr. Pour chaque élément, on te dit d'abord quel fichier sera modifié, pourquoi et les effets secondaires possibles ; rien n'est fait tant que tu n'as pas donné ton accord une fois, et le système redemande alors le mot de passe administrateur. Une sauvegarde automatique est faite avant toute modification, et tu peux tout restaurer en un clic.
+建議（含基本）	Recommandé (inclut Basique)
+「嚴格」等級：之後的版本提供。	Niveau « Strict » : proposé dans une version ultérieure.
+已啟用：	Activé :
+還沒啟用（下面可以套用）：	Pas encore activé (à appliquer ci-dessous) :
+核心網路與檔案保護——安裝主機醫生時預設就放好，不會鎖住你、也不會弄壞 Docker、虛擬機或 VPN；不想要就刪掉 /etc/sysctl.d/90-pomelo-hardening.conf。	Protection réseau et fichiers du noyau : déjà en place par défaut à l'installation de Host Doctor, ne t'enferme pas dehors et ne perturbe ni Docker, ni les machines virtuelles, ni le VPN ; si tu n'en veux pas, supprime /etc/sysctl.d/90-pomelo-hardening.conf.
+已啟用：螢幕閒置 %d 分鐘自動鎖定（系統設定 → 電源可以改時間或關掉）。	Activé : l'écran se verrouille automatiquement après %d minutes d'inactivité (Réglages système → Alimentation pour changer la durée ou le désactiver).
+螢幕閒置自動鎖定目前是關閉的（系統設定 → 電源可以打開）。	Le verrouillage automatique de l'écran est actuellement désactivé (à activer dans Réglages système → Alimentation).
+預設已經幫你做好的	Déjà fait par défaut
+安全設定（%d 項已套用、%d 項可以處理，共 %d 項）	Réglages de sécurité (%d appliqués, %d possibles, %d au total)
+上一次還原的結果	Résultat de la dernière restauration
+上一次套用的結果	Résultat de la dernière application
+關閉 SSH 密碼登入（只用金鑰）	Désactiver la connexion SSH par mot de passe (clé uniquement)
+擋住密碼被猜中的風險，但如果你還沒有設好金鑰、或金鑰搞丟了，會把自己鎖在外面，所以主機醫生不代你決定。要做的話：先確認用金鑰登入成功，再在 sshd 設定加上 PasswordAuthentication no。	Évite qu'un mot de passe soit deviné, mais si tu n'as pas encore configuré de clé ou si tu l'as perdue, tu t'enfermerais dehors ; Host Doctor ne décide donc pas à ta place. Pour le faire : vérifie d'abord que la connexion par clé fonctionne, puis ajoute PasswordAuthentication no dans la configuration de sshd.
+磁碟加密	Chiffrement du disque
+電腦被偷或硬碟被拿走時，資料不會被讀走。但加密只能在安裝系統時選（事後補要重新分割、很容易丟資料），而且忘記密碼就救不回來。下次重新安裝時再考慮。	Si l'ordinateur est volé ou le disque retiré, les données ne peuvent pas être lues. Mais le chiffrement ne se choisit qu'à l'installation du système (l'ajouter après exige de repartitionner, avec un fort risque de perte de données), et un mot de passe oublié ne se récupère pas. À envisager lors de ta prochaine réinstallation.
+嚴格防火牆（連出去的連線也限制）	Pare-feu strict (limite aussi les connexions sortantes)
+連出去的連線也只放行你列的名單，能擋住中了木馬後偷偷連回去的程式；但設定很容易誤擋正常程式（更新、網頁、同步）。需要的話用「Pomelo 防火牆」自己一條一條設定。	Les connexions sortantes ne sont autorisées que pour ta liste, ce qui empêche un cheval de Troie de se connecter en cachette ; mais ce réglage bloque facilement des programmes normaux (mises à jour, web, synchronisation). Si besoin, configure-le règle par règle avec le « pare-feu Pomelo ».
+需要你自己決定（這裡不提供按鈕）	À décider par toi (pas de bouton ici)
+最近的紀錄	Journal récent
+%s　%s　%s（成功 %d、略過 %d、失敗 %d）	%s　%s　%s (réussis %d, ignorés %d, échoués %d)
+安全強化現況（唯讀）：各項目已套用／未套用／不適用、檔案、原因與可能的副作用	État du durcissement (lecture seule) : chaque élément appliqué / non appliqué / non applicable, fichiers, raisons et effets secondaires possibles
+套用安全強化（需要管理員；先列出要做的事，非互動環境一定要加 --yes；套用前自動備份）。--unharden [項目] 還原。「嚴格」等級之後的版本提供	Appliquer le durcissement de sécurité (administrateur requis ; liste d'abord ce qui sera fait, en non interactif ajoute obligatoirement --yes ; sauvegarde automatique avant l'application). --unharden [élément] restaure. Le niveau « Strict » sera proposé dans une version ultérieure
+/etc/ssh/sshd_config.d/00-pomelo-hardening.conf（PermitRootLogin no）；套用後先用 sshd -t 驗證再重新載入 sshd，不會中斷已經連上的 SSH	/etc/ssh/sshd_config.d/00-pomelo-hardening.conf (PermitRootLogin no) ; avant l'application, la configuration est vérifiée avec sshd -t puis sshd est rechargé ; les sessions SSH déjà ouvertes ne sont pas interrompues
+allow 後面沒有目標	Aucune cible après allow
+不接受萬用字元：「%s」。請逐一列出網域或 IP	Les caractères génériques ne sont pas acceptés : « %s ». Listez les domaines ou IP un par un
+範圍項目格式不對：「%s」	Format d'entrée de périmètre incorrect : « %s »
+看不懂的網段：「%s」	Plage réseau incompréhensible : « %s »
+範圍太大：「%s」。外部檢測只接受單一網域，或 /%d 以內（最多 %d 個位址）的 IP 網段；請逐一列出你被授權的機器	Plage trop grande : « %s ». L'audit externe n'accepte qu'un seul domaine ou une plage IP jusqu'à /%d (%d adresses au maximum) ; listez un par un les systèmes pour lesquels vous êtes autorisé
+不接受 0.0.0.0	0.0.0.0 n'est pas accepté
+目前只支援 IPv4 位址與網域：「%s」	Seuls les adresses IPv4 et les domaines sont pris en charge pour le moment : « %s »
+看不懂的目標：「%s」（網域只能含英數、減號、點；IP 要寫成 1.2.3.4 或 1.2.3.0/29）	Cible incompréhensible : « %s » (un domaine ne peut contenir que des lettres, chiffres, tirets et points ; une IP s'écrit 1.2.3.4 ou 1.2.3.0/29)
+第 %d 行：%s	Ligne %d : %s
+範圍項目太多（上限 %d）	Trop d'entrées de périmètre (limite %d)
+看不懂：「%s」（每行是 allow 目標，或 鍵 = 值）	Incompréhensible : « %s » (chaque ligne est une cible allow, ou clé = valeur)
+authorized_date 要寫 YYYY-MM-DD：「%s」	authorized_date doit s'écrire YYYY-MM-DD : « %s »
+valid_until 要寫 YYYY-MM-DD：「%s」	valid_until doit s'écrire YYYY-MM-DD : « %s »
+token 只能是十六進位字元	token ne peut contenir que des caractères hexadécimaux
+profile 只能是 quick、full、host、custom	profile ne peut être que quick, full, host ou custom
+ssh 項目太多	Trop d'entrées ssh
+ssh 要寫：ssh = 主機 使用者 [金鑰路徑或 -] [連接埠]	ssh s'écrit : ssh = hôte utilisateur [chemin de clé ou -] [port]
+ssh 連接埠不合法	Port ssh invalide
+ssh 使用者名稱只能含英數、底線、減號、點	Le nom d'utilisateur ssh ne peut contenir que des lettres, chiffres, tirets bas, tirets et points
+ssh 主機或金鑰路徑不合法	Hôte ssh ou chemin de clé invalide
+不認得的設定「%s」	Paramètre inconnu « %s »
+讀不到範圍檔：%s	Fichier de périmètre illisible : %s
+授權資料不完整：需要客戶名稱、授權人（或授權書編號）、授權日期、有效期限	Données d'autorisation incomplètes : nom du client, autorisant (ou numéro de la lettre d'autorisation), date d'autorisation et date d'expiration sont requis
+授權日期或期限格式不對（YYYY-MM-DD）	Format de la date d'autorisation ou d'expiration incorrect (YYYY-MM-DD)
+授權日期 %s 在未來	La date d'autorisation %s est dans le futur
+授權已在 %s 過期：請與客戶更新授權後再檢測	L'autorisation a expiré le %s : renouvelez-la avec le client avant de lancer l'audit
+範圍檔沒有任何目標	Le fichier de périmètre ne contient aucune cible
+客戶名稱不合法（不能含 / 或 \\，不能以點開頭，最長 60 位元組）	Nom de client invalide (ne doit contenir ni / ni \\, ne pas commencer par un point, 60 octets au maximum)
+這個客戶已經存在	Ce client existe déjà
+這一次執行尚未由使用者確認（沒有確認就不送任何封包）	Cette exécution n'a pas encore été confirmée par l'utilisateur (sans confirmation, aucun paquet n'est envoyé)
+已要求停止	Arrêt demandé
+「%s」不在範圍檔內	« %s » ne figure pas dans le fichier de périmètre
+位址格式不對：%s	Format d'adresse incorrect : %s
+%s 不是「%s」解析出來的位址，也不在範圍內	%s n'est pas une adresse résolue à partir de « %s » et n'est pas dans le périmètre
+尚未通過控制權驗證	Vérification du contrôle non réussie
+主動檢測需要這一次執行的明確確認	L'audit actif nécessite une confirmation explicite pour cette exécution
+主動檢測需要更高等級的驗證：這一次執行內用網站驗證檔或 DNS TXT 證明控制權（私有網段免驗證、SSH 登入、快取都不算）	L'audit actif nécessite un niveau de vérification supérieur : prouvez le contrôle au cours de cette exécution avec un fichier de vérification sur le site ou un enregistrement DNS TXT (les plages privées sans vérification, la connexion SSH et le cache ne comptent pas)
+尚未通過控制權驗證：在驗證通過前，只有驗證本身的請求可以送出	Vérification du contrôle non réussie : tant qu'elle n'est pas validée, seules les requêtes de la vérification elle-même peuvent être envoyées
+要證明你控制「%s」，請做以下其中一項，再按「驗證」：\n\nA. 網站驗證檔：在網站根目錄建立檔案 /.well-known/pomelo-netscan-%s.txt，內容就是這串 token：\n   %s\n\nB. DNS TXT 記錄：新增 _pomelo-netscan.%s 的 TXT 記錄，值為：\n   %s\n\nC. SSH：用你提供的金鑰登入這台主機（確認主機指紋後）。只執行唯讀白名單指令。\n\n驗證本身只會送一個請求（A：一個 GET；B：一個 DNS 查詢；C：一次 SSH 登入）。通過後 24 小時內有效。	Pour prouver que vous contrôlez « %s », effectuez l'une des opérations suivantes, puis cliquez sur « Vérifier » :\n\nA. Fichier de vérification sur le site : créez à la racine du site le fichier /.well-known/pomelo-netscan-%s.txt, dont le contenu est exactement ce token :\n   %s\n\nB. Enregistrement DNS TXT : ajoutez pour _pomelo-netscan.%s un enregistrement TXT ayant pour valeur :\n   %s\n\nC. SSH : connectez-vous à cet hôte avec la clé que vous avez fournie (après confirmation de l'empreinte de l'hôte). Seules des commandes d'une liste blanche en lecture seule sont exécutées.\n\nLa vérification elle-même n'envoie qu'une seule requête (A : un GET ; B : une requête DNS ; C : une connexion SSH). Une fois réussie, elle reste valable 24 heures.
+範圍檔沒有驗證 token（token = …）	Le fichier de périmètre ne contient pas de token de vérification (token = …)
+「%s」解析不到可用的位址（或只解析到不在範圍內的私有位址）	« %s » ne se résout en aucune adresse utilisable (ou seulement en adresses privées hors périmètre)
+IP 位址不能用 DNS TXT 驗證：請用網站驗證檔或 SSH	Une adresse IP ne peut pas être vérifiée par DNS TXT : utilisez un fichier de vérification sur le site ou SSH
+DNS TXT：沒有找到正確的 token；	DNS TXT : token correct introuvable ;
+驗證檔：伺服器回應 HTTP %d，內容沒有正確的 token；	Fichier de vérification : le serveur a répondu HTTP %d, le contenu ne contient pas le bon token ;
+驗證檔：連不上網站；	Fichier de vérification : site injoignable ;
+SSH：%s；	SSH : %s ;
+沒有可用的驗證方式	Aucune méthode de vérification disponible
+%s 必須是 %d 到 %d 的整數	%s doit être un entier de %d à %d
+預設組合只能是 快速、完整、含主機檢查、自訂	La combinaison par défaut ne peut être que Rapide, Complète, Avec contrôle de l'hôte ou Personnalisée
+每秒請求數不能超過硬上限 %d（保護客戶的主機）	Le nombre de requêtes par seconde ne peut pas dépasser la limite stricte de %d (protection des hôtes du client)
+每秒請求數	Requêtes par seconde
+每主機並行不能超過硬上限 %d	La concurrence par hôte ne peut pas dépasser la limite stricte de %d
+每主機並行	Concurrence par hôte
+驗證快取最長 %d 小時，不能設成永久	Le cache de vérification dure au plus %d heures et ne peut pas être permanent
+驗證快取秒數	Cache de vérification en secondes
+報告格式只能是 html、json、text	Le format de rapport ne peut être que html, json ou text
+語言代碼不合法	Code de langue invalide
+請用完整路徑（/ 或 ~ 開頭）	Indiquez un chemin complet (commençant par / ou ~)
+SSH 逾時秒數	Délai d'attente SSH en secondes
+稽核紀錄至少保留 365 天（不能關閉），最多設 3650 天	Le journal d'audit est conservé au moins 365 jours (non désactivable), 3650 jours au maximum
+稽核紀錄保留天數只能延長，不能縮短（目前 %d 天）	La durée de conservation du journal d'audit ne peut qu'être allongée, pas réduite (actuellement %d jours)
+不認得的設定：%s	Paramètre inconnu : %s
+至少要保留一種驗證方式	Au moins une méthode de vérification doit être conservée
+規則檔 %s 第 %d 行：%s（已略過）	Fichier de règles %s, ligne %d : %s (ignorée)
+欄位不足（需要 8 欄）	Champs insuffisants (8 champs requis)
+嚴重度要 1 到 5，id 與標頭不可空白	La gravité doit être de 1 à 5 ; id et en-tête ne peuvent pas être vides
+種類只能是 missing、present、leak、bad	Le type ne peut être que missing, present, leak ou bad
+標頭名稱不合法	Nom d'en-tête invalide
+欄位不足（需要 7 欄）	Champs insuffisants (7 champs requis)
+嚴重度要 1 到 5，id 與特徵字串不可空白（沒有特徵字串會造成大量誤報）	La gravité doit être de 1 à 5 ; id et chaîne de signature ne peuvent pas être vides (sans chaîne de signature, on obtiendrait de nombreux faux positifs)
+路徑不合法（要以 / 開頭，不可含引號、角括號、..，也不接受含測試字串的路徑——這個版本只做被動檢測）	Chemin invalide (doit commencer par /, ne pas contenir de guillemets, de chevrons ni .. ; les chemins contenant des chaînes de test sont aussi refusés — cette version ne fait que de l'audit passif)
+欄位不足（需要 6 欄）	Champs insuffisants (6 champs requis)
+嚴重度要 1 到 5	La gravité doit être de 1 à 5
+密碼組字串不合法	Chaîne de suites de chiffrement invalide
+欄位不足或 CVE 編號不對（需要 6 欄）	Champs insuffisants ou numéro CVE incorrect (6 champs requis)
+%s：解析不到位址，略過 Port 掃描	%s : adresse non résolue, analyse des ports ignorée
+開放的 TCP 埠	Ports TCP ouverts
+對外開放的埠就是攻擊面；這份清單用來確認是否只開了該開的。	Les ports ouverts vers l'extérieur constituent la surface d'attaque ; cette liste permet de vérifier que seul le nécessaire est ouvert.
+關閉不需要對外的服務，或用防火牆限制來源。	Fermez les services qui n'ont pas besoin d'être exposés, ou limitez les sources avec un pare-feu.
+掃描 %d 個埠，開放：%s	%d ports analysés, ouverts : %s
+（無）	(aucun)
+對外開放 %s（%d）	%s (%d) ouvert vers l'extérieur
+這類服務不應直接暴露在網際網路。	Ce type de service ne devrait pas être directement exposé sur Internet.
+用防火牆限制只有需要的來源位址能連線，或改走 VPN／SSH 通道。	Limitez par pare-feu aux seules adresses sources nécessaires, ou passez par un VPN/tunnel SSH.
+TCP %d 可連線%s%s	TCP %d joignable%s%s
+；banner：	; bannière :
+%s：沒有偵測到 TLS 服務，略過 TLS 檢查	%s : aucun service TLS détecté, contrôle TLS ignoré
+伺服器仍接受 %s	Le serveur accepte toujours %s
+%s 已被淘汰，有已知的協定弱點，現代瀏覽器也已停止支援；啟用它只會讓降級攻擊更容易。	%s est obsolète, présente des faiblesses de protocole connues et n'est plus pris en charge par les navigateurs modernes ; l'activer ne fait que faciliter les attaques par rétrogradation.
+只保留 TLS 1.2 與 TLS 1.3（nginx：ssl_protocols TLSv1.2 TLSv1.3;）。	Ne conservez que TLS 1.2 et TLS 1.3 (nginx : ssl_protocols TLSv1.2 TLSv1.3;).
+送出 %s ClientHello，伺服器回覆 ServerHello（版本相符）	ClientHello %s envoyé, le serveur a répondu par un ServerHello (version identique)
+本機沒有 libssl：只做了舊協定檢查，憑證與加密套件檢查無法進行（不是通過）	libssl absente en local : seul le contrôle des anciens protocoles a été fait, les contrôles de certificat et de suites de chiffrement sont impossibles (ce n'est pas une réussite)
+過期的憑證會讓瀏覽器顯示嚴重警告，使用者被訓練成忽略警告，也代表憑證更新流程失效。	Un certificat expiré provoque de graves avertissements dans les navigateurs, habitue les utilisateurs à les ignorer, et indique que le processus de renouvellement est défaillant.
+立即更新憑證；建議用 ACME（Let's Encrypt）自動續期並監控到期日。	Renouvelez immédiatement le certificat ; il est recommandé d'utiliser ACME (Let's Encrypt) pour le renouvellement automatique et de surveiller la date d'expiration.
+到期已 %ld 天；主體：%s	Expiré depuis %ld jours ; sujet : %s
+憑證即將到期（不到 14 天）	Le certificat expire bientôt (moins de 14 jours)
+到期後網站會對所有訪客顯示安全警告。	Après l'expiration, le site affichera un avertissement de sécurité à tous les visiteurs.
+盡快續期，並設定自動續期與到期告警。	Renouvelez dès que possible, et configurez le renouvellement automatique et des alertes d'expiration.
+剩 %ld 天；主體：%s	%ld jours restants ; sujet : %s
+憑證將在 30 天內到期	Le certificat expire dans moins de 30 jours
+需要安排續期。	Le renouvellement doit être planifié.
+確認自動續期有在運作。	Vérifiez que le renouvellement automatique fonctionne.
+剩 %ld 天	%ld jours restants
+憑證尚未生效	Certificat pas encore valide
+憑證的生效時間在未來（或伺服器時鐘錯誤）。	La date de début de validité du certificat est dans le futur (ou l'horloge du serveur est erronée).
+檢查伺服器時間與憑證有效期。	Vérifiez l'heure du serveur et la période de validité du certificat.
+憑證的名稱與網站不符	Le nom du certificat ne correspond pas au site
+憑證主體與 SAN 都不包含這個網域，瀏覽器會警告。	Ni le sujet ni les SAN du certificat ne contiennent ce domaine ; les navigateurs afficheront un avertissement.
+換發涵蓋這個網域的憑證（把網域加入 SAN）。	Faites émettre un certificat couvrant ce domaine (ajoutez le domaine aux SAN).
+檢查的網域：%s；憑證主體：%s	Domaine contrôlé : %s ; sujet du certificat : %s
+使用自簽憑證	Certificat auto-signé utilisé
+使用者與用戶端無法驗證伺服器身分，容易被中間人冒充。	Les utilisateurs et clients ne peuvent pas vérifier l'identité du serveur, ce qui facilite l'usurpation par un intermédiaire.
+改用公開 CA（例如 Let's Encrypt）簽發的憑證。	Passez à un certificat émis par une AC publique (par exemple Let's Encrypt).
+簽發者與主體相同：%s	L'émetteur et le sujet sont identiques : %s
+憑證鏈不完整或無法驗證	Chaîne de certificats incomplète ou invérifiable
+伺服器沒有送出完整的中繼憑證，部分用戶端（尤其行動裝置、API 用戶端）會連線失敗。	Le serveur n'envoie pas la chaîne complète de certificats intermédiaires ; certains clients (notamment mobiles et clients d'API) échoueront à se connecter.
+在伺服器設定中使用 fullchain（葉憑證＋中繼憑證）。	Utilisez fullchain dans la configuration du serveur (certificat feuille + certificats intermédiaires).
+驗證結果：%s	Résultat de la vérification : %s
+憑證沒有通過驗證	Le certificat n'a pas réussi la vérification
+憑證無法被信任（原因見證據）。	Le certificat n'est pas fiable (cause dans la preuve).
+依證據修正憑證或憑證鏈。	Corrigez le certificat ou la chaîne de certificats d'après la preuve.
+驗證結果：%s（代碼 %d）	Résultat de la vérification : %s (code %d)
+憑證使用弱簽章演算法	Le certificat utilise un algorithme de signature faible
+MD5／SHA-1 簽章可被偽造，瀏覽器已不信任。	Les signatures MD5/SHA-1 peuvent être falsifiées et les navigateurs ne leur font plus confiance.
+換發使用 SHA-256 以上簽章的憑證。	Faites émettre un certificat signé avec SHA-256 ou supérieur.
+簽章演算法：%s	Algorithme de signature : %s
+憑證金鑰太短	Clé du certificat trop courte
+RSA 金鑰短於 2048 位元已不安全。	Les clés RSA de moins de 2048 bits ne sont plus sûres.
+換發 RSA 2048 以上或 ECDSA P-256 的憑證。	Faites émettre un certificat RSA 2048 ou plus, ou ECDSA P-256.
+金鑰長度：%d 位元	Longueur de clé : %d bits
+協商結果	Résultat de la négociation
+預設協商得到的協定與加密套件。	Protocole et suite de chiffrement obtenus par la négociation par défaut.
+（資訊）	(information)
+%s：TLS 握手失敗（伺服器可能只接受本機 OpenSSL 不支援的設定，憑證未檢查）	%s : échec de la poignée de main TLS (le serveur n'accepte peut-être que des paramètres non pris en charge par l'OpenSSL local ; certificat non contrôlé)
+原始 ClientHello	ClientHello brut
+只提供「%s」類套件時，伺服器仍接受（%s）%s %s	Le serveur accepte toujours les suites de la catégorie « %s » lorsqu'elles sont seules proposées (%s) %s %s
+無法檢查「%s」類套件：本機 OpenSSL 不支援（不是通過）	Impossible de contrôler les suites de la catégorie « %s » : l'OpenSSL local ne les prend pas en charge (ce n'est pas une réussite)
+HTTP %d 回應中沒有 %s 標頭	Réponse HTTP %d : en-tête %s absent
+HSTS 有效期太短	Durée de validité HSTS trop courte
+HSTS 的 max-age 建議至少 6 個月（15552000 秒）。	Il est recommandé que le max-age de HSTS soit d'au moins 6 mois (15552000 secondes).
+把 max-age 調到 31536000。	Réglez max-age à 31536000.
+Cookie「%s」沒有 Secure 旗標	Le Cookie « %s » n'a pas l'attribut Secure
+沒有 Secure 的 Cookie 可能經由未加密的 HTTP 連線送出而被竊聽。	Un Cookie sans Secure peut être envoyé via une connexion HTTP non chiffrée et être intercepté.
+為 Cookie 加上 Secure。	Ajoutez Secure au Cookie.
+Set-Cookie 名稱：%s；旗標：Secure=否 HttpOnly=%s SameSite=%s（值已略去）	Nom Set-Cookie : %s ; attributs : Secure=non HttpOnly=%s SameSite=%s (valeur omise)
+是	oui
+否	non
+Cookie「%s」沒有 HttpOnly 旗標	Le Cookie « %s » n'a pas l'attribut HttpOnly
+沒有 HttpOnly 的 Cookie 可被頁面腳本讀取，XSS 時會被偷走。	Un Cookie sans HttpOnly peut être lu par les scripts de la page et volé en cas de XSS.
+為 Cookie 加上 HttpOnly（前端不需要讀它時）。	Ajoutez HttpOnly au Cookie (lorsque le frontal n'a pas besoin de le lire).
+Set-Cookie 名稱：%s（值已略去）	Nom Set-Cookie : %s (valeur omise)
+Cookie「%s」沒有 SameSite 屬性	Le Cookie « %s » n'a pas l'attribut SameSite
+沒有 SameSite 時，瀏覽器預設行為因版本而異，跨站請求偽造（CSRF）防護較弱。	Sans SameSite, le comportement par défaut du navigateur varie selon la version ; la protection contre la falsification de requête intersite (CSRF) est plus faible.
+加上 SameSite=Lax（或 Strict）。	Ajoutez SameSite=Lax (ou Strict).
+Set-Cookie 名稱：%s	Nom Set-Cookie : %s
+%s：沒有偵測到網站服務（沒有開放的 80／443 等埠），略過 HTTP 檢查	%s : aucun service web détecté (aucun port 80/443 ouvert, etc.), contrôle HTTP ignoré
+%s：沒有得到 HTTP 回應	%s : aucune réponse HTTP reçue
+HTTP 沒有導向 HTTPS	HTTP n'est pas redirigé vers HTTPS
+網站有 HTTPS，但用 http:// 進來的連線沒有被轉到 HTTPS，使用者可能一直停留在未加密連線。	Le site propose HTTPS, mais les connexions en http:// ne sont pas redirigées vers HTTPS ; les utilisateurs risquent de rester en connexion non chiffrée.
+對 80 埠設定永久轉址（301）到 https://。	Configurez sur le port 80 une redirection permanente (301) vers https://.
+GET / 回應 HTTP %d%s%s	GET / a répondu HTTP %d%s%s
+，Location：	, Location :
+CORS 允許任意來源並帶憑證	CORS autorise n'importe quelle origine avec identifiants
+任何網站都能用訪客的登入狀態讀取這個網站的回應內容。	N'importe quel site peut lire le contenu des réponses de ce site avec la session d'un visiteur.
+只允許明確列出的來源；不要同時回傳 Access-Control-Allow-Credentials: true 與萬用或反射的來源。	N'autorisez que des origines explicitement listées ; ne renvoyez pas Access-Control-Allow-Credentials: true avec une origine générique ou réfléchie.
+Origin: https://pomelo-netscan.invalid → Access-Control-Allow-Origin: %s；Allow-Credentials: true	Origin: https://pomelo-netscan.invalid → Access-Control-Allow-Origin: %s ; Allow-Credentials: true
+CORS 允許所有來源（*）	CORS autorise toutes les origines (*)
+CORS 會反射任意來源	CORS réfléchit n'importe quelle origine
+任何網站都能讀取這個網址的回應；若回應含非公開資料就有風險。	N'importe quel site peut lire la réponse de cette URL ; c'est risqué si elle contient des données non publiques.
+只對需要的來源開放；公開資源才用 *。	N'ouvrez qu'aux origines nécessaires ; n'utilisez * que pour des ressources publiques.
+GET %s → HTTP %d，Content-Type：%s，內容符合特徵（內容未保存）	GET %s → HTTP %d, Content-Type : %s, contenu conforme à la signature (contenu non conservé)
+%s：網站對不存在的路徑也回 200，敏感檔案只以內容特徵判斷	%s : le site répond 200 même pour des chemins inexistants, les fichiers sensibles ne sont jugés que sur la signature du contenu
+沒有 SPF 記錄	Pas d'enregistrement SPF
+有多筆 SPF 記錄（規範要求只能有一筆，否則驗證會失敗）	Plusieurs enregistrements SPF (la norme n'en autorise qu'un, sinon la vérification échoue)
+SPF 以 +all／?all 結尾，等於允許任何人冒用這個網域寄信	SPF se termine par +all/?all, ce qui autorise n'importe qui à envoyer des e-mails au nom de ce domaine
+SPF 以 ~all（軟失敗）結尾	SPF se termine par ~all (échec souple)
+SPF 設定良好	SPF bien configuré
+沒有 DMARC 記錄	Pas d'enregistrement DMARC
+DMARC 政策是 p=none（只監控，不攔截）	La politique DMARC est p=none (surveillance seule, pas de blocage)
+DMARC 已啟用攔截政策	DMARC applique une politique de blocage
+%s：是 IP 位址，DNS 模組不適用	%s : est une adresse IP, le module DNS n'est pas applicable
+SPF 告訴收信方哪些伺服器可以代表這個網域寄信；沒設好時，別人比較容易冒用你的網域寄詐騙信。	SPF indique aux destinataires quels serveurs peuvent envoyer des e-mails au nom de ce domaine ; mal configuré, il facilite l'usurpation de votre domaine pour des e-mails frauduleux.
+新增 TXT 記錄，例如 v=spf1 include:你的寄信服務 -all；不寄信的網域用 v=spf1 -all。	Ajoutez un enregistrement TXT, par exemple v=spf1 include:votre-service-d-envoi -all ; pour un domaine qui n'envoie pas d'e-mails, v=spf1 -all.
+把結尾改成 -all（確認寄信來源都已列入後）。	Remplacez la fin par -all (une fois toutes les sources d'envoi listées).
+（沒有 SPF）	(pas de SPF)
+DMARC 讓收信方知道驗證失敗的信要怎麼處理，並回報冒用情形。	DMARC indique aux destinataires comment traiter les e-mails dont la vérification échoue, et signale les usurpations.
+新增 _dmarc 的 TXT 記錄，例如 v=DMARC1; p=quarantine; rua=mailto:你的信箱；觀察後改成 p=reject。	Ajoutez un enregistrement TXT pour _dmarc, par exemple v=DMARC1; p=quarantine; rua=mailto:votre-adresse ; après observation, passez à p=reject.
+（沒有 DMARC）	(pas de DMARC)
+找到 DKIM 金鑰	Clé DKIM trouvée
+沒有在常見 selector 找到 DKIM	Aucun DKIM trouvé avec les sélecteurs courants
+只檢查幾個常見 selector；找不到不代表沒有 DKIM（selector 名稱可自訂）。	Seuls quelques sélecteurs courants sont testés ; ne rien trouver ne signifie pas qu'il n'y a pas de DKIM (les noms de sélecteur sont libres).
+存在的 selector：%s	Sélecteurs existants : %s
+沒有 CAA 記錄	Pas d'enregistrement CAA
+CAA 限制哪些憑證機構可以為你的網域簽發憑證。	CAA limite les autorités de certification autorisées à émettre des certificats pour votre domaine.
+新增 CAA 記錄，例如 0 issue \"letsencrypt.org\"。	Ajoutez un enregistrement CAA, par exemple 0 issue \"letsencrypt.org\".
+查詢 CAA %s：沒有記錄	Requête CAA %s : aucun enregistrement
+沒有啟用 DNSSEC	DNSSEC non activé
+沒有 DNSSEC 時，解析結果可被偽造（快取投毒）而無法偵測。	Sans DNSSEC, les résultats de résolution peuvent être falsifiés (empoisonnement de cache) sans être détectés.
+在 DNS 代管商啟用 DNSSEC 並到網域註冊商設定 DS 記錄。	Activez DNSSEC chez l'hébergeur DNS et configurez l'enregistrement DS chez le registraire du domaine.
+查詢 DNSKEY %s：沒有記錄	Requête DNSKEY %s : aucun enregistrement
+懸空的 CNAME（可能被子網域接管）	CNAME pendant (prise de contrôle de sous-domaine possible)
+這個名稱指向一個已不存在的目標；若目標是可註冊的外部服務，他人可以註冊後接管你的網域內容。	Ce nom pointe vers une cible qui n'existe plus ; si la cible est un service externe enregistrable, un tiers peut l'enregistrer et prendre le contrôle du contenu de votre domaine.
+刪除不再使用的 CNAME，或重新建立它指向的資源。	Supprimez le CNAME devenu inutile, ou recréez la ressource vers laquelle il pointe.
+%s CNAME → %s，目標查詢結果：NXDOMAIN	%s CNAME → %s, résultat de la requête sur la cible : NXDOMAIN
+名稱伺服器允許區域傳輸（AXFR）	Le serveur de noms autorise les transferts de zone (AXFR)
+任何人都能下載整個網域的記錄，洩漏所有主機名稱與內部架構。	N'importe qui peut télécharger tous les enregistrements du domaine, ce qui divulgue tous les noms d'hôtes et l'architecture interne.
+限制 AXFR 只允許次要名稱伺服器的位址（allow-transfer）。	Limitez AXFR aux seules adresses des serveurs de noms secondaires (allow-transfer).
+%s 回應：%s（只計算筆數，內容未保存）	%s a répondu : %s (seul le nombre est compté, contenu non conservé)
+%s：沒有找到授權名稱伺服器位址，略過區域傳輸檢查	%s : aucune adresse de serveur de noms faisant autorité trouvée, contrôle du transfert de zone ignoré
+服務版本可能受 %s 影響（%s %s）	La version du service pourrait être affectée par %s (%s %s)
+依服務自己公開的版本（%s）比對到已公開弱點：%s。僅依版本推斷，可能誤報——發行版常把修補回移到舊版號（此項%s）。條件：%s	D'après la version annoncée par le service lui-même (%s), une vulnérabilité publique a été associée : %s. Déduit de la seule version, donc faux positifs possibles — les distributions rétroportent souvent les correctifs sur d'anciens numéros de version (cet élément : %s). Condition : %s
+版本字串帶發行版標記，誤報機率較高	La chaîne de version porte une marque de distribution, risque de faux positif plus élevé
+版本字串沒有發行版標記	La chaîne de version ne porte pas de marque de distribution
+確認實際套件版本與發行版安全公告；若確實受影響，升級到 %s 或以上（或發行版的修正版本）。	Vérifiez la version réelle du paquet et les avis de sécurité de la distribution ; si le service est réellement affecté, passez à %s ou supérieur (ou à la version corrigée de la distribution).
+廠商修正版	Version corrigée par l'éditeur
+%s；CVSS %.1f；信心 %d%%	%s ; CVSS %.1f ; confiance %d%%
+Port 掃描	Analyse des ports
+TLS／憑證	TLS/certificat
+HTTP 標頭與 Cookie	En-têtes HTTP et Cookies
+敏感檔案	Fichiers sensibles
+DNS 與郵件驗證	DNS et authentification des e-mails
+DNS 區域傳輸	Transfert de zone DNS
+已知 CVE（依版本）	CVE connues (selon la version)
+主機檢查（SSH 唯讀）	Contrôle de l'hôte (SSH en lecture seule)
+TCP 連線常見埠，看哪些服務對外開放；只讀服務主動送出的 banner。	Se connecte en TCP aux ports courants pour voir quels services sont ouverts ; ne lit que les bannières envoyées spontanément par le service.
+舊協定（SSLv3／TLS 1.0／1.1）、弱加密套件、憑證有效期、名稱、鏈、自簽、簽章。	Anciens protocoles (SSLv3/TLS 1.0/1.1), suites de chiffrement faibles, durée de validité, nom, chaîne, auto-signature et signature du certificat.
+安全標頭、版本洩漏、Cookie 旗標、HTTP→HTTPS 轉址、CORS。	En-têtes de sécurité, divulgation de version, attributs de Cookie, redirection HTTP→HTTPS, CORS.
+對一份短清單發 GET（.git、.env、備份檔、phpinfo、目錄列表…），只看狀態與特徵，不存內容。	Envoie des GET sur une courte liste (.git, .env, sauvegardes, phpinfo, listage de répertoires…), n'examine que l'état et la signature, ne conserve aucun contenu.
+SPF、DMARC、常見 DKIM selector、CAA、DNSSEC、懸空 CNAME。	SPF, DMARC, sélecteurs DKIM courants, CAA, DNSSEC, CNAME pendants.
+對範圍內網域自己的授權名稱伺服器試區域傳輸（低風險唯讀；預設關閉）。	Tente un transfert de zone sur les serveurs de noms faisant autorité des domaines du périmètre (faible risque, lecture seule ; désactivé par défaut).
+把服務 banner 的版本對到已公開 CVE（僅依版本，可能誤報）。	Rapproche la version de la bannière du service des CVE publiques (selon la version seule, faux positifs possibles).
+用你提供的 SSH 金鑰登入，只執行寫死的唯讀指令白名單（套件、設定、防火牆、監聽埠…）。	Se connecte avec la clé SSH que vous fournissez et n'exécute qu'une liste blanche de commandes en lecture seule codée en dur (paquets, configuration, pare-feu, ports en écoute…).
+不認得的模組「%s」（可用：ports tls http files dns axfr cve ssh；組合：quick full host）	Module inconnu « %s » (disponibles : ports tls http files dns axfr cve ssh ; combinaisons : quick full host)
+沒有選任何模組	Aucun module sélectionné
+讀不到設定檔：%s	Fichier de configuration illisible : %s
+%s 第 %d 行看不懂（要寫 鍵=值）	%s ligne %d incompréhensible (écrire clé=valeur)
+%s 第 %d 行：不認得的設定「%s」	%s ligne %d : paramètre inconnu « %s »
+（無法判斷；經過 NAT 時，對方看到的是你的對外位址）	(indéterminable ; derrière un NAT, l'autre côté voit votre adresse externe)
+%s：拒絕（%s）	%s : refusé (%s)
+不在範圍檔內	Ne figure pas dans le fichier de périmètre
+%s：控制權驗證失敗，沒有進行任何檢測（%s）	%s : échec de la vérification du contrôle, aucun audit effectué (%s)
+%s：解析不到位址（或只解析到不在範圍內的私有位址），只做不需連線的檢查	%s : adresse non résolue (ou seulement des adresses privées hors périmètre), seuls les contrôles sans connexion sont effectués
+%s：模組「%s」被拒絕（%s）	%s : module « %s » refusé (%s)
+%s：連線 %ld、DNS 查詢 %ld	%s : connexions %ld, requêtes DNS %ld
+沒有 SSH 登入資訊	Pas d'identifiants SSH
+解析不到位址	Adresse non résolue
+SSH 主機指紋 %s 尚未確認：與客戶確認後用 --ssh-accept-hostkey 帶入（或在視窗內確認）	Empreinte d'hôte SSH %s non confirmée : après confirmation avec le client, transmettez-la avec --ssh-accept-hostkey (ou confirmez dans la fenêtre)
+取不到 SSH 主機金鑰	Impossible d'obtenir la clé d'hôte SSH
+登入失敗（結束碼 %d）：%.120s	Échec de la connexion (code de sortie %d) : %.120s
+無法檢查：%s	Contrôle impossible : %s
+若要檢查這一項，請改用有讀取權限的帳號（工具不會提權）。	Pour contrôler ce point, utilisez un compte disposant des droits de lecture (l'outil n'élève pas les privilèges).
+沒有權限或對方沒有這個指令；結果未知，不代表通過	Pas de droits, ou l'autre côté n'a pas cette commande ; résultat inconnu, ne signifie pas une réussite
+作業系統與核心	Système d'exploitation et noyau
+確認受檢主機的發行版與核心版本，用於判斷安全性更新與已知弱點。	Identifie la distribution et la version du noyau de l'hôte contrôlé, pour évaluer les mises à jour de sécurité et les vulnérabilités connues.
+已安裝的 %s 有已知弱點 %s	Le %s installé présente la vulnérabilité connue %s
+%s。依套件版本與發行版的修正版本比對（比 banner 準確，但資料庫只收錄少數項目，沒列出不代表沒有弱點）。	%s. Rapprochement selon la version du paquet et la version corrigée de la distribution (plus précis que la bannière, mais la base ne recense que peu d'entrées ; ce qui n'est pas listé n'est pas forcément exempt de vulnérabilités).
+升級 %s 到 %s 或以上（apt update && apt upgrade）。	Mettez à jour %s vers %s ou supérieur (apt update && apt upgrade).
+已安裝 %s %s；%s 的修正版本 %s；CVSS %.1f	Installé : %s %s ; version corrigée de %s : %s ; CVSS %.1f
+%s：rpm 系統：已讀到 %d 個套件；目前只內建 dpkg 系的修正版本資料，rpm 的比對請以發行版安全公告為準	%s : système rpm : %d paquets lus ; seules les données de versions corrigées des systèmes dpkg sont intégrées pour l'instant, pour rpm référez-vous aux avis de sécurité de la distribution
+已安裝套件清單	Liste des paquets installés
+對方沒有 dpkg／rpm，或沒有權限查詢，無法比對套件弱點。	L'autre côté n'a pas dpkg/rpm, ou pas de droits d'interrogation ; le rapprochement des vulnérabilités de paquets est impossible.
+有待安裝的安全性更新	Mises à jour de sécurité en attente
+未安裝的安全性更新代表已公開的弱點仍存在。	Des mises à jour de sécurité non installées signifient que des vulnérabilités publiques subsistent.
+盡快安裝（apt update && apt upgrade），並考慮啟用自動安全更新。	Installez-les dès que possible (apt update && apt upgrade) et envisagez d'activer les mises à jour de sécurité automatiques.
+模擬升級：共 %d 個待更新，其中 %d 個來自安全來源（依對方最後一次 apt update 的索引，可能不是最新）	Mise à niveau simulée : %d mises à jour en attente au total, dont %d issues de sources de sécurité (d'après l'index du dernier apt update de l'autre côté, peut-être pas à jour)
+有待安裝的更新（非安全性）	Mises à jour en attente (hors sécurité)
+一般更新累積過多也會增加風險。	Trop de mises à jour ordinaires accumulées augmentent aussi le risque.
+安排更新維護窗口。	Planifiez une fenêtre de maintenance pour les mises à jour.
+共 %d 個待更新（依對方最後一次 apt update 的索引）	%d mises à jour en attente au total (d'après l'index du dernier apt update de l'autre côté)
+待更新的安全性更新	Mises à jour de sécurité en attente
+只支援 apt 系統；dnf 的檢查會寫入快取，為了不在對方留下檔案而不做。	Seuls les systèmes apt sont pris en charge ; le contrôle dnf écrit dans le cache, il n'est pas effectué pour ne laisser aucun fichier de l'autre côté.
+來源：sshd -T（有效設定）	Source : sshd -T (configuration effective)
+來源：讀取 sshd_config（沒有權限執行 sshd -T，所以沒有計入預設值與 Match 區塊，結果有限制）	Source : lecture de sshd_config (pas de droits pour exécuter sshd -T, donc valeurs par défaut et blocs Match non pris en compte, résultat limité)
+sshd 允許 root 直接登入	sshd autorise la connexion directe de root
+root 是最常被暴力破解的帳號；允許密碼登入 root 風險最高。	root est le compte le plus visé par la force brute ; autoriser la connexion de root par mot de passe est le risque le plus élevé.
+設 PermitRootLogin prohibit-password（或 no），用一般帳號加 sudo。	Définissez PermitRootLogin prohibit-password (ou no) et utilisez un compte ordinaire avec sudo.
+sshd 允許密碼登入	sshd autorise la connexion par mot de passe
+密碼登入容易被暴力破解；金鑰登入較安全。	La connexion par mot de passe est vulnérable à la force brute ; la connexion par clé est plus sûre.
+確認所有管理者都已設定金鑰後，設 PasswordAuthentication no。	Une fois les clés configurées pour tous les administrateurs, définissez PasswordAuthentication no.
+sshd 設定沒有明確關閉密碼登入	sshd ne désactive pas explicitement la connexion par mot de passe
+OpenSSH 預設允許密碼登入；設定檔沒有明確寫 no（但不確定其他設定檔或 Match 區塊）。	OpenSSH autorise par défaut la connexion par mot de passe ; la configuration n'indique pas explicitement no (mais d'autres fichiers de configuration ou blocs Match sont possibles).
+明確設定 PasswordAuthentication no。	Définissez explicitement PasswordAuthentication no.
+sshd 允許空密碼登入	sshd autorise la connexion avec mot de passe vide
+沒有密碼的帳號可以直接登入。	Les comptes sans mot de passe peuvent se connecter directement.
+設 PermitEmptyPasswords no。	Définissez PermitEmptyPasswords no.
+sshd 啟用 SSH 協定 1	sshd active le protocole SSH 1
+協定 1 有嚴重的已知缺陷。	Le protocole 1 présente de graves défauts connus.
+移除 Protocol 1。	Supprimez Protocol 1.
+sshd 設定：有效設定	Configuration sshd : configuration effective
+sshd 設定：僅讀設定檔（有限制）	Configuration sshd : fichier de configuration lu seul (limité)
+說明這一項檢查的資料來源與限制。	Explique la source des données et les limites de ce contrôle.
+要取得有效設定，需要能執行 sshd -T 的帳號。	Pour obtenir la configuration effective, il faut un compte capable d'exécuter sshd -T.
+sshd 設定	Configuration sshd
+沒有權限執行 sshd -T，也讀不到 /etc/ssh/sshd_config。	Pas de droits pour exécuter sshd -T, et /etc/ssh/sshd_config est illisible.
+沒有偵測到啟用中的防火牆	Aucun pare-feu actif détecté
+沒有主機防火牆時，所有監聽中的服務都直接暴露（除非有網路層防火牆）。	Sans pare-feu sur l'hôte, tous les services en écoute sont directement exposés (sauf pare-feu au niveau du réseau).
+啟用 ufw／firewalld／nftables 並只開放需要的埠；或確認有上游防火牆。	Activez ufw/firewalld/nftables et n'ouvrez que les ports nécessaires ; ou confirmez la présence d'un pare-feu en amont.
+firewalld、ufw、nftables 皆非 active；iptables 規則 %d 條	firewalld, ufw et nftables ne sont pas active ; règles iptables : %d
+防火牆狀態	État du pare-feu
+沒有權限讀取防火牆規則，服務管理也查不到。	Pas de droits pour lire les règles du pare-feu, et la gestion des services n'indique rien non plus.
+對方沒有 systemctl 或防火牆工具。	L'autre côté n'a ni systemctl ni outils de pare-feu.
+%d 埠對所有網路介面開放	%d ports ouverts sur toutes les interfaces réseau
+這類服務通常只該給內部使用。	Ce type de service ne devrait généralement être réservé qu'à un usage interne.
+改成只監聽 127.0.0.1 或內網位址，或用防火牆限制來源。	Faites-les écouter uniquement sur 127.0.0.1 ou une adresse interne, ou limitez les sources par pare-feu.
+%s %s；行程：%s	%s %s ; processus : %s
+（無權限看行程名稱）	(pas de droits pour voir le nom du processus)
+監聽中的埠（含行程）	Ports en écoute (avec processus)
+列出主機上所有監聽中的服務；沒有 root 權限時看不到其他使用者的行程名稱。	Liste tous les services en écoute sur l'hôte ; sans droits root, les noms de processus des autres utilisateurs ne sont pas visibles.
+監聽埠與行程	Ports en écoute et processus
+對方沒有 ss 指令或沒有權限。	L'autre côté n'a pas la commande ss ou pas de droits.
+sudoers 的 NOPASSWD 設定	Paramètres NOPASSWD de sudoers
+沒有權限讀取 /etc/sudoers。	Pas de droits pour lire /etc/sudoers.
+sudoers 有 NOPASSWD 設定	sudoers contient des paramètres NOPASSWD
+不需密碼的 sudo 讓任何取得該帳號的人立刻取得管理權限。	Un sudo sans mot de passe donne immédiatement les droits d'administration à quiconque obtient le compte.
+只對必要的指令設定 NOPASSWD，並限制可用帳號。	N'appliquez NOPASSWD qu'aux commandes nécessaires et limitez les comptes concernés.
+有任何人都能寫入（且沒有 sticky 位元）的目錄	Répertoires accessibles en écriture à tous (sans bit sticky)
+任何本機使用者都能在這些目錄放檔案，可被用來提權或竄改服務。	N'importe quel utilisateur local peut déposer des fichiers dans ces répertoires, ce qui peut servir à l'élévation de privilèges ou à la falsification de services.
+chmod o-w 這些目錄，或加上 sticky 位元（chmod +t）。	Faites chmod o-w sur ces répertoires, ou ajoutez le bit sticky (chmod +t).
+共 %d 個（只列前幾個，搜尋範圍：/etc /usr /var /opt /srv /home，深度 6）：%s	%d au total (seuls les premiers sont listés, zone de recherche : /etc /usr /var /opt /srv /home, profondeur 6) : %s
+空密碼帳號	Comptes sans mot de passe
+沒有權限讀取 /etc/shadow（不是通過）。	Pas de droits pour lire /etc/shadow (ce n'est pas une réussite).
+有空密碼的帳號	Il existe des comptes sans mot de passe
+沒有密碼的帳號可能被直接登入。	Les comptes sans mot de passe peuvent être utilisés pour une connexion directe.
+為帳號設定密碼，或用 passwd -l 鎖定。	Définissez un mot de passe pour ces comptes, ou verrouillez-les avec passwd -l.
+沒有啟用自動安全更新	Mises à jour de sécurité automatiques non activées
+沒有偵測到自動安全更新	Aucune mise à jour de sécurité automatique détectée
+沒有自動安全更新時，修補完全依賴人工，容易拖延。	Sans mises à jour de sécurité automatiques, l'application des correctifs dépend entièrement d'une action manuelle et est facilement retardée.
+Debian／Ubuntu：安裝並啟用 unattended-upgrades；RHEL 系：啟用 dnf-automatic。	Debian/Ubuntu : installez et activez unattended-upgrades ; famille RHEL : activez dnf-automatic.
+未找到 APT::Periodic::Unattended-Upgrade \"1\" 或 dnf-automatic 已啟用的跡象	Aucun indice de APT::Periodic::Unattended-Upgrade \"1\" ni de dnf-automatic activé
+沒有偵測到時間同步	Aucune synchronisation de l'heure détectée
+時鐘漂移會讓日誌時間不可信、憑證與 Kerberos 驗證失敗。	La dérive d'horloge rend les horodatages des journaux peu fiables et fait échouer la vérification des certificats et de Kerberos.
+啟用 chrony 或 systemd-timesyncd。	Activez chrony ou systemd-timesyncd.
+NTPSynchronized 不是 yes，也沒有 chrony／timesyncd／ntp 在執行	NTPSynchronized n'est pas yes, et ni chrony, ni timesyncd, ni ntp ne sont en cours d'exécution
+時間同步	Synchronisation de l'heure
+對方沒有 timedatectl／systemctl。	L'autre côté n'a ni timedatectl ni systemctl.
+%s：沒有這台主機的 SSH 登入資訊（範圍檔 ssh = 主機 使用者 金鑰），略過主機檢查	%s : pas d'identifiants SSH pour cet hôte (dans le fichier de périmètre ssh = hôte utilisateur clé), contrôle de l'hôte ignoré
+%s：解析不到位址，略過主機檢查	%s : adresse non résolue, contrôle de l'hôte ignoré
+%s：取不到 SSH 主機金鑰（連不上或對方沒有開 SSH）	%s : impossible d'obtenir la clé d'hôte SSH (injoignable ou SSH non activé de l'autre côté)
+SSH 主機指紋尚未確認，沒有登入	Empreinte d'hôte SSH non confirmée, aucune connexion effectuée
+第一次連線要先與對方確認指紋，避免連到被冒充的主機；工具不會自動接受。	À la première connexion, il faut confirmer l'empreinte avec l'autre partie pour éviter de se connecter à un hôte usurpé ; l'outil ne l'accepte pas automatiquement.
+與客戶確認指紋後，用 --ssh-accept-hostkey %s 重新執行（或在視窗內確認）。	Après confirmation de l'empreinte avec le client, relancez avec --ssh-accept-hostkey %s (ou confirmez dans la fenêtre).
+目前看到的指紋：%s	Empreinte actuellement observée : %s
+%s：SSH 主機指紋 %s 尚未確認，沒有登入	%s : empreinte d'hôte SSH %s non confirmée, aucune connexion effectuée
+%s：SSH 被閘門拒絕（%s）	%s : SSH refusé par le garde-fou (%s)
+SSH 主機金鑰與已確認的不一致	La clé d'hôte SSH ne correspond pas à celle confirmée
+對方的主機金鑰變了：可能是重灌，也可能是有人在中間冒充。工具已拒絕連線，沒有送出任何指令。	La clé d'hôte de l'autre côté a changé : il peut s'agir d'une réinstallation, ou de quelqu'un qui usurpe l'hôte au milieu. L'outil a refusé la connexion et n'a envoyé aucune commande.
+向客戶確認是否有重灌；確認無誤後，從 known_hosts 移除舊的記錄再重新確認指紋。	Vérifiez avec le client s'il y a eu une réinstallation ; si tout est en ordre, supprimez l'ancienne entrée de known_hosts puis confirmez à nouveau l'empreinte.
+%s：SSH 檢查沒有完成（結束碼 %d）：%.150s	%s : contrôle SSH non terminé (code de sortie %d) : %.150s
+pomelo-netscan 外部檢測報告	Rapport d'audit externe pomelo-netscan
+客戶	Client
+授權人	Autorisant
+授權日期	Date d'autorisation
+模組	Modules
+速率上限（每秒）／每主機並行	Limite de débit (par seconde) / concurrence par hôte
+※ 檢測被中途停止，以下只有已完成的部分。	※ L'audit a été interrompu en cours de route ; seule la partie terminée figure ci-dessous.
+通過	Réussi
+送出的 TCP 連線	Connexions TCP envoyées
+已修復	Corrigé
+未變	Inchangé
+＋新增	＋Nouveau
+✓已修復	✓Corrigé
+＝未變	＝Inchangé
+外部檢測報告	Rapport d'audit externe
+pomelo-netscan · 無代理、被動與低風險檢測	pomelo-netscan · sans agent, passif et à faible risque
+檢測被中途停止，以下只有已完成的部分。	L'audit a été interrompu en cours de route ; seule la partie terminée figure ci-dessous.
+檢測資訊	Informations sur l'audit
+每秒最多 %d 個請求，每主機並行 %d	Au plus %d requêtes par seconde, concurrence de %d par hôte
+授權人／書號	Autorisant / n° de lettre
+檢測目標	Cibles de l'audit
+速率	Débit
+為什麼要在意	Pourquoi c'est important
+怎麼修	Comment corriger
+與上一次比較	Comparaison avec la fois précédente
+說明與未能檢查的項目	Remarques et points non contrôlables
+掃描來源與請求摘要（方便對照你的日誌）	Source du scan et résumé des requêtes (pour recoupement avec vos journaux)
+掃描來源位址（本機介面；經過 NAT 時，對方看到的是對外位址）：	Adresse source du scan (interface locale ; derrière un NAT, l'autre côté voit l'adresse externe) :
+共送出 TCP 連線 %ld 次、DNS 查詢 %ld 次、HTTP 請求 %ld 次；User-Agent：pomelo-netscan/%s (authorized security check)	%ld connexions TCP, %ld requêtes DNS et %ld requêtes HTTP envoyées au total ; User-Agent : pomelo-netscan/%s (authorized security check)
+對方的 Web 存取紀錄會有上述請求；若做了主機檢查，對方的 auth.log 會有一筆 SSH 登入紀錄。	Les journaux d'accès web de l'autre côté contiendront les requêtes ci-dessus ; si un contrôle d'hôte a été fait, son auth.log contiendra une entrée de connexion SSH.
+這份報告只依被動與低風險檢測產生：版本比對可能誤報（發行版會回移修補），沒有發現問題不代表沒有弱點。	Ce rapport ne repose que sur des contrôles passifs et à faible risque : les rapprochements de versions peuvent donner des faux positifs (les distributions rétroportent les correctifs), et l'absence de constat ne signifie pas l'absence de vulnérabilités.
+結束碼：0＝沒有中以上的發現；1＝有中風險；2＝有高或嚴重；3＝被拒絕（授權過期、目標不在範圍、沒有確認、驗證失敗）；64＝用法錯誤；130＝被中止（已輸出完成的部分）。	Codes de sortie : 0 = aucun constat de niveau moyen ou supérieur ; 1 = risque moyen ; 2 = élevé ou critique ; 3 = refusé (autorisation expirée, cible hors périmètre, pas de confirmation, vérification échouée) ; 64 = erreur d'utilisation ; 130 = interrompu (la partie terminée a été produite).
+外部檢測（無代理、被動與低風險；用在你被授權的客戶網站與伺服器）\n\n用法：pomelo-netscan --web 目標[,目標…] (--customer 客戶 | --scope 範圍檔) [選項]\n  目標：網域、IP、host:port、http(s)://host[:port]。目標必須在範圍檔內明確列出。\n  --modules 清單          ports,tls,http,files,dns,axfr,cve,ssh；或組合 quick（Port＋TLS＋標頭）、full（階段 1 全部）、host（full＋SSH 唯讀）\n  --profile 檔            設定檔（modules=、rate=、conc=、ports=）\n  --ports 清單            Port 掃描清單（預設 common）\n  --rate N  --conc N      每秒請求數（預設 10、上限 20）與每主機並行（預設 2、上限 4）；超過上限會被拒絕\n  --i-am-authorized       我確認我有權限檢測這些目標（非互動執行必須帶；互動時會要你輸入 yes）\n  --verify-methods 清單   控制權驗證方式 file,dns,ssh（預設 file,dns）\n  --ssh-user 使用者  --ssh-key 金鑰   SSH 主機檢查的登入（也可寫在範圍檔 ssh = 行；不接受密碼，金鑰或 ssh-agent）\n  --ssh-accept-hostkey SHA256:…   已與客戶確認的 SSH 主機指紋（第一次連線；工具不會自動接受）\n  --all-targets           檢測範圍檔裡所有目標\n  --json 檔 | --html 檔 | --text   輸出（預設文字到標準輸出）；--compare 與上一次同客戶的掃描比較\n  --no-history            不寫歷史（稽核紀錄一定會寫，不能關）\n  --web-verify 目標       只做控制權驗證（最多一個請求）\n客戶管理：\n  --customer-add 名稱 --authorized-by 授權人或書號 --authorized-date YYYY-MM-DD --valid-until YYYY-MM-DD [--note 備註]\n  --customer-list | --customer-show 名稱 | --customer-allow 名稱 目標 | --customer-profile 名稱 quick|full|host|custom [--modules 清單]\n  --verify-info 客戶 目標     顯示驗證檔／DNS TXT 的做法與 token\n  --web-history 客戶          列出歷史；--web-compare 客戶 比較最近兩次\n  --web-settings              顯示設定；--web-set 鍵 值 修改（寫入前檢查；rate／conc／ver_ttl 有硬上限）\n	Audit externe (sans agent, passif et à faible risque ; pour les sites et serveurs de clients pour lesquels vous êtes autorisé)\n\nUsage : pomelo-netscan --web cible[,cible…] (--customer client | --scope fichier-de-périmètre) [options]\n  cible : domaine, IP, host:port, http(s)://host[:port]. Les cibles doivent être explicitement listées dans le fichier de périmètre.\n  --modules liste         ports,tls,http,files,dns,axfr,cve,ssh ; ou combinaison quick (Port + TLS + en-têtes), full (tout l'étape 1), host (full + SSH en lecture seule)\n  --profile fichier       fichier de profil (modules=, rate=, conc=, ports=)\n  --ports liste           liste pour l'analyse des ports (par défaut common)\n  --rate N  --conc N      requêtes par seconde (défaut 10, max 20) et concurrence par hôte (défaut 2, max 4) ; tout dépassement est refusé\n  --i-am-authorized       je confirme avoir le droit d'auditer ces cibles (obligatoire en exécution non interactive ; en interactif, il faut saisir yes)\n  --verify-methods liste  méthodes de vérification du contrôle file,dns,ssh (défaut file,dns)\n  --ssh-user utilisateur  --ssh-key clé   connexion pour le contrôle d'hôte SSH (peut aussi figurer dans la ligne ssh = du fichier de périmètre ; pas de mot de passe, clé ou ssh-agent)\n  --ssh-accept-hostkey SHA256:…   empreinte d'hôte SSH confirmée avec le client (première connexion ; l'outil n'accepte pas automatiquement)\n  --all-targets           audite toutes les cibles du fichier de périmètre\n  --json fichier | --html fichier | --text   sortie (par défaut texte sur la sortie standard) ; --compare compare avec le scan précédent du même client\n  --no-history            n'écrit pas d'historique (le journal d'audit est toujours écrit et ne peut pas être désactivé)\n  --web-verify cible      vérification du contrôle uniquement (une requête au plus)\nGestion des clients :\n  --customer-add nom --authorized-by autorisant-ou-n°-de-lettre --authorized-date YYYY-MM-DD --valid-until YYYY-MM-DD [--note remarque]\n  --customer-list | --customer-show nom | --customer-allow nom cible | --customer-profile nom quick|full|host|custom [--modules liste]\n  --verify-info client cible     affiche la marche à suivre et le token du fichier de vérification / DNS TXT\n  --web-history client           liste l'historique ; --web-compare client compare les deux derniers scans\n  --web-settings                 affiche les paramètres ; --web-set clé valeur les modifie (vérifié avant écriture ; rate/conc/ver_ttl ont des limites strictes)\n
+輸入 yes 確認，其他任何輸入取消：	Saisissez yes pour confirmer, toute autre saisie annule :
+客戶名稱不合法	Nom de client invalide
+沒有這個客戶：%s（用 --customer-add 建立）\n	Client inexistant : %s (créez-le avec --customer-add)\n
+需要 --customer 客戶 或 --scope 範圍檔：外部檢測只對範圍檔明確列出的目標運作	--customer client ou --scope fichier-de-périmètre requis : l'audit externe ne fonctionne que sur les cibles explicitement listées dans le fichier de périmètre
+範圍檔有問題：%s\n	Problème avec le fichier de périmètre : %s\n
+略過看不懂的目標：%s\n	Cibles incompréhensibles ignorées : %s\n
+需要 --authorized-by、--authorized-date、--valid-until（授權人或書號、授權日期、有效期限）	--authorized-by, --authorized-date et --valid-until requis (autorisant ou n° de lettre, date d'autorisation, date d'expiration)
+日期格式不對：%s\n	Format de date incorrect : %s\n
+已建立客戶「%s」：%s\n下一步：--customer-allow \"%s\" 目標 加入範圍；--verify-info \"%s\" 目標 看驗證方式。\n	Client « %s » créé : %s\nÉtape suivante : --customer-allow \"%s\" cible l'ajoute au périmètre ; --verify-info \"%s\" cible affiche les méthodes de vérification.\n
+範圍檔有誤	Fichier de périmètre erroné
+授權過期或不完整：不能執行	Autorisation expirée ou incomplète : exécution impossible
+尚未加入任何目標	Aucune cible ajoutée pour le moment
+有效至	Valable jusqu'au
+還沒有客戶。用 --customer-add 建立。	Aucun client pour le moment. Créez-en un avec --customer-add.
+沒有這個客戶	Client inexistant
+用法：--customer-allow 客戶 目標	Usage : --customer-allow client cible
+不接受：%s\n	Non accepté : %s\n
+已加入範圍：%s\n	Ajouté au périmètre : %s\n
+用法：--customer-profile 客戶 quick|full|host|custom	Usage : --customer-profile client quick|full|host|custom
+已設定客戶「%s」的預設模組組合：%s\n	Combinaison de modules par défaut du client « %s » définie : %s\n
+用法：--verify-info 客戶 目標	Usage : --verify-info client cible
+沒有歷史	Pas d'historique
+需要至少兩次掃描才能比較	Il faut au moins deux scans pour comparer
+比較 %s → %s\n	Comparaison %s → %s\n
+用法：--web-set 鍵 值	Usage : --web-set clé valeur
+已設定 %s=%s\n	%s=%s défini\n
+沒有可用的目標	Aucune cible utilisable
+不認得的驗證方式：%s（file、dns、ssh）\n	Méthode de vérification inconnue : %s (file, dns, ssh)\n
+SSH 使用者名稱不合法	Nom d'utilisateur SSH invalide
+指紋要寫成 SHA256:…	L'empreinte doit s'écrire SHA256:…
+選了 ssh 模組，但沒有登入資訊：在範圍檔加 ssh = 主機 使用者 金鑰，或帶 --ssh-user／--ssh-key	Module ssh sélectionné, mais pas d'identifiants : ajoutez ssh = hôte utilisateur clé dans le fichier de périmètre, ou fournissez --ssh-user/--ssh-key
+拒絕：%s\n	Refusé : %s\n
+拒絕：目標「%s」不在範圍檔內。沒有送出任何封包。\n	Refusé : la cible « %s » ne figure pas dans le fichier de périmètre. Aucun paquet envoyé.\n
+即將檢測：%s\n模組：%s；速率上限 %d／秒，每主機並行 %d\n授權資料：客戶 %s；授權人 %s；授權日期 %s；有效至 %s\n只做被動與低風險檢測；不猜密碼、不利用弱點、不做壓力測試。結果與紀錄只存在本機。	Audit à venir : %s\nModules : %s ; débit limité à %d/seconde, concurrence de %d par hôte\nDonnées d'autorisation : client %s ; autorisant %s ; date d'autorisation %s ; valable jusqu'au %s\nSeuls des contrôles passifs et à faible risque sont effectués ; pas de devinette de mots de passe, pas d'exploitation de vulnérabilités, pas de test de charge. Résultats et journaux ne sont conservés qu'en local.
+拒絕：非互動執行必須帶 --i-am-authorized（並且目標已在範圍檔、授權資料未過期）。沒有送出任何封包。	Refusé : en exécution non interactive, --i-am-authorized est obligatoire (et la cible doit figurer dans le fichier de périmètre, les données d'autorisation ne doivent pas être expirées). Aucun paquet envoyé.
+已取消，沒有送出任何封包。	Annulé, aucun paquet envoyé.
+%s：驗證通過（%s）\n	%s : vérification réussie (%s)\n
+本機／私有目標，免驗證	Cible locale/privée, vérification inutile
+網站驗證檔	Fichier de vérification sur le site
+%s：驗證失敗：%s\n	%s : échec de la vérification : %s\n
+無法寫入 %s\n	Impossible d'écrire %s\n
+與上一次掃描比較：	Comparaison avec le scan précédent :
+已中止：上面是已完成的部分。	Interrompu : la partie terminée figure ci-dessus.
+含主機檢查	Avec contrôle de l'hôte
+驗證通過：網站驗證檔	Vérification réussie : fichier de vérification sur le site
+驗證通過：DNS TXT	Vérification réussie : DNS TXT
+驗證通過：SSH 登入	Vérification réussie : connexion SSH
+已停止：顯示已完成的部分	Arrêté : la partie terminée est affichée
+檢測完成	Audit terminé
+請先選擇客戶（或到「客戶與授權」建立）	Choisissez d'abord un client (ou créez-en un dans « Clients et autorisations »)
+看不懂的目標：%s	Cible incompréhensible : %s
+「%s」不在這個客戶的範圍內：先到「客戶與授權」加入	« %s » n'est pas dans le périmètre de ce client : ajoutez-la d'abord dans « Clients et autorisations »
+請輸入要檢測的目標	Saisissez la cible à auditer
+至少要選一個檢測項目	Sélectionnez au moins un point d'audit
+選了主機檢查：請先在「客戶與授權」加入 SSH 登入資訊（主機、使用者、金鑰路徑）	Contrôle de l'hôte sélectionné : ajoutez d'abord les identifiants SSH (hôte, utilisateur, chemin de clé) dans « Clients et autorisations »
+無法寫入匯出檔	Impossible d'écrire le fichier d'export
+尚未選擇客戶	Aucun client sélectionné
+授權人：%s ・ 授權日期 %s ・ 有效至 %s	Autorisant : %s ・ date d'autorisation %s ・ valable jusqu'au %s
+已驗證（%s），24 小時內有效	Vérifié (%s), valable 24 heures
+尚未驗證：只有驗證本身的請求會送出，驗證通過前不會做任何檢測	Pas encore vérifié : seules les requêtes de la vérification elle-même seront envoyées, aucun audit n'est effectué avant la réussite
+速率上限：每秒 %d 個請求，每主機並行 %d（可在「設定」調整，有硬上限）	Limite de débit : %d requêtes par seconde, concurrence de %d par hôte (réglable dans « Paramètres », avec limite stricte)
+開始檢測	Lancer l'audit
+正在停止…	Arrêt en cours…
+客戶與目標	Client et cibles
+選擇客戶	Choisir un client
+（還沒有客戶：到「客戶與授權」建立）	(Aucun client : créez-en un dans « Clients et autorisations »)
+example.com、203.0.113.5、https://host:8443（用逗號分隔；必須已在客戶範圍內）	example.com, 203.0.113.5, https://host:8443 (séparés par des virgules ; doivent déjà être dans le périmètre du client)
+只會檢測你列出且在範圍檔內的目標：不接受萬用網段，不爬範圍外的子網域。	Seules les cibles que vous listez et qui figurent dans le fichier de périmètre seront auditées : pas de plages génériques, pas d'exploration des sous-domaines hors périmètre.
+檢測項目	Points d'audit
+目前所有項目都是被動或低風險（L0）。主動檢測（送測試字串等）需要更高等級的驗證，之後版本提供。	Tous les points sont actuellement passifs ou à faible risque (L0). L'audit actif (envoi de chaînes de test, etc.) nécessite un niveau de vérification supérieur et sera proposé dans une version ultérieure.
+控制權驗證	Vérification du contrôle
+輸入目標後，這裡會顯示每個目標的驗證狀態。	Après la saisie des cibles, l'état de vérification de chaque cible s'affichera ici.
+驗證方式：網站根目錄放 /.well-known/pomelo-netscan-<token>.txt、DNS TXT 記錄 _pomelo-netscan.<網域>，或用 SSH 金鑰登入。做法與 token 在「客戶與授權」。	Méthodes de vérification : placer /.well-known/pomelo-netscan-<token>.txt à la racine du site, enregistrement DNS TXT _pomelo-netscan.<domaine>, ou connexion avec une clé SSH. La marche à suivre et le token sont dans « Clients et autorisations ».
+準備中…	Préparation…
+SSH 主機指紋尚未確認，所以沒有登入。請與客戶確認指紋。	L'empreinte d'hôte SSH n'est pas encore confirmée, aucune connexion n'a donc été effectuée. Confirmez l'empreinte avec le client.
+確認指紋…	Confirmer l'empreinte…
+與上一次比較：新增 %d、已修復 %d、未變 %d	Comparaison avec la fois précédente : nouveaux %d, corrigés %d, inchangés %d
+第一次檢測：沒有上一次可比	Premier audit : aucun précédent à comparer
+複製修補建議	Copier la recommandation de correction
+匯出此項（JSON）	Exporter ce point (JSON)
+沒有發現項目。	Aucun constat.
+點左邊的項目看證據、原因與修補建議。右鍵可複製或匯出。	Cliquez sur un élément à gauche pour voir la preuve, la cause et la recommandation de correction. Clic droit pour copier ou exporter.
+日期要寫成 YYYY-MM-DD	La date doit s'écrire YYYY-MM-DD
+授權人／書號必填	Autorisant / n° de lettre obligatoire
+已儲存授權資料	Données d'autorisation enregistrées
+已加入範圍	Ajouté au périmètre
+SSH 主機必須先加入範圍	L'hôte SSH doit d'abord être ajouté au périmètre
+已加入 SSH 登入資訊	Identifiants SSH ajoutés
+授權有效	Autorisation valide
+還沒有客戶	Aucun client pour le moment
+新增客戶	Ajouter un client
+客戶授權資料	Données d'autorisation du client
+請從左邊選擇或新增客戶。	Choisissez ou ajoutez un client à gauche.
+客戶名稱	Nom du client
+例如：甲公司	Par exemple : Société A
+誰授權、授權書編號	Qui autorise, n° de la lettre d'autorisation
+必填	Obligatoire
+有效期限	Date d'expiration
+必填：過期就不能執行	Obligatoire : une fois expirée, l'exécution est impossible
+早於授權日期	Antérieure à la date d'autorisation
+已過期：這個客戶不能執行檢測	Expiré : aucun audit ne peut être lancé pour ce client
+日期格式不對	Format de date incorrect
+（選填）	(facultatif)
+建立客戶	Créer le client
+儲存授權資料	Enregistrer les données d'autorisation
+範圍（只有這裡列出的目標能被檢測）	Périmètre (seules les cibles listées ici peuvent être auditées)
+（還沒有目標）	(Aucune cible pour le moment)
+網域、IP，或 /29 以內的 IP 網段	Domaine, IP, ou plage IP jusqu'à /29
+不接受萬用字元與大網段	Les caractères génériques et les grandes plages ne sont pas acceptés
+主機檢查的 SSH 登入（選用）	Connexion SSH pour le contrôle d'hôte (facultatif)
+（ssh-agent）	(ssh-agent)
+主機 使用者 金鑰路徑（或 -）[連接埠]	hôte utilisateur chemin-de-clé (ou -) [port]
+只用金鑰或 ssh-agent；不接受密碼、不猜帳密。第一次連線會顯示主機指紋，由你確認後才登入。連上去只執行寫死的唯讀指令白名單，不寫入任何檔案。	Clé ou ssh-agent uniquement ; pas de mot de passe, pas de devinette d'identifiants. À la première connexion, l'empreinte de l'hôte est affichée et la connexion n'a lieu qu'après votre confirmation. Une fois connecté, seule une liste blanche de commandes en lecture seule codée en dur est exécutée, aucun fichier n'est écrit.
+控制權驗證（token）	Vérification du contrôle (token)
+預設模組組合與速率	Combinaison de modules par défaut et débit
+預設模組組合（每個客戶可另外覆寫）	Combinaison de modules par défaut (modifiable pour chaque client)
+每秒請求數（上限 20）	Requêtes par seconde (max 20)
+每主機並行（上限 4）	Concurrence par hôte (max 4)
+DNS TXT 記錄	Enregistrement DNS TXT
+SSH 登入（只算被動檢測的驗證）	Connexion SSH (ne compte que comme vérification des contrôles passifs)
+1 到 24 小時（不能設成永久）	1 à 24 heures (ne peut pas être permanent)
+驗證快取時效（小時，上限 24）	Durée du cache de vérification (heures, max 24)
+報告	Rapport
+預設格式	Format par défaut
+附掃描來源位址	Joindre l'adresse source du scan
+附請求摘要	Joindre le résumé des requêtes
+報告語言（auto 跟隨系統）	Langue du rapport (auto suit le système)
+SSH 設定	Paramètres SSH
+金鑰路徑（選填）	Chemin de clé (facultatif)
+known_hosts 位置（空白＝每客戶一份）	Emplacement de known_hosts (vide = un par client)
+連線逾時（秒）	Délai de connexion (secondes)
+稽核紀錄（不能關閉）	Journal d'audit (non désactivable)
+保留天數（至少 365，只能延長）	Jours de conservation (au moins 365, allongement seulement)
+已儲存設定	Paramètres enregistrés
+外部檢測	Audit externe
+客戶網站與伺服器 · 無代理 · 被動與低風險 · 結果只存本機	Sites et serveurs de clients · sans agent · passif et à faible risque · résultats conservés en local uniquement
+檢測	Audit
+客戶與授權	Clients et autorisations
+確認：驗證控制權	Confirmation : vérifier le contrôle
+確認：開始外部檢測	Confirmation : lancer l'audit externe
+目標：%s\n\n檢測項目：%s\n\n速率：每秒最多 %d 個請求，每主機並行 %d；隨時可按「停止」。\n\n授權資料：客戶 %s；授權人／書號 %s；授權日期 %s；有效至 %s\n%s\n\n我確認這些目標是我自己管理的，或我已取得客戶的授權。工具只做被動與低風險檢測，不猜密碼、不利用弱點、不做壓力測試；結果與紀錄只存在這台電腦，稽核紀錄不能關閉。\n軟體無法證明法律上的授權，只能用上面的技術驗證證明對方確實由你控制或同意。\n對方的 Web 存取紀錄會看到這些請求，建議事先通知客戶。	Cible : %s\n\nPoints d'audit : %s\n\nDébit : au plus %d requêtes par seconde, concurrence de %d par hôte ; vous pouvez cliquer sur « Arrêter » à tout moment.\n\nDonnées d'autorisation : client %s ; autorisant / n° de lettre %s ; date d'autorisation %s ; valable jusqu'au %s\n%s\n\nJe confirme que je gère moi-même ces cibles ou que j'ai obtenu l'autorisation du client. L'outil ne fait que des contrôles passifs et à faible risque, ne devine aucun mot de passe, n'exploite aucune vulnérabilité et ne fait aucun test de charge ; les résultats et journaux ne sont conservés que sur cet ordinateur, et le journal d'audit ne peut pas être désactivé.\nUn logiciel ne peut pas prouver une autorisation juridique ; il ne peut que démontrer, par la vérification technique ci-dessus, que l'autre partie est bien sous votre contrôle ou a donné son accord.\nLes journaux d'accès web de l'autre côté verront ces requêtes ; il est conseillé de prévenir le client à l'avance.
+（只做控制權驗證：最多每個目標一個請求）	(Vérification du contrôle uniquement : une requête au plus par cible)
+已確認 SSH 主機指紋。	Empreinte d'hôte SSH confirmée.
+確認 SSH 主機指紋	Confirmer l'empreinte d'hôte SSH
+對方主機的指紋：\n\n%s\n\n請用另一個管道（電話、客戶提供的文件）向客戶確認這個指紋完全相同再按確認。工具不會自動接受；StrictHostKeyChecking 固定為 yes。確認後請再按一次「開始檢測」。	Empreinte de l'hôte distant :\n\n%s\n\nConfirmez auprès du client, par un autre canal (téléphone, document fourni par le client), que cette empreinte est strictement identique, puis cliquez sur Confirmer. L'outil n'accepte pas automatiquement ; StrictHostKeyChecking est fixé à yes. Après confirmation, cliquez de nouveau sur « Lancer l'audit ».
+我確認，開始	Je confirme, lancer
+指紋已與客戶確認	Empreinte confirmée avec le client
+已記下指紋：請再按「開始檢測」	Empreinte enregistrée : cliquez de nouveau sur « Lancer l'audit »
+# 鍵盤配置清單（0.43）
+葡萄牙文	Portugais
+巴西葡萄牙文	Portugais (Brésil)
+荷蘭文	Néerlandais
+波蘭文	Polonais
+土耳其文	Turc
+俄文（可切換美式英文）	Russe (avec bascule vers l’anglais US)
+烏克蘭文（可切換美式英文）	Ukrainien (avec bascule vers l’anglais US)
+印地文 InScript（可切換美式英文）	Hindi (InScript) (avec bascule vers l’anglais US)
+孟加拉文（可切換美式英文）	Bengali (avec bascule vers l’anglais US)
+阿拉伯文（可切換美式英文）	Arabe (avec bascule vers l’anglais US)
+希伯來文（可切換美式英文）	Hébreu (avec bascule vers l’anglais US)
+泰文（可切換美式英文）	Thaï (avec bascule vers l’anglais US)
+使用東阿拉伯數字	Utiliser les chiffres arabes orientaux

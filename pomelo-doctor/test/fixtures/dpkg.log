@@ -1,0 +1,6 @@
+2026-11-10 08:00:01 startup archives unpack
+2026-11-10 08:00:02 install docker.io:amd64 <none> 26.1.3-0ubuntu1
+2026-11-10 08:00:03 status installed docker.io:amd64 26.1.3-0ubuntu1
+2026-11-10 08:00:09 upgrade linux-image-6.8.0-51-generic:amd64 6.8.0-50.51 6.8.0-51.52
+2026-11-12 09:10:00 remove cups-browsed:amd64 2.4.7-1 <none>
+2026-11-20 09:10:00 install out-of-range:amd64 <none> 1.0

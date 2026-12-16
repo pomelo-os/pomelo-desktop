@@ -8,7 +8,7 @@ FROM ${BASE}
 RUN if grep -q '"rhel' /etc/os-release || grep -q 'ID_LIKE=.*rhel' /etc/os-release; then \
       dnf -y install epel-release dnf-plugins-core && dnf config-manager --set-enabled crb; fi \
  && dnf -y install gcc make pkgconf-pkg-config rpm-build file findutils tar gzip which binutils \
-      libX11-devel libXext-devel libXrandr-devel libXcomposite-devel libXft-devel fontconfig-devel \
+      libX11-devel libXext-devel libXrandr-devel libXcomposite-devel libXft-devel fontconfig-devel harfbuzz-devel fribidi-devel \
       cairo-devel libjpeg-turbo-devel pam-devel dbus-devel polkit-devel glib2-devel openssl-devel \
       libxcb-devel xcb-util-keysyms-devel libchewing-devel \
       giflib-devel libwebp-devel libarchive-devel mpg123-devel libsndfile-devel pulseaudio-libs-devel \

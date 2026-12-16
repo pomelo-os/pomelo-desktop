@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Screensaver
+Name[zh_TW]=螢幕保護程式
+Comment=Choose and preview the screensaver
+Comment[zh_TW]=選擇、預覽並設定螢幕保護程式
+Exec=pomelo-screensaver --settings
+Icon=pomelo-screensaver
+Terminal=false
+Categories=Settings;DesktopSettings;
+StartupWMClass=pomelo-screensaver

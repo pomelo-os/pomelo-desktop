@@ -1,0 +1,6 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# pomelo-doctor-admin — 安全總覽需要管理員權限的那一份（經過 pkexec 以 root 執行）。只讀：不改任何東西；
+# 只輸出結論（帳號名稱、設定對象、防火牆規則、連線對應），不輸出密碼雜湊與檔案內容。
+# 固定只做 --admin-scan，不接受任何參數，所以 polkit 授權的是「這一個動作」而不是「以 root 執行 pomelo-doctor」。
+exec /usr/bin/pomelo-doctor --admin-scan

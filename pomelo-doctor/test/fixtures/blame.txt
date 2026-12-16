@@ -1,0 +1,6 @@
+24.511s NetworkManager-wait-online.service
+ 8.002s docker.service
+ 5.100s snapd.service
+ 1min 3.2s apt-daily.service
+  850ms systemd-journal-flush.service
+  120ms dev-sda2.device

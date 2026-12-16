@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Network
+Name[zh_TW]=網路
+Comment=Wi-Fi 與有線網路
+Keywords=network;wifi;wireless;ethernet;網路;無線;
+Exec=pomelo-network
+Icon=pomelo-network
+Type=Application
+Categories=Settings;Network;
+StartupWMClass=pomelo-network

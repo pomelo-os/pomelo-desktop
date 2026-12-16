@@ -1,0 +1,1704 @@
+# Pomelo User Manual ({{名稱}})
+
+Pomelo {{版本}}　·　{{日期}}
+
+> Machine translation, not yet reviewed by a native speaker. If this page and the Traditional Chinese manual (使用手冊.md) disagree, the Chinese manual is the authoritative one.
+
+Pomelo is a lightweight desktop that uses few resources. It includes:
+- A top menu bar, a Dock, a launcher and search.
+- System Settings, a file manager, a terminal and a text editor.
+- A calculator, an image viewer, a drawing program, a media player, a PDF reader and an archive manager.
+- Input methods (Zhuyin, Pinyin, Cangjie, Quick, Jyutping, Japanese, Korean, Vietnamese), plus screenshots and screen recording.
+- The AI assistant "Pomi", and its own login screen.
+
+The whole desktop does not need GNOME, and it keeps only a few dozen MB of memory resident when idle.
+
+This manual explains how to install, use and remove Pomelo on {{名稱}}.
+
+![The Pomelo desktop: the menu bar on top, the Dock at the bottom](圖/01-桌面.png)
+<!--if rpm-->
+
+The screenshots in this manual were taken on Ubuntu; they look the same on {{名稱}}.
+<!--endif-->
+<!--if debian-->
+
+The screenshots in this manual were taken on Ubuntu; they look the same on {{名稱}}.
+<!--endif-->
+
+---
+
+## 1. System Requirements
+
+- **Computer**: {{電腦}} ({{架構}}).
+- **Memory**:
+  - 2 GB or more.
+  - To use the assistant Pomi, 8 GB or more is recommended; the lightweight model uses about 1.3 GB while running.
+- **Display**: With the Pomelo login screen, the display core is Pomelo's own Wayland compositor (pomelo-compositor):
+  programs that support Wayland, such as GTK apps and Firefox, display directly through Wayland (since 0.40), and so do Pomelo's settings programs, Control Center, notifications, launcher
+  and lock screen (since 0.40); other programs (menu bar, Dock, Files, Terminal…) are displayed through the built-in XWayland;
+  when you choose Pomelo on the original login screen (GDM and the like), it runs on the system's X11 (Xorg).
+- **Virtual machines** (optional): the CPU needs hardware virtualization (Intel VT-x / AMD-V, enabled in the BIOS settings), otherwise it will be much slower;
+  there must be enough memory for this computer and the virtual machine together (for example, to run a 4 GB virtual machine, 8 GB or more is recommended), and disk space depends on the size of the virtual disk.
+- **Containers** (optional): Docker is installed separately from Pomelo; the first time you open the "Containers" program it has an "Install" button.
+<!--if ubuntu-->
+- **System version**: Ubuntu 24.04 and 26.04. Each version has its own package; download the one whose version number in the file name matches your system.
+  To check your version: `lsb_release -d`
+<!--endif-->
+<!--if debian-->
+- **System version**: Debian 13 (trixie). To check your version: `cat /etc/debian_version` (shows 13.x)
+- **sudo**: If you set a root password when installing Debian, your account cannot use `sudo` by default. First switch to root with `su -`,
+  run `usermod -aG sudo your-account`, then log out and log in again and you can use `sudo` (or just run the install commands as root).
+<!--endif-->
+<!--if fedora-->
+- **System version**: Fedora 44 and 45. Each version has its own package; download the one whose version number in the file name matches your system. To check your version: `cat /etc/fedora-release`
+<!--endif-->
+<!--if rocky-->
+- **System version**: Rocky Linux 9 (9.8 or later); AlmaLinux 9 and RHEL 9 also work. To check your version: `cat /etc/rocky-release`
+- **Two extra repositories are needed**: components such as the Zhuyin engine libchewing are in EPEL, and the development components are in CRB. The installation steps enable them together.
+<!--endif-->
+
+## 2. Installation
+
+First unpack the package and go into the unpacked folder:
+
+<!--if ubuntu-->
+```
+tar xzf pomelo-{{版本}}-ubuntu24.04-amd64.tar.gz      # replace the file name with the one you downloaded
+cd pomelo-{{版本}}-ubuntu24.04
+sudo apt install ./*.deb
+```
+
+To install the leanest set (no recommended packages at all):
+
+```
+sudo apt install --no-install-recommends ./*.deb
+```
+<!--endif-->
+<!--if debian-->
+```
+tar xzf pomelo-{{版本}}-debian13-amd64.tar.gz
+cd pomelo-{{版本}}-debian13
+sudo apt install --no-install-recommends libwebkitgtk-6.0-4 gstreamer1.0-plugins-good gstreamer1.0-libav
+sudo apt install ./*.deb
+```
+
+The first apt command installs the Pomi Browser's web engine in the lean way: Debian's WebKitGTK "recommends" a whole set of media plugins and image tools
+(ImageMagick, Ghostscript…, about 300 MB, which the browser does not need). The other packages are installed as usual, with their recommended packages.
+
+To install the leanest set (no recommended packages at all):
+
+```
+sudo apt install --no-install-recommends ./*.deb
+```
+<!--endif-->
+<!--if fedora-->
+```
+tar xzf pomelo-{{版本}}-fedora<44 or 45>-x86_64.tar.gz
+cd pomelo-{{版本}}-fedora<44 or 45>
+sudo dnf install ./*.rpm
+```
+
+To install the leanest set (no recommended packages at all):
+
+```
+sudo dnf install --setopt=install_weak_deps=False ./*.rpm
+```
+<!--endif-->
+<!--if rocky-->
+```
+sudo dnf install epel-release
+sudo dnf config-manager --set-enabled crb
+tar xzf pomelo-{{版本}}-rocky9.8-x86_64.tar.gz
+cd pomelo-{{版本}}-rocky9.8
+sudo dnf install ./*.rpm
+```
+
+To install the leanest set (no recommended packages at all):
+
+```
+sudo dnf install --setopt=install_weak_deps=False ./*.rpm
+```
+<!--endif-->
+
+Installing does **not** replace your existing desktop or login screen. Your original desktop is still there, and you can choose which one to use when you log in.
+
+### Three things to do after installing
+
+1. **Update the system first.** A fresh install often has vulnerabilities that are already public and already have updates. Open "Software" → system updates and update everything (or `sudo apt upgrade` / `sudo dnf upgrade`).
+2. **Go to "Host Doctor" → "Security Hardening" and apply the "Recommended" level.** For each item it first explains which file will be changed, why, and the possible side effects; it only acts after you tick it, press "Approve" and enter the administrator password. It backs up automatically before changing anything, and you can restore with one click at any time.
+3. **Deal with the reminders it lists.** SSH password login, disk encryption and strict firewall rules are only reminders; it does not change them for you, and you have to decide yourself (for example, on a server, switch to key-only login).
+
+After these steps the risk is clearly lower, but nothing is guaranteed to be fully safe; keep updating regularly. Command line: `pomelo-doctor --hardening`.
+
+<!--if rpm-->
+**About SELinux**: Before installing, check that the `semanage` command exists (`command -v semanage`; if not, run `sudo dnf install policycoreutils-python-utils`).
+When the Pomelo login screen is installed, it uses this command to set the correct security labels.
+<!--endif-->
+
+**Upgrading**: Download the new package and install it with the same command; all your settings are kept.
+
+The "開發用" (development) folder in the package holds the header package used for writing Pomelo programs (libpomelo-dev); you do not need to install it for normal use.
+
+## 3. First Login
+
+### Using the original login screen
+
+First log out, then choose the "Pomelo" session on the login screen:
+
+- **GDM** (the default on {{預設登入畫面}}): click your user name, then click the gear icon at the lower right, choose "Pomelo", and enter your password.
+- **LightDM, SDDM**: choose "Pomelo" in the session menu on the login screen.
+
+The login screen remembers your choice and goes straight into Pomelo next time.
+
+### Switching to the Pomelo login screen (optional)
+
+Pomelo has its own login screen: a big clock, your avatar, and your wallpaper as the background, using only about 2 MB of memory while resident. Before switching, **always try it first**:
+
+```
+sudo pomelo-dm-switch try      # open a Pomelo login screen on Ctrl+Alt+F7 to try it, changing no settings
+sudo pomelo-dm-switch on       # if all is well, use it from now on at every boot
+sudo pomelo-dm-switch off      # switch back to the original one (GDM, LightDM, SDDM)
+```
+
+**If you cannot log in**:
+1. Press Ctrl+Alt+F3 and log in on the text screen.
+2. Run `sudo pomelo-dm-switch off`.
+3. Run `sudo reboot` to restart.
+
+The login screen's background, clock, text size, whether to show the user list, automatic login, and the message at the bottom of the screen can all be adjusted in "System Settings → Login Screen".
+
+![The Pomelo login screen (no user list, a gradient background, and a welcome message added)](圖/07-登入畫面.png)
+
+<!--if rpm-->
+> The Pomelo login screen has not yet been fully tested on real hardware on {{名稱}} (especially with SELinux on);
+> please try it with `try` first, and use `on` only after you can log in normally.
+<!--endif-->
+<!--if debian-->
+> The Pomelo login screen has so far only been tested in a virtual machine on {{名稱}}; please try it with `try` first, and use `on` only after you can log in normally.
+<!--endif-->
+
+## 4. Getting to Know the Desktop
+
+- **Menu bar (the very top of the screen)**
+  - **The Pomelo icon at the far left**: About This Computer, System Settings, Lock Screen, Sleep, Shut Down, and so on.
+    - You can edit this menu yourself: right-click the icon → "Edit Menu…".
+    - You can add programs, websites or commands you use often.
+  - **The name of the current program**: click it to minimize, maximize or close the window.
+  - **The status area on the right**: input method (Zhuyin / English), external devices, network, volume, battery, clock, Control Center.
+    - Control Center lets you quickly switch Wi-Fi, Bluetooth, Dark Mode and Do Not Disturb, and adjust brightness and volume.
+    - The icons of programs running in the background (for example Telegram, Nextcloud, Slack, Discord) are also here: a left click usually opens the program, and a right click opens its menu.
+- **Dock (the very bottom of the screen)**
+  - Holds pinned programs and running programs.
+  - Right-click an icon to keep it in the Dock or remove it.
+  - **Dragging**: programs pinned in the Dock can be dragged left and right to change their order (the other icons make room); drag one out of the Dock (a red cross appears at the icon's corner) and release to remove it from the Dock.
+    Running programs that are not pinned, and the Trash, cannot be dragged. You can also drag programs into the Dock from the launcher or from "System Settings → Application Menu".
+  - At the far right is the Trash.
+- **Launcher (Super+A)**
+  - Lists all programs, and you can search (typing searches across all categories).
+  - There are category tabs at the top: **All, Tools, Office, Documents, Entertainment, Productivity, Other** (categories with no programs are not shown). Click with the mouse, or press Tab / Shift+Tab to switch.
+    Programs are sorted automatically by their own type (for example, spreadsheets and presentations are Office; word processing, text editing and PDF reading are Documents; media and images are Entertainment;
+    the browser, the assistant, containers and virtual machines are Productivity; files, terminal, Software and the calculator are Tools; the various settings pages are in Other).
+  - If the sorting is not to your liking: right-click an icon and pick one from the category list below (it gets a check mark and is remembered next time); choose "Auto category" to restore the default.
+  - Right-click an icon → "Edit…" to change its name and icon, or to hide it from the list.
+  - **Dragging**: drag an icon onto a category tab at the top (the tab lights up) to change its category; drag it to another position within a category tab (an insertion line appears) to change the order,
+    which is remembered next time; drag it to the Dock bar that appears at the bottom (it only appears while dragging) to keep it in the Dock. Only releasing without dragging opens the program. Press Esc to cancel a drag.
+    The "All" tab and typed searches are sorted by name, and the order cannot be changed.
+  - Right-click menu: Open, Keep in Dock / Remove from Dock, Edit…, Hide from Menu, Delete… (only for programs you added yourself; programs provided by the system are grayed out, so use "Hide from Menu"), and move to each category.
+    Right-click on an empty area: "Add App or Command…", "Edit Application Menu…" (opens that page of System Settings directly).
+- **Search (Super+Space)**
+  - Type to find programs, files and commands, and you can also do math directly.
+  - After typing a question, choose "Ask Assistant" to hand the question to Pomi.
+- **Desktop (on the wallpaper)**
+  - Right-click to change the background image, adjust Appearance, Desktop & Dock and Display settings, or open a terminal or System Settings.
+- **Windows**
+  - The minimize, maximize and close buttons are at the top right. To put them back on the left: "System Settings → Appearance → Window buttons".
+  - Double-click the title bar to maximize or restore.
+  - Super+Tab shows all windows.
+
+Super is the Windows key on the keyboard.
+
+![The Pomelo menu at the top left](圖/02-Pomelo選單.png)　![Control Center](圖/05-控制中心.png)
+
+Left: the Pomelo menu at the top left. Right: Control Center.
+
+![The launcher (Super+A): right-click an icon to edit it](圖/03-啟動器.png)
+
+![Search (Super+Space): if nothing is found, you can ask Pomi directly](圖/04-搜尋.png)
+
+### Multiple Desktops (virtual desktops)
+
+Pomelo has **4 desktops** by default (you can change this to 2–10 in "System Settings → Multiple Desktops"). Each desktop has its own set of windows, and when you switch you only see the windows of that desktop;
+the menu bar, Dock, wallpaper, Pomi and notifications are present on every desktop. A window's maximized state, full-screen state and position are kept separately per desktop, and each desktop also remembers which window you used last.
+
+- **See which desktop you are on**: there is a row of small dots in the middle of the menu bar (the long one is the current desktop). Click a dot to switch, scroll the wheel over the dots to go to the previous / next one, click the small square at the far left to open the "Desktop Overview", and right-click for a list of desktops.
+- **New windows** appear on the current desktop (dialogs follow their parent window). In settings you can change this to "put windows of the same program on the same desktop".
+- **Switching animation**: the windows of the old and new desktop slide left and right for about 0.2 seconds; if it makes you dizzy or the computer is slow, you can turn it off in settings.
+- **Dock**: by default it shows (and marks as running) only windows of the current desktop; with the setting "Dock shows windows from all desktops" on, clicking a program on another desktop switches there automatically.
+  Right-click a Dock icon to "Move to Desktop N" for its windows or "Show on All Desktops".
+- **Alt+Tab** by default only switches between windows on the current desktop; with the setting "Alt+Tab also switches to windows on other desktops" on, it switches among them all.
+
+| Key or gesture | Function |
+|---|---|
+| Ctrl+Alt+← / Ctrl+Alt+→ | Switch to the previous / next desktop (does not wrap around at the ends) |
+| Super+1–9 | Jump straight to desktop 1–9 |
+| Super+Alt+1–9 | Move the current window to that desktop (by default you follow it; a setting can make it stay on the original desktop) |
+| Ctrl+Alt+Shift+← / → | Move the current window to the previous / next desktop |
+| Super+Tab, Super+E or Ctrl+Alt+↑ | Desktop Overview (press again or Esc to leave) |
+| Three- or four-finger swipe left or right on the touchpad | Switch desktops following your fingers; a three-finger swipe up opens the Desktop Overview |
+| Right-click on a window's title bar | "Move to Desktop 1/2/3…" (the current desktop is checked and cannot be chosen), "Move to New Desktop", "Show on All Desktops", "Close Window" |
+
+> To move a window to a desktop, use Super+**Alt**+number, not Super+Shift+number: Super+Shift+3/4/5 are already the screenshot shortcuts.
+> The Terminal's original "Super+1–9 jumps to tab number N" is replaced by switching desktops; for tabs, use Ctrl+Tab, Ctrl+PageUp/PageDown or just click the tab.
+
+**Desktop Overview**: each desktop is drawn as a small desktop containing live miniature pictures of its windows (not static images; videos and terminals keep moving), and the current desktop has a blue outline.
+Click a small desktop to switch to it; click a window's thumbnail to switch to the desktop it is on and bring it up; **drag** a window thumbnail onto another desktop to move it there;
+the "Add Desktop" button below adds one (up to 10); right-click a small desktop to "Close This Desktop" (it must be empty first, and the later desktops move up to fill the gap); right-click a window thumbnail for a "Move to Desktop" menu.
+The arrow keys plus Enter, and the number keys 1–9, can also select; Esc leaves.
+
+**The assistant** can be used by voice or typing: "switch to the second desktop", "move this window to desktop three", "which desktop am I on", "next desktop", "show all desktops", "add a desktop", "make this window show on all desktops".
+
+**Command line** (for writing scripts): `pomelo-msg workspace goto 2`, `next`, `prev`, `move 3` (the window follows; add `--stay` so it does not), `stick` / `unstick` / `toggle-stick`, `add`, `remove N`, `current` (prints the current desktop), `count`; `pomelo-msg overview` toggles the Desktop Overview.
+Desktop numbers start from 1. For X11 programs (for example wmctrl, xdotool), Pomelo also provides `_NET_NUMBER_OF_DESKTOPS`, `_NET_CURRENT_DESKTOP`, `_NET_WM_DESKTOP` (0xFFFFFFFF = all desktops) and `_NET_DESKTOP_NAMES` following the EWMH standard,
+so commands such as `wmctrl -s 1` and `wmctrl -r :ACTIVE: -t 2` work as well.
+
+**Multiple monitors**: all monitors switch desktops together (every monitor shows the same desktop number). The Desktop Overview appears on the monitor where the mouse is.
+**After logging in again or rebooting**, the desktop a window was on is not restored (the windows are closed anyway); within a session the desktop a window is on is always remembered. The old X11 window manager (pomelo-wm) has no multiple desktops.
+
+## 5. Common Shortcuts
+
+| Key | Function |
+|---|---|
+| Super+Space | Search (programs, files, commands; you can type Chinese) |
+| Super+A | Launcher (all programs) |
+| Super+Tab | Desktop Overview (all desktops and windows; see "Multiple Desktops" above) |
+| Ctrl+Alt+← / → | Switch to the previous / next desktop (Super+1–9 jumps directly, Super+Alt+1–9 moves the window there) |
+| Alt+Tab | Switch windows (by default only on the current desktop) |
+| Super+Return | Terminal |
+| Super+Q | Close window |
+| Super+M | Minimize |
+| Super+↑ / Super+↓ | Maximize / restore |
+| Super+← / Super+→ | Snap to the left half / right half |
+| Super+Ctrl+F | Full screen |
+| Super+L | Lock the screen (if the screen shows only a dark background with no password box, press any key and it appears) |
+| Super+Shift+Space | Call the assistant Pomi |
+| Super+Shift+V | Talk to Pomi by voice (it sends automatically when you finish speaking) |
+| Super+Shift+3 | Capture the whole screen (saved to "Pictures") |
+| Super+Shift+4 | Capture a dragged selection (press Space to switch to clicking a window) |
+| Super+Shift+5 | Screenshot and recording toolbar |
+| Add Ctrl while taking a screenshot | Copy to the clipboard only, without saving a file |
+| Play / pause, previous, next keys on the keyboard | Control the media player |
+| The calculator key on the keyboard | Open the calculator |
+| Super+Shift+R | Restart Pomelo (when the menu bar or Dock has a problem) |
+| Super+Shift+Q | Log out |
+
+**Terminal**: Ctrl+Shift+C / Ctrl+Shift+V copy and paste (after selecting text, you can also paste with the middle mouse button), Ctrl+Shift+T new tab,
+Ctrl+Shift+N new window, Ctrl+Shift+plus / minus / 0 enlarge, shrink or reset text, Ctrl+Shift+K clear the screen. Right-click opens a menu with all of the above,
+and it can also open the current folder in Files; when the selection is a URL you can open the link directly. When a program in the terminal (such as vim or htop) wants to use the mouse itself,
+the right click is handed to that program; in that case, hold Shift while right-clicking to get the terminal's menu.
+
+## 6. System Settings
+
+Open it from the Pomelo menu at the top left → "System Settings…" (the desktop right-click menu has it too). Text fields in the settings program (Wi-Fi password, URL, name…)
+can be copied and pasted with Ctrl+C / Ctrl+V, and a right click offers Cut, Copy, Paste and Clear All (password fields can only be pasted into). The contents are:
+
+![System Settings](圖/06-系統設定.png)
+
+
+- **General**: About This Computer, software updates, storage, date and time, device management.
+- **Host Doctor (the former Health Check)**: check the whole computer at once, see historical trends, diagnose why it is slow, and a security overview (see "Host Doctor and Health Check" below). The "Health Check" page has been merged into Host Doctor, and its entry in System Settings opens Host Doctor directly.
+- **Appearance**: Dark Mode, accent color, text size, window button position, window shadows and animations.
+  - "Window shadows and animations" are built in: since 0.35 they are drawn directly by Pomelo's display core (pomelo-compositor); windows have soft shadows and rounded corners,
+    and opening and closing windows and menus fades in and out. It is always on, and you do not need to install picom.
+    Only on the old X11 path (pomelo-wm, for example with another display manager or startx) is this a switch: the first time you turn it on it installs
+    picom (you must enter your password); to adjust it yourself, copy `/usr/share/pomelo/picom.conf` to `~/.config/pomelo/picom.conf` and edit it.
+<!--if rocky-->
+    Rocky 9 has no picom package (nor does EPEL), so it cannot be turned on on the old X11 path; the default pomelo-compositor has shadows and animations all the same.
+<!--endif-->
+- **Wallpaper, Desktop & Dock, Menu Bar** (including editing the Pomelo menu at the top left).
+- **Display**: resolution, rotation, multi-monitor arrangement. If you do not press "Keep" within 15 seconds after a change, it is restored automatically.
+  - **External monitors**: plugging one in while logged in lights it up: a monitor that has been configured gets its remembered arrangement, and one that has not is placed next to the main display (if the right side is taken, left, above, then below).
+    When it is unplugged, windows that were on that monitor move back to the main display.
+  - Every monitor has its own menu bar; the Dock is normally on the main display, and when you move the mouse to the very bottom of another monitor, the Dock moves over there.
+- **Search**, **Application Menu** (edit the programs shown in the launcher and search; usage below), **Assistant**, **Notifications**.
+  - **Application Menu**: on the left are the categories (All, Tools, Office, Documents, Entertainment, Productivity, Other, Hidden, each with its program count), and on the right the programs of that category;
+    at the top right you can switch between **List** and **Icon** display, at the top left you can search, and the **Dock** section at the bottom shows the programs currently pinned to the Dock. Everything can be done by **dragging**:
+    - Drag a program to a category on the left → change its category (dragging to "Hidden" hides it from the menu; dragging from "Hidden" to a category un-hides it and puts it in that category).
+    - Drag to another position within the same category (a blue insertion line appears) → change the order; the launcher's category tabs follow this order too; programs not yet ordered come afterwards, sorted by name.
+    - Drag to the Dock section at the bottom → keep in the Dock; drag left and right within the Dock section → change position; drag out of the Dock section → remove from the Dock. The Dock changes immediately.
+    - While dragging there is a semi-transparent icon following the cursor, a target that lights up, an insertion line, and a small label explaining what will happen on release; press Esc to cancel.
+    - **Right-click** (on a program): Open, Edit… (Enter), Rename… (F2), Copy as Custom Program, Keep in Dock / Remove from Dock, Hide from Menu / Unhide,
+      move to each category (the current one is checked), Restore System Default (only for system programs you have changed), Delete… (Delete; only programs you added yourself can be deleted, after a confirmation, and its Dock, category and order settings are cleared with it;
+      system-provided programs are grayed out, so use "Hide from Menu" instead).
+      On an empty area: Add App or Command… (Ctrl+N), Show Hidden Programs, Restore All… (the names, icons, hiding, categories and order of all programs return to the system defaults; programs you added and the Dock are untouched).
+      On a category on the left: Sort by Name (clears the custom order); on "Hidden": Unhide All. On the Dock section: Move Left, Move Right, Remove from Dock, Restore Default Dock, Clear Dock.
+    - **Keyboard**: arrow keys move the selection, Home / End, Enter edits, F2 renames, Delete hides (for a program you added it deletes, after a confirmation), Ctrl+N adds, Esc cancels a drag or the selection.
+    - **Adding**: "New…" at the top right or Ctrl+N; fill in the name, command (required), description, icon, category, "Launcher Tab", and whether to run in a terminal; after saving it appears in the launcher and search.
+      Programs you add are stored in `~/.local/share/applications/pomelo-custom-*.desktop` (marked with `X-Pomelo-Custom=true`); the name and command cannot be blank or contain control characters such as line breaks.
+      Changing a system program (name, hiding, category…) only puts a copy in your own folder and does not touch the system's files; "Restore" simply deletes that copy.
+    - Currently there are only the six categories above; you cannot define new categories.
+    - Stored in `~/.config/pomelo/settings.conf`: `launcher.cat.<program ID>` (category 0–5; if absent it is automatic), `launcher.order.<0–5>` (the program IDs of that category, comma-separated, placed first),
+      `dock.apps` (the programs pinned to the Dock; written as `-` when all are removed), `appmenu.grid` (1 = icon display).
+- **Sound**, **Camera**, **Keyboard**, **Mouse & Trackpad**, **Screen Time**.
+- **Users & Groups**, **Login Screen**, **Printers & Scanners**, **Network**, **Bluetooth**, **Power**.
+
+Settings that need administrator permission pop up a password window.
+
+![Appearance: Dark Mode, accent color, text size, window button position](圖/11-外觀.png)
+
+### Network, Enterprise Wi-Fi and VPN
+
+System Settings → "Network": at the top are the network cards (wired, Wi-Fi), and below, in order, VPN and nearby Wi-Fi; every item has a right-click menu (network card: Details; Wi-Fi: Connect, Forget This Network; VPN: Connect / Disconnect, Connect Automatically, Edit, Delete).
+
+- **Enterprise Wi-Fi (WPA-Enterprise)**: networks in the list marked "Enterprise" with 802.1X written below them, which you sign in to with a company or school account. The first click opens a settings page:
+  EAP method (PEAP or TTLS), phase 2 authentication (MSCHAPv2 or PAP), identity, password, anonymous identity (optional), and the server certificate (CA) —
+  choosing the certificate file given by the network administrator is the safest; if you choose "Do not verify", someone else can impersonate this network to steal your password, so the screen warns you in red text and asks once more when you press Connect.
+  If the connection fails (for example, a mistyped password), no wrong settings are left behind, and after correcting it you can simply try again.
+- **VPN**: WireGuard and OpenVPN are supported (L2TP, PPTP and IPsec are not; VPNs of these kinds that are already in NetworkManager are still listed, and can be connected, disconnected and deleted).
+  - **Import**: press "Import WireGuard Configuration" and choose a `.conf`, or "Import OpenVPN Configuration" and choose an `.ovpn` (in an X11 session you can also drag the file straight into the window).
+    After importing, the settings page of this VPN opens automatically.
+  - **Settings page**: the big button at the top connects / disconnects; "Connect Automatically"; "Send all traffic through the VPN when connected" (if turned off, only traffic to the VPN's internal networks uses the VPN;
+    for WireGuard, all traffic is routed in only if the configuration file's AllowedIPs contains 0.0.0.0/0); name and DNS; if OpenVPN needs a username and password, fill them in under "Username and password".
+    The password is only saved if "Remember password" is on; otherwise you must enter it again on every connection.
+  - **Handling of passwords**: the passwords of VPNs and enterprise Wi-Fi never appear in command arguments (you cannot see them with `ps`): saved ones go through the standard input of the nmcli editor,
+    and ones that are used only to connect and not saved go through a temporary file with permissions 0600 (in `$XDG_RUNTIME_DIR`, deleted after use). An OpenVPN password containing a comma or backslash cannot be remembered (an nmcli format limitation); turn off "Remember password".
+  - **Missing package**: OpenVPN needs `network-manager-openvpn` (called `NetworkManager-openvpn` on Fedora and Rocky; install only the basic one, not the `-gnome` one).
+    If it is not installed, the OpenVPN import area becomes an "Install" button (installs with administrator permission). WireGuard only needs the kernel to have the WireGuard module (all Linux 5.6 and later have it); no extra package is needed.
+<!--if rocky-->
+    On Rocky 9, `NetworkManager-openvpn` and `openvpn` are in EPEL; if EPEL is not enabled, first run `sudo dnf install epel-release`.
+<!--endif-->
+
+### Host Doctor and Health Check
+
+Health Check has been merged into "Host Doctor" (Application Menu → Host Doctor; "Host Doctor (Health Check)" in System Settings, "Check Network" in Network settings,
+"Find the cause" in Activity Monitor, and "Check battery" on the Power page all open it). Go to the "Check-up" tab and press "Check Now"; in about 20 seconds to two minutes it finishes checking eight categories.
+A status card at the top gives the conclusion and progress, and below it is one card per category: red means it needs action, orange means it deserves attention; click in to see what was found for each item, why it matters, and what is suggested.
+Every full check-up is recorded in the history; the "Trend" tab shows trends and forecasts, the "Diagnose" tab finds out why the computer is slow, and the "Security" tab shows connections, logins and the firewall.
+Command line: `pomelo-doctor --check [categories…] [--json] [--admin]` (the old `pomelo-system --check` is forwarded to it).
+
+![Health Check: the conclusion and the status of the eight categories](圖/40-健康檢查.png)
+
+- **Network**: checks from this computer all the way to the internet (network service → Wi-Fi switch → network card → IP → router → DNS → internet),
+  and tells you where it breaks; it also looks at whether Wi-Fi is encrypted, signal strength, whether the channel is crowded, and VPN and proxy. "Check Network" in Network settings is the same check.
+- **Security**: security updates, the firewall, which services can be reached from the network (dangerous ones such as databases and the Docker management interface are marked red),
+  SSH login settings, the docker group, automatic login, automatic screen lock, disk encryption, Secure Boot, AppArmor / SELinux,
+  programs that run automatically at login, suspicious programs (ones run from temporary folders, ones disguised as kernel threads, known cryptominers), and SSH private keys without a password.
+  Pressing "Check these too (administrator password required)" also checks: accounts without a password, passwords hashed with an old method, sudo settings that need no password,
+  setuid programs that belong to no package, and how many SSH logins failed in the past 24 hours. This part only reads; the result is only a conclusion (account names), and passwords are never read out.
+- **System & Software Updates**: whether the system version is still supported (once support ends there are no security updates), how many updates there are, how long since the package list was updated,
+  whether automatic security updates are on, whether any package is half-installed, whether a reboot is needed to finish updates, and firmware updates.
+- **Startup & Stability**: services that failed to start or keep restarting, programs that crashed recently, disk read/write errors, how long boot takes and its slowest steps,
+  whether the system log is too big, whether the disk is nearly full, and whether the time is synchronized automatically.
+- **System Services**: if SSH, Apache, Nginx, MySQL / MariaDB, PostgreSQL, Docker, Redis, MongoDB or Samba are installed,
+  it looks at whether they are running, whether the ports they should listen on are listening, and whether they keep crashing; when a website's certificate expires; and whether Docker containers keep restarting.
+  Look here first when "a website won't open".
+- **Slow Computer**: measures for 1.5 seconds to see whether the CPU, memory or disk is overloaded, and which program is responsible; whether the CPU is overheating and throttling,
+  whether updates or indexing are running in the background, and whether any program was recently forcibly ended by the system because of low memory. "Find the cause" in Activity Monitor is this same check.
+- **Hardware & Drivers**: this computer's CPU, memory, motherboard and BIOS; whether the graphics card is using a driver (if not, the screen is drawn by the CPU, which is slower),
+  devices without drivers, missing firmware, no sound output found, USB that often fails to connect, and drive health.
+- **Battery** (laptops): health (what fraction of the original capacity remains), charge cycle count, and charge limit. The "Power & Lock Screen" page also has "Check battery".
+- **Disk**: health and cleanup are in "Storage"; clicking here opens it.
+
+Checks only read. Items with a fix have a button on the right (for example "Turn on firewall", "Use public DNS", log "Keep only the latest 500 MB");
+pressing one first asks you at the top of the screen "Do you want to…?" and explains what it will do, and it only runs after you confirm; if administrator permission is needed, a password window pops up.
+
+**Virus Scan**: in the "Virus Scan" tab on the left of Host Doctor (the former Virus Scan page of System Settings has moved in); you can also right-click a folder in Files → "Scan for viruses", or tell Pomi "scan for viruses for me".
+It uses the open-source ClamAV, and the first time it asks whether to install it (the program is about 30 MB and the virus definitions about 230 MB; once installed they update automatically in the background).
+Choose to scan "Downloads", the whole home folder or an external device; the scan runs at lowered priority and does not affect the programs you are using; it uses about 1–1.5 GB of memory.
+Files found can be "Quarantined" (moved to a quarantine area with permissions removed, and can be restored later) or permanently deleted from the quarantine (after a confirmation).
+ClamAV is best at finding Windows viruses, and is suited to scanning files on a USB drive or downloaded files before giving them to a Windows computer; it only runs when you press scan,
+does not monitor continuously in the background, and its detection rate is lower than commercial antivirus software, so treat it as an extra layer of protection. The Virus Scan page shows how many days ago the virus definitions were updated,
+reminds you after more than a week, and pressing "Update virus definitions" updates them right away.
+
+**Package list (SBOM)**: the "Packages & Vulnerabilities" tab on the left of Host Doctor (the former package list page of System Settings has moved in). The list shows which packages are installed on this computer — name, version, license and a one-line description —
+and can be searched; pressing "Export" saves CycloneDX 1.5 JSON (a standard format commonly used by security tools and audits) or CSV to the Downloads folder.
+To find out whether the installed packages have known vulnerabilities (CVE), press "Download vulnerability data": it fetches the whole vulnerability list published by the distribution itself to this computer
+(about 11 MB for Ubuntu, 6 MB for Debian, 6 MB for Rocky) and compares locally, without uploading your package list; to refresh the data later, press it again,
+and you are reminded after more than a week. The comparison has two kinds of results: **Update available** (red light) means a fix has been released and you should install the software updates; **The distribution has not released a fix yet**
+(blue light) is mostly low risk or still under evaluation, and the fix will appear in software updates once released. Click into a package to see each CVE's severity, description and fixed version;
+"Details" opens the distribution's vulnerability page. The security check also gains an item "Known vulnerabilities". Terminal: `pomelo-system --sbom` (text),
+`--sbom --json` (CycloneDX), `--sbom --csv`, `--sbom --update` (refresh the vulnerability data).
+<!--if fedora-->
+Fedora has no public per-package vulnerability data, so this compares against dnf's update information and can only list vulnerabilities that already have a fix.
+<!--endif-->
+<!--if rocky-->
+On Rocky you must first enable the EPEL repository (`sudo dnf install epel-release`) to be able to install ClamAV.
+<!--endif-->
+
+You can also check in the terminal: `pomelo-system --check` (everything), `pomelo-system --check network security` (only certain categories),
+and add `--json` for output that programs can read.
+
+### Screensaver
+
+After a period of inactivity, Pomelo covers the screen with a picture (to protect privacy and let the panel rest). **System Settings → Screensaver** (or the command `pomelo-screensaver --settings`) lets you:
+
+- Turn it on or off, and choose "Start after idle for" (1, 2, 5, 10, 15, 30 minutes, or never).
+- Choose one from the thumbnail grid: **Clock** (moves slowly to avoid burn-in), **Photo slideshow** (the Pictures folder or a folder you choose; JPEG, PNG, WebP and GIF are supported, and broken images are skipped automatically),
+  **Pomi**, **Flowing colors**, **Starry sky**, **Bubbles**, **Text message**, **Plain black**, or **Random** each time. Press "Preview" to see it full screen, and press any key to leave.
+- Whether a password is needed on leaving: the default is "Follow lock time"; with "Always ask for password", moving the mouse first brings up the lock screen, and the desktop is never exposed.
+- On battery power it can be set not to start or to switch to plain black; it does not start while a video is playing or a full-screen program is running; small mouse jitters (a vibrating desk) do not wake it.
+
+The order after idling is: **Screensaver → Lock Screen → Screen off → Hibernate**; the times of the first three can be seen on both the "Power & Lock Screen" and "Screensaver" pages,
+and when the settings contradict each other (for example, the screen turns off earlier than the screensaver starts) there is a hint. Commands: `pomelo-screensaver --preview --kind <clock name>`, `--list`, `--lock-now`.
+You can also tell Pomi "start the screensaver", "change the screensaver to photos", "start the screensaver in 10 minutes".
+
+## 7. Input Methods
+
+Pomelo comes with its own input methods that work right after installation; you do not need to install fcitx or ibus separately.
+
+- **Switch input method / English**: tap Shift once, or press Ctrl+Space. The right side of the menu bar shows the current input method (for example "注"), and "EN" when in English.
+- **Choosing characters**: after typing Zhuyin, press Space or ↓ to open the candidates. Press the numbers 1–9 to choose; you can also move the highlight with ←→ and press Enter to select,
+  or click with the mouse and turn pages with the scroll wheel. When there are no candidates, press Enter to send the text.
+- **Full-width / half-width**: Shift+Space.
+- **Settings**: "System Settings → Language & Input", where you can choose the Zhuyin keyboard layout (Standard, Hsu, Eten, Pinyin…) and how many candidates per page.
+
+![After typing Zhuyin, press ↓ to open the candidates, and press 6 to turn it into 「柚」](圖/10-注音輸入.png)
+
+**Input methods for other languages**: click one under "Pomelo Input" in "Language & Input" to enable it; you can enable several at once,
+and switch among them in turn with Ctrl+Shift+Space, or click the indicator on the right of the menu bar to choose.
+- **Pinyin (Simplified), Cangjie, Quick, Jyutping**: the first time you enable them, the Rime engine is installed first (a terminal opens and you enter your password), and then the dictionary is downloaded from the network
+  (about 10 MB for Pinyin, about 22 MB for Jyutping); once downloaded it is enabled automatically; before your first typing it spends ten-odd seconds preparing the dictionary.
+- **Japanese**: type romaji (for example nihongo), press Space to convert to kanji, and Enter to send; ←→ changes segment, Shift+←→ adjusts the segment length, and F7 converts to katakana.
+- **Korean**: two-set (default), three-set or romaja.
+- **Vietnamese**: Telex (default) or VNI; for example, typing "Vieetj Nam" in Telex gives "Việt Nam". No separate installation is needed.
+- If you have not chosen one yourself yet, one is enabled according to the interface language: Zhuyin for Traditional Chinese, Pinyin for Simplified Chinese, Cangjie and Quick for Hong Kong, and their own input methods for Japanese, Korean and Vietnamese.
+<!--if rocky-->
+- Rocky 9 has no Rime engine, so Pinyin, Cangjie, Quick and Jyutping cannot be used.
+<!--endif-->
+
+Qt programs (for example VLC and VirtualBox) can also type (since 0.33, through Qt's built-in IBus plugin, with no separate installation).
+With the Pomelo login screen, programs that display directly through Wayland, such as GTK, Qt, Firefox and the Pomi Browser, can also type (since 0.40), and the candidate bar follows the text cursor as well;
+password fields are automatically not converted. With the original login screen, GTK4 programs type through the small ibus-gtk4 package (installed together when you install the Pomi Browser).
+
+**Limitation**: Flatpak and Snap programs (for example VLC installed from a software store) have their own environment and cannot yet use the Pomelo input method.
+To type Chinese in these programs, use the following instead:
+<!--if deb-->
+Fcitx 5 (`sudo apt install fcitx5 fcitx5-chewing`), then in "Language & Input" change the input method framework to Fcitx 5.
+<!--endif-->
+<!--if fedora-->
+Fcitx 5 (`sudo dnf install fcitx5 fcitx5-chewing fcitx5-gtk3 fcitx5-qt5`), then in "Language & Input" change the input method framework to Fcitx 5.
+<!--endif-->
+<!--if rocky-->
+IBus (`sudo dnf install ibus ibus-chewing`; New Chewing is in EPEL; Rocky 9 has no Fcitx 5), then in "Language & Input" change the input method framework to IBus.
+<!--endif-->
+
+**Interface language**:
+- Switch it in "Language & Input"; it takes effect after you log in again. There are 14 languages: Traditional Chinese, English, Simplified Chinese, Japanese, Korean, French, German, Spanish, Italian, Brazilian Portuguese, Russian, Vietnamese, Thai, Indonesian.
+- The Thai interface needs a Thai font (the default Noto Sans CJK has no Thai glyphs, and without a Thai font the whole interface shows as boxes): installing `pomelo-desktop` suggests one together (on Debian / Ubuntu `fonts-tlwg-loma-ttf`, on Fedora / Rocky `google-noto-sans-thai-fonts`; Noto Sans Thai in `fonts-noto-core` also works); if you installed only a single package, add it yourself.
+- **Text layout (0.43)**: Arabic, Hebrew, Hindi, Bengali, Thai and Vietnamese are laid out with HarfBuzz / FriBidi (joining, ligatures, stacking of tone marks and vowel signs, right-to-left order);
+  the matching Noto fonts are needed (`fonts-noto-core` on Debian / Ubuntu; `google-noto-sans-arabic-fonts`, `-hebrew-`, `-devanagari-`, `-bengali-`, `-thai-fonts` on Fedora / Rocky; installing `libpomelo0` suggests them together),
+  and text without a font shows as boxes, but does not crash. When the interface language is Arabic or Hebrew, the whole interface is mirrored right to left (buttons, sidebars, scrollbars, the menu bar and the Dock are all swapped left and right);
+  the text editor (pomelo-edit) supports editing right-to-left and mixed-direction text: each line's direction is decided by its first strongly directional character, and you can also switch with Ctrl + left Shift (left to right) or Ctrl + right Shift (right to left), pressing again to return to automatic; the left and right keys move according to the on-screen direction. The word processor, spreadsheet and presentations currently only guarantee correct display, and cursor movement and selection are not yet complete; the terminal does not do right-to-left. When the interface language is Arabic, the "Language & Input" page has a "Use Eastern Arabic numerals" switch (off by default, using 0–9; when on, the numbers on screen use ٠–٩, and numbers in file names and paths change too, taking effect after you log in again). See `docs/多語系與文字排版.md` for details.
+<!--if deb-->
+- For a language the system does not have yet, a terminal opens and generates it with `sudo locale-gen`.
+<!--endif-->
+<!--if rpm-->
+- For a language the system does not have yet, a terminal opens and installs the matching `glibc-langpack-<language>`.
+<!--endif-->
+
+## 8. The Assistant "Pomi"
+
+Pomi is a little robot that walks around your desktop, backed by an AI that runs on your computer. What you say is not sent over the internet; it only goes online for checking the weather and for searching with the browser (to let it do more, you can choose to turn on the "Online brain"; see the end of this section).
+
+- **First use**: go to "System Settings → Assistant" and press "Download" to download the AI model.
+  - The lightweight version is about 1.1 GB; computers with 12 GB of memory or more use the standard version by default, about 2.5 GB.
+  - It only needs to be downloaded once.
+- **Calling it**: click it, press Super+Shift+Space, or type a question in Search and choose "Ask Assistant".
+- **Speaking**: press the microphone at the right of the bubble's input box, or press Super+Shift+V, and say directly "open the terminal" or "set the volume to 30".
+  - Pause after speaking (about one second) and it is sent automatically; to end early, press the microphone again, and to cancel, press Esc.
+  - The first time, press "Download" under "Voice Input (Microphone)" in the assistant settings (about 264 MB); after that it is entirely offline: your voice is recognized only on your computer and deleted after recognition.
+  - In the settings you can press "Try It" to test the microphone; you can also change it to "put what was heard into the input box first", so you can confirm or edit it before pressing Enter to send.
+  - Mandarin, Cantonese, English, Japanese and Korean are supported. When a homophone is misheard (for example "終端機" heard as "中斷劑"), program names, common commands,
+    and file names in "Documents", "Desktop" and "Downloads" are corrected automatically.
+
+  ![Pomi listening: the input box moves with your voice, and it sends automatically after you pause](圖/22-小柚用說的.png)
+- **Computer checks**: when Pomi is opened for the first time there are "Run a security check", "Check my computer", "What's wrong with the network?" and "Why is my computer slow?" that you can click directly;
+  you can also say "I can't get online", "are there updates", "boot is slow", "a website won't open", "battery health". Pomi runs the matching category of the "Health Check",
+  and organizes the items that need action or attention, with suggestions, for you; saying "open Health Check" opens Host Doctor, where you press the fix buttons on the "Check-up" tab.
+  The checks themselves are written programs, not commands the AI makes up, so the results are not guesses.
+- **Quick commands**: common phrasings finish immediately without waiting for the model. For example:
+  - Open programs, websites, files: "open the terminal", "open the browser and go to Yahoo", "open the quotation in Documents", "open the to-do document"
+  - Close or switch programs: "close the terminal", "close the browser", "switch to Firefox", "minimize the calculator" (if one program has several windows open, they are all closed)
+  - Append text to the end of a text file: "add 'buy milk' to the end of todo.txt", "add 'pay the phone bill' to the end of the to-do";
+    if you only say "add text under document a", Pomi asks what you want to add. Saying "this file" means the file currently open in the text editor.
+  - Adjust settings: "set the volume to 30", "turn on dark mode"
+  - Reminders and lookups: "remind me to take a break in 10 minutes", "what day is today", "weather in Taipei"
+  - Greetings and simple questions: "hello", "who are you", "which model are you", "what can you do", "thanks"
+  - When several files are found they are listed; click one or say "number 2" to open it.
+- **Complex questions**: other questions are answered by the model, about 1–5 seconds on an ordinary computer.
+- **File actions ask you first**: before creating, appending text to a file, copying, moving or moving to the Trash, a confirmation window always pops up.
+  - It never overwrites an existing file, and never deletes directly.
+  - Text can only be appended to the end of plain text files (such as .txt and .md); Word and PDF cannot be changed yet. If the file has unsaved changes in the text editor, Pomi asks you to save first.
+- **Style and sound**: in the assistant settings you can choose:
+  - Six color schemes, each with a dark version.
+  - Eye color and sound effects.
+  - Reading answers aloud. The first time you must download about 90 MB of offline speech. Chinese is a female voice with a mainland accent; there is currently no offline speech for Japanese and Thai.
+
+- **Online brain (optional, off by default)**: in the "Brain" section of "System Settings → Assistant", change "Local (default)" to "Online", and Pomi can use an online AI to answer complex questions,
+  and can also look things up, read web pages, read text files you specify, change the wallpaper, and (only if you tick it separately) run commands.
+  - You need your own API key: OpenAI-compatible services (OpenAI, OpenRouter, Groq, DeepSeek, or your own Ollama and the like), Claude (Anthropic) and Google Gemini all work.
+    Register on the provider's website, create an API key, set up payment, then paste the key into "API key" in the settings and press "Test connection" to confirm.
+  - Before switching to "Online" an explanation appears first, and it is only enabled after you agree; you can switch back to local at any time. The questions you type and the information Pomi reads to answer (file names, system state, web page contents…) are sent to the provider you chose;
+    common commands such as "open the terminal" and "set the volume to 30" are still handled only on your computer. Pomi does not automatically attach whole files, the clipboard or screenshots; before reading a file it asks you every time.
+  - The key is stored only on your computer (under `~/.config/pomelo`, readable only by your account). Online services usually charge by usage, and the cost is borne by your account.
+  - Actions such as installing packages, shutting down, writing files, changing the wallpaper and running commands always pop up a confirmation window for you to press, even when the online AI requested them.
+  - When there is no network connection, it automatically switches to the local model (this can be turned off in the settings). See "Online brain" in `docs/AI小幫手.md` for details.
+
+![Pomi: "what day is today" is answered instantly; when two quotations are found they are listed for you to choose](圖/08-小柚.png)
+
+## 9. Screenshots and Screen Recording
+
+- **Super+Shift+3**: the whole screen.
+- **Super+Shift+4**: a selected area.
+- **Super+Shift+5**: the toolbar (screenshot and recording).
+- **Super+Ctrl+Esc**: stop recording.
+
+Screenshots are saved to the "Pictures" folder and recordings to the "Videos" folder. After a screenshot a thumbnail appears at the lower right, and clicking it opens it;
+right-click the thumbnail and choose "Edit in Paint" to add arrows, text or cropping (see "Paint" in section 10).
+
+![The screenshot and recording toolbar (Super+Shift+5)](圖/09-截圖工具.png)
+
+**Screen Recording**
+
+The three buttons with red dots in the middle of the toolbar are for recording: "Record Entire Screen", "Record Window" and "Record Selection".
+
+- Recording a window: click the window you want to record. What is recorded is the position and size of that window at the moment you click; if you drag the window elsewhere or resize it during recording, the picture does not follow
+  (to follow it, record the whole screen, or edit afterwards).
+- During recording there is a red timer at the top right of the menu bar, and clicking it stops. Right-clicking the timer gives the full menu: Stop Recording, Pause (Resume) Recording,
+  show the recording folder in "Files", and discard and delete this recording. While paused the timer turns orange and stops, and the paused time is not recorded;
+  when you stop, the segments before and after are merged automatically into one file.
+- After recording, a thumbnail (with a play button in the middle) appears at the lower right; click to play; right-click for "Open", "Show in Files" and "Delete".
+- Press "Options" on the toolbar to open the settings window: save location, countdown, microphone, the computer's sound, mouse cursor, frames per second (15 / 30 / 60),
+  file format (Automatic, MP4, WebM, MKV), quality (small file, standard, high quality); when the computer has a webcam (`/dev/video*`) there is also "Show webcam while recording",
+  where you can choose one of four corners (top left, top right, bottom left, bottom right) and a size (small, medium, large), and the webcam picture is overlaid on that corner of the recording. The settings are remembered.
+- Formats: MP4 is H.264 + AAC, WebM is VP9 + Opus (free formats), and MKV can hold anything. "Automatic" chooses MP4;
+  if the computer's ffmpeg has no H.264 encoder, it saves as WebM instead and tells you with a notification when recording ends. If the chosen format cannot be used, it likewise switches automatically to one that works, rather than failing outright.
+- When something goes wrong, a notification explains it in plain words: no microphone or camera found (that source is skipped this time and the rest is recorded as usual), not enough disk space (checked before recording;
+  if it is nearly full midway, the file is saved properly before stopping, and what was recorded is kept), or ffmpeg ended unexpectedly (what was recorded is kept). On errors it never leaves a 0-byte file or one that cannot be played.
+
+Recording needs ffmpeg, which you install separately (Pomelo does not preinstall it). The first time you record it asks, and pressing "Install" opens a terminal to install it
+<!--if deb-->
+(`ffmpeg`; the Ubuntu and Debian versions include libx264, so MP4 can be saved).
+<!--endif-->
+<!--if fedora-->
+(`ffmpeg-free` from Fedora's official repository, which has no libx264; H.264 uses OpenH264, and there is also VP9 / Opus, so MP4 and WebM can be saved).
+<!--endif-->
+<!--if rocky-->
+(first adds EPEL and CRB, then installs `ffmpeg-free`, which has no libx264; H.264 uses OpenH264, and there is also VP9 / Opus, so MP4 and WebM can be saved).
+<!--endif-->
+
+## 10. Text Editor, Calculator, Calendar, Image Viewer, Paint, Media Player and PDF Reader
+
+These programs are in the launcher. When you double-click a text file, photo, music, video or PDF in Files, it is also opened with them automatically.
+
+**Text Editor**
+
+![Text Editor: the menu bar and tabs at the top, the file list on the left](圖/15-文字編輯器.png)
+
+- The menu bar at the top has "File", "Edit" and "View" (you can also open them with Alt+F / E / V or F10, and switch menus with ←/→).
+- One tab per file: Ctrl+N new tab, Ctrl+W close, Ctrl+Tab switch, Alt+1–9 jump straight to tab number N. Opening another text file from Files adds it to the same window;
+  to open a separate window use "File → New Window".
+- The file list on the left is a tree of folders; click once to open; right-click to create a file in a folder. Ctrl+B shows or hides it, and dragging the edge adjusts the width.
+- Find and Replace: Ctrl+F finds (all matches are highlighted, showing "n of N", and Aa is case-sensitive), F3 / Shift+F3 next / previous,
+  Ctrl+H replaces ("Replace" replaces the current one, "Replace All" replaces everything at once; if it went wrong, press Ctrl+Z to undo).
+- Others: Ctrl+A select all, Ctrl+L go to a line number, Ctrl+O open a file (the path can be completed with Tab), Ctrl+plus / minus font size;
+  in "View" you can turn off word wrap and line numbers, or switch to a monospaced font.
+- Old Big5 text files are converted to correct Chinese automatically and saved back as Big5; files with Windows line endings (CRLF) are likewise saved as CRLF.
+- If a file is changed by another program (for example, you asked Pomi to append text), tabs you have not modified reload automatically, and Ctrl+Z returns to the earlier content;
+  if you also have unsaved changes here, a notice below warns that "saving will overwrite the changes made elsewhere".
+
+**Calculator**
+
+![Calculator: Scientific mode, calculating as you type](圖/12-計算機.png)
+
+- You can type a whole expression directly on the keyboard, for example `12*(3+4)`; the line above computes the result first, and you press Enter or = to confirm.
+- "Basic / Scientific" switch: Scientific mode has parentheses, powers, square roots, trigonometric functions, logarithms, factorial and π; the top right shows whether degrees or radians are in use (press DEG / RAD to switch).
+- `200+10%` is calculated as 220 (adding 10% of 200).
+- The clock icon at the top right is the calculation history; click an entry to reuse the result. Ctrl+C copies the result, and Ctrl+V can paste an expression.
+
+**Calendar**
+
+![Calendar: month view with the lunar calendar, solar terms and multi-day events; the mini calendar and the calendar list on the left](圖/45-行事曆.png)
+
+- At the top you can switch between "Month, Week, Day, Agenda" (Ctrl+1–4); "Today" and the left and right arrows change the date, and clicking a date in the mini calendar on the left jumps there; T returns to today, N adds an event, Ctrl+F searches.
+- Adding an event: "+ New" at the top right, press N, double-click a date cell in month view, or drag out a time span directly in week / day view (releasing pops up the edit window).
+  An event can have a location, notes, all-day, time zone, repeat (daily, weekly with chosen weekdays, monthly, yearly, with an end date or a count) and reminders (from a few minutes to a few days before the event; you can set several).
+- Existing events: double-click to edit, drag to another time or date, drag the bottom edge to change the length, and right-click (Edit, Copy, Duplicate, Delete, change the calendar color).
+  For a repeating event it first asks "Only this one" or "All events".
+- On the left you can create several calendars (Personal, Work…), each with its own color, and click the dot to show or hide it; the data are standard `.ics` files in `~/.local/share/pomelo/calendar/`,
+  and double-clicking an `.ics` from elsewhere in Files (exported from Google or Nextcloud, or a mail attachment) pops up an import window.
+- Month view marks Taiwan's national holidays, make-up holidays and make-up workdays, as well as the lunar calendar and the 24 solar terms (these can be turned off in the settings); clicking the date and time at the top right of the menu bar pops up a mini calendar and that day's events.
+- Reminders are handled by a background program from the moment you log in to the desktop, and notifications pop up even if the Calendar window is not open; clicking a notification opens that event; reminders missed while the computer was asleep or off are delivered once after boot.
+- Assistant: "meeting tomorrow at three in the afternoon", "what do I have on today", "what's on next week". Command line: `pomelo-calendar --add "Title" --start "2026-11-20 14:00" --remind 10m`, `pomelo-calendar --list --json`.
+- You can optionally sync with CalDAV and servers such as Nextcloud, Radicale, Synology and Fastmail (Settings → CalDAV). For the full description (file format, command line, holiday data sources, how sync and conflicts are handled) see `docs/行事曆.md`.
+
+**Host Doctor** (Application Menu → Host Doctor; "Host Doctor (Health Check)" in System Settings; the former Health Check has been merged into its "Check-up" tab)
+
+- Check-up: item-by-item results of the eight categories of computer health check (Network, Security, Updates, Stability, Services, Performance, Hardware, Battery) with fix buttons, and exporting the results.
+- Virus Scan, Packages & Vulnerabilities: one tab each on the left (the former Virus Scan page and package list page of System Settings have moved in, with the same functions).
+- Overview: health score, risk score, in how many days the disk is expected to fill up, and the three most important things (with one-click fixes, and it always asks you before fixing); "Check Now" runs the full eight-category check.
+- Trend: line charts of disk, memory, boot time and check-up score, selectable over 7 / 30 / 90 / 180 days; red dots are clearly abnormal days, and clicking a point on the chart shows the packages added or updated around that day, kernel changes and failed services; right-click to change the metric, save as an image, or export a report. When there are fewer than 7 days of data or the fluctuation is too large, it plainly says "Not enough data" and does not forecast wildly.
+- Diagnose: when the computer is slow, press "Start Diagnosis" (about 1 second); it lists the most likely causes, evidence and suggestions, and compares with this computer's usual condition; tick "Also analyze startup" to see which service is slowest at boot.
+- Security: a to-do list, network connections (who is listening, who is connected in), login records (failures, brute force, sudo), the firewall (can be enabled, disabled, and allow or block a port), and settings and permissions, combined into one risk score. Items that need administrator permission are only done when you press "Scan as Administrator" (read-only).
+- Settings: sampling frequency, how many days of history to keep, notifications, whether to record process names (off by default), and exporting HTML / PDF reports (can be anonymized). The data is stored only on this computer.
+- Assistant: "the computer is so slow", "why is it so laggy", "boot has become slow", "how long will the disk last", "how did this month's check-ups go". Command line: `pomelo-doctor --help`.
+- Intrusion check, Log, Response: see the next section.
+- Security Hardening: puts the system into a safer state. The parts that are in place right after installation (kernel network protection) do not affect Docker, virtual machines or VPN; the other items (automatic installation of security updates, no root login over SSH, tightened permissions, a firewall that blocks incoming connections by default, and so on) are split into two levels, "Basic" and "Recommended", and each item first states clearly which file will be changed, why, and the possible side effects; it only acts after you tick it, press "Approve", and enter the administrator password once more; it backs up automatically before changing anything, and you can restore with one click at any time. Turning off SSH password login, disk encryption and a strict firewall are only reminders, left for you to decide. Pomi can tell you the current state, but never approves for you. Command line: `pomelo-doctor --hardening`. See `docs/主機醫生.md` for the full description.
+
+### Intrusion Check, Logs and What to Do When Attacked
+
+The three tabs "Intrusion check", "Log" and "Response" on the left of Host Doctor are for answering "Has my computer been broken into?" and "What do I do if it has?".
+
+**Intrusion check**: press "Start check" (about 3–5 seconds, read-only, at the lowest priority). It looks for: whether system files have been replaced, the various places where a trojan can survive a reboot (schedules, services, shell startup files, ld.so.preload, PAM, sudoers, SSH keys, newly added accounts…),
+suspicious or hidden processes, unusual network connections, suspicious kernel modules, and odd things in the file system. The result first gives a one-line conclusion and a severity (red = high, orange = medium, blue = low);
+each item expands to "Why it matters", "Evidence", "Recommended action" and buttons (mark as normal, add to the timeline, view in the log). "Full check" verifies all system files (slower); "Administrator check" additionally looks at root's and other users' parts (read-only, asks for the administrator password).
+A light check runs automatically once a week and notifies you when something is highly suspicious.
+
+**Note the limits of this check**: it runs on this computer, so it can only say "signs found" or "no known signs found", and cannot guarantee there has been no intrusion —
+a skilled intrusion (for example a kernel-level rootkit) can deceive checks run on the machine itself. If you suspect an intrusion, check again from an external clean environment (a boot disc).
+
+**Log**: puts the system log, login records (auth.log / secure, wtmp, btmp), kernel messages, firewall and package records in one place, filterable by time, level, service and keyword; 14 kinds of security events (failed login, successful login, sudo, new account, password change, SSH key, service start and stop, kernel error, module, firewall, package, schedule…) are marked with colors and icons;
+click a line to see the parsed fields and the context before and after, and right-click to copy, filter by this source IP or service, add to the "Event timeline" or mark as evidence; it can be exported (optionally anonymized). The "Event timeline" puts the events you marked on one time axis, and can automatically find related events from the same user, the same source IP, or within 10 minutes before and after.
+
+**Response**: if you really have been broken into, this page guides you through six steps: don't shut down or delete files yet → temporarily disconnect from the network (it asks first) → create an evidence package (with SHA-256, can be encrypted, without password hashes and private keys) → change all passwords and keys → reinstall or restore from a clean environment → report and ask for help.
+This page only does two things: preserve evidence and temporarily disconnect from the network, and neither is ever run automatically.
+
+Command line: `pomelo-doctor --intrusion [--deep] [--json] [--brief]` (exit code 0 = no known signs found, 1 = low or medium signs, 2 = high signs),
+`pomelo-doctor --logs [--since 24h] [--security] [--unit sshd] [--grep string] [--json]`, `pomelo-doctor --evidence folder`. The assistant also understands "have I been broken into" and "who logged in recently".
+
+**Image Viewer**
+
+![Image Viewer: zoom, rotate, slideshow, Trash and info at the top right](圖/13-看圖.png)
+
+- Supports PNG, JPEG, GIF and WebP (including animated), BMP, TIFF and SVG. Portrait photos from a phone are automatically turned upright.
+- ←/→ show the previous and next picture in the same folder; the scroll wheel zooms, hold and drag to move, and double-click to toggle between "Fit to Window" and "Actual Size".
+- F full screen, S slideshow, R rotate, I photo info (shooting time, camera model, aperture and shutter).
+- Delete moves to the Trash, and Ctrl+Z undoes it right away. The right-click menu also has "Copy Image", "Edit in Paint" and "Set as Wallpaper".
+- iPhone HEIC photos and AVIF: the first time you open one, the screen has an "Install" button, which installs libheif (about 5 packages); once installed, return to the window and it will be shown.
+<!--if rpm-->
+  Fedora's and Rocky's official repositories have no HEVC decoder (because of patents), so installing libheif lets you view only AVIF; for iPhone HEIC photos you must also add
+  the RPM Fusion repository and install `libheif-freeworld`.
+<!--endif-->
+- TIFF: when the system has no libtiff, the screen has an "Install" button (most systems already have it). A multi-page TIFF shows only the first page.
+- SVG: drawn with the built-in nanosvg; ordinary icons and illustrations are fine; text and filter effects inside an SVG are not shown.
+
+**Paint**
+
+![Paint: tools, thickness, foreground and background colors and the palette at the top](圖/23-繪圖.png)
+
+- Tools (the top row, with shortcuts in parentheses): Select (S), Pencil (P), Brush (B), Airbrush (A), Eraser (E), Fill bucket (F), Color picker (I), Text (T),
+  Line (L), Arrow (W), Rectangle (R), Rounded rectangle, Ellipse (O).
+- The left button draws with the foreground color and the right button with the background color; on the palette, the left button picks the foreground color and the right button the background color; click the foreground or background swatch (or the color wheel at the far right) to adjust a color yourself,
+  and the colors you have adjusted stay at the right of the palette. X swaps the foreground and background colors, and [ and ] adjust the thickness.
+- Hold Shift while drawing: lines and arrows lock to multiples of 45°, and rectangles and ellipses become squares and circles. Shapes can be "Outline", "Fill" or "Outline and fill".
+- Text: click once to type (you can type Chinese with the input method), Enter starts a new line, and clicking elsewhere places it; the text size and bold are chosen at the top.
+- Select: after framing an area, drag to move it, drag the square at the lower right to scale it (hold Shift to keep the proportions), and the arrow keys move it a little at a time.
+  Ctrl+C / X / V copy, cut and paste (you can paste pictures copied from other programs, for example screenshots), Delete removes, and "Image → Crop to Selection" keeps only the selected part.
+- The "Image" menu: Resize, Canvas Size, Rotate, Flip, Invert Colors; when there is a selection only the selected part changes. Dragging the square at the lower right of the picture also changes the canvas size.
+- View: Ctrl+scroll wheel zooms, Ctrl+0 fit to window, Ctrl+1 actual size; when zoomed in far, a pixel grid is shown. Dragging with the middle button or while holding Space moves the view.
+- It can open PNG, JPEG, GIF (first frame), WebP, BMP, TIFF and SVG; on saving it writes PNG, JPEG or BMP according to the extension (by default into the "Pictures" folder).
+  Ctrl+Z / Ctrl+Y undo and redo. The right-click menu of Image Viewer and the right-click menu of the screenshot thumbnail both have "Edit in Paint".
+
+**Media Player**
+
+![Media Player: the cover on the left and the playlist on the right](圖/14-影音播放器.png)
+
+- Double-click music or a video in Files and it starts playing. Right-click a folder and choose "Play in Media Player", and the whole folder (including subfolders) becomes a playlist.
+- Only one player is open at a time: opening another file hands it to the one that is already open.
+- Space play / pause, ←/→ rewind / fast-forward 5 seconds (with Shift, 30 seconds), ↑/↓ volume, N/P next / previous, F full screen (video), L show or hide the playlist.
+- Below are shuffle and repeat (whole list / this one). If you close it and open it again, it continues from the previous list and position.
+![Music library: browse by album, with covers shown where available](圖/16-音樂庫.png)
+
+- **Music library**: switch to "Library" above the list on the right, and it automatically organizes the "Music" folder (including subfolders); you can browse by "Songs", "Artists" and "Albums".
+  Click into an artist or album to list the songs in it; press "Play All" or double-click a song to start playing; right-click to "Add to Playlist".
+  The first organizing takes a little while, and afterwards it only re-reads files that were added or changed; after adding new songs, press the refresh button at the top right. Album covers use `cover.jpg` in the folder.
+- While playing, a musical-note icon appears in the top menu bar; click it to pause or change songs. The play / pause, previous and next keys on the keyboard also work. You can also tell Pomi "next song", "pause the music" and "play music".
+- **Supported formats**:
+  | Kind | Extensions | Needs ffmpeg? |
+  |------|--------|---------------|
+  | Music | MP3, FLAC, Ogg (Vorbis), Opus, WAV | No, plays once installed |
+  | Music | M4A, AAC (and rarer formats such as WMA and APE) | Yes |
+  | Video | MP4, MKV, WebM, AVI, MOV (and M4V, OGV, FLV, 3GP, WMV, TS, MPEG) | Yes |
+  | Subtitles | A `.srt` with the same name; text subtitles embedded in MKV and MP4 | Yes (ffmpeg needs the subtitles filter; without it the video still plays, just without subtitles) |
+
+  Playlists can be `.m3u` or `.m3u8`. A video's picture and sound are each decoded by a separate ffmpeg process; seeking, pausing, full screen and volume never block each other.
+- **You must install ffmpeg separately**: Pomelo does not include ffmpeg in the default installation (nor on the disc), because the license of ffmpeg and the codecs it can decode differ among distributions.
+  Without ffmpeg, MP3, FLAC, Ogg, Opus and WAV still play; when you open a video or M4A the screen explains, and pressing "Install ffmpeg" opens a terminal and runs the matching command below
+  (you must enter your password). After it is installed, press play again.
+<!--if deb-->
+  On this computer: `sudo apt install ffmpeg`. Debian's ffmpeg is in main, and Ubuntu's is in universe (already enabled on the desktop edition).
+  The ffmpeg on Debian and Ubuntu has a full set of decoders, and H.264, HEVC, AAC, VP9, AV1, Opus, Vorbis and MP3 can all be played.
+<!--endif-->
+<!--if fedora-->
+  On this computer: `sudo dnf install ffmpeg-free` (Fedora's official repository). Because of patent licensing, `ffmpeg-free` has no HEVC (H.265) decoder
+  (for example, videos recorded by an iPhone); H.264 relies on openh264, provided free by Cisco (`ffmpeg-free` installs it automatically); AAC, VP9, AV1, Opus, Vorbis, MP3 and FLAC can all be played.
+  To play HEVC, you can add the RPM Fusion repository and then run `sudo dnf swap ffmpeg-free ffmpeg --allowerasing` to switch to the full ffmpeg.
+  When it meets a file it cannot decode, the player writes on the screen which codec it is and the command to run.
+<!--endif-->
+<!--if rocky-->
+  On this computer: Rocky 9's default repositories have no ffmpeg, so you must first enable EPEL and CRB (both free community repositories):
+  `sudo dnf install epel-release && sudo /usr/bin/crb enable && sudo dnf install ffmpeg-free`; the "Install ffmpeg" button does it in this order for you.
+  EPEL's `ffmpeg-free` has no HEVC (H.265) decoder because of patent licensing; H.264 relies on openh264 (installed automatically); AAC, VP9, AV1, Opus, Vorbis, MP3 and FLAC can all be played.
+  To play HEVC, you can use the full ffmpeg from RPM Fusion instead.
+<!--endif-->
+- A video that cannot play does not crash the player: a broken file or one that is not a video pops up a "Cannot open" explanation and automatically moves on to the next;
+  when the computer's ffmpeg lacks a certain decoder, the screen writes which one (for example H.265) and tells you what to install.
+- Right-click on the video, the cover or an empty area: Play / Pause, Previous, Next, Full Screen, show or hide the playlist, Shuffle, Repeat, Mute, switch subtitles, Show in Files.
+  Right-click a song in the list to play it, remove it from the list, show it in Files, or clear the whole playlist.
+- Subtitles: a `.srt` subtitle file with the same name next to the video (for example `movie.srt`, `movie.zh-TW.srt`), or text subtitles embedded in MKV or MP4, are shown automatically (Chinese is preferred),
+  and old Big5 subtitles work too. Press V to cycle through the subtitles and "Off"; right-click on the video to choose directly. Picture subtitles such as those on DVDs and Blu-rays are not supported yet.
+- While a video plays, the screen does not dim or lock automatically.
+
+**PDF Reader**
+
+![PDF Reader: page thumbnails on the left, and the page number, zoom and search at the top](圖/17-PDF閱讀器.png)
+
+- Double-click a PDF in Files to open it; opening another PDF becomes a new tab in the same window. The next time you open the same file, it returns to the page you were last on.
+- The sidebar on the left can switch between "Thumbnails" and "Bookmarks" (F4 shows or hides it); click once to jump there; drag the edge to adjust the width.
+- The toolbar at the top: previous / next page, page number (click to type a page number and press Enter to jump), zoom out / ratio / zoom in (click the ratio to choose "Fit to Width" or "Fit to Page"),
+  rotate, hand tool, search.
+- Drag with the mouse to select text, double-click to select a word, triple-click to select a whole line, and Ctrl+C copies. Hold the middle mouse button (or turn on the hand tool) to drag the page.
+- Ctrl+F searches: matches are highlighted yellow and the current one orange, and the right shows "n of N"; Enter or F3 next, Shift+Enter previous.
+  English is case-insensitive, and full-width letters and digits are found too.
+- Links in the document: internal links jump directly; for web addresses it first asks whether to open them in the browser.
+- A password-protected PDF first asks you for the password. Documents whose author set "printing not allowed" or "copying not allowed" follow those restrictions.
+- Zoom: Ctrl+scroll wheel, Ctrl+plus / minus; Ctrl+0 fit to page, Ctrl+1 actual size, Ctrl+2 fit to width. Ctrl+Shift+plus / minus rotate.
+- Others: Ctrl+P print (needs CUPS and a printer), Ctrl+D document properties (author, creating program, page size…), F11 full screen (PageDown / Space one page at a time).
+- JPEG 2000 and JBIG2 images, commonly used in scanned files, need the `libopenjp2` and `jbig2dec` libraries (suggested together when installing); without them that image shows as a gray box.
+
+![Filling in and signing in PDF Reader: highlighter, sticky notes and a handwritten signature](圖/18-PDF註解與簽名.png)
+
+Modifying a PDF: the four buttons next to the hand tool on the toolbar (Comment, Fill & Sign, Organize Pages, Edit Content; the "Utilities" in the menu bar has them too) add a row of tools below. A modified document's tab name has a "•" in front; remember to save with Ctrl+S
+(Ctrl+Shift+S saves as a new file); Ctrl+Z undoes and Ctrl+Shift+Z redoes. If you close before saving, it asks whether to save.
+
+- **Comment**:
+  - Highlighter, underline, strikethrough: after choosing the tool, drag over the text. You can also select text first, then right-click and choose "Highlight".
+  - Sticky note: click the page and write the content (Enter for a new line, Ctrl+Enter to finish). Clicking the sticky note's icon shows the content beside it, and double-clicking edits it.
+  - Text: click the page and type, writing directly on the page (you can choose large, medium or small).
+  - Pen, rectangle, ellipse, line, arrow: drag on the page. On the right you can choose the color and thickness.
+  - Click a comment with the "Select" tool: you can drag to move it, drag the lower right corner to resize, press Delete to remove it, and right-click also has a menu.
+- **Filling in forms**: for a PDF with fillable fields (application forms, questionnaires…), the fields have a light blue frame when opened, and you can fill them by clicking directly:
+  - Text fields: click once and start typing (Chinese works too), Tab jumps to the next field (Shift+Tab the previous), Enter or clicking elsewhere writes it in,
+    and Esc cancels. In a multi-line field Enter is a new line, and text that is too long wraps and shrinks automatically. Fields with a character limit or one character per cell also follow their rules.
+  - Check boxes and radio buttons toggle with one click; drop-down menus and lists show their options with one click.
+  - Each field you fill is one step, which can be undone with Ctrl+Z; remember to save with Ctrl+S. The filled content can also be seen when opened in other programs (for example Adobe's reader).
+  - For a digitally signed document, filling in forms after signing does not invalidate the signature (the signature details will say "only comments and forms were added").
+- **Fill & Sign**:
+  - Press "Add Signature", sign in the box with the mouse and press "Save"; you can also press "From Image…" to use a photo of your signature (the white background is removed automatically).
+  - Saved signatures appear on the toolbar; click one and then click the page to place it; after placing, you can drag it and drag the lower right corner to scale it (the proportions stay the same).
+    Right-click a signature on the toolbar to delete it. Signatures are stored in your own home folder (`~/.local/share/pomelo/signatures`), and only you can see them.
+  - "Text" lets you type into blank cells of a form.
+  - This puts the appearance of a signature on the page, which anyone can copy; to prove "I signed this and it has not been changed since", use the digital signature below.
+- **Digital signature** (signing with a digital ID, which can prove the document has not been changed since signing):
+
+  ![Digital signatures in PDF Reader: the status bar at the top, the signature panel on the left and the signature details](圖/19-PDF數位簽章.png)
+
+  - "Sign with Certificate…" under "Fill & Sign" (or the "Utilities" menu): choose a digital ID, enter its password, press "Next",
+    drag out the signature's position on the page (a single click uses the default size), write a reason and location (optional), and press "Sign and Save".
+    If you have a saved handwritten signature, its image is added to the appearance; after signing, the file is saved immediately.
+  - When the document has a blank signature field (a dashed frame saying "Click to sign"), just click it to sign there.
+  - Digital ID:
+    - If you do not have one yet, press "Create New…" and enter a name, email and password (at least 6 characters).
+      A digital ID you create yourself can prove the document has not been changed since signing, but others cannot confirm that it is really you (like a seal that has not been notarized).
+    - A .p12 / .pfx file issued by a company or certificate authority can be added with "Import…".
+    - Digital IDs are stored in your own home folder (`~/.local/share/pomelo/digital-ids`), the password is not remembered, and if you forget it the ID can no longer be used.
+  - Certificates on a card reader (smart cards such as Taiwan's Citizen Digital Certificate and Business Certificates): plug in the reader and the card, press "Read Card Reader", and the signing certificates on the card are listed;
+    choose one and enter the card's PIN (on the reader itself if it has a keypad). The private key never leaves the card; the card does the signing itself.
+    - It needs the card reader's driver (pcscd) and the card's PKCS#11 module: for the Citizen Digital Certificate it is the HiCOS component from the Ministry of the Interior's certification authority,
+      and for most other cards installing opensc is enough. Pomelo looks for it itself; when it cannot find it, press "Choose Module…" and select the .so file.
+    - Too many wrong PIN attempts lock the card, and you are warned when only one attempt is left.
+  - Timestamp: tick "Add a timestamp" when signing, and a timestamp server (by default `http://timestamp.digicert.com`, changeable)
+    certifies the time of signing, so others verifying it do not have to trust your computer's clock; even if the certificate expires later, it can be proven that it was valid at the time of signing.
+    Only the signature's hash is sent, not the document's content. The signature details show the time of the timestamp and which server certified it.
+  - When you open a signed document, a status bar appears at the top: green = all signatures are valid; yellow = the signatures are valid, but the signer's identity cannot be confirmed,
+    or the page content was changed after signing; red = a signature is invalid (the document was tampered with after signing). Press "Signature Panel" and all signatures are listed on the left;
+    click one to see the details: signing time, reason, who issued the certificate, and you can also "View Signed Version".
+  - Adding comments, highlights or other people's signatures after signing leaves the original signature valid; but "Organize Pages" (deleting, reordering, inserting pages) invalidates signatures,
+    so the original signatures are removed (before saving you can press Ctrl+Z to undo).
+  - When you are sure it is the other person's own certificate, press "Trust This Certificate" in the signature details, and documents they sign afterwards will show "Identity confirmed".
+- **Organize Pages**: shows thumbnails of all pages. Click once to select (Ctrl+click to add, Shift+click to select a range), and drag to change the order;
+  at the top are rotate left / right, delete (Delete also works), extract (turn the selected pages into a new document), insert file (after the selected page) and insert blank page.
+  Double-clicking a page returns to the reading view and jumps to that page.
+- **Merge Files** (Utilities → Merge Files…): press "Add Files…" and enter a path (Tab completes), adjust the order with ↑↓, and press "Merge" to make a new tab,
+  with one bookmark entry for each original file. The original files are not changed. Files with an open password must first be opened in a tab before they can be merged.
+- **Add Page Numbers** (Utilities → Add Page Numbers…): choose the format (for example "Page 1 of 9"), position, text size, the first number, and which page to start from (use it when you do not want the cover numbered).
+- **Edit Content** (changing the original text on a page, removing watermarks):
+
+  ![Edit Content in PDF Reader: every line of text has a frame, and one click lets you change it](圖/20-PDF編輯內容.png)
+
+  - Editing text: move the mouse over the page and every editable line of text has a faint frame. Click a line, change the text in the box that appears, and press Enter to finish;
+    clearing all the text deletes that line. The font defaults to "Automatic": it uses the font closest to the original (Ming, Kai, Hei; bold follows too);
+    you can also choose Hei, Ming, Kai or bold below the box (changing only the font without changing the text is fine too). The new text goes in the original position, and the text after it on the same line shifts along.
+    The changed text can be selected, searched and copied.
+  - Adding text: choose the color and size, click where on the page you want to add text (the clicked position is the top left of the first line), type, and press Ctrl+Enter (Enter is a new line);
+    below the box you can choose the font (Hei, Ming, Kai) and bold, which is remembered next time.
+    Unlike "Text" under "Comment", this is written directly into the page content, can be selected and searched, and others cannot delete it as a comment.
+  - Removing watermarks: press "Remove Watermark…", and it lists the things in the whole document that may be watermarks (for example large slanted translucent text, the same graphic on every page,
+    headers and footers), and on how many pages each appears; those that clearly look like watermarks are already ticked; after checking, press "Remove".
+
+    ![Removing watermarks in PDF Reader: tick the items to remove](圖/21-PDF移除浮水印.png)
+
+  - If the content of a digitally signed document is changed, the signature shows "content was modified after signing". If you change it wrongly, press Ctrl+Z to undo.
+- A document with an open password keeps the same password after saving; for a document whose author restricted "no modification", you must enter the owner password to change it.
+- Saving appends the changes to the end of the original file (Organize Pages and Merge write a new copy instead), and other PDF readers can open it normally and see the comments and signatures.
+
+## 11. Remote Desktop
+
+Connect to the desktop of a Windows computer (the RDP protocol), for example to operate a computer at work or at home remotely. The protocol itself uses the FreeRDP library, and the window and settings interface are drawn by Pomelo itself,
+so you do not need to install `xfreerdp` separately (and it does not conflict with it; both can be installed together).
+
+![Remote Desktop: the list of favorite computers and Quick connect](圖/24-遠端桌面.png)
+
+- **Quick connect**: type a computer name or IP into the field at the top (you can also write "user@computer") and press Enter to connect; it is not saved.
+- **My Computers**: add the computers you use often to the list, and afterwards one click selects and a double-click connects directly. Click once to change the settings.
+  On the Windows side you must first turn on "Enable Remote Desktop" in "Settings → System → Remote Desktop" (the Home edition does not have this feature, and only Pro or higher can be connected to,
+  but any edition can act as a client, using Pomelo's Remote Desktop to connect to someone else's computer).
+- When adding a computer you can set:
+  - **Screen size**: "Fit to Window" asks Windows to change its resolution to the size of the window, and it follows when you resize the window; you can also choose "Full Screen", common fixed resolutions,
+    or "Custom…" to enter the width and height yourself. After connecting, press **Ctrl+Alt+Enter** to toggle full screen at any time; in full screen, moving the mouse to the very top of the screen brings up a toolbar
+    (windowed, Ctrl+Alt+Del, disconnect).
+  - **Color depth**: 16 / 24 / 32 bits; when bandwidth is poor, choosing a lower one saves traffic.
+  - **Network quality**: Automatic detection / Modem / Medium-speed broadband / High-speed broadband / Local network; it affects whether effects such as wallpaper, window drag preview, animations and themes are turned off automatically
+    (the narrower the bandwidth, the more are turned off); it does not affect whether it can be used, only how smooth it is.
+  - **Sound**: whether the remote computer's sound is played on this computer.
+  - **Share clipboard**: when on, text you copy can be pasted on both sides (text only; pictures and files cannot).
+  - **Connect to the console session**: used when an administrator logs in to a remote server for maintenance (ordinary users do not need to tick it).
+  - **Device mapping**: share a folder of this computer with the remote computer; after connecting, Windows "This PC" / File Explorer gains a drive, and you can copy files between the two sides;
+    you can also share this computer's printer, and documents printed on the remote computer come out of this computer's printer.
+- The password is stored in the keyring (pomelo-keyring) and never written to the settings file; if there is no keyring or the keyring is locked, you are asked for the password on every connection.
+- The first time you connect to a computer, or when the computer has been reinstalled or its certificate changed, it asks whether to trust its certificate (the default Remote Desktop certificates of Windows are never issued by a trusted authority, and this is normal;
+  if it says "different from last time", first make sure no one is intercepting the connection in the middle, and then choose to trust).
+
+  ![The Remote Desktop login screen: some servers (such as xrdp) do not need a username and password entered first, and you can press "Skip, sign in on the remote screen" directly](圖/25-遠端桌面登入.png)
+
+- When the connection is interrupted (network problem, the other side logs out, or someone logs in from elsewhere and pushes you out) it tells you the reason, and you can press "Reconnect" directly.
+
+  ![The screen after connecting: the same as operating the local computer, with the keyboard and mouse mapped straight through](圖/26-遠端桌面連線.png)
+
+## 12. Writer (Word Processor)
+
+Open, edit and save Word (.docx) and OpenDocument (.odt) documents; double-clicking these two kinds of files opens them with "Writer" (pomelo-writer) by default.
+The layout engine and the file format reading and writing are all written in-house, so you do not need to install LibreOffice or Microsoft Office separately, and it can open each other's files with them.
+
+![Writer: heading styles, pictures and the outline panel on the left](圖/27-文書處理器.png)
+
+- **Editing**: type and delete directly; **Ctrl+Z** / **Ctrl+Y** undo / redo.
+- **Formatting**: the "Body / Heading 1 / Heading 2 / Heading 3" at the far left of the toolbar decide the paragraph style (headings automatically become bold and larger),
+  and the other buttons set bold, italic, underline, font, font size and text color; paragraphs can be left, center, right or justified;
+  you can add bulleted or numbered lists; you can also insert simple tables and add or delete rows and columns.
+- **Outline**: the "Outline" button at the far right of the toolbar (or "Outline" in the "Insert" menu) opens a panel on the left that lists all the headings in the document;
+  click one to jump to that section; the panel also marks which heading the cursor is currently under.
+- **Pictures**: "Image…" in the "Insert" menu can insert PNG or JPEG pictures; a picture takes a line of its own (it cannot be mixed into the same paragraph as text);
+  click a picture to select it (it is highlighted), and Backspace / Delete removes the whole picture. When you open a document made by someone else in Word / LibreOffice,
+  the pictures in it are displayed normally too.
+- **Page numbers**: tick "Page Numbers" in the "Insert" menu and the page number is printed at the center of each page's footer; click again to turn it off.
+- **Find and Replace**: **Ctrl+F** (find) or **Ctrl+H** (replace); the dialog that appears lets you set whether to match case;
+  "Find Next" and "Find Previous" search around the whole document (including table cells), and a match is highlighted and selected;
+  "Replace" replaces the currently selected one and then finds the next, and "Replace All" replaces every match in the whole document at once.
+- **Page setup**: "Page Setup…" in the "File" menu lets you choose the paper size (A4, US Letter, US Legal, or a custom width and height),
+  portrait / landscape, and the top, bottom, left and right margins (in centimeters).
+- **Printing**: "Print…" in the "File" menu (or **Ctrl+P**) first shows a page preview, then you choose a printer and set the number of copies to print the whole document.
+
+  ![Printing: see the page preview first, then choose the printer and number of copies](圖/29-文書處理器列印預覽.png)
+
+- **Files**:
+  - **Open**: "Open…" in the menu (or **Ctrl+O**) opens a file browser window; you can click a folder to go in and click "Up" to go back up,
+    only folders and .docx / .odt files are listed, and one click on a file opens it; you can also paste a path into the location field at the top and press Enter;
+    double-clicking a .docx / .odt file in the launcher / Files, or `pomelo-writer filename` in a terminal, both open it directly.
+
+    ![Opening a file: click a folder to go in, click a file to open it](圖/28-文書處理器開啟檔案.png)
+  - **Save** / **Save As**: the file format follows the file name's extension (a name ending in .docx is saved as Word format, and .odt as OpenDocument format);
+    if you type no extension, the format chosen in the Save As window is used, and the matching extension is added automatically.
+- **Clipboard**: shared with other Pomelo programs, so you can paste text over and back.
+- Chinese, Japanese and Korean input: like the Text Editor it uses XIM (see section 7), and works with pomelo-input or fcitx5.
+
+## 13. Sheet (Spreadsheet)
+
+Open, edit and save Excel (.xlsx) and OpenDocument (.ods) spreadsheets; double-clicking these two kinds of files opens them with "Sheet" (pomelo-sheet) by default.
+The spreadsheet model, the formula engine and the file format reading and writing are all written in-house, so you do not need to install LibreOffice or Microsoft Office separately, and it can open each other's files with them.
+
+![Sheet: header row, formulas and formatting](圖/30-試算表.png)
+
+- **Selecting and editing**: click to select one cell, drag or **Shift**+click to select a range; double-click, press **F2** or just type to start editing that cell,
+  **Enter** confirms and moves down, **Tab** confirms and moves right, and **Esc** abandons this edit; the formula bar above also shows the content of the current cell in sync,
+  and you can edit by clicking the formula bar too. **Delete** / **Backspace** clears the content of the selected range (the formatting stays). **Ctrl+Z** / **Ctrl+Y** undo / redo.
+- **Formulas**: a cell starting with `=` is a formula, and it can contain cell addresses (`A1`; `$A$1` locks the row or column), ranges (`A1:A10`), references to other sheets (`Sheet2!A1`),
+  as well as arithmetic, comparison and string concatenation (`&`). A `%` typed after a number is automatically stored in percent format. About 130 functions:
+  - **Math and statistics**: `SUM` `AVERAGE` `COUNT` `COUNTA` `COUNTBLANK` `MIN` `MAX` `MEDIAN` `MODE` `STDEV` `STDEV.P` `VAR` `VAR.P` `LARGE` `SMALL`
+    `RANK` `PERCENTILE` `QUARTILE` `PRODUCT` `SUMSQ` `SUMPRODUCT` `ROUND` `ROUNDUP` `ROUNDDOWN` `TRUNC` `CEILING` `FLOOR` `INT` `ABS`
+    `SIGN` `SQRT` `POWER` `EXP` `LN` `LOG` `LOG10` `MOD` `QUOTIENT` `EVEN` `ODD` `FACT` `GCD` `LCM` `PI` `SIN` `COS` `TAN` `ASIN` `ACOS` `ATAN`
+    `DEGREES` `RADIANS` `RAND` `RANDBETWEEN`.
+  - **Conditional statistics**: `SUMIF` `COUNTIF` `AVERAGEIF` `SUMIFS` `COUNTIFS` `AVERAGEIFS` (a condition can be written as `">3"`, `"<>a"`, `"Tom"`).
+  - **Text** (a Chinese character counts as one): `LEN` `LEFT` `RIGHT` `MID` `FIND` `SEARCH` `SUBSTITUTE` `REPLACE` `REPT` `UPPER` `LOWER` `PROPER` `TRIM`
+    `EXACT` `VALUE` `TEXT` `CONCATENATE` `CONCAT` `TEXTJOIN` `CHAR` `CODE`. `TEXT(value, "format")` supports `0.00`, `#,##0`, `0%`, `yyyy-mm-dd`, `hh:mm:ss`.
+  - **Logic and information**: `IF` `IFS` `SWITCH` `CHOOSE` `AND` `OR` `NOT` `XOR` `IFERROR` `IFNA` `NA` `ISNUMBER` `ISTEXT` `ISBLANK` `ISERROR` `ISNA` `ISEVEN` `ISODD` `TRUE` `FALSE`.
+  - **Lookup**: `VLOOKUP` `HLOOKUP` `XLOOKUP` `INDEX` `MATCH` `ROW` `COLUMN` `ROWS` `COLUMNS`.
+  - **Date** (serial numbers are the same as Excel's; to see them as dates use `TEXT`): `TODAY` `NOW` `DATE` `YEAR` `MONTH` `DAY` `WEEKDAY` `HOUR` `MINUTE` `SECOND`
+    `DAYS` `EDATE` `EOMONTH` `DATEDIF` `NETWORKDAYS`.
+
+  Known limitations: when rows / columns are inserted or deleted, the addresses referenced in other cells' formulas are not adjusted automatically; there are no array formulas.
+- **Right-click to add or delete rows and columns**: right-clicking a cell offers Cut, Copy, Paste, Clear Contents, as well as "Insert Row Above / Below", "Insert Column Left / Right" and "Delete This Row / Column";
+  right-clicking a row number or column header selects the whole row or column before showing the menu. As many rows (columns) as are selected are inserted or deleted at once, formula references are adjusted accordingly, and **Ctrl+Z** undoes it.
+- **Fill**: the lower right corner of the selected range has a small blue square; drag it down, right, up or left and it fills according to rules, with a dashed frame as preview while dragging;
+  double-clicking the square fills down to where the data in the neighboring column ends. The rules:
+  - A single number → add 1 per cell (`1` dragged becomes `1 2 3 4 5…`); with two or more cells selected it follows the trend (`2, 4` dragged becomes `6, 8, 10…`). Hold **Ctrl** and then release the mouse to copy only.
+  - Text ending in a number increments: `No.1` → `No.2`, `Item007` → `Item008` (the number of digits is kept).
+  - Lists such as weekdays, months, quarters, the Heavenly Stems and Earthly Branches, the Chinese numerals 一二三…十, and Mon / Jan continue downward and cycle (`Friday` → `Saturday`, `Sunday`, `Monday`…).
+  - Formulas adjust their relative references by position (`=A1+B1` filled down becomes `=A2+B2`; what `$A$1` locks does not move). Other text is simply repeated.
+  - **Ctrl+D** / **Ctrl+R** (Edit menu) copy the first row / column of the selected range into the rest; "Data → Fill Series…" lets you fill a start value, step and stop value
+    (for example starting at 10 and adding 5 each time up to 100), downward or to the right.
+- **Sort**: "Sort Ascending" and "Sort Descending" in the "Data" menu sort the whole data region by the current column (with a single cell selected it automatically finds the contiguous data, and a first row of text headings does not take part in sorting);
+  "Sort…" lets you specify which column, then by which column, each in descending order, and whether the first row is a heading. Numbers come before text, blanks always come last, equal values keep their original order,
+  and formulas move along with their relative references adjusted. Sorting and filling can both be undone with **Ctrl+Z**.
+- **Formatting**: the toolbar can set bold, italic, underline, text color, background color, font, font size, and left / center / right alignment;
+  the formatting is applied to the currently selected range.
+- **Worksheets**: the worksheet tabs are at the bottom of the window; click one to switch, and click "+" to add one; the "Sheet" menu can rename and delete worksheets
+  (at least one must remain), and insert or delete rows and columns at the current cell.
+- **Find**: **Ctrl+F** finds text in the current worksheet and jumps to and selects a match; it only searches the current worksheet and does not cross worksheets.
+- **Clipboard**: copy / cut / paste a range, and when pasting it expands according to the original rows and columns; formulas are pasted as they are
+  (because the formula text itself starts with `=...`, you can also tell it is a formula when pasting into another program or from another program), but the formatting is not kept.
+- **Files**:
+  - **Open**: like Writer, a graphical file browser window that lists only folders and .xlsx / .ods files;
+    double-clicking a .xlsx / .ods file in the launcher / Files, or `pomelo-sheet filename` in a terminal, both open it directly.
+  - **Save** / **Save As**: the file format follows the file name's extension (.xlsx is saved as Excel format and .ods as OpenDocument format);
+    if you type no extension, the format chosen in the Save As window is used, and the matching extension is added automatically.
+- Chinese, Japanese and Korean input: like the Text Editor it uses XIM (see section 7), and works with pomelo-input or fcitx5.
+
+## 14. Presentation (Slides)
+
+Open, edit and save PowerPoint (.pptx) and OpenDocument (.odp) presentations; double-clicking these two kinds of files opens them with "Presentation" (pomelo-slides) by default.
+The presentation model and the file format reading and writing are all written in-house, so you do not need to install LibreOffice or Microsoft Office separately, and it can open each other's files with them.
+
+![Presentation: the design theme gallery, one click applies a theme to the whole presentation](圖/32-簡報設計主題與備忘稿.png)
+
+- **Slides**: the left side is the slide thumbnail sidebar; click to switch, drag thumbnails to change the order, and scroll with the wheel. The toolbar's "+ Add Slide"
+  or **Ctrl+M** adds a slide, and you can choose the layout: Title Slide, Title and Content, Two-Column Content, Title Only, Blank; a new slide is laid out according to
+  the current design theme. **Right-click** a thumbnail to add, duplicate, delete, move up / move down, and also to change the design theme, background color and transition;
+  right-clicking in the slide sorter does the same. At least one slide must remain when deleting.
+- **Objects**: the "Insert" menu can add text boxes, rectangles, ellipses, lines and pictures (only PNG / JPEG are recognized). Click to select an object;
+  the handles at the four corners can be dragged to resize, and dragging the object itself moves it; the arrow keys fine-tune the position (**Shift** makes the step larger);
+  **Delete** / **Backspace** deletes the selected object. **Right-click** on an object offers Cut, Copy, Paste, Duplicate, Delete,
+  Bring to Front / Send to Back, Color and Entrance Animation; right-clicking on an empty area of the slide lets you paste, add a slide, and insert a text box or picture.
+  Keyboard: **Ctrl+X** / **Ctrl+C** / **Ctrl+V** cut / copy / paste, **Ctrl+D** duplicate (copied objects can only be pasted within the presentation).
+- **Text editing**: double-click a text box to start editing and type directly; **Enter** starts a new line, and a line that is too long wraps automatically (English at spaces, Chinese can break at any character,
+  and punctuation never lands at the start of a line); **Esc** or clicking elsewhere ends editing. The toolbar can set bold, italic, underline, text color, font, font size, and left / center / right alignment.
+- **Shape format**: rectangles, ellipses and lines can each have an outline color and a fill color set (a line has only an outline color); you can also set the background color of the current
+  slide.
+- **Design themes**: "Design" on the toolbar, or "Design Gallery…" in the "Design" menu, opens the theme gallery; its 12 themes (Minimal White, Classic Blue, Midnight,
+  Vivid Orange, Forest Green, Soft Pink, Deep Purple, Business Gray, Ocean, Geometric, Tech, Dawn) each have a background and decorative shapes, and the title slide and content slides
+  have different layouts, along with matching fonts and colors; every theme has a preview (the lower right shows what a content slide looks like). One click applies it to the whole presentation:
+  the title, subtitle and body text move to the theme's positions and take the theme's font, size and color (a slide that has pictures or shapes, or that you laid out yourself, only has its font
+  and color changed and is not moved); right-click to apply it only to the current slide. Slides added later and shapes inserted later also follow the theme. Choose "None (white)"
+  to remove the theme. On a slide where you set a background color, the background color takes priority. When saved as .pptx / .odp, the theme's background is drawn as a picture placed at the very bottom of the slide,
+  so it looks the same when opened in PowerPoint or LibreOffice Impress; when opened again in Pomelo the theme is recognized again, and you can keep changing it.
+- **Effects**: "Slide Transition…" in the "Format" menu sets the animation for moving to this slide (None / Fade / Push horizontally / Wipe);
+  after selecting an object, "Object Entrance Animation…" sets the animation as this object enters (None / Fade In / Fly In from Left / Fly In from Bottom); when the slide appears,
+  the objects on it that have an animation set play together, not one after another. Transitions and entrance animations can be seen in both playing and preview playing.
+- **Notes**: the notes pane is at the bottom of the screen; click to type, and each slide records its own; "Show Notes Panel" in the "Slide" menu
+  turns this pane off / on. When saving, the notes are saved into the .pptx / .odp too, interoperating with PowerPoint and LibreOffice Impress.
+- **Slide sorter**: "Slide Sorter" in the "Slide" menu switches to a thumbnail overview mode, convenient for seeing the overall order and the effect of the theme;
+  click to select and double-click to return to editing mode; this mode itself cannot drag to reorder, so to reorder go back to editing mode and drag in the left thumbnail sidebar.
+- **Play**: "Start Slideshow" in the "Slide" menu or **F5** enters full-screen playing mode; arrow keys / Space / a click go to the next slide,
+  ←/**Backspace** goes to the previous one, and **Esc** leaves; "Preview…" watches the effect once in an ordinary window size, without taking the whole screen.
+  If two or more monitors are detected while playing, presenter mode starts automatically: one monitor shows the slide full screen to the audience,
+  and the other (the one you operate) shows the current slide thumbnail, the next slide thumbnail, the notes, the slide count and the elapsed time, making it easy to read your script on stage.
+
+  ![Slide sorter: see all the thumbnails at once](圖/33-簡報投影片總覽.png)
+
+- **Files**:
+  - **Open**: like Writer, a graphical file browser window that lists only folders and .pptx / .odp files;
+    double-clicking a .pptx / .odp file in the launcher / Files, or `pomelo-slides filename` in a terminal, both open it directly.
+  - **Save** / **Save As**: the file format follows the file name's extension (.pptx is saved as PowerPoint format and .odp as OpenDocument format);
+    if you type no extension, the format chosen in the Save As window is used, and the matching extension is added automatically.
+- **Known limitations**: there are no slide masters / layouts to customize, and no tables or charts; a text box has only one format applied to the whole box,
+  so different text within the same box cannot have different formats; shapes cannot be rotated or grouped; the timing of object entrance animations is fixed: they all play together when
+  the slide appears, and playing one by one in click order is not supported; the two-monitor layout in presenter mode is decided automatically, and you cannot specify which
+  monitor is the audience screen; design themes cannot be customized (there is no master editing), and in other programs a theme's background is a picture whose color cannot be changed.
+- Chinese, Japanese and Korean input: like the Text Editor it uses XIM (see section 7), and works with pomelo-input or fcitx5.
+
+## 15. Pomi Browser
+
+<!--if rocky-->
+Rocky 9 does not have the WebKitGTK 6.0 that Pomi Browser needs, so this version does not include Pomi Browser; please use Firefox to browse the web.
+<!--endif-->
+<!--if fedora-->
+![Pomi Browser: the address bar at the top, and a tab bar appears with two or more tabs](圖/34-小柚瀏覽器.png)
+<!--endif-->
+<!--if deb-->
+![Pomi Browser: the address bar at the top, and a tab bar appears with two or more tabs](圖/34-小柚瀏覽器.png)
+<!--endif-->
+
+<!--if fedora-->
+Pomi Browser is Pomelo's built-in web browser; it opens fast and uses little memory. Page layout, JavaScript and security updates come from the system's
+WebKitGTK and follow system updates.
+
+- **Opening**: the Pomi Browser in the Dock, or type "browser" in the launcher or search; you can also tell Pomi "open Pomi Browser" (just saying "open the browser" opens the system's default browser).
+  If it is already open, an extra window opens directly, appearing almost instantly.
+- **Address bar**: type a web address to go straight there (no need to type https://); typing other text searches with the search engine (Google by default; the "⋯" menu at the top right can change it to
+  DuckDuckGo or Bing). You can type Chinese with the Pomelo input method, and input boxes inside web pages work too.
+  A padlock in front of the address means the connection is encrypted; a triangle means it is not encrypted, so do not enter passwords or credit cards on that site.
+  Click the padlock (left or right button) to see the site's certificate: who it was issued to, which organization issued it, the validity period, the certificate chain and fingerprints, and you can also copy the certificate.
+  When you type only an address without https://, an encrypted connection is tried first, and an unencrypted one is used only if the site does not support it.
+- **Tabs**: Ctrl+T new tab, Ctrl+W close, Ctrl+Shift+T reopen the tab you just closed, Ctrl+Tab switch, Ctrl+1–9 jump to tab number N.
+  The tab bar only appears with two or more tabs; middle-clicking a tab also closes it. Middle-clicking a link (or Ctrl+click) opens a new tab in the background.
+- **Start page**: a new tab shows Pomi, a search box and the sites you visit often.
+- **Right-click menu**: right-clicking on a web page offers Back, Reload, Copy Address, Find in Page, Print, zoom in and out, and Full Screen; after selecting text, right-click
+  to copy, or to search directly with the current search engine; on a link you can open it in a new tab, copy the link, or download; on a picture you can copy or download the picture.
+- **Others**: Ctrl+F find in the page, Ctrl+plus / minus / 0 zoom (you can also hold Ctrl and turn the wheel), Ctrl+P print, F11 full screen,
+  Alt+←/→ back / forward, Ctrl+L jump to the address bar, F5 reload.
+- **Downloads**: files are saved to the "Downloads" folder, and there is a notification when a download finishes. While downloading, a download button with a progress ring appears at the top right; click it to open the "Downloads" folder.
+- **Permissions**: when a site wants to use the camera, microphone or location, or wants to show notifications, a prompt bar appears at the top of the page; press "Allow" or "Don’t Allow".
+- **Clear browsing data**: "⋯" menu → "Clear Browsing Data…", which clears history, cookies and cache (you will have to sign in to sites again).
+- **Saving resources**: only one Pomi Browser runs at a time (opening it again just opens another window); on computers without a discrete graphics card (including virtual machines)
+  it automatically switches to CPU rendering, using even less memory.
+<!--endif-->
+<!--if deb-->
+Pomi Browser is Pomelo's built-in web browser; it opens fast and uses little memory. Page layout, JavaScript and security updates come from the system's
+WebKitGTK and follow system updates.
+
+- **Opening**: the Pomi Browser in the Dock, or type "browser" in the launcher or search; you can also tell Pomi "open Pomi Browser" (just saying "open the browser" opens the system's default browser).
+  If it is already open, an extra window opens directly, appearing almost instantly.
+- **Address bar**: type a web address to go straight there (no need to type https://); typing other text searches with the search engine (Google by default; the "⋯" menu at the top right can change it to
+  DuckDuckGo or Bing). You can type Chinese with the Pomelo input method, and input boxes inside web pages work too.
+  A padlock in front of the address means the connection is encrypted; a triangle means it is not encrypted, so do not enter passwords or credit cards on that site.
+  Click the padlock (left or right button) to see the site's certificate: who it was issued to, which organization issued it, the validity period, the certificate chain and fingerprints, and you can also copy the certificate.
+  When you type only an address without https://, an encrypted connection is tried first, and an unencrypted one is used only if the site does not support it.
+- **Tabs**: Ctrl+T new tab, Ctrl+W close, Ctrl+Shift+T reopen the tab you just closed, Ctrl+Tab switch, Ctrl+1–9 jump to tab number N.
+  The tab bar only appears with two or more tabs; middle-clicking a tab also closes it. Middle-clicking a link (or Ctrl+click) opens a new tab in the background.
+- **Start page**: a new tab shows Pomi, a search box and the sites you visit often.
+- **Right-click menu**: right-clicking on a web page offers Back, Reload, Copy Address, Find in Page, Print, zoom in and out, and Full Screen; after selecting text, right-click
+  to copy, or to search directly with the current search engine; on a link you can open it in a new tab, copy the link, or download; on a picture you can copy or download the picture.
+- **Others**: Ctrl+F find in the page, Ctrl+plus / minus / 0 zoom (you can also hold Ctrl and turn the wheel), Ctrl+P print, F11 full screen,
+  Alt+←/→ back / forward, Ctrl+L jump to the address bar, F5 reload.
+- **Downloads**: files are saved to the "Downloads" folder, and there is a notification when a download finishes. While downloading, a download button with a progress ring appears at the top right; click it to open the "Downloads" folder.
+- **Permissions**: when a site wants to use the camera, microphone or location, or wants to show notifications, a prompt bar appears at the top of the page; press "Allow" or "Don’t Allow".
+- **Clear browsing data**: "⋯" menu → "Clear Browsing Data…", which clears history, cookies and cache (you will have to sign in to sites again).
+- **Saving resources**: only one Pomi Browser runs at a time (opening it again just opens another window); on computers without a discrete graphics card (including virtual machines)
+  it automatically switches to CPU rendering, using even less memory.
+<!--endif-->
+
+## 16. Virtual Machines
+
+![Virtual Machines: every machine in the list shows its status and usage](圖/35-虛擬機器.png)
+
+"Virtual Machines" lets you run another operating system inside this computer (for example, trying another Linux, or running a Windows), without rebooting and without touching this computer's system.
+It is built on the KVM and QEMU built into Linux, and needs no extra kernel modules and no libvirt.
+
+- **First use**: after opening, if QEMU is not there yet, an "Install" button appears; pressing it opens a terminal window to install (you must enter your password),
+  installing only the parts needed to run virtual machines.
+<!--if deb-->
+  (On Ubuntu / Debian, qemu-system-x86 by default also pulls in QEMU's own GTK interface and a whole pile of other things; here --no-install-recommends is used so they are not installed.)
+<!--endif-->
+- **Hardware virtualization**: x86_64 virtual machines need the CPU's hardware virtualization (Intel VT-x / AMD-V, called KVM in Linux) to be fast.
+  If it is not on, a hint appears above; just turn it on in the BIOS settings; if it says "your account cannot use it yet", press "Enable" to add you to the kvm group, then log out and log in again.
+- **New virtual machine**: press "New Virtual Machine" and choose the operating system's installation disc (.iso). The program guesses from the file name what system and architecture it is,
+  and automatically suggests memory, processor cores and disk size; the name is also filled in for you. The disk file starts very small and takes only as much space as is used.
+  If you already have a virtual disk (for example VirtualBox's .vdi, VMware's .vmdk, or .qcow2), you can also turn on "Use an Existing Virtual Disk" and use it directly.
+  - **Windows 11** needs UEFI, Secure Boot and TPM 2.0, which are already turned on for you when you choose Windows (the first time TPM is used it asks you to install swtpm);
+    the disk uses SATA and the network card uses Intel e1000e, whose drivers are built into the Windows installation disc.
+    If at boot you see "Press any key to boot from CD or DVD", press any key within a few seconds.
+<!--if rocky-->
+  - Rocky 9 has no ARM64 emulator, so this version can only create x86_64 virtual machines.
+<!--endif-->
+<!--if ubuntu-->
+  - **ARM64**: choosing ARM64 under "CPU Architecture" can run ARM versions of systems (the first time, it asks you to install qemu-system-arm).
+    On an x86 computer it is emulated in software, which is slower (about 5 to 20 times slower), suitable for installing servers or testing.
+<!--endif-->
+<!--if debian-->
+  - **ARM64**: choosing ARM64 under "CPU Architecture" can run ARM versions of systems (the first time, it asks you to install qemu-system-arm).
+    On an x86 computer it is emulated in software, which is slower (about 5 to 20 times slower), suitable for installing servers or testing.
+<!--endif-->
+<!--if fedora-->
+  - **ARM64**: choosing ARM64 under "CPU Architecture" can run ARM versions of systems (the first time, it asks you to install the ARM64 emulator).
+    On an x86 computer it is emulated in software, which is slower (about 5 to 20 times slower), suitable for installing servers or testing.
+<!--endif-->
+- **Starting and the display**: double-click in the list (or open the settings page and press "Start") and the display window appears. When the disk has no system installed yet it boots from the disc automatically,
+  and after installation it boots from the disk, with no settings to change.
+
+![The display window: the top row has power, pause, disc, USB, snapshot, keys and view](圖/36-虛擬機器畫面.png)
+
+- **Display window**: the keyboard and mouse operate the virtual machine directly, the mouse is not "captured", and moving it out of the window returns it to this computer. The row of buttons at the top:
+  - **Power**: Shut Down (like pressing the power button once, letting the virtual machine shut itself down), Restart, Save State and Close, Force Power Off (like pulling the plug).
+  - **Pause**: freezes the virtual machine (memory is kept); press again to resume.
+  - **CD/DVD**: change the disc image or eject the disc, without shutting down.
+  - **USB**: hand a USB device plugged into this computer (flash drive, external disk, phone, card reader…) to the virtual machine; click again to give it back.
+    An external disk is first ejected on this computer; the first time you hand one to the virtual machine you are asked for your password (to get permission to use that device).
+    A keyboard and mouse can also be handed over, but once handed over this computer can no longer use them, so the program asks first.
+  - **Snapshot**: saves the current state (including memory) so you can return to this moment at any time, for example take one before installing software or changing settings.
+  - **Keys**: sends key combinations that this computer would intercept, such as Ctrl+Alt+Del, Ctrl+Alt+F1–F7 and the Windows key.
+  - **View**: full screen (or press **Ctrl+Alt+Enter**; in full screen, moving the mouse to the top brings up a toolbar), and fit the window to the display size.
+    When the graphics card is VirtIO, the virtual machine's resolution changes with the window size (most Linux virtual machines support this).
+  - Shortcut: **Ctrl+Alt+End** sends Ctrl+Alt+Del.
+- **Closing the display window**: it asks whether to shut down, cancel, or let the virtual machine keep running in the background. A virtual machine running in the background can have its display reopened later by double-clicking it in the list.
+- **Save state**: "Power → Save State and Close" saves the whole virtual machine (including programs that are open), and the next start continues right where it was,
+  like closing a laptop lid and opening it again.
+- **Snapshot management**: at the bottom of the virtual machine's settings page, you can rename a snapshot, go back to a snapshot, or delete it. A snapshot taken while shut down saves only the disk.
+  Snapshots are stored in the disk file, which must be qcow2 format (newly created virtual machines all are).
+
+![Usage: CPU, memory, disk reads and writes, network send and receive, with charts of the last minute](圖/37-虛擬機器使用量.png)
+
+- **Usage**: every running virtual machine in the list shows CPU, memory, disk and network usage; click in for charts of the last minute.
+  Memory is what QEMU actually occupies; for NAT networking only TCP connections are counted, so the figure is approximate.
+- **Settings**: they can only be changed while shut down (memory, processor cores, disc, boot order, graphics card, sound, network, enlarging the disk, TPM and so on), and changes are saved automatically.
+  - **Everything can be changed after creation**: while shut down, every item that can be set in the creation wizard can be changed, taking effect at the next start: name, memory, core count, disc (change, eject), boot order,
+    disk (switch to a different disk file — only the setting changes, and the original file is neither moved nor deleted, and it checks that the file exists, is readable and writable, its format, and whether another machine is using it; "Move…" first copies, verifies, then deletes the original;
+    it can only be enlarged, never shrunk), graphics card, sound, network, CPU architecture and UEFI / BIOS (needs a second confirmation, since an installed system usually cannot boot after the change), Secure Boot, TPM.
+    Before each settings change vm.conf is backed up (the latest 5 copies); if you broke it, press "Revert" at the bottom of the settings page. While running, only the disc can be changed or ejected, and everything else is read-only with the note "can only be changed after shutting down".
+  - **Shut down**: pressing "Shut Down" only sends the power button (ACPI), and the system inside must shut itself down; the page shows the waiting seconds (60 by default, adjustable by adding `shutdown_wait = seconds` to vm.conf),
+    and only after a timeout does it suggest "Try again" or "Force Power Off". A paused virtual machine is first let run again before the signal is sent. Command line: `pomelo-vm --stop name --wait [seconds]` (returns 2 on timeout).
+  - **Network**: "NAT" is the simplest; the virtual machine shares this computer's network and can get online; to connect from this computer into the virtual machine, write for example 2222:22 under "Port Forwarding",
+    then connect with `ssh -p 2222 localhost` (reachable only from this computer).
+    "Bridged" makes the virtual machine look like another computer on the local network, getting an IP from the router and reachable by other computers; it needs a bridge (for example br0),
+    and if there is none, the settings page has a "Create Bridge" button (it needs a wired network card, since Wi-Fi cannot be bridged; the network drops for a few seconds while creating),
+    and the first time you use it you must press "Allow".
+  - **Sound**: the virtual machine's sound plays from this computer.
+<!--if deb-->
+    The default QEMU on Ubuntu / Debian has no PulseAudio module, so the sound plays from the display window instead (you can only hear it while the display window is open), and there is no microphone;
+    after you press "Install" on the settings page to add qemu-system-gui, the sound is played by QEMU directly and the microphone works too (GTK3 is installed with it, about 30 MB).
+<!--endif-->
+- **Where the files are**: each virtual machine has a folder in `~/.local/share/pomelo/vm/` (the disk file, UEFI settings and snapshots are all inside).
+  At the bottom of the settings page you can open it in Files, or delete the whole virtual machine.
+- **Features not available yet**: sharing the clipboard with the virtual machine, shared folders, drag and drop of files, 3D acceleration, multiple monitors. To exchange files you can use the network (for example ssh,
+  network neighborhood) or a USB flash drive.
+- **Command line**: `pomelo-vm --list` (lists virtual machines and their state), `pomelo-vm --start name`, `pomelo-vm --stop name`
+  (asks it to shut down), `pomelo-vm --kill name` (force power off).
+
+## 17. Containers (Docker)
+
+![Containers: running containers show usage and ports, and the name of a compose project is in parentheses](圖/38-容器.png)
+
+"Containers" is for managing Docker: containers, images, volumes and backups, with no commands to remember.
+
+- **Installing Docker**: if there is no Docker yet, after opening press "Install" and a terminal window opens (you must enter your password).
+<!--if deb-->
+  It installs the system's own docker.io (without recommended packages), sets it to start at boot, and then adds you to the docker group.
+<!--endif-->
+<!--if fedora-->
+  It installs the system's own moby-engine, sets it to start at boot, and then adds you to the docker group.
+<!--endif-->
+<!--if rocky-->
+  Rocky 9 itself has no Docker, so Docker's official repository is added and then it is installed, set to start at boot, and you are added to the docker group.
+<!--endif-->
+  After it is installed you must **log out and log in again** for the group membership to take effect. When Docker is not running or the account lacks permission, the screen also shows the matching buttons.
+  Note: members of the docker group can obtain administrator rights over the whole computer through containers, so add only accounts you trust.
+- **Containers**: divided into running and stopped; running ones show CPU, memory, network and disk usage and ports (local → container),
+  and ones created with docker compose have the project marked after the name. Click one to go to the container's page. CPU 100% equals one processor core (the same as `docker stats`).
+- **The container's page**:
+
+  ![The container's page: common actions at the top, and the last minute of usage below](圖/39-容器詳細.png)
+
+  - **Open Shell**: opens a terminal window inside the container (bash if it has bash, otherwise sh), the same as `docker exec -it`.
+  - **Logs**: view the container's output in a terminal (the last 300 lines, then kept updating).
+  - **Stop, Restart, Pause / Resume, Start**; it must be stopped before it can be deleted (volumes are kept).
+  - **Info**: image, creation and start time, IP address, ports, mounted folders and volumes; environment variables may contain passwords, so only their count is shown.
+  - **Settings**: change the name, and whether to start automatically at boot.
+- **New container**: at the bottom of the "Containers" tab press "New Container" and fill in the image (for example `nginx`, `mariadb:11`), name, ports
+  (`local:container`, for example `8080:80`), folders (`local path or volume name:path inside the container`, for example `~/website:/usr/share/nginx/html`),
+  environment variables (separated by semicolons), and auto-start, then press "Create and Start". Images this computer does not have yet are downloaded first.
+- **Images**: type a name and press Enter to download; click an image to create a container from it or delete it; "Clean Up" can delete old unnamed images that are not in use
+  (usually left behind after updates) and the build cache.
+- **Volumes**: see which container each volume is used by; unused ones can be deleted. The files in a volume can only be seen with administrator permission; to get them out, use a backup.
+- **Backup**: press "Backup" on the container's page, and it saves the container's settings, volumes and the files in mounted folders into a folder; if "Back up with the image" is on
+  (the default), the container's current state (including things changed inside the container) is saved too and can be copied to another computer to restore. A running container pauses briefly during backup.
+  Backups are placed in the location set in the "Backup" tab (by default `docker-backups` in the home folder), and can be moved to an external drive or network disk.
+- **Restore**: in the "Backup" tab click a backup → "Revert". It rebuilds the container and volumes with the original settings, then puts the data back;
+  when a container is already using the name, `-restored` is added. If the original port is occupied by another container, the container is still restored but not started yet; fix it and then start it.
+- **Scheduled backups**: you can put the command `pomelo-docker --backup container-name [folder] [--no-image]` into cron or a systemd timer;
+  restoring is `pomelo-docker --restore backup-folder`.
+
+## 18. Container Cluster (Kubernetes)
+
+"Container cluster" is an optional program (it can be installed and removed from Software), for people who want to play with Kubernetes but do not want to study how to set it up: the engine is k3s (a lightweight Kubernetes,
+Apache 2.0 license, downloaded only when you first create a cluster, about 70 MB), and what we make is the layer above it — building and managing the cluster by clicking. Underneath it is standard Kubernetes:
+kubectl, Helm charts and YAML written by others can all be used directly.
+
+**Creating a cluster (four steps)**
+
+1. **How many machines**: "Just this computer" is usable within a minute, suited for learning and development; for "Several computers" enter each machine's IP and SSH username and password (the account must be able to sudo;
+   the password is used the first time, and a key afterwards), and you can also add this computer too.
+2. **Check-up and recommendations**: it SSHes into each machine and only reads the hardware and system state (core count, memory, whether the disk is an SSD or hard disk, network card speed, system version, whether the time is synchronized,
+   whether ports are taken, whether Docker or a database is running), and then gives each machine a recommended role and the reason:
+   - **Server**: the control plane (API, scheduling, cluster database). If three or more machines qualify, three are recommended for high availability.
+   - **Client**: the worker node that actually runs containers. When there are few machines, the Server runs containers too.
+   - **NFS storage**: the machine with the most free disk gets an NFS server installed as the shared disk (databases and uploaded files go here), and the cluster's default storage points to it; the shared disk is open only to the nodes in the cluster, not the whole network.
+   - Advanced: **Redis**, **Database** (PostgreSQL / MariaDB / MongoDB), **Registry**.
+   The recommendations are only defaults, and every switch can be changed; unreasonable combinations are warned about (for example, less than 4 GB of memory but acting as a Server), and only the ones that truly cannot work are blocked (no Server, nobody running containers, time not synchronized).
+3. **Confirm**: lists what will be installed on which machine and which files will be changed.
+4. **Create**: shows progress and logs machine by machine: download k3s (sha256 verified), send it to each machine, install the Server and Clients, obtain the kubeconfig, wait for all nodes to be Ready, install NFS.
+   If it fails it stops at that step, says why, and you can retry that step. The log is also saved in `~/.local/share/pomelo/cluster/<cluster>/deploy.log`.
+
+**Dashboard**: at the top is the cluster's architecture diagram — the console, the Servers (the control plane, drawn as an etcd ring with three or more), the Clients, each with NFS / database / Redis labels,
+a Ready light and CPU / memory usage bars, so you see at a glance who is doing what (when you tick roles in the wizard, the planned architecture is also drawn live). Next are the cluster light (normal / needs attention), the node count and Ready count, and the Pod count; then six panels: Nodes (CPU / memory gauges, NotReady is marked red), Pods (status, readiness,
+restart count; click in to see the log, follow it live, open a terminal inside the container, or delete; below it are its warning events, with plain-language explanations of common situations — "Keeps crashing and restarting"
+is usually a configuration mistake or being unable to reach the database, and "Can't pull the image" is a mistyped name or no network connection), Workloads (Deployment / StatefulSet / DaemonSet / Job; click to restart,
+change the replica count, or delete), Services and URLs (clicking an Ingress URL opens the browser directly), Storage (whether the volumes are attached), and Events (warnings from the last two days).
+Namespaces can be filtered. It refreshes automatically every 6 seconds.
+
+**Advanced roles are really deployed**: the machine on which you ticked Redis, a database (PostgreSQL / MariaDB / MongoDB, pick one) or a registry has the service pinned to it with a nodeSelector at creation time
+(a disk of 2 GB for Redis, 8 GB for the database, 20 GB for the registry, using the default StorageClass), with a randomly generated password kept only in the cluster's Secret; the cluster card shows
+the external address (the node IP on ports 30379 / 30432 / 30306 / 30017 / 30500), the in-cluster address (redis.pomelo-redis.svc, db.pomelo-db.svc) and the connection string.
+The registry is http: the nodes are already set to trust it, and your computer's Docker needs that address added to insecure-registries before it can push.
+
+**Apps**: the "Apps" panel of the dashboard. The catalog has Nginx, WordPress (with MariaDB), Gitea, MinIO, Nextcloud (with MariaDB) and Uptime Kuma;
+click one, change the name / disk size / password / URL hostname and you can deploy it; with "Use my image" fill in the image, port, environment variables (A=1;B=2) and whether it needs a disk,
+and it generates a Deployment + Service + Ingress for you. Press "Preview" to see the YAML that will be applied (all standard, understandable later with kubectl too).
+URLs use nip.io (<name>.<Server's IP>.nip.io resolves automatically to that IP), and computers on the same network can open them directly; to use your own domain, change the hostname.
+Installed apps are listed on the same page; after the Pod is ready press "Open". To remove one: delete it under "Workloads", or in a terminal `kubectl delete namespace app-<name>`.
+
+**Adding / removing nodes**: at the bottom of the nodes page "Add a machine" takes an IP and username and password, and if the check-up is fine it is installed as a Client and joined; each node's "Remove…" first moves the Pods away
+(drain), deletes it from the cluster, and then goes to that machine to remove k3s (it needs that machine's sudo password). Clusters built by older versions did not store the token, so the first time you add a node it first asks for the Server's sudo password to read the token back.
+
+**Operations** (the "Operations" panel of the dashboard):
+- **Alerts and notifications**: nodes not responding, Pods that keep crashing or cannot pull images, volumes not attached, and connection certificates about to expire are all listed on this page; a "new" problem pops up a desktop notification, the same problem does not nag you repeatedly, and several appearing at once are merged into one. If you turn on "background watch", it checks every 5 minutes even when the window is closed (using a systemd user timer, no administrator permission needed; when a laptop changes networks and cannot reach the cluster it does not notify wrongly).
+- **Connection certificate**: shows how many days remain before the kubeconfig client certificate expires; when under 90 days you can press "Renew certificate" — it restarts the Servers one by one (k3s automatically replaces certificates that are about to expire at startup), waits until it truly comes back, then fetches the kubeconfig again.
+- **Upgrade k3s**: when there is a new stable version you can press "Upgrade": it first downloads and verifies, upgrades the Servers one at a time, then the Clients; each machine waits until the service has really restarted and the node reports the new version and is Ready before the next one is touched (a three-machine high-availability cluster never loses two at once). Running Pods are not interrupted.
+- **Backup and restore**: "Back up now" saves the cluster's resources (apps, settings, Secrets…, with fields that cannot be restored cleared, and things k3s manages itself skipped) as JSON; with NFS storage it also packs the shared folder (using cpio, because tar cannot read files a database is using). "Revert" first creates the namespaces and volumes, and after the NFS volumes are bound moves the old data into the new folders (a dynamic storage folder's name contains a random PV name, which differs after the cluster is rebuilt), and only at the end applies the workloads, so a database is not initialized on an empty folder. A backup of a database that is being written is only "a picture of one moment"; for important data also use pg_dump or mysqldump separately.
+- Upgrading, renewing certificates and backing up NFS need the nodes' sudo password (the same on every machine, kept only in memory, cleared after use, and never appearing on any process's command line).
+- Command line: `pomelo-cluster status` (nodes, alerts, certificate), `backup`, `backups`, `restore time`, `upgrade`, `renew-cert`, `cert`, `watch`.
+
+**Accounts & permissions** (the "Accounts & permissions" panel of the dashboard): when you want a colleague or a tool to see the cluster without giving full permission, create an account here — name, permission (read-only, can modify, administrator),
+and scope (enter a namespace, or leave blank for the whole cluster). After creating it, press "Manage" next to the account → "Export kubeconfig", and give the saved file to the other person, who can then connect with kubectl or Lens;
+deleting the account makes its file invalid immediately. Accounts and permissions are standard Kubernetes objects (a ServiceAccount and RoleBinding in pomelo-users), visible to kubectl and editable by yourself.
+An exported kubeconfig is equivalent to that account's password, so hand it over carefully. Command line: `accounts`, `account-add name view|edit|admin [namespace]`, `account-kubeconfig name`, `account-del name`.
+
+**Overview, snapshots and clones** (the first panel of the dashboard, "Overview"): see the cluster on one page — how many apps, Pods and containers are running in total, and each machine's CPU and memory usage,
+then "By app" (the ones using the most memory first) or "By machine" (which Pods run on each) lists each one's usage and image. Click an app to go to its details:
+which containers run in it (image, ports, resource requests and limits), each Pod's live usage, URLs and services, which volumes the data is on,
+as well as "View log", "Enter container (terminal)", and restart, replica count 0 / 1 / 2 / 3 (0 means paused), and delete.
+"Create snapshot" saves the app's settings on this computer and copies each of its volumes in full into a new volume (taking another copy's worth of space); by default it pauses the app first, copies, and resumes automatically after copying,
+so that data being written, such as a database's, is consistent. With a snapshot you can "Revert" (put the data back into the original volume), "Clone as a new app", or delete it.
+"Copy" makes a new app with a different name that is otherwise identical (with the data, or only creating empty volumes): the labels, Service and volume names are all changed to new ones, so the old and new do not fight over traffic;
+external ports are changed to cluster-internal on the new app, and ConfigMaps and Secrets are shared. At the bottom of the overview you can "Deploy a new app" or "Apply YAML".
+
+**GitOps** (the "GitOps" panel of the dashboard): put your deployment files in a Git repository, enter the repository URL, branch and folder, and press "Save and sync now" to fetch and apply them to the cluster
+(folders with a kustomization.yaml use kustomize). After turning on "auto sync", the background watch checks every 5 minutes and applies only when there is a new commit (a failure notifies once).
+It only adds and updates, and does not delete from the cluster things that have been removed from the repository. Private repositories: write the URL as `https://user:token@host/…`, or use an SSH URL (first add this computer's SSH key to the repository).
+Command line: `gitops-set URL [branch] [folder]`, `gitops-sync [--force]`, `gitops-auto on|off`, `gitops`.
+
+**Offline bundle** (at the bottom of the "Operations" page): for environments without a network, first press "Build" on a computer with a network, and k3s and the system images (x86_64 and arm64) are downloaded into a folder;
+move the folder to the offline computer and press "Import…", and afterwards creating a cluster needs no network (the system images are sent to the nodes along with k3s). Command line: `bundle folder`, `bundle-import folder`.
+
+**Multiple clusters**: the home page lists all clusters, each showing its count of Ready nodes (if it cannot be reached it says "Can't connect"); click one to switch.
+
+**Ask Pomi**: "what's wrong with the cluster" reads out the nodes and alerts; "deploy WordPress for me" (Gitea, MinIO, Nextcloud, Nginx, Uptime Kuma) opens that app's deployment screen, where the name, URL and password are confirmed on screen.
+
+**Apply YAML**: choose a .yaml file or paste a URL, equivalent to `kubectl apply`; to install a Helm chart, paste a HelmChart resource and it is installed (k3s has a built-in Helm controller,
+so you need not install helm separately). **Import**: if you already have a cluster (one you built yourself or a kubeconfig someone gave you) → "Import…" on the home page and choose the file, and afterwards it is managed just like one you created.
+**Cluster card**: API address, kubeconfig path, each machine's role, the NFS path. **Remove cluster**: removes k3s and data from every node (confirm twice); for an imported one it is only removed from the list.
+
+**Using kubectl in a terminal**: "Use kubectl in a terminal" on the dashboard opens a terminal already connected to the cluster. Command line: `pomelo-cluster nodes|pods|status`,
+`pomelo-cluster apply file`, `pomelo-cluster probe host account`.
+
+**Security and privacy**: every command used for the check-up and installation is hard-coded in the program; a password is held in memory only for that use, and once the connection succeeds it switches to the console's SSH key
+(`~/.local/share/pomelo/cluster/id_ed25519`); known_hosts is its own copy and does not touch your `~/.ssh`. Each node needs network access to pull container images.
+<!--if rocky-->
+Rocky / RHEL-family nodes: when SELinux is Enforcing, k3s-selinux is installed automatically (from rpm.rancher.io), and the firewall opens 6443, 10250, 8472 and the Pod network range.
+<!--endif-->
+
+## 19. Archive Manager
+
+Compress, extract and encrypt: one program handles formats such as zip, 7z, the tar family, cpio, iso, squashfs and disk images ("Archive Manager" in the launcher).
+The right-click menu in Files lets you compress and extract directly, and double-clicking an archive opens it with this program.
+
+![Archive Manager: browse the folders and files inside an archive, and right-click to extract the selected items](圖/42-壓縮管理員.png)
+
+**Using it in Files**
+
+![Files: right-clicking an archive offers "Extract Here", "Open with Archive Manager" and "Compress…"](圖/44-檔案管理員壓縮右鍵.png)
+
+- Right-click an archive: "**Extract Here**" extracts next to the archive (when the archive has more than one item at the top level, a folder with the same name as the archive is created automatically, so files are not scattered everywhere),
+  and "**Open with Archive Manager**" (see what is inside and extract only the few you need). Selecting several archives works too.
+- Right-click any file or folder (you can select many): "**Compress…**" opens the create window: fill in the name, choose the location, format, compression level and whether to use a password.
+- **Double-click** an archive to open it with Archive Manager; double-clicking other files works as before (photos open in Image Viewer, text in the editor…).
+- You can also drag an archive into the Archive Manager window to browse it, or drag ordinary files and folders in to create a new archive.
+- When Archive Manager is not installed, these options do not appear.
+
+![The create archive window: format, compression level, password](圖/43-壓縮管理員建立.png)
+
+**Supported formats**
+
+| Format | Read | Create | Encryption | Notes |
+|---|---|---|---|---|
+| zip, jar, apk, epub | ✔ | ✔ | AES-256 | The most universal, opens directly on Windows and phones; legacy ZipCrypto can also be read and written (marked as less secure); file name encoding is auto-detected (Big5, GBK, Shift-JIS, EUC-KR) |
+| 7z | ✔ | ✔ | AES-256, can also encrypt file names | Unencrypted ones are read and written directly; **an encrypted 7z needs 7-Zip installed** |
+| tar, tar.gz, tar.bz2, tar.xz, tar.zst, tar.lz, tar.lz4 | ✔ | ✔ | OpenPGP (AES-256) whole-archive encryption, saved as .gpg | Keeps Linux permissions and symbolic links; encryption needs gnupg |
+| cpio, ar, deb, rpm | ✔ | cpio ✔ | cpio possible (gpg) | |
+| iso (ISO 9660, including Joliet, Rock Ridge) | ✔ | ✔ | ✘ | |
+| squashfs | ✔ (7-Zip) | ✔ (needs squashfs-tools) | ✘ | |
+| Disk images (.img of FAT, ext, NTFS) | ✔ (7-Zip) | ✘ | ✘ | View the files inside |
+| Single-file compression: gz, bz2, xz, zst, lz, lzma, lz4, Z | ✔ | gz, bz2, xz, zst, lz ✔ | gpg | |
+| cab, lha, xar, dmg, vhd, wim | ✔ | ✘ | ✘ | |
+| .gpg, .pgp (whole-archive encrypted archives) | ✔ | | | Enter the password, decrypt, then read |
+
+What can actually be done depends on what is installed on this computer: running `pomelo-archive --formats` in a terminal lists whether each format can be created and encrypted,
+what is missing and how to install it; options that cannot be done in the window show the reason, and do not fail silently.
+
+**Encryption**
+
+- When creating an archive, turn on "Encrypt with a password". ZIP and 7z use AES-256; 7z also has "Also encrypt file names", so without the password you cannot even see which files are inside.
+  ZIP file names can always be seen (a limitation of the format itself). The tar family is encrypted as a whole with OpenPGP (AES-256) into .gpg, so file names inside cannot be seen; either gpg or this program can open it.
+- When opening an encrypted archive it asks for the password; if the password is wrong you can enter it again. The password is only passed around inside the program, never appears on the command line, in logs or in settings files, and is cleared after use.
+- If you forget the password it cannot be opened, and there is no way to recover it.
+
+**Security**
+
+Extracting is the place most easily attacked by malicious files, so Archive Manager always blocks first and extracts afterwards:
+- `..` in paths, absolute paths, and symbolic links and hard links pointing outside the extraction folder are never restored (it tells you how many were skipped); setuid / setgid permissions and device files are always removed.
+- A suspected compression bomb (over 1 GB after extraction with a compression ratio over 100 times, or more than 2 million items) gives a warning first and continues only after you confirm; if disk space is not enough it says so first.
+- It first extracts into a temporary folder alongside and moves everything over only if all succeeds, so a failure or cancellation leaves no half-finished result; when a file of the same name exists at the destination it asks whether to replace, keep both, skip or cancel.
+
+**Optional programs (usable without them, with just a few features missing)**
+
+| Package | If not installed | How to install |
+|---|---|---|
+| 7-Zip (`7zip`) | Cannot read SquashFS and disk images, cannot open encrypted 7z | `sudo apt install 7zip` or `sudo dnf install 7zip` |
+| gnupg | Cannot create or open encrypted tar-family files (.gpg) | Most systems already have it; if not, `sudo apt install gnupg` or `sudo dnf install gnupg2` |
+| squashfs-tools | Cannot create SquashFS | `sudo apt install squashfs-tools` or `sudo dnf install squashfs-tools` |
+
+<!--if rocky-->
+On Rocky Linux / RHEL 9, `7zip` is in EPEL; first run `sudo dnf install epel-release` and enable CRB (`sudo dnf config-manager --set-enabled crb`), then `sudo dnf install 7zip`.
+<!--endif-->
+
+**Why RAR is not supported**
+
+RAR's extraction code carries the unRAR license restriction (it cannot be used to make a compression program that competes with RAR), and it is not free software; Pomelo is free software, and does not want you to run into license problems without knowing it.
+So when Archive Manager detects RAR (the extension .rar or .r00, or a file beginning with `Rar!`) it always answers "unsupported format", and does **not** hand it to the system's libarchive or 7-Zip to read, nor call any `rar` or `unrar`.
+To open a RAR, first ask the sender to resend as zip or 7z, or install and use another tool you trust yourself.
+
+**About 7-Zip's license**
+
+Archive Manager itself is GPL-3.0-or-later; 7-Zip is an optional package that runs separately, is not part of Pomelo, and is not linked in.
+The `7zip` package on Ubuntu 24.04 / 26.04 and Debian 13 contains RAR extraction code subject to the unRAR restriction (the package's copyright file notes this itself),
+so we only list it as a "suggestion" and do **not** install it automatically, and the installation disc does not pre-include it; the 7zip on Fedora and Rocky (EPEL) has no RAR code.
+Even if installed, Archive Manager will not use it to read RAR.
+
+**Command line** (for scripts)
+
+```
+pomelo-archive [archive]                         open the window to browse
+pomelo-archive --extract-here archive…           extract next to the archive (with a progress window)
+pomelo-archive --compress file-or-folder…        open the create archive window
+pomelo-archive --list archive                    list the contents
+pomelo-archive --test archive                    check whether it is damaged
+pomelo-archive --extract archive -C directory    extract (--only path extracts only part; --password-stdin reads the password from standard input)
+pomelo-archive --create output [--format=zip|7z|tar.gz|…] [--level=1-9] [--password-stdin] file…
+```
+
+Exit codes: 0 success, 1 failure, 2 password needed, 3 wrong password, 4 external program missing, 5 cancelled, 6 unsafe content, 7 not enough space, 8 suspected compression bomb, 9 an item of the same name exists at the destination.
+
+**Limitations**: RAR is not supported; there is no split archive (.001, .002…), damaged archives cannot be repaired, and a single item inside an archive cannot be deleted;
+symbolic links inside an encrypted ZIP are not restored; the Archive Manager window cannot yet "drag out" files to Files (use "Extract to…");
+encrypted files of the tar family cannot have files directly "added"; adding files rewrites the whole archive, so large files take a while.
+
+## 20. Software and Updates
+
+- **Software** ("Software" in the launcher):
+  - "Discover" has commonly used software recommended by category.
+  - You can also search the whole package repository, for example by typing chrome, zoom or python.
+<!--if ubuntu-->
+  - "Installed" lets you remove programs installed with apt or Snap.
+<!--endif-->
+<!--if debian-->
+  - "Installed" lets you remove programs installed with apt.
+<!--endif-->
+<!--if fedora-->
+  - "Installed" lets you remove programs.
+  - Some recommended software (for example the full version of VLC) is not in Fedora's official repository, and you must add the RPM Fusion repository separately.
+<!--endif-->
+<!--if rocky-->
+  - "Installed" lets you remove programs.
+  - Some software in the recommended list (for example VLC, Kdenlive, OBS) is not in Rocky or EPEL, so installing it fails; this is normal.
+<!--endif-->
+- **System updates**: "System Settings → General → Software Updates" can check for and install all updates.
+<!--if ubuntu-->
+  - On the same page you can turn on "Check for updates daily" and "Install security updates automatically".
+  - You can also use the command: `sudo apt update && sudo apt upgrade`
+<!--endif-->
+<!--if debian-->
+  - To get security updates installed automatically: first `sudo apt install unattended-upgrades`, and an "Install security updates automatically" switch appears on the same page.
+  - You can also use the command: `sudo apt update && sudo apt upgrade`
+<!--endif-->
+<!--if rpm-->
+  - You can also use the command: `sudo dnf upgrade`
+  - To get automatic updates: `sudo dnf install dnf-automatic`, then enable `dnf-automatic.timer` (on Fedora it is `dnf5-automatic.timer`).
+<!--endif-->
+
+## 21. Files, External Drives and Passwords
+
+- **Files** (the folder icon in the Dock):
+  - Common operations: Ctrl+C / X / V copy, cut, paste, F2 rename, Delete moves to the Trash, Ctrl+F search.
+  - Drag and drop: drag files onto a folder, a place in the sidebar, or another Files window. On the same disk it moves, and to another disk (for example a flash drive) it copies,
+    and holding Ctrl always copies; dragging onto the "Trash" throws it away. Pausing over a folder for one second while dragging opens it, pausing at the top or bottom edge of the list scrolls automatically, and Esc cancels.
+  - Dragging onto the window of Image Viewer, Paint, Text Editor, PDF Reader or Media Player opens the file with it; dragging onto the terminal types the file's path;
+    you can also drag onto the browser to upload. Files dragged from other programs are accepted too (dropped on a folder, they go into that folder).
+  - Compressing and extracting: right-click a file and choose "Compress…", right-click an archive and choose "Extract Here", and double-clicking an archive opens it with Archive Manager (see section 19).
+- **External drives**: plugging in a flash drive mounts it automatically and notifies you. A ⏏ icon appears in the menu bar; click it before removing the drive.
+- **Storage** ("System Settings → General → Storage"):
+  - See disk usage and drive health.
+  - One-click cleanup: Trash, thumbnail cache, package cache, packages no longer needed, system logs.
+- **Keyring**: keeps passwords for programs such as Chrome and VS Code, encrypted with your login password.
+<!--if ubuntu-->
+  - It unlocks automatically no matter which login screen you use.
+<!--endif-->
+<!--if rpm-->
+  - It unlocks automatically when you log in with the Pomelo login screen.
+  - With other login screens such as GDM, the first time a program needs a password an unlock window pops up; just enter your login password.
+<!--endif-->
+
+### Firewall Manager: managing iptables with a friendly interface
+
+"Firewall Manager" (`pomelo-firewall`, under "Tools" in the launcher) is a **graphical management interface for iptables**: it reads the system's existing rules in place and writes them back in place, and does not replace or take over ufw, firewalld or Docker.
+
+1. The first time you open it, an administrator password window (polkit) pops up; once authorized it does not ask again while the window stays open. A banner at the top of the overview tells you in green / orange / red whether the firewall is in good shape now, and below it are the seven most common actions: Add Rule, Edit Rule, Delete Rule, Status, Basic Rules, Import / Export, Log.
+2. The "Rules" page translates every rule into plain language (for example "Allow TCP, from 192.168.1.0/24, destination port 22 (SSH), inbound to this computer"), and you can expand to see the equivalent iptables command. Rules it cannot understand are marked "Read-only" and kept as they are; chains managed by Docker, ufw, firewalld and k3s are read-only by default.
+3. All changes first go into "pending", and only "Review diff and apply" writes them to the system: before writing back it backs up automatically and does a pre-check (whether it would cut your current connection), and after applying there is a 30-second countdown, and if you do not press "Keep" it reverts automatically — even if this window crashes it still reverts.
+4. Risky settings first get a suggestion below: a one-line title, why it matters, the recommended action and a button, and you can choose "Don't show this again".
+5. The "Protection" page can turn on SYN flood rate limiting, a connection count limit, dropping of invalid packets, and automatic blocking (blocks an IP that connects too frequently, with heavier blocks for repeat offenders); it uses only its own POMELO_* chains, which can be removed with one click. A local firewall cannot stop a DDoS that fills the bandwidth; that has to be handled upstream.
+6. When you have locked yourself out: `pomelo-firewall --reset` (removes Pomelo's protection chains), `--revert` (restores to before the write-back), `--restore name`; `pomelo-firewall --help` has the full description.
+
+### Network Discovery: which devices are on this network, and whether anything is wrong
+
+"Network Discovery" (`pomelo-netscan`, under "Tools" in the launcher) takes inventory of a **network you have the right to manage**: which devices there are, which ports are open, what system and model they run, roughly where they are on the network, and it checks for conflicts, suspicious devices, ports that should not be open, abnormal packets and overall security. It is read-only throughout; it scans only private network ranges (public addresses are always refused).
+
+1. The first time you open it, read the "Usage Notice" and agree. Go to the "Scan" page to confirm the range (by default your current subnet) and press "Start scan".
+2. After the scan finishes, the first screen is the "Overview": a banner at the top tells you in green / orange / red whether the network is normal now, and says the single most important thing in one sentence; clicking the number cards filters; devices with problems on the topology map are enlarged and given a glow; on the right is a to-do list, and clicking an item marks its path to the gateway.
+3. Colors are consistent: green = normal, blue = newly appeared, orange = attention, red = conflict or problem, gray = offline, purple = unknown device; each kind also has a differently shaped badge.
+4. Click a device for details: a one-line conclusion, the evidence source of each field, and the full port table (service, purpose, risk, whether it conforms to the port policy). Right-click to label its location, add it to known devices, or rescan this one.
+5. The "Port policy" page can apply a template (office network, printer, camera, strict, lenient) or import your own policy; violating ports appear on the to-do list.
+6. Without advanced permission it scans in degraded mode (it cannot see the two MACs of an IP conflict, LLDP, or DHCP servers). On the "Scan" page tick "Use pkexec for advanced permission", or ask the administrator to run `setcap cap_net_raw+ep /usr/libexec/pomelo/pomelo-netscan-helper`.
+7. Command line: `pomelo-netscan --help`; for example `pomelo-netscan --assess` (overall security assessment, with an exit code that monitoring can use), `--conflicts`, `--free-ip`, `--topology --format png` (`--compare` compares with the previous scan). SNMP is used only when you provide the credentials yourself: v1 / v2c use `--snmp-file`, v3 uses `--snmp-v3-file` (passwords are not accepted as command-line arguments).
+8. Location is a "relative position on the network", not GPS: only with an SNMP switch or LLDP can it know which port a device is plugged into; without them the dashed lines on the map are only inferences. See docs/網路探索.md for details.
+
+**External check** (the "External check" tab on the left, or `pomelo-netscan --web target`): runs passive, low-risk checks on customer websites and servers that you are **authorized** to check (ports, TLS certificates, security headers and cookies, sensitive files, DNS and mail authentication, known CVEs by version, and optionally a read-only host check over SSH). It is agentless, the command line and the screen version have the same functions, and it works on hosts with no desktop. For each customer you must first create authorization data (authorizer, date, **expiry date**, after which it cannot run) and the scope; every run needs you personally to press confirm, and non-local targets must first pass a control verification (a website verification file, DNS TXT or SSH). It does not guess passwords, exploit weaknesses or do stress tests. The other side's access logs will show the requests, so notify the customer first. Results and audit logs are stored only on this computer. See "External check" in docs/網路探索.md for details.
+9. The topology map lets you drag nodes (positions are remembered, and right-click "Reset layout" restores them), switch to "Select" mode to box-select several devices and then label location / mark as known / hide / export selection in a batch; in the location view, drag a device onto a location box to label that location. Arrow keys pan, + / − zoom, F focuses the upstream path, / searches, and Esc clears. When there are two or more scan records, the time slider at the top lets you view historical snapshots, and "Compare with previous scan" marks additions with a green glow, disappearances with gray dashed lines, and changed links with orange lines.
+10. When "Packet Analyzer" is installed, device details and the right-click menu gain "Capture packets of this device…", and packet anomaly and IP conflict items gain "View in packet analyzer"; it only opens Packet Analyzer with the filter filled in, and **capturing only starts after you confirm in that window yourself**.
+11. The comparison of service versions with published CVEs is only an inference from the banner (possibly affected, not verified): distributions often backport fixes onto old version numbers, so check the vendor's advisory first; if you are sure it is fine, press "Don't show again".
+
+### Packet Analyzer
+
+`pomelo-packets` (System Settings "Network" page, or "Packet Analyzer" in the launcher): opens pcap / pcapng (double-clicking a file also works), or captures packets on a network you have the right to manage. The first time, you must read and agree to the usage notice; by default it only produces statistics (RTP jitter, loss, MOS estimates, SIP call flow diagrams) and does not reconstruct calls into audible sound; to reconstruct, you must tick "I have obtained authorization" separately for that session, and playback and export are written to the local audit log. See `docs/封包分析器.md` for the full description.
+
+### GPU Monitor: how much the graphics card is used, how much video memory AI models take
+
+"GPU Monitor" (`pomelo-gpu`, under "Tools" in the launcher; Activity Monitor's "GPU" tab also has an entry) is a read-only graphical tool for graphics cards: how many cards there are, each one's model and specifications, utilization, **how much video memory is used**, temperature, power draw, clock speeds, which processes (including the container they belong to) are using it, and the **AI models loaded in video memory** and the installed models.
+
+1. The first thing in the overview is the conclusion (green = normal, orange = something to note, red = a problem); each card has a card panel, click in for the full fields and a live line chart, and you can export CSV and images. Suggestions are placed below the card.
+2. NVIDIA drivers are installed by you (the driver brings `nvidia-smi` with it); Pomelo does not ship, download or automatically install proprietary drivers. After installing, GPU Monitor first reads with NVML and then falls back to `nvidia-smi`, and the data source is shown at the lower left of the window. When there is no driver, the "Driver help" page lists each distribution's official installation method (just commands you can copy).
+3. AMD and Intel are read from sysfs; the graphics card of a virtual machine shows only its name and driver.
+4. AI models: it detects services such as Ollama, llama-server and vLLM and the processes using the GPU (checking only this computer, never scanning the network), and roughly estimates whether installed models fit into the remaining video memory. It is read-only by default, and offers no loading or deleting of models.
+5. Command line: `pomelo-gpu --summary` (one screen of text), `--json`, `--models`, `--processes`; exit code 0 normal, 1 warning, 2 problem, 3 no graphics card. See docs/顯卡監視.md for details.
+
+### Backup: checking that a backup exists, automatic backup, restore
+
+Host Doctor's overview has a "Backup" card, and the check-up's "Startup & Stability" gains a backup item too: green = a recent backup exists, orange = too long since the last backup or the backup is on the same drive as the data, red = no backup detected at all, gray = a backup tool was detected but cannot be judged. If there is no backup, press "Set up backup" (or `pomelo-backup --setup`): three steps — what to back up, where to back up to (preferably an external drive), and how often and how long to keep it; once set up, the system schedules automatic backups, and it does not need to stay open. To recover an accidentally deleted file, right-click the file in Files and choose "Restore an older version of this file from backup…", or open the "Restore" page of "Backup" and pick a date. Restoring does not overwrite existing files by default. See `docs/備份.md` for the full description.
+
+### VPN Server: creating an OpenVPN server, setting up Tailscale
+
+"VPN Server" (`pomelo-vpn`, under "Tools" in the launcher; the VPN section of Network settings also has "Create a VPN server…") uses a wizard to create and manage an **OpenVPN server**, and can also set up **Tailscale**. See `docs/VPN伺服器.md` for the full description.
+
+1. The first thing in the overview is the conclusion (green = running, orange = something to note, red = a problem, gray = not set up yet); below are two cards, OpenVPN and Tailscale, with the notes at the bottom.
+2. To let people outside connect back into your network, choose OpenVPN (you need a fixed address and port forwarding on the router, and you manage the certificates yourself); to connect your own devices to each other, choose Tailscale (no ports to open, but it depends on Tailscale Inc.'s cloud coordination service and needs an account to sign in; you can also enter a self-hosted Headscale instead).
+3. The "Download and install" page has one row per piece of software, and pressing "Download and install" first shows the source and commands, and only installs after you confirm; on Rocky you must first enable EPEL and CRB; Tailscale's official repository is a third-party repository, so you must tick to agree, and check the key fingerprint.
+4. The OpenVPN wizard has eight steps, and the defaults are all safe (modern encryption, tls-crypt, EC certificates, privilege dropping, a revocation list); the firewall and NAT are set up in one click, backed up automatically before changing, and can be restored.
+5. A client's configuration file contains a private key and is equivalent to a VPN account: it is saved with permissions 0600, the QR code warns first and hides itself after 60 seconds. When someone leaves or a device is lost, go to "OpenVPN → Clients" to revoke it, and any connected session is cut at once.
+6. The CA private key is the key to the whole VPN: use "Back up PKI" to make an encrypted backup and keep it elsewhere; the safest is to keep it offline.
+7. Command line: `pomelo-vpn --status` (exit code 0 normal, 1 attention, 2 problem, 3 not set up yet), `--json`, `--clients`, `--add-client name --out file`, `--revoke name`, `--diagnose`.
+
+## 22. Troubleshooting
+
+**A black screen after logging in, or you cannot log in**
+1. Press Ctrl+Alt+F3 and log in on the text screen.
+2. If you use the Pomelo login screen, run `sudo pomelo-dm-switch off`, then `sudo reboot`.
+3. Or choose another session on the original login screen.
+
+**The menu bar or Dock is missing or acting strangely**
+Press Super+Shift+R to restart Pomelo; programs that are open are not closed.
+
+**Chinese shows as boxes**
+Install a Chinese font:
+<!--if ubuntu-->
+`sudo apt install fonts-noto-cjk`
+<!--endif-->
+<!--if fedora-->
+`sudo dnf install google-noto-sans-cjk-fonts`
+<!--endif-->
+<!--if rocky-->
+`sudo dnf install google-noto-sans-cjk-ttc-fonts`
+<!--endif-->
+
+<!--if ubuntu-->
+**An "a program has crashed" report window keeps popping up**
+The report files are in `/var/crash/`; delete them and they will stop popping up, for example:
+`rm /var/crash/_usr_bin_pomelo-panel.*.crash`
+Please report to us what you ran into.
+<!--endif-->
+
+<!--if rpm-->
+**After logging in with the Pomelo login screen, something does not work (sound, external drives…)**
+This may be SELinux blocking it. First switch back to the original login screen:
+1. Run `sudo pomelo-dm-switch off`.
+2. Run `sudo ausearch -m avc -ts recent` and report the result to us.
+<!--endif-->
+
+**A virtual machine is very slow, or it says there is no hardware virtualization (KVM)**
+- "Hardware virtualization is not enabled": go to the BIOS settings and turn on Intel VT-x (Virtualization Technology) or AMD-V (SVM).
+- "Your account cannot use it yet": press "Enable", then log out and log in again.
+- When Pomelo itself is installed inside a virtual machine (for example VirtualBox or VMware), you must turn on "nested virtualization" there to have KVM.
+
+**A virtual machine will not start**
+On the virtual machine's settings page, the reason is written under the "Start" button. Common ones are not enough memory (reduce the virtual machine's memory, or close some programs),
+the disk file being used by another virtual machine, or the disc image file not being found (it was moved or deleted; choose it again under "CD/DVD Drive").
+
+**A virtual machine has no sound**
+<!--if deb-->
+When QEMU's sound module has not been added, the sound plays from the display window, and you cannot hear it once the display window is closed (the virtual machine running in the background);
+press "Install" under "Display & Sound" on the virtual machine's settings page to add qemu-system-gui, and the sound is then played by QEMU directly.
+<!--endif-->
+Also confirm that "Sound" is turned on in the virtual machine's settings, and that the system inside the virtual machine is not muted.
+
+**A program behaves oddly in the Pomelo login screen's session (display, input method, window position)**
+Since 0.40, programs such as GTK and Firefox display directly through Wayland. If a program has problems in this mode, you can go back to the previous way for everything
+(all programs through XWayland): open `~/.config/pomelo/settings.conf` with the text editor and add a line
+
+```
+session.wayland = 0
+```
+
+Save, then log out and log in again. To change it back, delete this line. Please also report which program and what happened.
+
+If only a single Pomelo program (for example the sound settings) has a problem, you can make only that one fall back to XWayland, by starting it in a terminal like this:
+`POMELO_BACKEND=x11 pomelo-sound`
+
+**Containers says "Your account cannot manage Docker yet"**
+Press "Join the docker Group", then **log out and log in again** (right after installing Docker you also need to log in again once).
+
+**Finding the cause of a problem**
+- When logging in with the Pomelo login screen, Pomelo's messages are written to `~/.xsession-errors`.
+- With other login screens, look at `~/.xsession-errors` or `journalctl --user -b`.
+- `journalctl -b` shows the system log of this boot.
+
+## 23. Removal
+
+<!--if ubuntu-->
+```
+sudo apt remove 'pomelo-*' libpomelo0 libpomelo-dev
+```
+<!--endif-->
+<!--if rpm-->
+```
+sudo dnf remove 'pomelo-*' libpomelo libpomelo-devel
+```
+<!--endif-->
+
+If you are currently using the Pomelo login screen, removal automatically switches back to the original login manager.
+
+Your personal settings are in `~/.config/pomelo`; the assistant's model and speech, and virtual machines (including virtual disks), are in `~/.local/share/pomelo`,
+and container backups by default are in `~/docker-backups`. You can delete them yourself if you no longer need them.
+
+The QEMU and Docker installed the first time you used virtual machines and containers are not removed along with Pomelo, and the containers and images inside Docker are all still there. If you do not need them:
+<!--if deb-->
+`sudo apt remove qemu-system-x86 qemu-utils ovmf docker.io`
+<!--endif-->
+<!--if fedora-->
+`sudo dnf remove qemu-system-x86-core qemu-img edk2-ovmf moby-engine`
+<!--endif-->
+<!--if rocky-->
+`sudo dnf remove qemu-kvm-core qemu-img edk2-ovmf docker-ce docker-ce-cli containerd.io`
+<!--endif-->
+
+## 24. Known Limitations
+
+- **Not all of Pomelo's programs have been converted to native Wayland yet**: since 0.40 the settings programs, Control Center, notifications, launcher, lock screen, menu bar, Dock, wallpaper, Pomi and the login screen are native,
+  while Files, Terminal and other programs are still displayed through XWayland, and later versions will convert them step by step; the old XEmbed system tray icons (a program's own small window embedded in the menu bar)
+  are not shown in a Wayland session, while the newer SNI / AppIndicator icons work as usual;
+  programs such as GTK and Firefox have used Wayland directly since 0.40. Different monitors cannot yet each use a different scale (for example 150% on a laptop and 100% on an external monitor);
+  you can only adjust the overall text size. Programs going through XWayland are not isolated from one another (a design of X11: programs on the same X server can see each other's windows and keystrokes),
+  while native Wayland programs are isolated from one another, which is one of the reasons for converting the remaining programs to native.
+- **Electron programs such as Chromium and VS Code** still go through XWayland (the input method protocol their native Wayland mode uses is not supported yet).
+<!--if rocky-->
+- **Screen sharing** (browser video conferencing): Rocky 9 has no xdg-desktop-portal-wlr, so the screen cannot be shared yet.
+<!--endif-->
+<!--if deb-->
+- **Screen sharing** (browser video conferencing) shares the whole screen at once; sharing only a single window is not possible yet.
+<!--endif-->
+<!--if fedora-->
+- **Screen sharing** (browser video conferencing) shares the whole screen at once; sharing only a single window is not possible yet.
+<!--endif-->
+- **Virtual machines cannot yet**: share the clipboard with the virtual machine, share folders, drag and drop files; 3D acceleration, multiple monitors. ARM64 on an x86 computer is software emulation
+  and is slower. Bridged networking works only with a wired network card. USB passthrough and bridged networking have not been fully tested on real hardware yet; please report any problems.
+- **Containers** manages only the Docker on this computer (it cannot connect to Docker on another computer); a docker compose project is only labeled by name, and starting and updating the whole project
+  still needs `docker compose`; when restoring a backup, if the custom network it was attached to does not exist on this computer, it is attached to the default bridge network instead.
+<!--if deb-->
+- **Pomi Browser** has no extensions or bookmark sync, and cannot play streaming video that needs DRM (for example Netflix); for incompatible sites you can use Firefox instead.
+<!--endif-->
+<!--if fedora-->
+- **Pomi Browser** has no extensions or bookmark sync, and cannot play streaming video that needs DRM (for example Netflix); for incompatible sites you can use Firefox instead.
+<!--endif-->
+- **Terminal** draws emoji one character at a time: emoji made of several characters, such as flags and families, are shown split apart.
+- **Paint has no layers**: once text and shapes are placed they are part of the picture and cannot be edited or moved again (if you put one in the wrong place, press Ctrl+Z to undo). It cannot print, and cannot yet save as GIF or WebP.
+- **PDF Reader cannot yet**: run JavaScript in forms (automatic calculation and format checking do not work); XFA dynamic forms (used by a few government forms) are not supported.
+  Changing text is done line by line without automatic wrapping, and when text gets longer it overlaps what is to its right
+  (for example the neighboring table cell); vertical text and text wrapped inside form objects cannot be changed yet. A watermark that is the same image as the body (for example a scanned document) cannot be removed.
+  When verifying signatures, whether a certificate has been revoked is not checked; timestamp servers are supported only with http:// addresses (most are). Card reader signing was tested with a simulated card
+  and has not yet been tried on a real Citizen Digital Certificate; please report any problems.
+  The root certificates of Taiwan's government agencies are not in the system's trust list, so documents signed with government or Citizen Digital certificates show "the issuing authority is not in the trust list".
+  Text added with the comment "Text" tool or with page numbers cannot be selected or searched ("Add Text" under "Edit Content" can). Punctuation in vertical text is not converted to its vertical form.
+- **Writer does not yet support**: the old binary .doc format (Word 97-2003; only .docx and .odt are supported); spell checking; headers, footnotes, tracked changes;
+  true justification (stretching letter spacing); pictures can only take a whole line to themselves and cannot be mixed into the same paragraph as text, and only PNG / JPEG are recognized (pictures or charts in other formats in a document
+  are skipped; the text part can still be edited as usual, but Save As would lose those pictures, so use "Save As" to save under another file name and keep the original file); page numbers can only be turned on or off
+  for the whole document, with no custom format or position; the file browser window for opening lists only folders and .docx / .odt files and cannot see other files; the print preview is only a thumbnail
+  and cannot be edited in.
+- **Sheet does not yet support**: column widths / row heights can only use the defaults and cannot be adjusted by dragging; cell editing is single-line input; when rows / columns are inserted or deleted,
+  the addresses referenced in other cells' formulas are not adjusted automatically; pasting across applications through the clipboard does not keep formatting (formulas are kept because the text itself is
+  "=..."); find works only within the current worksheet; freeze panes, merging cells, pivot tables, charts, conditional formatting, printing.
+<!--if rpm-->
+- **The Pomelo login screen is still in trial**: with SELinux on {{名稱}} it has not been fully tested on real hardware yet; please try it with `pomelo-dm-switch try` first.
+<!--endif-->
+<!--if rocky-->
+- **Differences on Rocky 9**:
+  - There is no Yaru icon theme, and Adwaita is used instead.
+  - Xorg is version 1.20.
+  - There is no Fcitx 5 (see section 7); there is also no Rime engine, so Pinyin, Cangjie, Quick and Jyutping among the input methods cannot be used.
+  - The xcb-imdkit library needed by the Zhuyin input method is bundled inside pomelo-input (in `/usr/lib64/pomelo-input/`).
+  - There is no picom (nor in EPEL), which affects only "Window shadows and animations" on the old X11 path (pomelo-wm); the default pomelo-compositor
+    has built-in shadows and animations.
+<!--endif-->
+
+## 25. License and Third-Party Components
+
+Pomelo is free software, licensed under the GNU General Public License version 3 or later (GPL-3.0-or-later); the full text is in the LICENSE file of the package
+(after installation, at `/usr/share/common-licenses/GPL-3` or `/usr/share/licenses/`). You may freely use, modify and distribute it;
+when distributing a modified version, you must also use the same license and provide the source code. This software comes with no warranty.
+
+Developer: pake@fedora.tw, organization: <https://fedora.tw> (bug reports and contact). The source code is the `pomelo-<version>-source.tar.gz` placed together with the package,
+and you can also request it by email.
+<!--if rocky-->
+Rocky Linux / RHEL 9 has no xcb-imdkit (used by the Zhuyin input method), so the pomelo-input package ships an unmodified copy of xcb-imdkit 1.0.9 (LGPL-2.1-only),
+whose license is in `/usr/share/licenses/pomelo-input/xcb-imdkit/`, and whose source code is in Pomelo's source package.
+<!--endif-->
+
+The following are downloaded only the first time you use the corresponding feature, and are not included in the package:
+- **The assistant's AI model**: Qwen3-VL, Apache 2.0 license.
+- **Speaking (speech recognition)**: the runtime sherpa-onnx, Apache 2.0 license; the model SenseVoice-Small (Alibaba's FunASR),
+  which under the FunASR model license may be freely used, modified and shared, with attribution required.
+- **Runtime**: llama.cpp, MIT license.
+- **Offline speech**:
+  - The speech synthesis program Piper is MIT licensed.
+  - The license of the dataset for the Chinese voice huayan is marked "Unknown". If you want to use it commercially, please check for yourself first.
+- **Virtual machines**: QEMU (GPL-2.0), the UEFI firmware OVMF / EDK II (BSD-2-Clause-Patent), the TPM emulator swtpm (BSD-3-Clause),
+  installed from the system's package repositories.
+- **Containers**: Docker Engine (Apache 2.0), installed from the system's package repositories (on Rocky 9 from Docker's official repository).
+- **Rime dictionaries for input methods** (Pinyin, Cangjie, Quick, Jyutping): the Rime project's schemas and dictionaries (LGPL-3.0); the Jyutping dictionary is maintained by CanCLID,
+  mainly CC BY 4.0, with `jyut6ping3.maps` under ODbL 1.0. Downloaded to `~/.local/share/pomelo/rime-data/`.
+
+Other components used by the interface:
+- **Archive Manager**: reading and writing archives uses the system's libarchive (mainly BSD-2-Clause); the optional external programs gnupg (GPL-3.0-or-later), squashfs-tools (GPL-2.0-or-later) and
+  7-Zip (LGPL-2.1-or-later and BSD-3-Clause; the packages on Ubuntu 24.04 / 26.04 and Debian 13 also contain RAR code subject to the unRAR restriction, so it is only listed as a suggestion and not installed automatically) all run separately and are not linked into the program. RAR is not supported (see section 19).
+- **Icons**: Yaru (CC-BY-SA 4.0) / Adwaita.
+- **Fonts**: Noto CJK (SIL Open Font License).
+- **Input methods**: Zhuyin uses the New Chewing engine libchewing (LGPL-2.1); other languages use the system's librime (BSD-3-Clause), Anthy (LGPL-2.1 and GPL-2),
+  and libhangul (LGPL-2.1), installed only when enabled in settings. pomelo-input ships librime's API header files (BSD-3-Clause, with the full license text in the package).
+- **The assistant's Simplified-to-Traditional conversion and pronunciation tables** (built into the program): taken from OpenCC (Apache 2.0) and Unicode's Unihan database (Unicode License v3),
+  with the full license text in the package.
+- **SVG (icons, Image Viewer, Paint)**: nanosvg (Mikko Mononen, zlib license, source code embedded in libpomelo, with the full license text in the package).
+- **PDF Reader**: the PDF core is written by Pomelo itself; the glyph-name table is taken from the Adobe Glyph List (BSD-3-Clause, with the full license text in the package),
+  and the predefined CJK CMaps read poppler-data on the system (data only).

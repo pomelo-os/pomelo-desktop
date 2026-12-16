@@ -10,7 +10,7 @@
 #
 # 每個子資料夾都是獨立套件，也可以單獨用 pkg-config pomelo 編譯。
 
-VERSION ?= 0.42
+VERSION ?= 0.43
 PREFIX  ?= /usr/local
 APPS     = pomelo-wm pomelo-compositor pomelo-panel pomelo-session pomelo-terminal pomelo-files \
            pomelo-theme pomelo-sound pomelo-network pomelo-system pomelo-control-center \

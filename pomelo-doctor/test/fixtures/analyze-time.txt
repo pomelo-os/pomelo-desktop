@@ -1,0 +1,2 @@
+Startup finished in 5.372s (firmware) + 4.108s (loader) + 2.416s (kernel) + 14.209s (userspace) = 26.106s 
+graphical.target reached after 13.801s in userspace.

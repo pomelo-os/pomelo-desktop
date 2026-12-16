@@ -1,0 +1,10 @@
+#!/bin/sh
+echo "dnf $*" >> "$FAKE_LOG"
+for last; do :; done
+mkdir -p "$FAKE_ROOT/usr/lib/systemd/system" "$FAKE_ROOT/usr/sbin"
+case "$last" in
+dnf5-plugin-automatic) : > "$FAKE_ROOT/usr/lib/systemd/system/dnf5-automatic.timer" ;;
+dnf-automatic) : > "$FAKE_ROOT/usr/lib/systemd/system/dnf-automatic-install.timer" ;;
+firewalld) : > "$FAKE_ROOT/usr/sbin/firewalld" ;;
+esac
+exit 0

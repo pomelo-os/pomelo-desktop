@@ -1,0 +1,32 @@
+#! /bin/sh
+# Pomelo 的開機選單主題（左邊小柚、右邊半透明選單；雙系統或上次沒正常開機時才看得到選單）。
+# 不用 GRUB_THEME：Secure Boot 時 Ubuntu 簽章的 GRUB 只肯載入它內建的字型，我們的字型會載入失敗，
+# 字就變成很小的預設字、跟版面對不齊。這裡產生「字型載得進來就用 theme.txt，不然用配內建字型的 theme-sb.txt」。
+# 寫法照 00_header 處理 GRUB_THEME 的那一段。
+set -e
+prefix="/usr"
+exec_prefix="/usr"
+datarootdir="/usr/share"
+. "$pkgdatadir/grub-mkconfig_lib"
+
+# Ubuntu／Debian 的 GRUB 在 /boot/grub，Fedora 的在 /boot/grub2；字型名稱 pomelo-22.pf2 在兩邊一樣
+T=/boot/grub/themes/pomelo
+[ -f "$T/theme.txt" ] || T=/boot/grub2/themes/pomelo
+[ -f "$T/theme.txt" ] && [ -f "$T/theme-sb.txt" ] || exit 0
+is_path_readable_by_grub "$T/theme.txt" || exit 0
+case ",${GRUB_TERMINAL_OUTPUT:-gfxterm}," in *gfxterm*) ;; *) exit 0 ;; esac
+
+gettext_printf "Found theme: %s\n" "$T" >&2
+prepare_grub_to_access_device `${grub_probe} --target=device "$T/theme.txt"`
+rel=`make_system_path_relative_to_its_root "$T"`
+cat << EOF
+insmod gfxmenu
+insmod png
+if loadfont (\$root)$rel/pomelo-22.pf2 ; then
+  loadfont (\$root)$rel/pomelo-16.pf2
+  set theme=(\$root)$rel/theme.txt
+else
+  set theme=(\$root)$rel/theme-sb.txt
+fi
+export theme
+EOF

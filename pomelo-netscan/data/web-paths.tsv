@@ -1,0 +1,27 @@
+# pomelo-netscan 外部檢測：敏感檔案／頁面清單（Tab 分隔）
+# 欄位：id ⇥ 路徑 ⇥ 特徵字串（本文含任一個才算；用 | 分隔多個）⇥ 嚴重度 ⇥ 標題 ⇥ 為什麼要在意 ⇥ 怎麼修
+# 只發 GET、只讀前 2 KB、只判斷狀態碼與特徵、不存內容。每個請求都受速率限制。路徑不可含測試字串（引號、角括號、union、select…）。
+# 使用者可在 ~/.config/pomelo/netscan/ext/web-paths.tsv 追加（同格式）。
+file.git-head	/.git/HEAD	ref:	4	可直接讀到 .git/HEAD（原始碼庫外洩）	攻擊者能還原整個原始碼與歷史紀錄，常含金鑰與密碼。	禁止網站目錄提供 .git（伺服器設定拒絕 /\.git），並把不該公開的檔案移出網站根目錄；已外洩的金鑰要換新。
+file.git-config	/.git/config	[core]	4	可直接讀到 .git/config	洩漏原始碼庫位址與設定。	同上：封鎖 .git 目錄。
+file.env	/.env	DB_|APP_|SECRET|PASSWORD|KEY=|TOKEN	5	可直接讀到 .env 環境檔	環境檔常含資料庫密碼與 API 金鑰。	立即把檔案移出網站根目錄或封鎖存取，並更換檔案裡所有金鑰與密碼。
+file.svn	/.svn/wc.db	SQLite format	4	可直接讀到 .svn 資料庫	洩漏原始碼與檔案清單。	封鎖 .svn 目錄，部署時不要帶上版本控制資料夾。
+file.dsstore	/.DS_Store	Bud1	2	可直接讀到 .DS_Store	洩漏目錄內的檔名清單。	刪除 .DS_Store 並封鎖以點開頭的檔案。
+file.phpinfo	/phpinfo.php	phpinfo()|PHP Version	3	公開的 phpinfo 頁面	洩漏 PHP 版本、模組、路徑與環境變數。	刪除 phpinfo.php。
+file.phpinfo2	/info.php	phpinfo()|PHP Version	3	公開的 phpinfo 頁面（info.php）	同上。	刪除 info.php。
+file.server-status	/server-status	Apache Server Status	3	公開的 Apache server-status	洩漏正在處理的請求、來源位址與虛擬主機。	用 Require ip 限制只有管理位址可存取，或停用 mod_status。
+file.server-info	/server-info	Apache Server Information	3	公開的 Apache server-info	洩漏完整的 Apache 設定。	停用 mod_info 或限制存取。
+file.nginx-status	/nginx_status	Active connections	2	公開的 nginx stub_status	洩漏連線統計。	用 allow／deny 限制存取。
+file.backup-zip	/backup.zip	PK	4	可直接下載 backup.zip	備份檔常含原始碼與資料庫內容。	把備份移出網站根目錄。
+file.backup-sql	/backup.sql	CREATE TABLE|INSERT INTO|-- MySQL dump	4	可直接讀到 backup.sql	資料庫備份洩漏。	移出網站根目錄並檢查是否已被他人下載。
+file.dump-sql	/dump.sql	CREATE TABLE|INSERT INTO|-- MySQL dump	4	可直接讀到 dump.sql	資料庫備份洩漏。	同上。
+file.index-bak	/index.php.bak	<?php	4	可直接讀到 index.php.bak（原始碼）	備份副檔名讓伺服器把原始碼當文字送出。	刪除 .bak／.old／~ 檔案，並設定伺服器拒絕這些副檔名。
+file.config-bak	/config.php.bak	<?php	4	可直接讀到 config.php.bak（原始碼）	常含資料庫密碼。	刪除備份檔並更換密碼。
+file.wpconfig	/wp-config.php.bak	DB_PASSWORD|DB_NAME	5	可直接讀到 wp-config.php.bak	含資料庫帳密與金鑰。	刪除並更換資料庫密碼與 WordPress 金鑰。
+file.htpasswd	/.htpasswd	$apr1$|{SHA}|$2y$|$2a$	4	可直接讀到 .htpasswd	洩漏密碼雜湊，可離線破解。	封鎖存取並更換密碼。
+file.npmrc	/.npmrc	_authToken|registry=	4	可直接讀到 .npmrc	可能含套件庫存取權杖。	移出網站根目錄並撤銷權杖。
+file.aws	/.aws/credentials	aws_access_key_id	5	可直接讀到 AWS 憑證檔	雲端金鑰洩漏。	立即停用並更換該金鑰。
+file.actuator-env	/actuator/env	propertySources	4	公開的 Spring Boot actuator/env	洩漏環境變數與設定。	限制 actuator 端點只給內部管理位址。
+file.listing-root	/	Index of /|Directory listing for /	2	網站根目錄開啟目錄列表	任何人可瀏覽檔案清單。	關閉 autoindex／Options -Indexes。
+file.listing-backup	/backup/	Index of /|Directory listing for /	3	/backup/ 開啟目錄列表	備份目錄可被瀏覽。	關閉目錄列表並移出備份。
+file.listing-uploads	/uploads/	Index of /|Directory listing for /	2	/uploads/ 開啟目錄列表	上傳檔可被列舉。	關閉目錄列表。

@@ -1,0 +1,27 @@
+[Desktop Entry]
+Name=Media Player
+Name[zh_TW]=影音播放器
+Name[zh_CN]=媒体播放器
+Name[ja]=メディアプレーヤー
+Name[ko]=미디어 플레이어
+Name[fr]=Lecteur multimédia
+Name[de]=Mediaplayer
+Name[es]=Reproductor multimedia
+Name[it]=Lettore multimediale
+Name[pt_BR]=Reprodutor de Mídia
+Name[ru]=Медиаплеер
+Name[vi]=Trình phát đa phương tiện
+Name[th]=เครื่องเล่นสื่อ
+Name[id]=Pemutar Media
+GenericName=Music and Video Player
+GenericName[zh_TW]=音樂與影片播放器
+Comment=播放音樂與影片，有播放清單
+Comment[zh_TW]=播放音樂與影片，有播放清單與字幕
+Comment[en]=Play music and videos with a playlist
+Keywords=music;video;audio;player;mp3;flac;mp4;mkv;webm;avi;mov;ogg;opus;wav;m4a;subtitle;movie;playlist;音樂;影片;播放;歌;電影;播放清單;
+Exec=pomelo-player %F
+Icon=pomelo-player
+Type=Application
+Categories=AudioVideo;Audio;Video;Player;
+MimeType=audio/mpeg;audio/mp3;audio/x-mp3;audio/flac;audio/x-flac;audio/ogg;audio/x-vorbis+ogg;audio/opus;audio/x-opus+ogg;audio/wav;audio/x-wav;audio/vnd.wave;audio/aiff;audio/x-aiff;audio/mp4;audio/x-m4a;audio/aac;audio/x-aac;audio/x-ms-wma;audio/x-matroska;audio/x-mpegurl;audio/mpegurl;video/mp4;video/x-m4v;video/x-matroska;video/webm;video/x-msvideo;video/avi;video/quicktime;video/x-ms-wmv;video/x-flv;video/3gpp;video/mp2t;video/mpeg;video/ogg;application/ogg;audio/vorbis;audio/x-vorbis;audio/x-opus;audio/x-ogg;audio/x-oggflac;audio/x-flac+ogg;audio/mp2;audio/x-mp2;audio/mpeg3;audio/x-mpeg;audio/aacp;audio/x-wavpack;audio/x-ape;audio/ac3;audio/amr;audio/3gpp;audio/webm;video/x-theora+ogg;video/x-ogm+ogg;video/x-matroska-3d;video/3gpp2;video/x-ms-asf;video/mp4v-es;video/x-mpeg;video/dv;
+StartupWMClass=pomelo-player

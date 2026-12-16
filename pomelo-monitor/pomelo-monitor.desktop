@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Activity Monitor
+Name[zh_TW]=活動監視器
+Comment=CPU、記憶體、磁碟、網路使用率與程序
+Comment[en]=CPU, memory, disk and network usage, and processes
+Keywords=monitor;cpu;memory;ram;disk;network;process;task;top;效能;記憶體;程序;工作管理員;
+Exec=pomelo-monitor
+Icon=pomelo-monitor
+Type=Application
+Categories=System;Monitor;
+StartupWMClass=pomelo-monitor

@@ -688,6 +688,7 @@ void pm__menu_draw(cairo_t *cr, const MenuItem *m, int n, const PmMenuGeo *g, in
 	pm_rgba(cr, 0x000000, 0.18);
 	cairo_set_line_width(cr, 1);
 	cairo_stroke(cr);
+	pm_rtl_begin(cr, W);   /* RTL：選單鏡射（項目都是整列，點擊不必換座標） */
 	pm_font(cr, pm_size, 0);
 	int yy = g->pad;
 	for (int i = 0; i < n; i++) {

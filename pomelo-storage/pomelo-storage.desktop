@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Storage
+Name[zh_TW]=儲存空間
+Comment=磁碟用量、硬碟健康、外接裝置與清理
+Comment[en]=Disk usage, drive health, external drives and cleanup
+Keywords=disk;storage;usb;drive;format;eject;mount;cleanup;smart;磁碟;硬碟;隨身碟;格式化;退出;清理;容量;
+Exec=pomelo-storage
+Icon=pomelo-storage
+Type=Application
+Categories=Settings;HardwareSettings;System;
+StartupWMClass=pomelo-storage

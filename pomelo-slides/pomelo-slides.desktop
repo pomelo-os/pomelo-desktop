@@ -1,0 +1,26 @@
+[Desktop Entry]
+Name=Slides
+Name[zh_TW]=簡報
+Name[zh_CN]=演示文稿
+Name[ja]=プレゼンテーション
+Name[ko]=프레젠테이션
+Name[fr]=Présentation
+Name[de]=Präsentation
+Name[es]=Presentación
+Name[it]=Presentazione
+Name[pt_BR]=Apresentação
+Name[ru]=Презентация
+Name[vi]=Bản trình chiếu
+Name[th]=งานนำเสนอ
+Name[id]=Presentasi
+GenericName=Presentation
+GenericName[zh_TW]=簡報
+Comment=開啟、編輯、存檔 PowerPoint（.pptx）與 OpenDocument（.odp）簡報
+Comment[en]=Open, edit and save PowerPoint (.pptx) and OpenDocument (.odp) presentations
+Keywords=slides;presentation;powerpoint;pptx;odp;impress;簡報;投影片;powerpoint檔案;
+Exec=pomelo-slides %f
+Icon=pomelo-slides
+Type=Application
+Categories=Office;Presentation;
+StartupWMClass=pomelo-slides
+MimeType=application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.oasis.opendocument.presentation;

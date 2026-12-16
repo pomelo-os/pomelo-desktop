@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Pomelo
+Description=開機時小柚陪你：背景跟登入畫面一樣，開機畫面直接接到登入畫面
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/pomelo
+ScriptFile=/usr/share/plymouth/themes/pomelo/pomelo.script

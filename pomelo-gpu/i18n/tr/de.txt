@@ -1,0 +1,342 @@
+1|Temperatur zu hoch
+2|Jetzt %.0f °C, mindestens %d °C erreicht
+3|Eine zu heiße Grafikkarte drosselt sich selbst, kann im schlimmsten Fall abstürzen, und dauerhafte Hitze verkürzt ihre Lebensdauer.
+4|Zuerst die Last senken (nicht benötigte Rechenprogramme beenden). Staub aus Gehäuse und Lüftern entfernen, prüfen, dass die Lüfter drehen und das Gehäuse gut belüftet ist; Notebooks erhöht aufstellen.
+5|Temperatur erhöht
+6|Jetzt %.0f °C, über %d °C
+7|Bei erhöhter Temperatur kann die Grafikkarte anfangen zu drosseln und die Leistung sinkt.
+8|Gehäusebelüftung und Lüfter prüfen und Staub entfernen; bei langer Volllast Leistung begrenzen oder die Kühlung verbessern.
+9|Grafikspeicher fast voll
+10|%.0f %% belegt, über %d %%
+11|Ist der Grafikspeicher voll, melden Programme „out of memory“-Fehler oder werden beendet, und die Anzeige kann hängen.
+12|Auf der Seite „Prozesse“ das Programm mit dem größten Verbrauch finden und beenden; oder auf der Seite „KI-Modelle“ nicht benötigte Modelle entladen; ein kleineres Modell oder eine niedrigere Auflösung bzw. Batch-Größe verwenden.
+13|Grafikspeicher stark belegt
+14|Ein weiteres Modell oder ein großer Auftrag passt eventuell nicht mehr hinein.
+15|Beobachten, welche Programme und Modelle den Speicher belegen (Seiten „Prozesse“ und „KI-Modelle“), und Unnötiges schließen.
+16|Wegen Überhitzung gedrosselt
+17|Treiber meldet: %s
+18|Die Grafikkarte senkt zur Kühlung selbst ihre Takte, wodurch Rechen- und Spieleleistung deutlich sinken.
+19|Kühlung verbessern (Staub, Lüfter, Luftstrom); bei Dauerproblemen Lüfterkurve anpassen oder das Leistungslimit senken (dieses Werkzeug liest nur und ändert nichts).
+20|Durch das Leistungslimit gedrosselt
+21|Die Leistungsaufnahme hat ihr Limit erreicht und die Takte werden gehalten; unter voller Rechenlast ist das üblich, sonst Netzteil und Einstellungen prüfen.
+22|Prüfen, dass Netzteil und Stromkabel richtig angeschlossen sind; falls das Limit nicht gewollt ist, die Einstellung mit den offiziellen NVIDIA-Werkzeugen prüfen (dieses Werkzeug ändert sie nie).
+23|Lüfter steht, aber Temperatur hoch
+24|Lüfter 0 U/min, Temperatur %.0f °C
+25|Ein stehender Lüfter bei großer Hitze bedeutet, dass die Grafikkarte sehr schnell überhitzen kann.
+26|Prüfen, dass der Lüfter nicht blockiert und der Stecker nicht locker ist; bei defektem Lüfter hohe Last sofort beenden und reparieren oder ersetzen lassen.
+27|ECC-Fehler im Grafikspeicher
+28|Bisher nicht korrigierbare Fehler: %.0f
+29|ECC-Fehler deuten auf einen möglichen Defekt des Grafikspeichers hin; Rechenergebnisse können unzuverlässig sein.
+30|Neu starten und beobachten, ob die Zahl weiter steigt; falls ja, den Hersteller für einen Hardwaretest oder Austausch kontaktieren.
+31|PCIe-Breite verringert
+32|Jetzt x%.0f, maximal x%d
+33|Eine schmalere PCIe-Verbindung bremst Datentransfers; häufige Ursachen sind eine nicht richtig steckende Karte oder ein Problem des Steckplatzes.
+34|Ausschalten, die Karte neu einsetzen und sicherstellen, dass sie in einem direkt an die CPU angebundenen Steckplatz steckt; besteht das Problem weiter, das Mainboard-Handbuch lesen.
+35|NVIDIA-Grafikkarte vorhanden, aber kein Treiber geladen
+36|%s
+37|Ohne Treiber kann die Grafikkarte nicht für Berechnungen oder volle 3D-Beschleunigung genutzt werden, und Auslastung und Temperatur sind nicht lesbar.
+38|Auf der Seite „Treiberhilfe“ stehen die offiziellen Installationswege je Distribution (der proprietäre NVIDIA-Treiber ist keine freie Software; ob Sie ihn installieren, entscheiden Sie).
+39|Open-Source-Treiber nouveau in Benutzung
+40|nouveau kann nicht alle Auslastungsdaten anzeigen, ist langsamer und kann kein CUDA ausführen.
+41|Für den vollen Funktionsumfang steht auf der Seite „Treiberhilfe“, wie man den offiziellen NVIDIA-Treiber installiert (proprietäre Software, Ihre Entscheidung).
+42|Keine Verbindung zum NVIDIA-Treiber
+43|Der Treiber arbeitet nicht richtig, deshalb sind Auslastung und Status nicht lesbar und Rechenprogramme laufen nicht.
+44|Häufige Ursachen: Das Treibermodul wurde nach einem Kernel-Update nicht neu gebaut, Secure Boot blockiert das unsignierte Modul oder Treiber- und Bibliotheksversion passen nicht zusammen (nach dem Upgrade neu starten). Prüfbefehle stehen auf der Seite „Treiberhilfe“.
+45|Grafikkarte verloren
+46|Die Grafikkarte ist aus dem System verschwunden (GPU has fallen off the bus), meist ein Hardware- oder Stromproblem.
+47|Neu starten; tritt es weiter auf, Stromkabel, Steckplatz und Kühlung prüfen und dmesg auf Xid-Fehler untersuchen.
+48|%s erkannt, aber kein NVIDIA-Treiber geladen
+49|%s nutzt nouveau
+50|nvidia-smi kann nicht mit dem Treiber kommunizieren
+51|(Keine NVIDIA-Grafikkarte erkannt; möglicherweise nur übrig gebliebene Treiberpakete)
+52|Keine Grafikkarte erkannt
+53|%d Grafikkarten arbeiten normal
+54|%s (GPU %d)
+55|Problem: %s
+56|Beachten: %s
+57|Integrierte Grafik
+58|Virtuelle Grafik
+59|Dedizierte Grafikkarte
+60|Vom Dienst gemeldet
+61|Aus der Befehlszeile
+62|Abgeleitet
+63|Passt wahrscheinlich
+64|Passt nicht auf eine GPU, evtl. auf mehrere verteilt
+65|Passt wahrscheinlich nicht (CPU-Auslagerung nötig)
+66|Unbekannt
+67|Open-Source-Treiber nouveau in Benutzung: keine vollständigen Auslastungsdaten und geringere Leistung
+68|Kein Treiber geladen, nur das Modell kann angezeigt werden
+69|Nur Name und Takt; Auslastung geschätzt aus RC6/fdinfo; Grafikspeicher wird mit dem System geteilt
+70|Grafik einer virtuellen Maschine, keine Auslastungsdaten
+71|Nur Name und Treiber, keine Auslastungsdaten
+72|Mit dem System geteilt
+73|Datenquelle
+74|NVIDIA-Treiber
+75|%d Grafikkarten, Grafikspeicher %s / %s, Gesamtleistung %.0f W
+76|Keine Verbindung zum Treiber
+77|Auslastung
+78|Grafikspeicher
+79|Temperatur
+80|Lüfter
+81|Leistung
+82|Takt
+83|Speicher
+84|Leistungsstufe
+85|Drosselungsgrund
+86|Angeschlossene Bildschirme
+87|Warnungen:
+88|Aktuell geladen: %d Modelle, belegen %s Grafikspeicher
+89|Unbekannt
+90|Für alle Prozesse sind Administratorrechte nötig
+91|Name
+92|Benutzer
+93|Typ
+94|Container / Dienst
+95|Rechnen + Grafik
+96|Grafik
+97|Rechnen
+98|Kein Prozess nutzt eine Grafikkarte
+99|Geladen:
+100|Keine geladenen Modelle erkannt
+101|Installiert:
+102|Keine installierten Modelle gefunden
+103|pomelo-gpu — GPU-Überwachung (nur lesend)
+104|Exit-Codes: 0 in Ordnung, 1 Warnungen, 2 Probleme, 3 keine Grafikkarte
+105|Unbekannte Option
+106|GPU-Auslastung
+107|Speichercontroller
+108|Grafiktakt
+109|Übersicht
+110|Prozesse
+111|KI-Modelle
+112|Treiberhilfe
+113|Einstellungen
+114|Kopiert
+115|Integriert
+116|Virtuell
+117|Dediziert
+118|GPU-Monitor
+119|Auslastung · Temperatur · KI-Modelle
+120|Pausiert
+121|Wird aktualisiert …
+122|Problem
+123|Achtung
+124|OK
+125|Treiberhilfe öffnen
+126|Keine Daten
+127|Gedrosselt
+128|Zusammenfassung kopieren
+129|Details anzeigen
+130|Aktualisieren
+131|Erfassung fortsetzen
+132|Erfassung pausieren
+133|Einstellungen …
+134|GPU-Daten werden gelesen …
+135|Gesamtleistung
+136|Geladene Modelle
+137|NVIDIA-Treiber wird geprüft (nvidia-smi) …
+138|Prozesse anzeigen
+139|KI-Modelle anzeigen
+140|Details und Verlauf anzeigen
+141|Empfehlungen
+142|Warum das wichtig ist
+143|Was zu tun ist
+144|Wird geladen …
+145|nvidia-smi ist installiert, kann aber nicht mit dem Treiber kommunizieren, und keine andere Grafikkarte wurde erkannt.
+146|Es wurde keine Grafikkarte erkannt. In einer virtuellen Maschine wird möglicherweise keine bereitgestellt.
+147|Für alle Prozesse sind Administratorrechte nötig (auf der Seite „Prozesse“ können Sie sie mit Administratorrechten ansehen)
+148|vor 60 s
+149|vor 10 Min.
+150|Jetzt
+151|Daten werden gesammelt …
+152|Nichts zu zeichnen (unten eine Messgröße wählen)
+153|vor %d Min.
+154|vor %d s
+155|CSV exportieren
+156|Exportiert nach %s
+157|Export fehlgeschlagen
+158|Bild exportieren
+159|‹ Übersicht
+160|Letzte 60 Sekunden
+161|Letzte 10 Minuten
+162|PNG exportieren
+163|Fortsetzen
+164|Pause
+165|Durchschnitt
+166|Max.
+167|Alle Felder
+168|Modell
+169|Hersteller
+170|Treiber
+171|CUDA (vom Treiber unterstützt)
+172|Compute Capability
+173|PCI-Adresse
+174|VBIOS-Version
+175|DRM-Gerät
+176|frei
+177|GTT (Systemspeicher)
+178|Encoder-Auslastung
+179|Decoder-Auslastung
+180|Lüfterdrehzahl
+181|Leistungslimit
+182|Grafiktakt-Limit
+183|SM-Takt
+184|Speichertakt
+185|Speichertakt-Limit
+186|PCIe-Durchsatz
+187|Aktiviert
+188|Deaktiviert
+189|Nicht korrigierbare ECC-Fehler
+190|Keine
+191|Hinweis
+192|MIG-Instanzen
+193|Prozesse, die diese GPU nutzen
+194|Kein Prozess nutzt diese GPU
+195|Abbrechen
+196|%s (PID %d) beenden?\n\nDas Programm erhält eine Beendigungsanforderung (SIGTERM) und kann vorher seine Daten speichern.
+197|%s (PID %d) zwangsweise beenden?\n\nDas stoppt es sofort (SIGKILL); nicht gespeicherte Daten gehen verloren.
+198|Beenden
+199|Erzwingen
+200|Bitte noch einmal bestätigen: Erzwungenes Beenden kann Daten kosten. Wirklich fortfahren?
+201|Ja, erzwingen
+202|Gesendet
+203|Dieser Prozess gehört jemand anderem (oder dem System). Dafür sind Administratorrechte nötig; er wird erst nach der Anmeldung beendet. Fortfahren?
+204|Administratorrechte verwenden
+205|Gesendet (warte auf Administrator-Anmeldung)
+206|Prozesse, die eine GPU nutzen (NVIDIA vom Treiber, AMD/Intel aus /proc fdinfo)
+207|Nur anzeigen
+208|Mit Administratorrechten gelesen (nur PID, Name und Grafikspeicher)
+209|Warte auf Anmeldung …
+210|Mit Administratorrechten ansehen
+211|Anteil
+212|PID kopieren
+213|Befehlszeile kopieren
+214|Prozess beenden …
+215|Erzwingen …
+216|Im Systemmonitor anzeigen
+217|Zugehörigen Container anzeigen
+218|Filter aufheben
+219|Nur diesen Prozess anzeigen
+220|Kein passender Prozess
+221|Zurzeit nutzt kein Prozess eine Grafikkarte
+222|Administratoransicht (nur PID, Name und Grafikspeicher)
+223|Aktuell geladen: %d Modelle (Grafikspeicherbelegung unbekannt)
+224|Ollama: läuft
+225|Ollama: Dienst gestartet, antwortet aber nicht
+226|Ollama: installiert, läuft nicht
+227|Kein Ollama-Dienst erkannt; es wird nur dieser Rechner geprüft (127.0.0.1 und UNIX-Sockets), das Netzwerk wird nie gescannt
+228|Erkennung läuft …
+229|Auf GPU
+230|Dauerhaft
+231|Wird in %ld Min. entladen
+232|Wird in %ld s entladen
+233|Entladen
+234|%s entladen?\n\nOllama wird gebeten, es aus dem Grafikspeicher zu entfernen (keep_alive=0); die Modelldateien werden nicht gelöscht.
+235|Entladen
+236|Pfad kopieren
+237|Namen kopieren
+238|Im Dateimanager anzeigen
+239|Installiert (nicht geladen): %d
+240|Keine installierten Modelle gefunden (Ollama, Hugging Face, .gguf-Ordner, LM Studio)
+241|Die Schätzung ist grob: Modellgröße plus etwa 10 %  und 512 MiB KV-Cache-Reserve, verglichen mit dem aktuell freien Grafikspeicher; der tatsächliche Bedarf hängt auch von Kontextlänge und Batch-Größe ab.
+242|Alles ist nur lesend: Es werden nur Dateinamen und Größen gelesen, nie der Modellinhalt, und Modelle werden nie geladen oder gelöscht. Die Erkennung spricht nur mit diesem Rechner (127.0.0.1 und UNIX-Sockets) mit 1 Sekunde Zeitlimit.
+243|Befehle kopieren
+244|Der NVIDIA-Treiber ist in Ordnung, oder dieser Computer hat keine NVIDIA-Grafikkarte. Unten stehen Prüfbefehle für den Bedarfsfall.
+245|Dieser Computer
+246|Offizielle Installationswege je Distribution
+247|Secure Boot: %s
+248|An
+249|Aus
+250|Prüfbefehle (nur Text, werden nie automatisch ausgeführt)
+251|Der proprietäre NVIDIA-Treiber ist keine freie Software: Pomelo liefert ihn nicht mit, paketiert und lädt ihn nicht herunter und installiert ihn nie automatisch; ob Sie ihn installieren, entscheiden Sie. Die Befehle sind nur zum Kopieren und werden von diesem Programm nie ausgeführt.
+252|Erfassung
+253|Erfassungsintervall
+254|Automatisch: zuerst NVML (effizient), bei Fehlen oder Fehler nvidia-smi
+255|Automatisch
+256|Nur NVML
+257|Nur nvidia-smi
+258|Warnschwellen
+259|Temperatur: Achtung (orange)
+260|Temperatur: kritisch (rot)
+261|Grafikspeicher: Achtung (orange)
+262|Grafikspeicher: kritisch (rot)
+263|Zu meldende Punkte
+264|Benachrichtigungen
+265|Bei Warnungen per Desktop-Benachrichtigung melden
+266|Dieselbe Warnung wird nur einmal pro 30 Minuten gemeldet; geprüft wird nur bei geöffnetem Fenster
+267|Auch bei geschlossenem Fenster regelmäßig prüfen (optional)
+268|Häufige lokale KI-Dienst-Ports scannen
+269|8000, 8080, 1234, 5000, 7860; standardmäßig werden nur Ollama und Ports bekannter Prozesse abgefragt
+270|Verwaltung von Ollama-Modellen erlauben
+271|Die Schaltfläche „Entladen“ erscheint nur, wenn dies aktiv ist (mit Bestätigung; Löschen wird nie angeboten)
+272|Zusätzliche Modellordner
+273|Mehrere mit Doppelpunkt trennen
+274|Dieses Programm ist rein lesend: Es ändert nie Lüfterdrehzahl, Leistungslimit oder Takte, und alle Daten bleiben auf diesem Rechner und werden nie hochgeladen.
+275|Keine Grafikkarte erkannt.
+276|In einer virtuellen Maschine wird möglicherweise keine Grafikkarte bereitgestellt; bei einem physischen Rechner prüfen, ob die Karte richtig steckt, und lspci | grep -i vga ausführen.
+277|Open-Source-Treiber nouveau in Benutzung: keine vollständigen Auslastungsdaten und geringere Leistung.
+278|%s erkannt, aber der NVIDIA-Treiber ist noch nicht installiert (der Treiber bringt nvidia-smi mit).
+279|Mögliche Ursachen:
+280|Der NVIDIA-Treiber ist nicht installiert
+281|Open-Source-Treiber nouveau in Benutzung (keine vollständigen Auslastungsdaten)
+282|DKMS hat das Treibermodul nach einem Kernel-Update nicht neu gebaut
+283|Secure Boot blockiert das unsignierte Kernelmodul
+284|Der proprietäre NVIDIA-Treiber ist keine freie Software; Pomelo liefert ihn nicht mit, lädt ihn nicht herunter und installiert ihn nicht automatisch, und ob Sie ihn installieren, entscheiden Sie. Unten stehen die offiziellen Installationswege je Distribution, nur als Befehle zum Kopieren; nichts wird automatisch ausgeführt.
+285|Nach der Installation ist ein Neustart nötig.
+286|oder eine Version wählen
+287|Version
+288|Offizielles Ubuntu-Repository (restricted)
+289|Zuerst contrib / non-free / non-free-firmware in den Softwarequellen aktivieren
+290|Debian-non-free-Repository (muss zuerst aktiviert werden)
+291|RPM Fusion ist ein Repository von Drittanbietern
+292|RPM Fusion nonfree (Repository von Drittanbietern)
+293|Offizielles CUDA-Repository von NVIDIA (Drittanbieter-Repository; auch kmod-nvidia von ELRepo funktioniert)
+294|Offizielles CUDA-Repository von NVIDIA oder ELRepo (Drittanbieter-Repository)
+295|Bitte den NVIDIA-Treiber gemäß der offiziellen Dokumentation Ihrer Distribution installieren
+296|Secure Boot ist aktiv: Die Installation verlangt ein Passwort; wählen Sie beim nächsten Neustart auf dem blauen Bildschirm „Enroll MOK“ und geben Sie dieses Passwort ein, damit das Treibermodul geladen werden kann.
+297|%s und nvidia-smi (%s) erkannt, aber es kann nicht mit dem Treiber kommunizieren.
+298|nvidia-smi (%s) ist installiert, kann aber nicht mit dem Treiber kommunizieren; unter den PCI-Geräten dieses Computers wurde keine NVIDIA-Grafikkarte gefunden, es könnten übrig gebliebene Treiberpakete sein.
+299|Meldung von nvidia-smi:
+300|Das Treibermodul ist nicht geladen (zuerst neu starten)
+301|Secure Boot blockiert das unsignierte Kernelmodul (MOK-Registrierung nötig)
+302|Treiber und Kernel- oder Bibliotheksversion passen nicht zusammen (seit dem Upgrade nicht neu gestartet)
+303|Der Open-Source-Treiber nouveau kollidiert mit dem proprietären
+304|Secure Boot ist aktiv; vermutlich ist das Modul nicht signiert oder der MOK nicht registriert.
+305|Dienst antwortet nicht, aus der Befehlszeile ermittelt
+306|Aus dem Prozessnamen ermittelt, keine Modelldatei gefunden
+307|Ordner
+308|NVML_ERROR_DRIVER_NOT_LOADED: Der NVIDIA-Treiber ist nicht geladen
+309|NVML_ERROR_LIB_RM_VERSION_MISMATCH: Treiber- und Bibliotheksversion unterscheiden sich (meist nach einem Upgrade nicht neu gestartet)
+310|NVML-Initialisierung fehlgeschlagen
+311|libnvidia-ml.so.1 nicht gefunden
+312|Der Bibliothek fehlt nvmlInit
+313|Zu viele Grafikkarten
+314|Dieser Prozess kann nicht beendet werden
+315|Keine Berechtigung (Prozesse anderer Benutzer erfordern Administratorrechte)
+316|Der Prozess existiert nicht mehr
+317|nvidia-smi nicht gefunden
+318|nvidia-smi lieferte keine GPU-Daten
+319|nvidia-smi Zeitüberschreitung (keine Antwort)
+320|nvidia-smi wurde beendet
+321|Hardware-Temperaturdrosselung
+322|Software-Temperaturdrosselung
+323|Power-Brake-Drosselung
+324|Hardware-Drosselung
+325|Vorgegebene Anwendungstakte
+326|Sync Boost
+327|Anzeigetakt-Einstellung
+328|GPU
+329|GPU-Auslastung, Grafikspeicher, Temperatur und KI-Modelle
+330|GPU-Monitor öffnen
+331|%s: Grafikspeicher zu %.0f %% belegt
+332|%s: GPU-Auslastung %.0f %%
+333|GPU-Temperatur %.0f °C
+334|%s: Der Treiber meldet Drosselung wegen %s
+335|Überhitzung
+336|Der Grafikspeicher ist fast voll (%2$.0f %% belegt)
+337|Wird der Grafikspeicher knapp, werden Programme, die die GPU nutzen (Anzeige, Spiele, KI-Modelle), langsam oder stürzen ab. Im GPU-Monitor sehen Sie, welche Programme oder KI-Modelle ihn belegen; schließen Sie, was Sie nicht brauchen.
+338|GPU-Monitor öffnen
+339|Die GPU ist voll ausgelastet (Auslastung %2$.0f %%)
+340|Ein Programm lastet die GPU voll aus, deshalb können Anzeige und andere GPU-Programme langsamer werden. Im GPU-Monitor sehen Sie, welches Programm es ist.
+341|Die GPU wurde wegen Überhitzung oder Leistungslimit gedrosselt
+342|Die GPU senkt ihre Takte zur Kühlung oder zur Leistungsbegrenzung, wodurch Rechen- und Grafikleistung deutlich sinken. Kühlung prüfen (Staub, Lüfter, Luftstrom); das Leistungslimit wird vom Treiber oder den Einstellungen vorgegeben.

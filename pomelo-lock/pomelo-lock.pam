@@ -1,0 +1,2 @@
+# pomelo-lock：用登入密碼解鎖螢幕
+@include common-auth

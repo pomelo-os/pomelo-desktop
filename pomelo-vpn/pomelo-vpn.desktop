@@ -1,0 +1,35 @@
+[Desktop Entry]
+Name=VPN Server
+Name[zh_TW]=VPN 伺服器
+Name[zh_CN]=VPN 服务器
+Name[ja]=VPN サーバー
+Name[ko]=VPN 서버
+Name[fr]=Serveur VPN
+Name[de]=VPN-Server
+Name[es]=Servidor VPN
+Name[it]=Server VPN
+Name[pt_BR]=Servidor VPN
+Name[ru]=VPN-сервер
+Name[vi]=Máy chủ VPN
+Name[th]=เซิร์ฟเวอร์ VPN
+Name[id]=Server VPN
+GenericName=OpenVPN server and Tailscale setup wizard
+GenericName[zh_TW]=OpenVPN 伺服器與 Tailscale 設定精靈
+Comment=Create an OpenVPN server, set up Tailscale and manage clients with a step-by-step wizard
+Comment[zh_TW]=用精靈建立 OpenVPN 伺服器、設定 Tailscale、管理客戶端
+Keywords=vpn;openvpn;tailscale;wireguard;server;certificate;headscale;VPN;伺服器;憑證;
+Exec=pomelo-vpn
+Icon=pomelo-vpn
+Type=Application
+Categories=Network;System;X-Pomelo-Tools;
+StartupWMClass=pomelo-vpn
+Actions=setup;tailscale;
+
+[Desktop Action setup]
+Name=Set up an OpenVPN server
+Name[zh_TW]=設定 OpenVPN 伺服器
+Exec=pomelo-vpn --setup
+
+[Desktop Action tailscale]
+Name=Tailscale
+Exec=pomelo-vpn --page tailscale

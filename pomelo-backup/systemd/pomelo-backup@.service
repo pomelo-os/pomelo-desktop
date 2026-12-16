@@ -1,0 +1,11 @@
+[Unit]
+Description=Pomelo Backup: %i
+Documentation=man:pomelo-backup(1)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pomelo-backup --run %i
+# 結束碼 1＝有警告、3＝目的地沒接上、4＝另一個備份正在跑：都不算失敗
+SuccessExitStatus=1 3 4
+Nice=19
+IOSchedulingClass=idle

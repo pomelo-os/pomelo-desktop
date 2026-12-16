@@ -1,0 +1,564 @@
+用法：pomelo-backup [選項]\n  （不加選項）          開啟備份視窗\n  --setup               開啟設定精靈\n  --status [--json]     有沒有備份、最近一次是什麼時候（給主機醫生讀取）\n  --list                列出備份計畫\n  --detect [--json]     偵測電腦上既有的備份跡象（唯讀）\n  --run 計畫            立刻備份（systemd 服務也是呼叫它）\n  --estimate 計畫       只預估這次要傳多少，不寫入\n  --run-all-due         補跑到期的計畫\n  --run-all             立刻跑全部（沒暫停、不需要密碼、備份位置有接上的計畫）\n  --pause 計畫 / --resume 計畫\n  --snapshots 計畫      列出快照\n  --restore 計畫 日期 路徑… [--to 資料夾] [--overwrite|--both] [--dry-run]\n                        還原；預設不覆蓋現有檔案。路徑可以是原本的完整路徑，或快照裡的「標籤/子路徑」\n  --verify 計畫 [日期] [--full]\n  --prune 計畫 [--dry-run]    依保留策略清掉舊快照\n  --delete-snapshot 計畫 日期 --yes\n  --new 計畫代號 --name 名稱 --src 資料夾… --dest 備份位置 [--freq daily|weekly|…] [--at HH:MM] …（建立計畫）\n  --delete-plan 計畫 [--yes]  只刪設定與排程，不刪既有備份\n  --install-timer 計畫 [--unit-dir 資料夾] [--no-systemctl]\n  --ack [天數] / --unack      標為正常（我用其他方式備份）\n  --notify-check        太久沒備份時通知（24 小時節流）\n  --json  --help\n結束碼：0 成功、1 警告、2 失敗、3 備份位置沒接上、4 另一個備份正在進行\n	Aufruf: pomelo-backup [Optionen]\n  (ohne Option)         Sicherungsfenster öffnen\n  --setup               Einrichtungsassistenten öffnen\n  --status [--json]     ob es eine Sicherung gibt und wann die letzte lief (vom Systemarzt gelesen)\n  --list                Sicherungspläne auflisten\n  --detect [--json]     vorhandene Sicherungsspuren auf diesem Computer erkennen (nur lesend)\n  --run PLAN            jetzt sichern (der systemd-Dienst ruft dies ebenfalls auf)\n  --estimate PLAN       nur schätzen, wie viel übertragen würde, nichts schreiben\n  --run-all-due         fällige Pläne nachholen\n  --run-all             sofort alles ausführen (Pläne, die nicht pausiert sind, kein Passwort brauchen und deren Ziel verbunden ist)\n  --pause PLAN / --resume PLAN\n  --snapshots PLAN      Snapshots auflisten\n  --restore PLAN DATUM PFAD... [--to ORDNER] [--overwrite|--both] [--dry-run]\n                        wiederherstellen; vorhandene Dateien werden standardmäßig nicht überschrieben. Der Pfad kann der ursprüngliche vollständige Pfad oder "Label/Unterpfad" im Snapshot sein\n  --verify PLAN [DATUM] [--full]\n  --prune PLAN [--dry-run]    alte Snapshots gemäß Aufbewahrungsregel entfernen\n  --delete-snapshot PLAN DATUM --yes\n  --new PLAN_ID --name NAME --src ORDNER... --dest ZIEL [--freq daily|weekly|...] [--at HH:MM] ... (Plan anlegen)\n  --delete-plan PLAN [--yes]  nur Einstellungen und Zeitplan löschen, keine vorhandenen Sicherungen\n  --install-timer PLAN [--unit-dir ORDNER] [--no-systemctl]\n  --ack [TAGE] / --unack      als in Ordnung markieren (ich sichere anders)\n  --notify-check        benachrichtigen, wenn zu lange nicht gesichert wurde (höchstens alle 24 Stunden)\n  --json  --help\nExit-Codes: 0 Erfolg, 1 Warnung, 2 Fehler, 3 Sicherungsziel nicht verbunden, 4 andere Sicherung läuft gerade\n
+正常	In Ordnung
+注意	Achtung
+沒有備份	Keine Sicherung
+無法判斷	Unbekannt
+還沒有備份計畫。用 pomelo-backup --setup 建立。	Noch kein Sicherungsplan. Mit pomelo-backup --setup einen anlegen.
+沒有偵測到任何備份工具、排程或快照。	Keine Sicherungsprogramme, Zeitpläne oder Snapshots gefunden.
+預估：來源共 %s、%ld 個檔案，這次大約要寫入 %s\n	Schätzung: %s Quelldaten in %ld Dateien; diesmal werden etwa %s geschrieben\n
+找不到這份快照	Snapshot nicht gefunden
+這個路徑不在這份快照的來源裡：%s\n	Dieser Pfad liegt nicht in der Quelle dieses Snapshots: %s\n
+請指定要還原的路徑	Pfade zum Wiederherstellen angeben
+預估：%ld 個檔案（%llu 位元組），%ld 個同名衝突\n	Schätzung: %ld Dateien (%llu Bytes), %ld Namenskonflikte\n
+還原完成：複製 %ld 個檔案（%llu 位元組），同名衝突 %ld 個，略過 %ld 個，失敗 %ld 個\n	Wiederherstellung abgeschlossen: %ld Dateien kopiert (%llu Bytes), %ld Namenskonflikte, %ld übersprungen, %ld fehlgeschlagen\n
+被覆蓋的檔案已先移到：%s\n	Überschriebene Dateien wurden verschoben nach: %s\n
+已建立計畫 %s\n	Plan %s angelegt\n
+無法列出這個資料夾	Dieser Ordner kann nicht aufgelistet werden
+已暫停 %s\n	%s pausiert\n
+已繼續 %s\n	%s fortgesetzt\n
+沒有可驗證的快照	Kein Snapshot zum Prüfen
+會刪除 %d 份快照：\n%s	%d Snapshots werden gelöscht:\n%s
+已刪除 %d 份快照：\n%s	%d Snapshots gelöscht:\n%s
+這會永久刪除那份快照；確定的話加上 --yes	Dadurch wird der Snapshot endgültig gelöscht; zur Bestätigung --yes anhängen
+已刪除	Gelöscht
+這會刪除計畫的設定與排程（不會刪除已經做好的備份）；確定的話加上 --yes	Dadurch werden Einstellungen und Zeitplan des Plans gelöscht (vorhandene Sicherungen bleiben); zur Bestätigung --yes anhängen
+已刪除計畫（備份資料沒有動）	Plan gelöscht (Sicherungsdaten unberührt)
+已標為正常，%d 天後再提醒\n	Als in Ordnung markiert; Erinnerung in %d Tagen\n
+SSH 備份位置目前還不支援	SSH-Sicherungsziele werden noch nicht unterstützt
+備份用的外接硬碟（%s）沒有接上	Die externe Festplatte für die Sicherung (%s) ist nicht angeschlossen
+備份用的網路位置（%s）沒有連上	Der Netzwerkort für die Sicherung (%s) ist nicht verbunden
+掛載點上接的不是原本設定的那顆硬碟	An dieser Stelle ist nicht die ursprünglich eingerichtete Festplatte eingebunden
+備份資料夾不存在：%s	Sicherungsordner existiert nicht: %s
+備份位置（%s）在要備份的資料夾（%s）裡面，會一直備份自己；請換一個位置	Das Sicherungsziel (%s) liegt im zu sichernden Ordner (%s) und würde sich endlos selbst sichern; wähle einen anderen Ort
+要備份的資料夾（%s）在備份位置裡面；請換一個位置	Der zu sichernde Ordner (%s) liegt im Sicherungsziel; wähle einen anderen Ort
+在外接硬碟或網路位置上找到 restic 備份庫	restic-Repository auf einer externen Festplatte oder einem Netzwerkort gefunden
+在外接硬碟或網路位置上找到 Borg 備份庫	Borg-Repository auf einer externen Festplatte oder einem Netzwerkort gefunden
+在外接硬碟上找到 Timeshift 快照	Timeshift-Snapshots auf einer externen Festplatte gefunden
+systemd 定時器裡有備份用的排程（只能確認有排程，不能確認備份內容）	In den systemd-Timern gibt es einen Sicherungszeitplan (bestätigt nur den Zeitplan, nicht den Inhalt der Sicherung)
+cron 排程裡有備份用的指令碼	Im cron-Zeitplan gibt es ein Sicherungsskript
+ZFS 快照在同一個儲存池上；硬碟壞掉時快照也一起不見，不是異地備份	ZFS-Snapshots liegen im selben Pool; fällt die Festplatte aus, sind auch die Snapshots weg – keine externe Sicherung
+LVM 快照在同一組硬碟上，不是異地備份	LVM-Snapshots liegen auf denselben Festplatten – keine externe Sicherung
+Timeshift 只備份系統檔案（不含個人資料夾），而且通常和系統在同一顆硬碟上	Timeshift sichert nur Systemdateien (keine persönlichen Ordner) und liegt meist auf derselben Festplatte wie das System
+找到 Timeshift 的設定，但沒有快照	Timeshift-Einstellungen gefunden, aber keine Snapshots
+btrfs 快照在同一顆硬碟上，不是異地備份	btrfs-Snapshots liegen auf derselben Festplatte – keine externe Sicherung
+偵測到 restic 的設定，但找不到備份庫；請確認備份真的有在跑	restic-Einstellungen gefunden, aber kein Repository; prüfe, ob die Sicherung wirklich läuft
+偵測到 borgmatic 的設定；備份庫的最近時間要看 systemd 定時器或外接硬碟	borgmatic-Einstellungen gefunden; die letzte Zeit des Repositorys siehst du bei den systemd-Timern oder auf der externen Festplatte
+找到 rsnapshot 的快照資料夾	rsnapshot-Snapshot-Ordner gefunden
+找到 rsnapshot 的設定，但快照資料夾是空的	rsnapshot-Einstellungen gefunden, aber der Snapshot-Ordner ist leer
+從快取資料夾推測最近一次執行時間；備份實際放在哪裡要看它的設定	Der letzte Lauf wird aus dem Cache-Ordner geschätzt; wo die Sicherung liegt, steht in den Einstellungen
+找到 Back In Time 的快照資料夾	Back-In-Time-Snapshot-Ordner gefunden
+找到 Back In Time 的設定，但沒有找到快照	Back-In-Time-Einstellungen gefunden, aber keine Snapshots
+這台電腦有備份伺服器的用戶端；最近一次備份要到伺服器上看，這裡無法判斷	Dieser Computer hat einen Sicherungsserver-Client; die letzte Sicherung siehst du auf dem Server, hier lässt sie sich nicht feststellen
+只是設定了雲端帳號；有沒有排程在同步，看下面的 systemd 與 cron	Nur ein Cloud-Konto ist eingerichtet; ob ein Abgleich geplant ist, siehst du unten bei systemd und cron
+這是「同步」不是「備份」：在一邊刪掉或被勒索軟體加密，另一邊也會跟著變	Das ist „Synchronisierung“, keine „Sicherung“: Wird auf einer Seite etwas gelöscht oder von Ransomware verschlüsselt, ändert sich die andere Seite mit
+已暫停	Pausiert
+硬碟故障、誤刪、勒索軟體、被入侵時，備份是唯一能救回資料的方法。	Bei Festplattenausfall, versehentlichem Löschen, Ransomware oder einem Einbruch ist eine Sicherung die einzige Möglichkeit, deine Daten zurückzubekommen.
+建議做法：設定自動備份，並遵守 3-2-1 原則——3 份資料、2 種儲存媒體、1 份放在異地（例如另一棟房子或雲端）。按「設定備份」用精靈建立。	Empfehlung: Automatische Sicherung einrichten und die 3-2-1-Regel befolgen – 3 Kopien der Daten, auf 2 Arten von Medien, 1 davon an einem anderen Ort (z. B. in einem anderen Haus oder in der Cloud). Mit „Sicherung einrichten“ startest du den Assistenten.
+備份幾乎是空的	Die Sicherung ist fast leer
+%s（%s）最後一次備份是 %s，但裡面只有一點點資料。	%s (%s) wurde zuletzt am %s gesichert, enthält aber nur sehr wenige Daten.
+為什麼重要：備份是空的，等於沒有備份。請檢查備份的來源資料夾有沒有設對。	Warum das wichtig ist: Eine leere Sicherung ist keine Sicherung. Prüfe, ob die Quellordner richtig eingestellt sind.
+有備份，最後一次是 %s，存在 %s	Sicherung vorhanden, zuletzt %s, gespeichert auf %s
+有備份，最後一次是 %s	Sicherung vorhanden, zuletzt %s
+%s：%s，存在 %s。每次備份後會自動驗證。	%s: %s, gespeichert auf %s. Nach jeder Sicherung wird automatisch geprüft.
+%s：%s（%s）。偵測到備份工具或排程，不代表備份內容一定能還原；建議偶爾試著還原一個檔案。	%s: %s (%s). Dass ein Sicherungsprogramm oder Zeitplan erkannt wurde, heißt nicht, dass sich die Sicherung wiederherstellen lässt; probiere ab und zu, eine Datei wiederherzustellen.
+備份和原始資料在同一顆硬碟上，不是真正的備份	Die Sicherung liegt auf derselben Festplatte wie die Originaldaten und ist keine echte Sicherung
+%s 最後一次是 %s，但放在同一顆硬碟上（%s）。硬碟壞掉時，資料和備份會一起不見。	%s lief zuletzt %s, liegt aber auf derselben Festplatte (%s). Fällt sie aus, sind Daten und Sicherung zusammen weg.
+建議做法：把備份改存到外接硬碟、另一台電腦或網路位置。	Empfehlung: Sicherung auf eine externe Festplatte, einen anderen Computer oder einen Netzwerkort legen.
+最近一次備份失敗了（%s）	Die letzte Sicherung ist fehlgeschlagen (%s)
+已經 %ld 天沒有備份了	Seit %ld Tagen nicht gesichert
+最後一次成功的備份是 %s（%s，%s）。	Die letzte erfolgreiche Sicherung war %s (%s, %s).
+偵測到 %s，但無法判斷最近一次備份是什麼時候	%s erkannt, aber es lässt sich nicht feststellen, wann zuletzt gesichert wurde
+請打開那個備份工具確認最近一次備份的時間；確定有在備份的話，可以按「標為正常」。	Öffne das Sicherungsprogramm und prüfe die Zeit der letzten Sicherung; wenn du sicher bist, dass gesichert wird, klicke auf „Als in Ordnung markieren“.
+沒有偵測到任何備份	Keine Sicherung erkannt
+只找到雲端同步工具。同步不是備份：在一邊刪掉檔案、或被勒索軟體加密，另一邊也會跟著變。	Es wurden nur Cloud-Synchronisierungsprogramme gefunden. Synchronisierung ist keine Sicherung: Wird auf einer Seite etwas gelöscht oder von Ransomware verschlüsselt, ändert sich die andere Seite mit.
+沒有找到備份工具、備份排程、快照或外接硬碟上的備份。	Keine Sicherungsprogramme, Sicherungszeitpläne, Snapshots oder Sicherungen auf externen Festplatten gefunden.
+已標為正常（我用其他方式備份），%s 前不再提醒	Als in Ordnung markiert (ich sichere anders); keine Erinnerung bis %s
+備份	Sicherung
+正在檢查有沒有備份…	Suche nach Sicherungen …
+無法判斷有沒有備份（沒有安裝備份程式）	Ob es eine Sicherung gibt, lässt sich nicht feststellen (kein Sicherungsprogramm installiert)
+開啟備份	Sicherung öffnen
+設定備份	Sicherung einrichten
+標為正常	Als in Ordnung markieren
+無法判斷有沒有備份	Ob es eine Sicherung gibt, lässt sich nicht feststellen
+備份檢查沒有回應。	Die Sicherungsprüfung hat nicht geantwortet.
+沒有安裝「備份」程式，主機醫生沒辦法檢查備份。	Das Programm „Sicherung“ ist nicht installiert, daher kann der Systemarzt keine Sicherungen prüfen.
+硬碟故障、誤刪、勒索軟體、被入侵時，備份是唯一能救回資料的方法。安裝 Pomelo 備份就能自動備份，並由主機醫生追蹤。	Bei Festplattenausfall, versehentlichem Löschen, Ransomware oder einem Einbruch ist eine Sicherung die einzige Möglichkeit, deine Daten zurückzubekommen. Installiere Pomelo Sicherung, um automatisch zu sichern und den Systemarzt mitverfolgen zu lassen.
+找不到要備份的資料夾：%s（已略過）	Zu sichernder Ordner nicht gefunden: %s (übersprungen)
+已取消	Abgebrochen
+無法預估備份大小（rsync 結束碼 %d）：%s	Sicherungsgröße lässt sich nicht schätzen (rsync-Exit-Code %d): %s
+沒有任何可以備份的資料夾	Keine Ordner zum Sichern vorhanden
+備份位置的空間不夠：這次大約要 %s（外加安全餘量），只剩 %s。已停止，沒有動到原有的備份	Nicht genug Platz am Sicherungsziel: Diese Sicherung braucht etwa %s (plus Sicherheitsreserve), es sind nur noch %s frei. Angehalten; vorhandene Sicherungen wurden nicht angetastet
+預估完成	Schätzung fertig
+無法在備份位置建立資料夾	Am Sicherungsziel kann kein Ordner angelegt werden
+備份被中斷，已清掉未完成的部分；原有的備份沒有動	Die Sicherung wurde unterbrochen und der unfertige Teil entfernt; vorhandene Sicherungen wurden nicht angetastet
+備份失敗（rsync 結束碼 %d）：%s	Sicherung fehlgeschlagen (rsync-Exit-Code %d): %s
+無法寫入快照標記檔	Snapshot-Markierungsdatei kann nicht geschrieben werden
+無法完成快照（改名失敗）	Snapshot kann nicht abgeschlossen werden (Umbenennen fehlgeschlagen)
+找不到壓縮程式 %s，請先安裝	Kompressionsprogramm %s nicht gefunden; bitte installieren
+找不到 tar，請先安裝	tar nicht gefunden; bitte installieren
+加密備份需要 gpg 與你輸入的密碼	Verschlüsselte Sicherungen brauchen gpg und das eingegebene Passwort
+無法在備份位置建立檔案	Am Sicherungsziel kann keine Datei angelegt werden
+封存失敗（tar %d、壓縮 %d、加密 %d）：%s	Archivierung fehlgeschlagen (tar %d, Kompression %d, Verschlüsselung %d): %s
+封存檔是空的	Das Archiv ist leer
+無法完成封存檔（改名失敗）	Archiv kann nicht abgeschlossen werden (Umbenennen fehlgeschlagen)
+無法寫入標記檔	Markierungsdatei kann nicht geschrieben werden
+不支援這種備份位置	Diese Art von Sicherungsziel wird nicht unterstützt
+名稱不是備份快照	Der Name ist kein Sicherungs-Snapshot
+這個資料夾不是 Pomelo 備份建立的（沒有標記檔），不會刪除	Dieser Ordner wurde nicht von Pomelo Sicherung angelegt (keine Markierungsdatei) und wird nicht gelöscht
+無法刪除	Löschen nicht möglich
+備份失敗：%s	Sicherung fehlgeschlagen: %s
+備份完成，但有些檔案沒有備份：%s	Sicherung abgeschlossen, aber einige Dateien wurden nicht gesichert: %s
+略過了 %d 個檔案。	%d Dateien übersprungen.
+備份完成：%s	Sicherung abgeschlossen: %s
+這個計畫已經有備份正在進行	Für diesen Plan läuft bereits eine Sicherung
+現在用電池，依設定略過這次備份	Gerät läuft im Akkubetrieb; diese Sicherung wird laut Einstellung übersprungen
+SSH 備份位置目前還不支援，請先把遠端位置掛載（例如 SMB、NFS、sshfs）再選它	SSH-Sicherungsziele werden noch nicht unterstützt; binde den entfernten Ort zuerst ein (z. B. SMB, NFS oder sshfs) und wähle ihn dann
+找不到 rsync，請先安裝（備份快照要用它）	rsync nicht gefunden; bitte installieren (Snapshot-Sicherungen brauchen es)
+無法建立備份資料夾	Sicherungsordner kann nicht angelegt werden
+無法在備份位置建立資料夾（沒有寫入權限？）	Am Sicherungsziel kann kein Ordner angelegt werden (keine Schreibberechtigung?)
+備份位置裡已經有一個不是這個計畫建立的同名資料夾，為了不混在一起，已停止	Am Sicherungsziel gibt es schon einen gleichnamigen Ordner, der nicht von diesem Plan stammt; zur Vermeidung von Vermischung angehalten
+無法寫入備份位置（沒有寫入權限？）	Auf das Sicherungsziel kann nicht geschrieben werden (keine Schreibberechtigung?)
+備份位置不能寫入	Das Sicherungsziel ist nicht beschreibbar
+這個備份位置的檔案系統不支援硬連結（例如 FAT／exFAT），請改用「封存模式」	Das Dateisystem dieses Sicherungsziels unterstützt keine Hardlinks (z. B. FAT/exFAT); verwende stattdessen den „Archivmodus“
+系統磁碟的剩餘空間太少（不到 64 MB），已停止備份	Auf dem Systemdatenträger ist fast kein Platz mehr frei (unter 64 MB); Sicherung angehalten
+快速驗證發現 %d 個檔案與來源不同、%d 個遺失	Die Schnellprüfung fand %d Dateien, die von der Quelle abweichen, und %d fehlende
+備份完成：封存檔大小 %s	Sicherung abgeschlossen: Archivgröße %s
+備份完成：%ld 個檔案，這次新增 %s	Sicherung abgeschlossen: %ld Dateien, diesmal %s hinzugekommen
+備份完成，但有 %d 個檔案沒有備份（沒有權限或備份時消失）	Sicherung abgeschlossen, aber %d Dateien wurden nicht gesichert (keine Berechtigung oder während der Sicherung verschwunden)
+；依保留策略清掉 %d 份舊快照	; %d alte Snapshots gemäß Aufbewahrungsregel entfernt
+整個家目錄	Gesamter Home-Ordner
+ 等 %d 個資料夾	 und %d weitere Ordner
+每小時（第 %d 分）	Stündlich (zu Minute %d)
+每天 %02d:%02d	Täglich um %02d:%02d
+每週%s %02d:%02d	Wöchentlich %s um %02d:%02d
+每月 %d 日 %02d:%02d	Monatlich am %d. um %02d:%02d
+外接硬碟插上時	Wenn die externe Festplatte angeschlossen wird
+只在手動時備份	Nur manuell sichern
+開始備份：%s	Sicherung startet: %s
+輸入備份密碼	Sicherungspasswort eingeben
+這個計畫的備份是加密的。密碼不會存在這台電腦上；忘記就無法找回備份，請務必記好。	Die Sicherung dieses Plans ist verschlüsselt. Das Passwort wird nicht auf diesem Computer gespeichert; wenn du es vergisst, ist die Sicherung nicht mehr zu retten – merke es dir unbedingt.
+正在取消…	Wird abgebrochen …
+無法儲存	Speichern nicht möglich
+已暫停：%s	Pausiert: %s
+已繼續：%s	Fortgesetzt: %s
+找不到備份資料夾（外接硬碟沒接上？）	Sicherungsordner nicht gefunden (externe Festplatte nicht angeschlossen?)
+還沒有可以驗證的快照	Noch kein Snapshot zum Prüfen vorhanden
+%s（複本）	%s (Kopie)
+無法複製	Kopieren nicht möglich
+已複製為新計畫（已暫停）：%s	Als neuer Plan kopiert (pausiert): %s
+刪除這個備份計畫？	Diesen Sicherungsplan löschen?
+只會刪除計畫的設定與排程，之後不再自動備份。已經做好的備份資料夾預設不會動，你仍然可以用檔案管理員取回檔案。	Es werden nur Einstellungen und Zeitplan des Plans gelöscht; es wird nicht mehr automatisch gesichert. Vorhandene Sicherungsordner bleiben standardmäßig unberührt, und du kannst Dateien weiterhin mit Dateien zurückholen.
+同時刪除這個計畫所有的備份資料（無法復原）	Auch alle Sicherungsdaten dieses Plans löschen (nicht rückgängig zu machen)
+會刪除所有由 Pomelo 備份建立的快照。刪除之前請確定你不再需要它們。其他不是這個工具建立的檔案不會被刪除。	Es werden alle von Pomelo Sicherung angelegten Snapshots gelöscht. Stelle vorher sicher, dass du sie nicht mehr brauchst. Andere Dateien, die nicht von diesem Programm stammen, werden nicht gelöscht.
+刪除計畫	Plan löschen
+取消	Abbrechen
+取消備份	Sicherung abbrechen
+立即備份	Jetzt sichern
+繼續	Fortsetzen
+暫停	Pausieren
+編輯…	Bearbeiten …
+還原…	Wiederherstellen …
+複製為新計畫	Als neuen Plan kopieren
+開啟備份資料夾	Sicherungsordner öffnen
+驗證最新的快照	Neuesten Snapshot prüfen
+檢視紀錄	Protokoll anzeigen
+刪除計畫…	Plan löschen …
+已標為正常，90 天後再提醒	Als in Ordnung markiert; Erinnerung in 90 Tagen
+標為正常？	Als in Ordnung markieren?
+如果你已經用別的方式備份（例如另一個備份程式、雲端備份服務、公司的備份系統），可以標為正常。90 天後會再問你一次。\n\n要記得：同步（Dropbox、Nextcloud 之類）不是備份。	Wenn du schon anders sicherst (z. B. mit einem anderen Sicherungsprogramm, einem Cloud-Sicherungsdienst oder dem Sicherungssystem deiner Firma), kannst du das als in Ordnung markieren. In 90 Tagen wirst du erneut gefragt.\n\nDenk daran: Synchronisierung (Dropbox, Nextcloud und Ähnliches) ist keine Sicherung.
+立即備份全部	Alle jetzt sichern
+開始備份	Sicherung starten
+＋ 新增計畫	+ Neuer Plan
+正在檢查電腦上的備份…	Suche nach Sicherungen auf diesem Computer …
+沒有設定備份	Keine Sicherung eingerichtet
+電腦壞掉、誤刪檔案或中了勒索軟體時，沒有備份就救不回來。設定只要三步，之後會自動執行。	Wenn der Computer kaputtgeht, du Dateien versehentlich löschst oder Ransomware zuschlägt, ist ohne Sicherung nichts zu retten. Die Einrichtung dauert nur drei Schritte, danach läuft alles automatisch.
+正在備份…	Sicherung läuft …
+備份在背景進行，可以關掉這個視窗；進度會在下面顯示。	Die Sicherung läuft im Hintergrund; du kannst dieses Fenster schließen. Der Fortschritt wird unten angezeigt.
+還沒有成功備份過	Noch nie erfolgreich gesichert
+計畫已經設定好了。按計畫上的「立即備份」做第一次備份。	Der Plan ist eingerichtet. Klicke beim Plan auf „Jetzt sichern“, um die erste Sicherung zu machen.
+備份正常：最近一次 %s成功	Sicherung in Ordnung: Letzte Sicherung %s erfolgreich
+為什麼重要，怎麼做	Warum das wichtig ist und was zu tun ist
+標為正常（我用其他方式備份）	Als in Ordnung markieren (ich sichere anders)
+已標為正常，%s 前不再提醒	Als in Ordnung markiert; keine Erinnerung bis %s
+取消標記	Markierung entfernen
+為什麼要備份？	Warum sichern?
+硬碟壞掉：硬碟遲早會壞，壞了裡面的照片與文件就拿不回來。	Festplattenausfall: Festplatten gehen früher oder später kaputt, und die Fotos und Dokumente darauf sind dann weg.
+誤刪或改壞：備份可以回到昨天、上個月的樣子。	Versehentlich gelöscht oder kaputtgemacht: Mit einer Sicherung kehrst du zum Stand von gestern oder vom letzten Monat zurück.
+勒索軟體、被入侵：檔案被加密時，沒被碰到的備份是唯一的出路。	Ransomware, Einbruch: Sind Dateien verschlüsselt, ist eine unberührte Sicherung der einzige Ausweg.
+三步設定：選要備份什麼 → 選存到哪裡 → 選多久備份一次。之後由系統排程自動執行，不用一直開著。	Drei Schritte: auswählen, was gesichert wird, wohin und wie oft. Danach läuft es automatisch über den System-Zeitplan; das Programm muss nicht geöffnet bleiben.
+最近備份	Letzte Sicherung
+還沒有成功的備份	Noch keine erfolgreiche Sicherung
+下次排程	Nächster Lauf
+沒有自動排程	Kein automatischer Zeitplan
+備份資料量	Sicherungsgröße
+最新一份快照	Neuester Snapshot
+快照數	Snapshots
+每份都是完整的資料夾	Jeder ist ein vollständiger Ordner
+備份位置沒接上	Sicherungsziel nicht verbunden
+備份位置剩餘空間	Freier Platz am Sicherungsziel
+近 30 天 %d 次成功、%d 次失敗	Letzte 30 Tage: %d erfolgreich, %d fehlgeschlagen
+成功率	Erfolgsquote
+還沒有紀錄	Noch keine Einträge
+備份計畫	Sicherungspläne
+%s　→　%s	%s  →  %s
+%s　下次：%s	%s  Nächste: %s
+備份中	Sicherung läuft
+還沒有執行過	Noch nie ausgeführt
+最近：%s　%s	Zuletzt: %s  %s
+成功	Erfolgreich
+成功（有警告）	Erfolgreich (mit Warnungen)
+失敗	Fehlgeschlagen
+%s：已處理 %ld／%ld 個檔案　%s　速度 %s/秒　剩下約 %s	%s: %ld von %ld Dateien verarbeitet  %s  Tempo %s/s  noch etwa %s
+計算中	Wird berechnet
+驗證	Prüfen
+整理	Aufräumen
+編輯	Bearbeiten
+還原	Wiederherstellen
+紀錄	Protokoll
+電腦上其他的備份跡象	Weitere Sicherungsspuren auf diesem Computer
+偵測到備份工具的設定，不等於備份有效；只有「最後一次」的時間可信。	Dass die Einstellungen eines Sicherungsprogramms gefunden wurden, heißt nicht, dass die Sicherung funktioniert; nur die Zeit der „letzten“ Sicherung ist verlässlich.
+同步，不算備份	Synchronisierung, keine Sicherung
+最後一次：%s	Zuletzt: %s
+最後一次：未知	Zuletzt: unbekannt
+和系統在同一顆硬碟上：硬碟壞掉就一起不見	Auf derselben Festplatte wie das System: Fällt sie aus, ist beides weg
+好	Gut
+選擇資料夾	Ordner wählen
+↑ 上一層	↑ Nach oben
+家目錄	Home
+（這裡沒有其他資料夾）	(Hier gibt es keine weiteren Ordner)
+顯示隱藏的資料夾	Versteckte Ordner anzeigen
+選擇這個資料夾	Diesen Ordner wählen
+輸入密碼	Passwort eingeben
+確定	OK
+還原：複製 %ld 個檔案，略過 %ld 個，失敗 %ld 個%s%s	Wiederherstellung: %ld Dateien kopiert, %ld übersprungen, %ld fehlgeschlagen%s%s
+已刪除 %d 份快照	%d Snapshots gelöscht
+無法開始	Start nicht möglich
+無法建立背景工作。	Hintergrundaufgabe kann nicht angelegt werden.
+正在驗證…	Wird geprüft …
+正在計算要還原的內容…	Es wird berechnet, was wiederhergestellt wird …
+正在還原…	Wird wiederhergestellt …
+正在刪除…	Wird gelöscht …
+可以取消；已經還原的檔案不會被刪除	Du kannst abbrechen; bereits wiederhergestellte Dateien werden nicht gelöscht
+一次最多選 48 項；可以改選上一層的資料夾	Höchstens 48 Einträge auf einmal; du kannst stattdessen den übergeordneten Ordner wählen
+已刪除這份快照	Snapshot gelöscht
+刪除這份快照？	Diesen Snapshot löschen?
+只會刪除這一份由 Pomelo 備份建立的快照；其他日期的快照不受影響（共用的檔案仍然保留在其他快照裡）。\n\n刪除後無法復原。	Es wird nur dieser eine von Pomelo Sicherung angelegte Snapshot gelöscht; Snapshots anderer Tage bleiben unberührt (gemeinsam genutzte Dateien bleiben in den anderen Snapshots erhalten).\n\nDas lässt sich nicht rückgängig machen.
+刪除快照	Snapshot löschen
+還原整份快照…	Ganzen Snapshot wiederherstellen …
+在檔案管理員開啟	In Dateien öffnen
+驗證（快速）	Prüfen (schnell)
+完整驗證（比對每個檔案）	Vollständig prüfen (jede Datei vergleichen)
+刪除此快照…	Diesen Snapshot löschen …
+載入中…	Wird geladen …
+還沒有備份計畫	Noch kein Sicherungsplan
+設定備份並做過一次之後，就能在這裡挑日期、挑檔案還原。	Wenn du eine Sicherung eingerichtet und einmal ausgeführt hast, kannst du hier Datum und Dateien zum Wiederherstellen auswählen.
+這個計畫還沒有備份	Dieser Plan hat noch keine Sicherung
+到備份頁按「立即備份」做第一次備份，或檢查備份位置有沒有接上。	Klicke auf der Sicherungsseite auf „Jetzt sichern“ für die erste Sicherung, oder prüfe, ob das Sicherungsziel verbunden ist.
+這個檔案在以下的備份裡有舊版本。挑一個還原，現在的檔案不會被蓋掉（會另存成帶時間的副本）。	Von dieser Datei gibt es ältere Versionen in den Sicherungen unten. Wähle eine zum Wiederherstellen; die aktuelle Datei wird nicht überschrieben (die Version wird als Kopie mit Zeitstempel abgelegt).
+備份裡找不到這個檔案的舊版本。	In den Sicherungen wurde keine ältere Version dieser Datei gefunden.
+大小 %s　修改時間 %s	Größe %s  Geändert %s
+還原這個版本	Diese Version wiederherstellen
+瀏覽整份備份…	Ganze Sicherung durchsuchen …
+選一個日期	Datum wählen
+%s　%s　%ld 個檔案　%s	%s  %s  %ld Dateien  %s
+有警告	Mit Warnungen
+這份是「封存檔」（tar 壓縮檔）：不能逐一瀏覽，但可以還原整份，或在終端機用 pomelo-backup --restore 指定路徑。\n還原整份時會依照上面的衝突規則處理，不會蓋掉現有的檔案。	Dies ist ein „Archiv“ (tar-Datei): Es lässt sich nicht einzeln durchsuchen, aber du kannst alles wiederherstellen oder im Terminal pomelo-backup --restore mit bestimmten Pfaden verwenden.\nBeim Wiederherstellen des Ganzen gelten die Konfliktregeln oben; vorhandene Dateien werden nicht überschrieben.
+‹ 上一層	‹ Nach oben
+備份內容	Inhalt der Sicherung
+搜尋這個資料夾的檔名	Dateinamen in diesem Ordner suchen
+沒有符合的檔名	Keine passenden Dateinamen
+這個資料夾是空的	Dieser Ordner ist leer
+%d 項　（載入 %ld 毫秒）	%d Einträge  (in %ld ms geladen)
+還原到	Wiederherstellen nach
+原位置（不會蓋掉現有檔案）	Ursprünglicher Ort (vorhandene Dateien werden nicht überschrieben)
+另一個資料夾	Anderer Ordner
+變更…	Ändern …
+同名的檔案預設保留現有的；預覽時可以改成「用備份覆蓋」（現有的先移到「還原前備份」）或「兩者都保留」。	Bei gleichnamigen Dateien bleibt standardmäßig die vorhandene erhalten; in der Vorschau kannst du auf „Mit Sicherung überschreiben“ (die vorhandene wird zuerst nach „Vor Wiederherstellung“ verschoben) oder „Beide behalten“ umstellen.
+還原所選的 %d 項…	Die %d ausgewählten wiederherstellen …
+在清單勾選要還原的檔案或資料夾	Markiere in der Liste die Dateien oder Ordner zum Wiederherstellen
+開啟資料夾	Ordner öffnen
+略過	Übersprungen
+全部	Alle
+%ld 個檔案　%s　耗時 %ld 秒	%ld Dateien  %s  Dauer %ld s
+快照：%s　結束碼 %d	Snapshot: %s  Exit-Code %d
+略過 %d 個檔案	%d Dateien übersprungen
+還沒有紀錄。備份、驗證與還原做過之後會記在這裡（只記時間、數量與訊息，不含檔案內容）。	Noch keine Einträge. Sicherungen, Prüfungen und Wiederherstellungen werden hier protokolliert (nur Zeiten, Anzahlen und Meldungen, keine Dateiinhalte).
+設定	Einstellungen
+提醒	Erinnerungen
+超過幾天沒有備份就提醒	Erinnern, wenn so viele Tage nicht gesichert wurde
+%d 天	%d Tage
+提醒會用桌面通知（同一件事 24 小時只通知一次），點通知會開啟這個程式。	Erinnerungen erscheinen als Desktop-Benachrichtigung (für dieselbe Sache nur einmal in 24 Stunden); ein Klick darauf öffnet dieses Programm.
+已標為正常（我用其他方式備份），%s 之前不再提醒。	Als in Ordnung markiert (ich sichere anders); keine Erinnerung vor %s.
+沒有標記。如果你用別的程式或服務備份，可以在備份頁的建議下方按「標為正常」，90 天後會再問。	Nicht markiert. Wenn du mit einem anderen Programm oder Dienst sicherst, klicke auf der Sicherungsseite unter dem Hinweis auf „Als in Ordnung markieren“; nach 90 Tagen wirst du erneut gefragt.
+排程與需要的程式	Zeitplan und benötigte Programme
+排程：systemd 使用者定時器（時間到才執行，跑完就結束；關機時錯過的，開機後補跑）	Zeitplan: systemd-Benutzer-Timer (läuft, wenn es so weit ist, und endet danach; was bei ausgeschaltetem Gerät verpasst wurde, wird nach dem Start nachgeholt)
+排程：這個工作階段沒有 systemd 使用者服務，請用 crontab 或登入時執行 pomelo-backup --run-all-due	Zeitplan: In dieser Sitzung gibt es keine systemd-Benutzerdienste; nutze crontab oder führe beim Anmelden pomelo-backup --run-all-due aus
+快照備份必須	Für Snapshot-Sicherungen erforderlich
+封存檔必須	Für Archive erforderlich
+封存檔壓縮（建議）	Archivkompression (empfohlen)
+封存檔壓縮的備用	Ersatz für die Archivkompression
+加密封存檔（選用）	Archivverschlüsselung (optional)
+找不到：請用軟體中心安裝	Nicht gefunden: über Software installieren
+資料放在哪裡	Wo die Daten liegen
+設定：%s	Einstellungen: %s
+紀錄：%s	Protokoll: %s
+開啟設定資料夾	Einstellungsordner öffnen
+主機醫生	Systemarzt
+主機醫生會檢查「有沒有備份」，並在總覽顯示備份卡片。	Der Systemarzt prüft, „ob es eine Sicherung gibt“, und zeigt in der Übersicht eine Sicherungskarte an.
+開啟主機醫生	Systemarzt öffnen
+完整驗證結果	Ergebnis der vollständigen Prüfung
+驗證結果	Prüfergebnis
+無法還原	Wiederherstellung nicht möglich
+找不到要還原的項目	Nichts zum Wiederherstellen gefunden
+複製了 %ld 個檔案（%s）。\n同名衝突 %ld 個，其中略過 %ld 個。%s%s	%ld Dateien kopiert (%s).\n%ld Namenskonflikte, davon %ld übersprungen. %s%s
+\n有檔案失敗：	\nBei einigen Dateien ist es fehlgeschlagen:
+\n\n被覆蓋的檔案已先移到：\n%s	\n\nÜberschriebene Dateien wurden verschoben nach:\n%s
+還原已取消	Wiederherstellung abgebrochen
+還原完成，但有問題	Wiederherstellung abgeschlossen, aber mit Problemen
+還原完成	Wiederherstellung abgeschlossen
+還原整份快照？	Ganzen Snapshot wiederherstellen?
+還原預覽	Vorschau der Wiederherstellung
+會還原 %ld 個檔案、%ld 個資料夾（%s）到：%s	Es werden %ld Dateien und %ld Ordner (%s) wiederhergestellt nach: %s
+原來的位置	Ursprünglicher Ort
+其中 %ld 個檔案已經存在。要怎麼處理？	%ld dieser Dateien existieren bereits. Wie soll verfahren werden?
+保留現有的	Vorhandene behalten
+用備份覆蓋	Mit Sicherung überschreiben
+兩者都保留	Beide behalten
+同名的檔案不動，只還原現在沒有的。（最安全，預設）	Gleichnamige Dateien bleiben unberührt, es werden nur fehlende wiederhergestellt. (Am sichersten, Standard)
+現有的同名檔案會先被移到「還原前備份」資料夾，再放回備份的版本；不會直接蓋掉。	Vorhandene gleichnamige Dateien werden zuerst in den Ordner „Vor Wiederherstellung“ verschoben, dann kommt die Version aus der Sicherung zurück; nichts wird direkt überschrieben.
+現有的檔案不動，備份的版本另存成帶時間後綴的副本。	Vorhandene Dateien bleiben unberührt; die Version aus der Sicherung wird als Kopie mit Zeitstempel im Namen abgelegt.
+沒有同名的檔案，不會覆蓋任何東西。	Es gibt keine gleichnamigen Dateien, also wird nichts überschrieben.
+這是整份還原：資料量可能很大，會寫入很多檔案。建議先還原到「另一個資料夾」確認內容，再自己搬。	Das ist eine vollständige Wiederherstellung: Sie kann groß sein und viele Dateien schreiben. Stelle zuerst in einen „Anderen Ordner“ wieder her, prüfe den Inhalt und verschiebe dann selbst.
+我了解，繼續	Verstanden, weiter
+不限	Unbegrenzt
+略過大於 100 MB	Dateien über 100 MB überspringen
+略過大於 1 GB	Dateien über 1 GB überspringen
+略過大於 5 GB	Dateien über 5 GB überspringen
+文件	Dokumente
+文件、試算表、簡報	Dokumente, Tabellen, Präsentationen
+圖片	Bilder
+照片與圖片	Fotos und Bilder
+影片	Videos
+影片檔案（通常很大）	Videodateien (meist groß)
+音樂	Musik
+音樂檔案	Musikdateien
+桌面	Schreibtisch
+放在桌面上的檔案	Dateien auf dem Schreibtisch
+下載	Downloads
+下載資料夾（常常只是暫時的）	Download-Ordner (oft nur vorübergehend)
+瀏覽器與郵件資料	Browser- und Maildaten
+書籤、密碼庫、郵件（快取會自動排除）	Lesezeichen, Passwortspeicher, Mails (Caches werden automatisch ausgeschlossen)
+Pomelo 設定	Pomelo-Einstellungen
+桌面設定、行事曆等（~/.config/pomelo、~/.local/share/pomelo）	Desktop-Einstellungen, Kalender usw. (~/.config/pomelo, ~/.local/share/pomelo)
+系統設定（選用，需要管理員權限）	Systemeinstellungen (optional, braucht Administratorrechte)
+/etc、已安裝套件清單、crontab、系統單元、使用者清單	/etc, Liste der installierten Pakete, crontab, Systemeinheiten, Benutzerliste
+家目錄裡的全部（自動排除快取與垃圾桶）	Alles im Home-Ordner (Caches und Papierkorb werden automatisch ausgeschlossen)
+本機的「Backups」資料夾	Lokaler Ordner „Backups“
+無法開啟計畫	Plan kann nicht geöffnet werden
+不能用這個資料夾	Dieser Ordner kann nicht verwendet werden
+自訂資料夾最多 8 個	Höchstens 8 eigene Ordner
+不能用這個位置	Dieser Ort kann nicht verwendet werden
+備份什麼	Was sichern
+備份到哪裡	Wohin sichern
+多久備份一次	Wie oft
+確認	Bestätigen
+不能寫入：請檢查權限，或選別的位置	Nicht beschreibbar: Berechtigungen prüfen oder anderen Ort wählen
+空間可能不夠：預估要 %s（含餘量），只剩 %s	Der Platz reicht eventuell nicht: geschätzt %s nötig (mit Reserve), nur %s frei
+備份在同一顆硬碟上，硬碟壞掉就一起不見——最好選外接硬碟或另一台電腦	Die Sicherung läge auf derselben Festplatte; bei einem Ausfall wäre beides weg – besser eine externe Festplatte oder ein anderer Computer
+和要備份的資料在同一顆硬碟上，硬碟壞掉就一起不見	Auf derselben Festplatte wie die zu sichernden Daten; bei einem Ausfall ist beides weg
+這個檔案系統（例如 FAT／exFAT）不支援硬連結與權限：會改用「封存模式」（壓縮成 tar 檔）	Dieses Dateisystem (z. B. FAT/exFAT) unterstützt keine Hardlinks und Berechtigungen: Es wird stattdessen der „Archivmodus“ (komprimierte tar-Datei) verwendet
+可以寫入，空間夠	Beschreibbar, genug Platz
+外接硬碟	Externe Festplatte
+磁碟	Datenträger
+網路位置	Netzwerkort
+本機	Dieser Computer
+找不到 pomelo-backup-admin：系統設定的備份需要安裝它	pomelo-backup-admin nicht gefunden: Für die Sicherung der Systemeinstellungen muss es installiert sein
+計畫已儲存，但無法建立排程：%s\n\n沒有 systemd 使用者服務時，可以把這一行加進 crontab（crontab -e）：\n%s\n\n登入時執行 pomelo-backup --run-all-due 也能補跑錯過的備份。	Der Plan wurde gespeichert, aber der Zeitplan konnte nicht angelegt werden: %s\n\nOhne systemd-Benutzerdienste kannst du diese Zeile in die crontab eintragen (crontab -e):\n%s\n\nWenn du beim Anmelden pomelo-backup --run-all-due ausführst, werden auch verpasste Sicherungen nachgeholt.
+排程需要手動設定	Zeitplan muss von Hand eingerichtet werden
+這個登入工作階段沒有 systemd 使用者服務，所以沒有自動建立排程。\n\n請把這一行加進 crontab（crontab -e）：\n%s\n\n也可以讓登入時執行 pomelo-backup --run-all-due，補跑錯過的備份。	In dieser Anmeldesitzung gibt es keine systemd-Benutzerdienste, daher wurde kein Zeitplan automatisch angelegt.\n\nTrage diese Zeile in die crontab ein (crontab -e):\n%s\n\nDu kannst auch beim Anmelden pomelo-backup --run-all-due ausführen, um verpasste Sicherungen nachzuholen.
+已儲存，開始第一次備份：%s	Gespeichert, erste Sicherung startet: %s
+已儲存：%s	Gespeichert: %s
+我的備份	Meine Sicherung
+要備份什麼？	Was soll gesichert werden?
+勾選要保護的東西。右邊的大小是估計值，在背景計算，不會卡住畫面。	Wähle aus, was du schützen willst. Die Größen rechts sind Schätzungen, im Hintergrund berechnet, ohne das Fenster zu blockieren.
+已包含在「整個家目錄」裡	Bereits in „Gesamter Home-Ordner“ enthalten
+找不到這個資料夾	Dieser Ordner wurde nicht gefunden
+需要管理員同意	Zustimmung des Administrators nötig
+估計中…	Wird geschätzt …
+自訂資料夾	Eigene Ordner
+＋ 新增資料夾…	+ Ordner hinzufügen …
+移除	Entfernen
+可以加入任何資料夾；沒有加也沒關係。	Du kannst beliebige Ordner hinzufügen; du musst aber keine hinzufügen.
+不備份這些	Nicht sichern
+快取、垃圾桶、虛擬機與容器的大型映像檔預設不備份（那些請在各自的程式裡備份）	Caches, Papierkorb sowie große Abbilder von virtuellen Maschinen und Containern werden standardmäßig nicht gesichert (diese sicherst du in den jeweiligen Programmen)
+新增排除規則，例如 *.iso 或 node_modules（萬用字元 * ?，不是正規表示式）	Ausschlussregel hinzufügen, z. B. *.iso oder node_modules (Platzhalter * ?, keine regulären Ausdrücke)
+新增	Hinzufügen
+這個規則不合法（不能以空白或 + - ! # ; : 開頭）	Diese Regel ist ungültig (darf nicht mit Leerzeichen oder + - ! # ; : beginnen)
+還原預設	Standard wiederherstellen
+大檔案：	Große Dateien:
+要備份到哪裡？	Wohin soll gesichert werden?
+最好是另一顆硬碟（例如外接硬碟）；和資料在同一顆硬碟上，硬碟壞掉時就一起不見。	Am besten auf eine andere Festplatte (z. B. eine externe); liegt die Sicherung auf derselben Festplatte wie die Daten, ist bei einem Ausfall beides weg.
+%s　可用 %s／共 %s　%s	%s  %s frei von %s  %s
+沒有偵測到外接硬碟。插上硬碟之後按「重新偵測」，或選下面的自訂位置。	Keine externe Festplatte erkannt. Schließe eine an und klicke auf „Erneut suchen“, oder wähle unten einen eigenen Ort.
+重新偵測	Erneut suchen
+選擇其他資料夾…	Anderen Ordner wählen …
+網路位置請先掛載（SMB、NFS、sshfs）再選它；SSH 目的地目前還不支援。	Binde einen Netzwerkort zuerst ein (SMB, NFS, sshfs) und wähle ihn dann; SSH-Ziele werden noch nicht unterstützt.
+備份格式	Sicherungsformat
+快照（建議）	Snapshot (empfohlen)
+封存檔（tar＋壓縮）	Archiv (tar + Kompression)
+每次備份是一個完整的資料夾，用檔案管理員就能瀏覽；沒有變的檔案共用硬連結，不佔額外空間。	Jede Sicherung ist ein vollständiger Ordner, den du mit Dateien durchsuchen kannst; unveränderte Dateien teilen sich Hardlinks und brauchen keinen zusätzlichen Platz.
+每次備份壓縮成一個 .tar 檔，可以選擇加密；不需要檔案系統支援硬連結，但每次都是完整備份，比較佔空間。	Jede Sicherung wird zu einer .tar-Datei komprimiert, auf Wunsch verschlüsselt; Hardlink-Unterstützung ist nicht nötig, aber jede Sicherung ist vollständig und braucht mehr Platz.
+多久備份一次，保留多久？	Wie oft sichern, wie lange behalten?
+時間到會由系統排程自動備份；電腦關機時錯過的，開機後會補跑。	Zur gegebenen Zeit sichert der System-Zeitplan automatisch; was bei ausgeschaltetem Computer verpasst wurde, wird nach dem Start nachgeholt.
+頻率	Häufigkeit
+每小時	Stündlich
+每天	Täglich
+每週	Wöchentlich
+每月	Monatlich
+手動	Manuell
+週一	Mo
+週二	Di
+週三	Mi
+週四	Do
+週五	Fr
+週六	Sa
+週日	So
+星期	Wochentag
+%d 日	%d.
+每小時的第	Minute der Stunde
+%d 分	%d Min.
+時間	Uhrzeit
+預設凌晨 2 點，電腦通常沒人用	Standardmäßig 2 Uhr nachts, wenn der Computer meist nicht benutzt wird
+備份用的外接硬碟插上之後，每 30 分鐘內會偵測到並備份一次（目的地沒接上時會立刻結束，不耗電）。一次插上只備份一次。	Nach dem Anschließen der Sicherungsfestplatte wird sie innerhalb von 30 Minuten erkannt und einmal gesichert (ist das Ziel nicht verbunden, endet es sofort und verbraucht keinen Strom). Pro Anschließen wird nur einmal gesichert.
+不自動備份，需要時按「立即備份」。很容易忘記，建議選一個頻率。	Keine automatische Sicherung; klicke bei Bedarf auf „Jetzt sichern“. Das vergisst man leicht, daher empfehlen wir, eine Häufigkeit zu wählen.
+保留多久	Aufbewahrung
+每天一份，保留最近	Eine pro Tag, die letzten
+每週一份，保留	Eine pro Woche, die letzten
+%d 週	%d Wochen
+每月一份，保留	Eine pro Monat, die letzten
+%d 月	%d Monate
+封存模式每份都是完整的壓縮檔，保留 %d 份大約會佔用 %s（沒壓縮前的資料量乘以份數）。	Im Archivmodus ist jede Kopie eine vollständige komprimierte Datei; %d Kopien belegen etwa %s (unkomprimierte Datenmenge mal Anzahl der Kopien).
+大約會佔用 %s ～ %s：第一份是全部資料，之後只多出有變動的檔案（沒變的共用硬連結）。照每天約 5%% 的檔案有變動估計。	Etwa %s bis %s: Der erste Snapshot enthält alle Daten, danach kommen nur geänderte Dateien dazu (unveränderte teilen sich Hardlinks). Geschätzt bei etwa 5%% geänderten Dateien pro Tag.
+空間不足時，自動刪掉最舊的快照（預設關閉）	Bei Platzmangel die ältesten Snapshots automatisch löschen (standardmäßig aus)
+關閉時，空間不夠就停止備份並通知你，不會動既有的備份。	Wenn aus: Reicht der Platz nicht, wird die Sicherung angehalten und du wirst benachrichtigt; vorhandene Sicherungen werden nicht angetastet.
+其他選項	Weitere Optionen
+只在插電時備份	Nur am Netzteil sichern
+低優先權（不拖慢你正在做的事）	Niedrige Priorität (bremst deine aktuelle Arbeit nicht aus)
+備份後快速驗證（比對檔案數與抽樣內容）	Schnellprüfung nach der Sicherung (vergleicht Dateianzahl und Stichproben)
+通知	Benachrichtigungen
+只在失敗時	Nur bei Fehlern
+每次都通知	Jedes Mal
+不通知	Keine
+用密碼加密（gpg）	Mit Passwort verschlüsseln (gpg)
+加密只能用在「封存檔」格式（上一步可以選）；也可以把備份放在已加密的硬碟上。	Verschlüsselung geht nur beim Format „Archiv“ (im vorigen Schritt wählbar); du kannst die Sicherung auch auf einer verschlüsselten Festplatte ablegen.
+密碼不會存在這台電腦上，每次備份與還原都要你輸入；忘記就無法找回。加密的備份只能手動執行。	Das Passwort wird nicht auf diesem Computer gespeichert; du musst es bei jeder Sicherung und Wiederherstellung eingeben; wenn du es vergisst, ist es nicht wiederherstellbar. Verschlüsselte Sicherungen lassen sich nur manuell ausführen.
+計畫名稱	Planname
+例如：文件 → 外接硬碟	Zum Beispiel: Dokumente → externe Festplatte
+看一下摘要，沒問題就儲存。之後隨時可以在備份頁修改。	Sieh dir die Zusammenfassung an und speichere, wenn alles stimmt. Auf der Sicherungsseite kannst du sie jederzeit ändern.
+%s　（%s%s）	%s  (%s%s)
+備份到	Sichern nach
+格式	Format
+快照（可用檔案管理員瀏覽）	Snapshot (mit Dateien durchsuchbar)
+封存檔，加密	Archiv, verschlüsselt
+多久一次	Wie oft
+保留	Aufbewahrung
+最近 %d 天每天一份、%d 週每週一份、%d 個月每月一份	Letzte %d Tage täglich, %d Wochen wöchentlich, %d Monate monatlich
+第一次備份	Erste Sicherung
+約 %s（依硬碟速度而定；之後只傳有變動的檔案，通常很快）	Etwa %s (hängt von der Festplattengeschwindigkeit ab; danach werden nur geänderte Dateien übertragen, meist schnell)
+1 分鐘內	Unter 1 Minute
+不備份	Nicht sichern
+%d 項排除規則%s	%d Ausschlussregeln%s
+，並略過大檔案	, große Dateien werden übersprungen
+你勾選了「系統設定」：按儲存後會跳出管理員密碼視窗，由 pomelo-backup-admin 安裝每天一次的匯出（只讀 /etc 與套件清單）。不同意的話，這一項就不會有內容，其他備份照常進行。	Du hast „Systemeinstellungen“ gewählt: Nach dem Speichern erscheint eine Abfrage des Administratorpassworts, damit pomelo-backup-admin einen täglichen Export einrichten kann (liest nur /etc und die Paketliste). Lehnst du ab, bleibt dieser Punkt leer; die übrigen Sicherungen laufen wie gewohnt.
+加密的備份只能手動執行（按「立即備份」會問你密碼）。記好密碼：忘記就無法找回。	Verschlüsselte Sicherungen lassen sich nur manuell ausführen („Jetzt sichern“ fragt nach dem Passwort). Merke dir das Passwort gut: Wenn du es vergisst, ist es nicht wiederherstellbar.
+編輯備份計畫	Sicherungsplan bearbeiten
+上一步	Zurück
+下一步	Weiter
+請至少選一項要備份的東西	Wähle mindestens eine Sache zum Sichern
+請選一個可以用的備份位置	Wähle ein verwendbares Sicherungsziel
+只儲存	Nur speichern
+儲存並現在備份第一次	Speichern und jetzt erste Sicherung machen
+今天	Heute
+明天	Morgen
+昨天	Gestern
+%ld 秒	%ld s
+%ld 分鐘	%ld Min.
+%ld 小時	%ld Std.
+自動備份與還原	Automatische Sicherung und Wiederherstellung
+排程：systemd	Zeitplan: systemd
+排程：手動／cron	Zeitplan: manuell / cron
+不常駐：到時間才執行	Nicht dauerhaft aktiv: läuft nur zur gegebenen Zeit
+計畫代號只能用小寫英文、數字與連字號（最長 32 字）	Die Plan-ID darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten (höchstens 32 Zeichen)
+計畫名稱不能是空的，也不能含換行	Der Planname darf nicht leer sein und keine Zeilenumbrüche enthalten
+請至少選一個要備份的資料夾	Wähle mindestens einen Ordner zum Sichern
+要備份的資料夾太多	Zu viele Ordner zum Sichern
+排除規則不合法：%s	Ungültige Ausschlussregel: %s
+檔案大小上限不合理	Das Dateigrößenlimit ist unplausibel
+網路位置要寫成 使用者@主機:/路徑	Ein Netzwerkort muss als Benutzer@Host:/Pfad angegeben werden
+備份位置：%s	Sicherungsziel: %s
+掛載點：%s	Einhängepunkt: %s
+備份位置必須在掛載點之內	Das Sicherungsziel muss innerhalb des Einhängepunkts liegen
+不認得的備份位置種類	Unbekannte Art von Sicherungsziel
+不認得的備份格式	Unbekanntes Sicherungsformat
+加密只能用在封存模式	Verschlüsselung geht nur im Archivmodus
+不認得的備份頻率	Unbekannte Sicherungshäufigkeit
+時間不合理	Die Uhrzeit ist unplausibel
+星期或日期不合理（每月只能選 1～28 日）	Wochentag oder Datum unplausibel (monatlich sind nur die Tage 1 bis 28 möglich)
+保留數量不合理	Die Aufbewahrungsanzahl ist unplausibel
+頻寬限制不合理	Das Bandbreitenlimit ist unplausibel
+加密的備份需要你輸入密碼，所以只能手動執行（密碼不會存在電腦上）	Verschlüsselte Sicherungen brauchen deine Passworteingabe und lassen sich daher nur manuell ausführen (das Passwort wird nicht auf dem Computer gespeichert)
+無法建立設定資料夾	Einstellungsordner kann nicht angelegt werden
+無法寫入設定檔	Einstellungsdatei kann nicht geschrieben werden
+計畫代號不合法	Die Plan-ID ist ungültig
+找不到這個備份計畫	Dieser Sicherungsplan wurde nicht gefunden
+這個設定檔是比較新的版本，請更新 Pomelo	Diese Einstellungsdatei stammt aus einer neueren Version; bitte Pomelo aktualisieren
+設定檔損壞：代號與檔名不符	Einstellungsdatei beschädigt: ID und Dateiname passen nicht zusammen
+設定檔損壞或內容不合法：%s	Einstellungsdatei beschädigt oder ungültig: %s
+加密的封存檔需要密碼才能檢查內容（只確認檔案存在）	Ein verschlüsseltes Archiv braucht ein Passwort, um den Inhalt zu prüfen (nur das Vorhandensein wurde bestätigt)
+封存檔損壞，無法解壓縮	Das Archiv ist beschädigt und lässt sich nicht entpacken
+封存檔完整	Das Archiv ist intakt
+驗證發現問題：%d 個抽樣檔案與來源不同、少了 %d 個檔案	Die Prüfung hat Probleme gefunden: %d Stichprobendateien weichen von der Quelle ab, %d Dateien fehlen
+快速驗證通過：檔案數相符，抽樣 %d 個檔案內容一致	Schnellprüfung bestanden: Dateianzahl stimmt, %d Stichprobendateien sind inhaltlich identisch
+完整驗證：%d 個檔案內容與來源不同、%d 個來源檔案不在快照裡（可能是備份之後來源改過，也可能是快照損壞，請看清單）	Vollständige Prüfung: %d Dateien weichen von der Quelle ab und %d Quelldateien fehlen im Snapshot (die Quelle kann sich seit der Sicherung geändert haben, oder der Snapshot ist beschädigt; siehe Liste)
+完整驗證通過：快照與目前的來源完全一致	Vollständige Prüfung bestanden: Der Snapshot stimmt genau mit der aktuellen Quelle überein
+無法讀取備份	Sicherung kann nicht gelesen werden
+無法寫入	Schreiben nicht möglich
+寫入失敗	Schreiben fehlgeschlagen
+無法完成	Abschluss nicht möglich
+無法建立「還原前備份」資料夾	Ordner „Vor Wiederherstellung“ kann nicht angelegt werden
+無法把現有的檔案移到還原前備份	Die vorhandene Datei kann nicht in „Vor Wiederherstellung“ verschoben werden
+無法建立資料夾	Ordner kann nicht angelegt werden
+無法建立符號連結	Symbolischer Link kann nicht angelegt werden
+路徑不合法：%s	Ungültiger Pfad: %s
+快照裡沒有這個項目：%s	Dieser Eintrag ist nicht im Snapshot: %s
+路徑跑出快照之外：%s	Der Pfad verlässt den Snapshot: %s
+無法建立暫存資料夾	Temporärer Ordner kann nicht angelegt werden
+這個封存檔有加密，需要密碼	Dieses Archiv ist verschlüsselt und braucht ein Passwort
+找不到封存檔	Archiv nicht gefunden
+無法解開封存檔（密碼錯誤或檔案損壞）	Archiv kann nicht entpackt werden (falsches Passwort oder beschädigte Datei)
+無法解開封存檔	Archiv kann nicht entpackt werden
+找不到備份資料夾	Sicherungsordner nicht gefunden
+快照不是資料夾（或是符號連結），不會刪除	Der Snapshot ist kein Ordner (oder ein symbolischer Link) und wird nicht gelöscht
+路徑不合法	Ungültiger Pfad
+快照路徑跑出備份資料夾之外，不會刪除	Der Snapshot-Pfad verlässt den Sicherungsordner; er wird nicht gelöscht
+這份快照沒有 Pomelo 備份的標記檔，不會刪除	Dieser Snapshot hat keine Pomelo-Sicherung-Markierungsdatei und wird nicht gelöscht
+無法刪除這份快照	Dieser Snapshot kann nicht gelöscht werden
+刪除快照時發生錯誤	Beim Löschen des Snapshots ist ein Fehler aufgetreten
+無法建立 systemd 使用者單元資料夾	systemd-Benutzereinheiten-Ordner kann nicht angelegt werden
+無法寫入單元檔	Einheitsdatei kann nicht geschrieben werden
+無法寫入排程	Zeitplan kann nicht geschrieben werden
+systemctl 無法啟用定時器（這個登入工作階段可能沒有 systemd 使用者服務）	systemctl konnte den Timer nicht aktivieren (diese Anmeldesitzung hat vielleicht keine systemd-Benutzerdienste)
+備份用的硬碟已經 %ld 天沒有接上	Die Sicherungsfestplatte war seit %ld Tagen nicht angeschlossen
+「%s」要接上備份位置才會備份。	„%s“ wird nur gesichert, wenn das Sicherungsziel verbunden ist.
+「%s」超過 %d 天沒有成功備份。	„%s“ wurde seit mehr als %d Tagen nicht erfolgreich gesichert.
+剛剛	Gerade eben
+%ld 分鐘前	vor %ld Minuten
+%ld 小時前	vor %ld Stunden
+%ld 天前	vor %ld Tagen
+路徑是空的	Der Pfad ist leer
+必須是完整路徑（以 / 開頭）	Muss ein vollständiger Pfad sein (beginnt mit /)
+路徑太長	Der Pfad ist zu lang
+不能使用根目錄	Das Wurzelverzeichnis darf nicht verwendet werden
+路徑含有換行或控制字元	Der Pfad enthält Zeilenumbrüche oder Steuerzeichen
+路徑不能包含「..」	Der Pfad darf „..“ nicht enthalten
+從備份還原此檔案的舊版本…	Ältere Version dieser Datei aus der Sicherung wiederherstellen …

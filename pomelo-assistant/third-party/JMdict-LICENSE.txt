@@ -1,0 +1,31 @@
+日文翻譯資料來源：JMdict（Electronic Dictionary Research and Development Group, EDRDG）
+https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project
+
+授權：Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+授權全文：https://creativecommons.org/licenses/by-sa/4.0/
+
+以下節錄自 EDRDG 的 General Dictionary Licence Statement
+（https://www.edrdg.org/edrdg/licence.html）：
+
+  The dictionary files are made available under a Creative Commons
+  Attribution-ShareAlike Licence (V4.0).
+
+  You are free:
+    to Share - to copy, distribute and transmit the work
+    to Remix - to adapt the work
+
+  Under the following conditions:
+    Attribution. You must attribute the work in the manner specified by
+    the author or licensor (but not in any way that suggests that they
+    endorse you or your use of the work).
+    Share Alike. If you alter, transform, or build upon this work, you
+    may distribute the resulting work only under the same, similar or a
+    compatible licence.
+
+  Note that provided the conditions above are met, there is NO
+  restriction placed on commercial use of the files. Software using
+  these files does not have to be under any form of open-source licence.
+
+Pomelo 的用法：jmdict_extract.py 從 JMdict 的「日文 headword → 英文釋義」反查「英文單字 →
+日文翻譯」，只取日文的 headword 文字（不是整個資料庫），用在小柚背單字（pomelo-assistant 的
+英文學習功能）。反查邏輯是我們自己寫的，挑選結果不代表 JMdict／EDRDG 的原意或背書。

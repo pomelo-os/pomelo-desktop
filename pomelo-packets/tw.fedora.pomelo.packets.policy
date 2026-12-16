@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- 封包分析器的特權輔助程式：只做封包擷取（AF_PACKET，只讀不送）與列出網卡。
+     經過 pkexec 執行 /usr/libexec/pomelo/pomelo-packets-helper；程式開好 socket 與環形緩衝就立刻降權並清空 capability。 -->
+<policyconfig>
+  <vendor>Pomelo</vendor>
+  <vendor_url>https://fedora.tw</vendor_url>
+  <action id="tw.fedora.pomelo.packets-helper">
+    <description>Capture network packets (read only)</description>
+    <description xml:lang="zh_TW">擷取網路封包（只讀取，不送出任何封包）</description>
+    <description xml:lang="zh_CN">捕获网络数据包（只读取，不发送任何数据包）</description>
+    <message>Packet Analyzer needs administrator permission to capture packets on a network interface. Capturing other people's communications without authorization may be illegal; use it only on networks you manage or are authorized to monitor.</message>
+    <message xml:lang="zh_TW">封包分析器需要管理員權限，才能在網卡上擷取封包。未經授權擷取他人通訊可能違法，請只在你有權管理或已取得授權的網路上使用。</message>
+    <message xml:lang="zh_CN">数据包分析器需要管理员权限，才能在网卡上捕获数据包。未经授权捕获他人通信可能违法，请只在你有权管理或已获得授权的网络上使用。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/pomelo/pomelo-packets-helper</annotate>
+  </action>
+</policyconfig>

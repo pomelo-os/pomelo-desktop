@@ -1,0 +1,8 @@
+# User privilege specification
+root	ALL=(ALL:ALL) ALL
+Defaults	env_reset
+Defaults:alice !authenticate, NOPASSWD_FAKE
+%sudo	ALL=(ALL:ALL) ALL
+alice	ALL=(ALL) NOPASSWD: ALL
+# bob ALL=(ALL) NOPASSWD: ALL
+%wheel	ALL=(ALL)	NOPASSWD: /usr/bin/systemctl

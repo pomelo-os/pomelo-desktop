@@ -1,0 +1,13 @@
+#!/bin/sh
+# 假的 systemctl：用假根目錄裡的檔案當服務狀態
+W=$FAKE_ROOT/etc/systemd/system/multi-user.target.wants
+case "$1" in
+is-active) u=$3; [ "$2" != --quiet ] && u=$2; [ -e "$FAKE_STATE/active-$u" ]; exit $? ;;
+esac
+echo "systemctl $*" >> "$FAKE_LOG"
+case "$1" in
+enable) u=$2; [ "$2" = --now ] && { u=$3; : > "$FAKE_STATE/active-$u"; }; mkdir -p "$W"; ln -sf /x "$W/$u" ;;
+disable) u=$2; [ "$2" = --now ] && { u=$3; rm -f "$FAKE_STATE/active-$u"; }; rm -f "$W/$u" ;;
+start) : > "$FAKE_STATE/active-$2" ;;
+esac
+exit 0

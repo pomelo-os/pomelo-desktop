@@ -1,0 +1,12 @@
+[Unit]
+Description=Pomelo Backup schedule: %i
+
+[Timer]
+# 排程時間由 ~/.config/systemd/user/pomelo-backup@<計畫>.timer.d/10-schedule.conf 設定（精靈建立計畫時才產生並 enable）。
+# 關機期間錯過的備份，開機後補跑；隨機延遲避免整點擠在一起。沒有常駐行程：時間到才叫起來，跑完就結束
+Persistent=true
+RandomizedDelaySec=10min
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

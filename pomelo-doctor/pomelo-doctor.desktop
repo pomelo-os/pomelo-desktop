@@ -1,0 +1,36 @@
+[Desktop Entry]
+Name=Host Doctor
+Name[zh_TW]=主機醫生
+Name[zh_CN]=主机医生
+Name[ja]=ホストドクター
+Name[ko]=호스트 닥터
+Name[fr]=Docteur du système
+Name[de]=Systemarzt
+Name[es]=Doctor del equipo
+Name[it]=Medico del sistema
+Name[pt_BR]=Médico do sistema
+Name[ru]=Доктор системы
+Name[vi]=Bác sĩ máy tính
+Name[th]=หมอเครื่อง
+Name[id]=Dokter Komputer
+GenericName=Health history, slowdown diagnosis and security overview
+GenericName[zh_TW]=體檢歷史、為什麼變慢、安全總覽
+Comment=Health check history and trends, why is it slow, security overview
+Comment[zh_TW]=體檢歷史與趨勢、診斷電腦為什麼變慢、安全總覽
+Keywords=health;doctor;diagnose;slow;security;firewall;trend;disk;體檢;診斷;變慢;安全;防火牆;趨勢;磁碟;
+Exec=pomelo-doctor
+Icon=pomelo-doctor
+Type=Application
+Categories=System;Monitor;X-Pomelo-Tools;
+StartupWMClass=pomelo-doctor
+Actions=diagnose;security;
+
+[Desktop Action diagnose]
+Name=Why is it slow?
+Name[zh_TW]=為什麼變慢
+Exec=pomelo-doctor --page diagnose
+
+[Desktop Action security]
+Name=Security overview
+Name[zh_TW]=安全總覽
+Exec=pomelo-doctor --page security

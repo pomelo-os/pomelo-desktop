@@ -1,0 +1,85 @@
+/org/freedesktop/UDisks2/drives/Samsung_SSD_970:
+  org.freedesktop.UDisks2.Drive:
+    CanPowerOff:                false
+    ConnectionBus:              nvme
+    Ejectable:                  false
+    Model:                      Samsung SSD 970
+    Removable:                  false
+    Size:                       500107862016
+    Vendor:                     
+/org/freedesktop/UDisks2/drives/SanDisk_Cruzer_Blade:
+  org.freedesktop.UDisks2.Drive:
+    CanPowerOff:                true
+    ConnectionBus:              usb
+    Ejectable:                  true
+    Model:                      Cruzer Blade
+    Removable:                  true
+    Size:                       32015679488
+    Vendor:                     SanDisk
+/org/freedesktop/UDisks2/drives/Evil_Disk:
+  org.freedesktop.UDisks2.Drive:
+    CanPowerOff:                true
+    ConnectionBus:              usb
+    Ejectable:                  true
+    Model:                      Backup Disk
+    Removable:                  true
+    Size:                       1000204886016
+    Vendor:                     WD
+/org/freedesktop/UDisks2/block_devices/nvme0n1p2:
+  org.freedesktop.UDisks2.Block:
+    Device:                     /dev/nvme0n1p2
+    Drive:                      '/org/freedesktop/UDisks2/drives/Samsung_SSD_970'
+    HintSystem:                 true
+    IdLabel:                    
+    IdType:                     ext4
+    Size:                       499000000000
+  org.freedesktop.UDisks2.Filesystem:
+    MountPoints:        /
+  org.freedesktop.UDisks2.Partition:
+    Table:                      '/org/freedesktop/UDisks2/block_devices/nvme0n1'
+/org/freedesktop/UDisks2/block_devices/sdb1:
+  org.freedesktop.UDisks2.Block:
+    Device:                     /dev/sdb1
+    Drive:                      '/org/freedesktop/UDisks2/drives/SanDisk_Cruzer_Blade'
+    HintSystem:                 false
+    IdLabel:                    我的隨身碟
+    IdType:                     vfat
+    Size:                       32010000000
+  org.freedesktop.UDisks2.Filesystem:
+    MountPoints:        /media/pake/我的隨身碟
+  org.freedesktop.UDisks2.Partition:
+    Table:                      '/org/freedesktop/UDisks2/block_devices/sdb'
+/org/freedesktop/UDisks2/block_devices/sdc1:
+  org.freedesktop.UDisks2.Block:
+    Device:                     /dev/sdc1
+    Drive:                      '/org/freedesktop/UDisks2/drives/Evil_Disk'
+    HintSystem:                 false
+    IdLabel:                    備份碟
+    IdType:                     ext4
+    Size:                       1000000000000
+  org.freedesktop.UDisks2.Filesystem:
+    MountPoints:        /media/pake/備份碟
+  org.freedesktop.UDisks2.Partition:
+    Table:                      '/org/freedesktop/UDisks2/block_devices/sdc'
+/org/freedesktop/UDisks2/block_devices/nvme0n1:
+  org.freedesktop.UDisks2.Block:
+    Device:                     /dev/nvme0n1
+    Drive:                      '/org/freedesktop/UDisks2/drives/Samsung_SSD_970'
+    HintSystem:                 true
+    Size:                       500107862016
+/org/freedesktop/UDisks2/block_devices/sdb:
+  org.freedesktop.UDisks2.Block:
+    Device:                     /dev/sdb
+    Drive:                      '/org/freedesktop/UDisks2/drives/SanDisk_Cruzer_Blade'
+    HintSystem:                 false
+    Size:                       32015679488
+  org.freedesktop.UDisks2.PartitionTable:
+    Type:                       dos
+/org/freedesktop/UDisks2/block_devices/sdc:
+  org.freedesktop.UDisks2.Block:
+    Device:                     /dev/sdc
+    Drive:                      '/org/freedesktop/UDisks2/drives/Evil_Disk'
+    HintSystem:                 false
+    Size:                       1000204886016
+  org.freedesktop.UDisks2.PartitionTable:
+    Type:                       gpt

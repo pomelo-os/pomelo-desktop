@@ -1,0 +1,469 @@
+# pomelo-packets 翻譯
+TCP 重傳	TCP-Neuübertragung
+TCP 快速重傳	Schnelle TCP-Neuübertragung
+TCP 重複 ACK	Doppeltes TCP-ACK
+TCP 零視窗	TCP-Fenster null
+TCP 視窗已滿	TCP-Fenster voll
+TCP 亂序	TCP außer der Reihenfolge
+TCP 重設（RST）	TCP-Reset (RST)
+TCP 連線建立失敗（SYN 無回應）	TCP-Verbindungsaufbau fehlgeschlagen (SYN ohne Antwort)
+DNS 錯誤回應	DNS-Fehlerantwort
+HTTP 錯誤回應	HTTP-Fehlerantwort
+ICMP 錯誤	ICMP-Fehler
+RTP 封包遺失	RTP-Paketverlust
+SIP 錯誤回應	SIP-Fehlerantwort
+ARP 位址可能重複	ARP-Adresse möglicherweise doppelt
+TLS 警告	TLS-Warnung
+成功	Erfolgreich
+忙線	Besetzt
+拒絕	Abgelehnt
+取消	Abgebrochen
+無應答	Keine Antwort
+進行中	Läuft
+失敗	Fehlgeschlagen
+SRTP：加密，只做統計	SRTP: verschlüsselt, nur Statistik
+需要驗證（401／407）	Authentifizierung erforderlich (401/407)
+伺服器要求帳號密碼，若重送後仍失敗，通話會被拒絕。	Der Server verlangt Zugangsdaten. Schlägt es auch nach erneutem Senden fehl, wird der Anruf abgelehnt.
+檢查電話或 PBX 上設定的帳號、密碼與驗證領域（realm）是否正確。	Prüfen Sie, ob Benutzername, Passwort und Realm am Telefon oder an der PBX richtig eingestellt sind.
+被禁止（403）	Verboten (403)
+伺服器認得你，但不允許這次呼叫（權限、來源 IP 限制或撥號規則）。	Der Server kennt Sie, erlaubt diesen Anruf aber nicht (Berechtigungen, Beschränkung der Quell-IP oder Wählplan).
+檢查 PBX 的撥號權限與來源 IP 白名單。	Prüfen Sie die Wahlberechtigungen der PBX und die Freigabeliste der Quell-IPs.
+找不到對方（404）	Nicht gefunden (404)
+撥的號碼或帳號在伺服器上不存在。	Die gewählte Nummer oder das Konto existiert auf dem Server nicht.
+確認撥號規則與分機號碼，注意前置碼與國碼。	Prüfen Sie Wählplan und Nebenstellennummer, besonders Vorwahlen und Ländercodes.
+請求逾時（408）	Zeitüberschreitung der Anfrage (408)
+對方或中間設備沒有回應，通常是網路不通或被防火牆擋住。	Die Gegenseite oder ein Zwischengerät hat nicht geantwortet, meist wegen eines unterbrochenen Netzwerks oder einer Firewall.
+檢查 SIP 的埠（5060／5061）是否被防火牆阻擋，以及路由是否正確。	Prüfen Sie, ob die SIP-Ports (5060/5061) von einer Firewall blockiert werden und ob das Routing stimmt.
+暫時無法接通（480）	Vorübergehend nicht erreichbar (480)
+對方電話沒有註冊或不在線上。	Das Telefon der Gegenseite ist nicht registriert oder offline.
+確認對方分機已註冊，網路與電源正常。	Stellen Sie sicher, dass die Nebenstelle registriert ist und Netzwerk und Strom funktionieren.
+對方忙線（486／600）	Gegenseite besetzt (486/600)
+對方正在通話或設定了勿擾。	Die Gegenseite telefoniert gerade oder hat „Nicht stören“ aktiviert.
+這通常不是網路問題；確認是否需要啟用多線或語音信箱。	Meist ist es kein Netzwerkproblem; prüfen Sie, ob Anklopfen oder Mailbox aktiviert werden muss.
+編碼不相容（488／606）	Codec nicht kompatibel (488/606)
+兩端沒有共同支援的編碼，通話無法建立。	Beide Seiten unterstützen keinen gemeinsamen Codec, der Anruf kann nicht aufgebaut werden.
+在兩端電話或中繼設定共同的編碼（例如 G.711 PCMU／PCMA）。	Legen Sie an beiden Telefonen oder am Trunk einen gemeinsamen Codec fest (z. B. G.711 PCMU/PCMA).
+服務暫時不可用（503）	Dienst vorübergehend nicht verfügbar (503)
+伺服器過載或維護中，或中繼線路故障。	Der Server ist überlastet oder in Wartung, oder die Trunk-Leitung ist gestört.
+查看 PBX 與電信業者中繼的狀態，稍後再試。	Prüfen Sie den Status von PBX und Provider-Trunk und versuchen Sie es später erneut.
+伺服器錯誤（5xx）	Serverfehler (5xx)
+全域失敗（6xx）	Globaler Fehler (6xx)
+呼叫被拒絕（4xx）	Anruf abgelehnt (4xx)
+伺服器回應了錯誤碼，呼叫沒有建立。	Der Server hat mit einem Fehlercode geantwortet, der Anruf wurde nicht aufgebaut.
+查看伺服器日誌，並對照回應碼的意義處理。	Prüfen Sie die Serverprotokolle und gehen Sie nach der Bedeutung des Antwortcodes vor.
+沒有看到 RTP 語音封包	Keine RTP-Sprachpakete gesehen
+通話已接通但擷取不到語音：可能媒體走了別的路徑、被防火牆擋住，或擷取點看不到媒體流量。	Der Anruf ist verbunden, aber es wurde kein Ton erfasst: Die Medien nehmen evtl. einen anderen Pfad, werden von einer Firewall blockiert oder der Erfassungspunkt sieht den Medienverkehr nicht.
+確認擷取點在語音經過的位置（鏡像埠），並檢查防火牆與 NAT 是否允許 RTP 的 UDP 埠範圍。	Stellen Sie sicher, dass der Erfassungspunkt dort liegt, wo die Sprache vorbeiläuft (Mirror-Port), und dass Firewall und NAT den UDP-Portbereich für RTP zulassen.
+單向語音（只有一個方向有 RTP）	Einseitige Sprache (RTP nur in eine Richtung)
+通話雙方有一方聽不到聲音，常見原因是 NAT 或防火牆只放行了一個方向。	Einer der Teilnehmer hört nichts. Häufige Ursache: NAT oder Firewall lässt nur eine Richtung durch.
+檢查 NAT 的 SIP ALG 與 RTP 埠轉送，或在電話上啟用 NAT 穿透（STUN／rport）；也確認擷取點能看到兩個方向。	Prüfen Sie SIP-ALG und RTP-Portweiterleitung am NAT oder aktivieren Sie NAT-Traversal (STUN/rport) am Telefon; stellen Sie außerdem sicher, dass der Erfassungspunkt beide Richtungen sieht.
+可能的 NAT 問題	Mögliches NAT-Problem
+SDP 裡宣告的是私有位址，但實際的 RTP 來自另一個位址，對方可能把語音送到了錯的地方。	Im SDP wird eine private Adresse angegeben, das tatsächliche RTP kommt aber von einer anderen Adresse. Die Gegenseite sendet den Ton womöglich an die falsche Stelle.
+在邊界設備啟用 SIP／RTP 的 NAT 轉換（如 SBC），或讓電話使用 STUN 取得對外位址。	Aktivieren Sie die SIP/RTP-NAT-Umsetzung am Netzübergang (z. B. SBC) oder lassen Sie das Telefon per STUN seine öffentliche Adresse ermitteln.
+編碼不匹配	Codec-Abweichung
+RTP 使用的負載類型不在 SDP 協商的清單內，對方可能無法正確解碼。	Der RTP-Nutzlasttyp steht nicht in der im SDP ausgehandelten Liste, die Gegenseite kann ihn eventuell nicht korrekt dekodieren.
+檢查兩端的編碼清單與優先順序，讓雙方協商出相同編碼。	Prüfen Sie Codec-Listen und Prioritäten beider Seiten, damit beide denselben Codec aushandeln.
+封包遺失偏高	Hoher Paketverlust
+遺失超過 3% 會明顯聽到斷續或雜音。	Verlust über 3%: deutliche Aussetzer oder Rauschen sind hörbar.
+檢查路徑上的壅塞、Wi-Fi 訊號與介面錯誤；語音流量建議設定 QoS（DSCP EF）。	Prüfen Sie Überlast auf dem Pfad, WLAN-Signal und Schnittstellenfehler; für Sprachverkehr wird QoS (DSCP EF) empfohlen.
+抖動偏高	Hoher Jitter
+抖動超過 30 ms 會讓抖動緩衝撐大，增加延遲或造成斷音。	Jitter über 30 ms vergrößert den Jitter-Puffer und erhöht die Verzögerung oder verursacht Aussetzer.
+檢查是否有大量下載擠占頻寬，並為語音啟用 QoS。	Prüfen Sie, ob große Downloads Bandbreite belegen, und aktivieren Sie QoS für Sprache.
+使用 SRTP 加密	SRTP-Verschlüsselung aktiv
+語音已加密，本工具只統計品質，不嘗試解密。	Der Ton ist verschlüsselt. Dieses Werkzeug erfasst nur die Qualität und versucht nicht, ihn zu entschlüsseln.
+如需分析內容請在端點上診斷，或暫時使用測試用的未加密設定。	Zur Inhaltsanalyse diagnostizieren Sie an den Endpunkten oder verwenden vorübergehend eine unverschlüsselte Testkonfiguration.
+過濾運算式太複雜	Filterausdruck ist zu komplex
+「%s」不是 IP 位址（只支援位址，不做名稱解析）	„%s“ ist keine IP-Adresse (nur Adressen, keine Namensauflösung)
+遮罩長度不合法：%s	Ungültige Maskenlänge: %s
+埠號必須在 0～65535 之間：%s	Portnummer muss zwischen 0 und 65535 liegen: %s
+運算式不完整	Unvollständiger Ausdruck
+少了右括號	Schließende Klammer fehlt
+VLAN ID 必須在 0～4095	VLAN-ID muss zwischen 0 und 4095 liegen
+less／greater 後面要接長度	Auf less/greater muss eine Länge folgen
+host 後面要接位址	Auf host muss eine Adresse folgen
+net 後面要接網段	Auf net muss ein Netz folgen
+port 後面要接埠號	Auf port muss eine Portnummer folgen
+portrange 要寫成 起-迄	portrange muss als Start-Ende geschrieben werden
+看不懂「%s」	„%s“ wird nicht verstanden
+編譯後的程式太長	Kompiliertes Programm ist zu lang
+過濾運算式太長（上限 500 字元）	Filterausdruck ist zu lang (max. 500 Zeichen)
+含有不合法的控制字元	Enthält ungültige Steuerzeichen
+過濾運算式的詞太多	Filterausdruck enthält zu viele Token
+多出來的「%s」	Überflüssiges „%s“
+過濾運算式太長，無法編譯	Filterausdruck ist zu lang zum Kompilieren
+網卡名稱不合法	Ungültiger Schnittstellenname
+擷取過濾有誤：%s	Fehler im Erfassungsfilter: %s
+沒有擷取權限：需要 pkexec 與輔助程式，或由管理員執行 setcap cap_net_raw+ep；仍可開啟已有的 pcap 檔做分析	Keine Erfassungsberechtigung: pkexec und das Hilfsprogramm sind nötig, oder ein Administrator führt setcap cap_net_raw+ep aus; vorhandene pcap-Dateien lassen sich weiterhin analysieren
+pomelo-packets — 封包分析器（pcap／pcapng 分析、擷取、RTP 與 VoIP 品質）	pomelo-packets — Paketanalysator (pcap/pcapng-Analyse, Erfassung, RTP- und VoIP-Qualität)
+用法：	Verwendung:
+  pomelo-packets [檔案]                              開啟視窗（可帶 pcap／pcapng／.gz 檔）	  pomelo-packets [Datei]                             Fenster öffnen (pcap/pcapng/.gz-Dateien möglich)
+  pomelo-packets 檔案 --summary [--filter 表達式]     摘要（封包數、時間、協定、對話、專家資訊、RTP 品質）	  pomelo-packets Datei --summary [--filter Ausdruck] Zusammenfassung (Pakete, Zeit, Protokolle, Konversationen, Expertenhinweise, RTP-Qualität)
+  pomelo-packets 檔案 --conversations | --endpoints   對話表／端點表	  pomelo-packets Datei --conversations | --endpoints Konversationstabelle / Endpunkttabelle
+  pomelo-packets 檔案 --rtp-streams [--json]          RTP 串流清單（遺失、抖動、MOS 估計）	  pomelo-packets Datei --rtp-streams [--json]        RTP-Streamliste (Verlust, Jitter, MOS-Schätzung)
+  pomelo-packets 檔案 --voip-calls [--json]           VoIP 呼叫清單	  pomelo-packets Datei --voip-calls [--json]         VoIP-Anrufliste
+  pomelo-packets 檔案 --follow tcp:N [--hex]          追蹤 TCP（或 udp:N）串流	  pomelo-packets Datei --follow tcp:N [--hex]        TCP-Stream (oder udp:N) verfolgen
+  pomelo-packets 檔案 --export-rtp 串流ID --out 檔 --i-have-authorization [--format wav|payload|h264|ivf] [--mix stereo|both|a|b]	  pomelo-packets Datei --export-rtp Stream-ID --out Datei --i-have-authorization [--format wav|payload|h264|ivf] [--mix stereo|both|a|b]
+  pomelo-packets --capture 網卡 [-f BPF] [-c 數量] [-w 輸出.pcap] [-s 快照長度] [--promisc] [--seconds N]	  pomelo-packets --capture Schnittstelle [-f BPF] [-c Anzahl] [-w Ausgabe.pcap] [-s Snaplen] [--promisc] [--seconds N]
+  pomelo-packets --prepare [--iface 網卡] [--capture-filter BPF] [--display-filter 表達式] [--since 時間] [--until 時間] [--file 檔案] [--note 文字]	  pomelo-packets --prepare [--iface Schnittstelle] [--capture-filter BPF] [--display-filter Ausdruck] [--since Zeit] [--until Zeit] [--file Datei] [--note Text]
+選項：--json 以 JSON 輸出；--anonymize 輸出時遮蔽 IP 末段、MAC 後半、SIP 帳號與號碼、主機名稱；--help 本說明	Optionen: --json Ausgabe als JSON; --anonymize maskiert in der Ausgabe den letzten IP-Teil, die zweite MAC-Hälfte, SIP-Konten und -Nummern sowie Hostnamen; --help diese Hilfe
+結束碼：0 成功、1 用法錯誤、2 檔案或擷取錯誤、3 沒有授權或權限、4 擷取失敗、5 參數不合法	Exit-Codes: 0 Erfolg, 1 Verwendungsfehler, 2 Datei- oder Erfassungsfehler, 3 keine Autorisierung oder Berechtigung, 4 Erfassung fehlgeschlagen, 5 ungültiges Argument
+還原成可聽音訊或影像等於還原通話內容：必須帶 --i-have-authorization，表示你已取得授權；操作會寫入本機稽核紀錄。	Hörbaren Ton oder Video wiederherzustellen bedeutet, den Gesprächsinhalt wiederherzustellen: Sie müssen --i-have-authorization angeben, um zu bestätigen, dass Sie dazu autorisiert sind; der Vorgang wird im lokalen Prüfprotokoll vermerkt.
+良好	Gut
+注意	Mäßig
+不佳	Schlecht
+網卡名稱不合法（只允許英數字與 . _ - @，最長 15 字元）	Ungültiger Schnittstellenname (erlaubt sind nur Buchstaben, Ziffern und . _ - @, höchstens 15 Zeichen)
+擷取過濾含有不合法字元或太長	Erfassungsfilter enthält ungültige Zeichen oder ist zu lang
+擷取過濾語法錯誤：%s	Syntaxfehler im Erfassungsfilter: %s
+顯示過濾含有不合法字元或太長	Anzeigefilter enthält ungültige Zeichen oder ist zu lang
+顯示過濾語法錯誤：%s	Syntaxfehler im Anzeigefilter: %s
+--since 時間格式不合法（例如 2026-11-14T09:30:00 或 2026-11-14T09:30:00+08:00）	Ungültiges Zeitformat für --since (z. B. 2026-11-14T09:30:00 oder 2026-11-14T09:30:00+08:00)
+--until 時間格式不合法	Ungültiges Zeitformat für --until
+--until 早於 --since	--until liegt vor --since
+檔案路徑不合法	Ungültiger Dateipfad
+無法讀取檔案：%s	Datei kann nicht gelesen werden: %s
+註解含有不合法字元或太長（上限 300 字元，不可換行）	Kommentar enthält ungültige Zeichen oder ist zu lang (max. 300 Zeichen, keine Zeilenumbrüche)
+檔案路徑太長	Dateipfad ist zu lang
+註解太長	Kommentar ist zu lang
+擷取並分析他人的通訊可能違法。請先在視窗中閱讀並同意使用須知（pomelo-packets），或在命令列設定環境變數 POMELO_PACKETS_ACCEPT_NOTICE=1，表示你只在自己有權管理或已取得授權的網路上使用。	Das Erfassen und Analysieren fremder Kommunikation kann rechtswidrig sein. Lesen Sie zuerst im Fenster die Nutzungshinweise (pomelo-packets) und stimmen Sie zu, oder setzen Sie auf der Kommandozeile die Umgebungsvariable POMELO_PACKETS_ACCEPT_NOTICE=1, um zu bestätigen, dass Sie das Programm nur in Netzwerken verwenden, die Sie verwalten dürfen oder für die Sie autorisiert sind.
+擷取 %zu 個封包，核心回報丟棄 %llu 個\n	%zu Pakete erfasst, Kernel meldet %llu verworfen\n
+已儲存到 %s（權限 0600）\n	Gespeichert unter %s (Rechte 0600)\n
+拒絕：把 RTP 還原成可聽音訊或影像等於還原通話內容，可能涉及他人通訊。\n只有在你已取得授權（自己的通話，或書面授權的測試與障礙排除）時，才可加上 --i-have-authorization 重新執行。	Abgelehnt: RTP in hörbaren Ton oder Video zurückzuwandeln bedeutet, den Gesprächsinhalt wiederherzustellen, und kann die Kommunikation anderer betreffen.\nFühren Sie den Befehl nur mit --i-have-authorization erneut aus, wenn Sie autorisiert sind (eigene Gespräche oder Tests und Fehlerbehebung mit schriftlicher Autorisierung).
+無法解碼	Dekodierung nicht möglich
+已匯出 %s（%zu 個樣本，%d Hz%s）；DTMF：%s\n	%s exportiert (%zu Samples, %d Hz%s); DTMF: %s\n
+已匯出原始負載到 %s\n	Rohe Nutzlast nach %s exportiert\n
+已匯出影像到 %s（%s）\n	Video nach %s exportiert (%s)\n
+符合 %zu／%zu 個封包\n	%zu von %zu Paketen passen\n
+檔案：%s%s\n	Datei: %s%s\n
+（檔案有損毀或超過上限，只載入一部分）	(Datei ist beschädigt oder überschreitet das Limit; nur ein Teil wurde geladen)
+封包：%zu（符合過濾 %zu）　位元組：%llu　時間：%s\n	Pakete: %zu (passend zum Filter: %zu)  Bytes: %llu  Zeit: %s\n
+起訖：%s ～ %s\n	Zeitraum: %s – %s\n
+協定分布：	Protokollverteilung:
+主要對話（依流量）：\n	Wichtigste Konversationen (nach Verkehr):\n
+專家資訊：%d 項	Expertenhinweise: %d
+RTP 串流：%d 條（品質不佳或需注意 %d 條）；VoIP 呼叫：%d 通\n	RTP-Streams: %d (%d schlecht oder auffällig); VoIP-Anrufe: %d\n
+協定	Protokoll
+對話	Konversation
+封包	Pakete
+位元組	Bytes
+時間(s)	Zeit (s)
+位址	Adresse
+送出封包	Pakete gesendet
+收到封包	Pakete empfangen
+送出位元組	Bytes gesendet
+收到位元組	Bytes empfangen
+來源	Quelle
+目的	Ziel
+編碼	Codec
+遺失	Verloren
+亂序	Vertauscht
+重複	Doppelt
+抖動max	Jitter max
+品質	Qualität
+（啟發式辨識）	(heuristisch)
+* MOS 是依 E-model 簡化版的估計值（不是實際聆聽測試）；擷取點在接收端時最接近使用者感受。	* MOS ist eine Schätzung nach einem vereinfachten E-model (kein echter Hörtest); am empfangenden Ende erfasst kommt sie dem Nutzererlebnis am nächsten.
+沒有找到 SIP 呼叫	Keine SIP-Anrufe gefunden
+資料	Daten
+資料（%zu 位元組）	Daten (%zu Bytes)
+酬載（%zu 位元組）%s	Nutzlast (%zu Bytes)%s
+（SRTP：已加密，只統計）	(SRTP: verschlüsselt, nur Statistik)
+Frame：%u 位元組（%u 位元），擷取 %u 位元組，時間 %s	Frame: %u Bytes (%u Bit), erfasst %u Bytes, Zeit %s
+運算式太複雜（節點超過 200）	Ausdruck ist zu komplex (mehr als 200 Knoten)
+字串常值太長（上限 200）	Zeichenkettenliteral ist zu lang (max. 200)
+字串少了結尾的雙引號	Der Zeichenkette fehlt das schließende Anführungszeichen
+欄位 %s 不是文字，不能和字串比較	Feld %s ist kein Text und kann nicht mit einer Zeichenkette verglichen werden
+這裡需要一個值	Hier wird ein Wert benötigt
+「%s」不是數字	„%s“ ist keine Zahl
+遮罩長度不合法	Ungültige Maskenlänge
+IPv6 位址格式錯誤	IPv6-Adresse hat ein ungültiges Format
+「%s」不是 IP 位址	„%s“ ist keine IP-Adresse
+集合太大	Menge ist zu groß
+「%s」不是 MAC 位址	„%s“ ist keine MAC-Adresse
+欄位 %s 是文字，要用雙引號	Feld %s ist Text und muss in Anführungszeichen stehen
+括號巢狀太深	Klammern zu tief verschachtelt
+少了右括號 )	Schließende Klammer ) fehlt
+這裡不能出現「%c」	„%c“ darf hier nicht stehen
+不認得的欄位或協定「%s」	Unbekanntes Feld oder Protokoll „%s“
+相等要用 ==（兩個等號）	Für Gleichheit == verwenden (zwei Gleichheitszeichen)
+協定 %s 不能做比較，只能單獨寫來表示「有這個協定」	Protokoll %s kann nicht verglichen werden; allein geschrieben bedeutet es „dieses Protokoll ist vorhanden“
+contains 與 matches 只能用在文字欄位	contains und matches sind nur bei Textfeldern erlaubt
+大於、小於只能用在數字欄位	Größer und kleiner sind nur bei Zahlenfeldern erlaubt
+in 後面要接 { 值 值 … }	Auf in muss { Wert Wert … } folgen
+少了右大括號 }	Schließende geschweifte Klammer } fehlt
+集合太大（最多 15 個值）	Menge ist zu groß (höchstens 15 Werte)
+集合是空的	Menge ist leer
+運算式太長（上限 1000 個字元）	Ausdruck ist zu lang (max. 1000 Zeichen)
+這裡多出了「%s」（缺少 and／or？）	Hier ist „%s“ überflüssig (fehlt and/or?)
+摘要	Übersicht
+擷取	Erfassung
+統計	Statistik
+專家資訊	Expertenhinweise
+設定	Einstellungen
+錯誤與重傳	Fehler und Neuübertragungen
+請先閱讀並同意使用須知	Bitte zuerst die Nutzungshinweise lesen und zustimmen
+找不到網卡	Schnittstelle nicht gefunden
+儲存封包	Pakete speichern
+已儲存 %zu 個封包到 %s（權限 0600）	%zu Pakete in %s gespeichert (Rechte 0600)
+開啟封包檔	Paketdatei öffnen
+已複製	Kopiert
+已將 UDP 埠 %u 解碼為 %s	UDP-Port %u als %s dekodiert
+套用為過濾：選取	Als Filter anwenden: Ausgewählt
+套用為過濾：不是選取	Als Filter anwenden: Nicht ausgewählt
+套用為過濾：且選取	Als Filter anwenden: Und ausgewählt
+套用為過濾：或選取	Als Filter anwenden: Oder ausgewählt
+追蹤 TCP 串流	TCP-Stream verfolgen
+追蹤 UDP 串流	UDP-Stream verfolgen
+複製：摘要	Kopieren: Zusammenfassung
+複製：十六進位	Kopieren: Hexadezimal
+複製：欄位文字	Kopieren: Feldtext
+複製：JSON	Kopieren: JSON
+移除書籤	Lesezeichen entfernen
+加書籤	Lesezeichen setzen
+取消標記	Markierung aufheben
+標記封包	Paket markieren
+取消時間參考點	Zeitreferenz aufheben
+設為時間參考點	Als Zeitreferenz setzen
+加註解…	Kommentar hinzufügen…
+解碼為…RTP	Dekodieren als… RTP
+解碼為…SIP	Dekodieren als… SIP
+解碼為…DNS	Dekodieren als… DNS
+匯出目前顯示的封包…	Angezeigte Pakete exportieren…
+在網路探索中查看這台設備（來源）	Dieses Gerät in der Netzwerkerkennung anzeigen (Quelle)
+在網路探索中查看這台設備（目的）	Dieses Gerät in der Netzwerkerkennung anzeigen (Ziel)
+在網路探索中查看衝突	Konflikt in der Netzwerkerkennung anzeigen
+封包分析器	Paketanalysator
+擷取 · 分析 · VoIP 品質	Erfassen · Analysieren · VoIP-Qualität
+開啟	Öffnen
+儲存	Speichern
+■ 停止擷取	■ Erfassung stoppen
+● 開始擷取	● Erfassung starten
+顯示過濾，例如：ip.addr == 10.0.0.1 and tcp.port == 80	Anzeigefilter, z. B.: ip.addr == 10.0.0.1 and tcp.port == 80
+套用	Anwenden
+去識別化	Anonymisieren
+書籤	Lesezeichen
+載入與分析中… %d%%	Wird geladen und analysiert… %d%%
+過濾中… %d%%	Filtern… %d%%
+擷取中　已收 %zu 個封包　已丟棄 %llu 個　顯示 %zu	Erfassung läuft  %zu Pakete empfangen  %llu verworfen  %zu angezeigt
+%zu 個封包（顯示 %zu）%s%s　%s	%zu Pakete (%zu angezeigt)%s%s  %s
+　核心丟棄 	　Kernel verwarf 
+未儲存的擷取	Ungespeicherte Erfassung
+　（檔案有損毀或超過上限，只載入一部分）	　(Datei ist beschädigt oder überschreitet das Limit; nur ein Teil wurde geladen)
+尚未開啟檔案或擷取	Noch keine Datei oder Erfassung geöffnet
+去識別化：開	Anonymisieren: an
+已丟棄 %llu 個封包	%llu Pakete verworfen
+由網路探索帶入：%s%s%s%s%s	Aus der Netzwerkerkennung übernommen: %s%s%s%s%s
+　時間 	　Zeit 
+已預填過濾條件。不會自動開始擷取：請先同意使用須知，再自己按「開始擷取」，或開啟已有的 pcap 檔。	Filter wurden vorausgefüllt. Die Erfassung startet nicht automatisch: Stimmen Sie zuerst den Nutzungshinweisen zu und klicken Sie dann selbst auf „Erfassung starten“, oder öffnen Sie eine vorhandene pcap-Datei.
+開啟封包檔，或開始擷取	Paketdatei öffnen oder Erfassung starten
+分析 pcap／pcapng 檔，或在你有權管理的網路上擷取封包。預設只做品質與統計分析（RTP 的抖動、遺失、MOS 估計、SIP 呼叫流程）；不會把通話還原成可聽的聲音。	pcap/pcapng-Dateien analysieren oder Pakete in einem Netzwerk erfassen, das Sie verwalten dürfen. Standardmäßig werden nur Qualität und Statistik analysiert (RTP-Jitter, Verlust, MOS-Schätzung, SIP-Anrufablauf); Gespräche werden nicht in hörbaren Ton zurückgewandelt.
+開啟檔案…	Datei öffnen…
+開始擷取	Erfassung starten
+擷取權限：可用（輔助程式已有權限）	Erfassungsberechtigung: vorhanden (das Hilfsprogramm hat bereits die Berechtigung)
+擷取權限：按「開始擷取」時會向系統要求管理員權限（pkexec）	Erfassungsberechtigung: Beim Klick auf „Erfassung starten“ werden Administratorrechte vom System angefordert (pkexec)
+沒有擷取權限：無法擷取，但仍可開啟已有的 pcap 檔做分析。管理員可執行 setcap cap_net_raw+ep 授權輔助程式。	Keine Erfassungsberechtigung: Erfassen nicht möglich, vorhandene pcap-Dateien lassen sich aber weiterhin analysieren. Ein Administrator kann setcap cap_net_raw+ep ausführen, um das Hilfsprogramm zu autorisieren.
+這份擷取看起來正常	Diese Erfassung sieht unauffällig aus
+沒有專家警告，也沒有品質不佳的 RTP 串流。	Keine Expertenwarnungen und keine RTP-Streams mit schlechter Qualität.
+有 %d 條 RTP 串流品質不佳	%d RTP-Streams mit schlechter Qualität
+另有 %d 項專家警告。到 VoIP 頁看遺失、抖動與建議。	Außerdem %d Expertenwarnungen. Verlust, Jitter und Empfehlungen finden Sie auf der Seite VoIP.
+有 %d 項專家警告、%d 條 RTP 串流需要注意	%d Expertenwarnungen, %d RTP-Streams brauchen Aufmerksamkeit
+到專家資訊頁看哪些封包有問題。	Auf der Seite Expertenhinweise sehen Sie, welche Pakete Probleme haben.
+封包數	Pakete
+資料量	Datenmenge
+持續時間	Dauer
+對話數	Konversationen
+VoIP 呼叫	VoIP-Anrufe
+時間範圍：%s ～ %s	Zeitraum: %s – %s
+協定分布	Protokollverteilung
+主要對話	Wichtigste Konversationen
+在網路探索中查看	In der Netzwerkerkennung anzeigen
+專家警告	Expertenwarnungen
+沒有專家警告	Keine Expertenwarnungen
+RTP 串流品質	RTP-Stream-Qualität
+沒有 RTP 串流	Keine RTP-Streams
+選一張網卡；擷取需要管理員權限，只讀取封包，不會送出任何封包。	Wählen Sie eine Schnittstelle; die Erfassung braucht Administratorrechte, liest nur Pakete und sendet nie welche.
+擷取過濾（BPF，可留空）	Erfassungsfilter (BPF, optional)
+例如：host 10.0.0.5 and port 5060	Zum Beispiel: host 10.0.0.5 and port 5060
+混雜模式（接收不是給本機的封包；預設關）	Promiscuous-Modus (auch Pakete empfangen, die nicht für diesen Rechner bestimmt sind; standardmäßig aus)
+環形緩衝（只保留最後這麼多資料）	Ringpuffer (nur so viele der letzten Daten behalten)
+擷取範圍：在交換式網路上，預設只看得到進出本機的流量與廣播／多播；要看整段網路需要交換器的鏡像埠或混雜模式。擷取他人的通訊可能違法，請只在你有權管理或已取得授權的網路上使用。	Erfassungsbereich: In einem geswitchten Netzwerk sehen Sie standardmäßig nur den Verkehr von und zu diesem Rechner sowie Broadcast/Multicast; für das ganze Netzwerk brauchen Sie einen Mirror-Port am Switch oder den Promiscuous-Modus. Das Erfassen fremder Kommunikation kann rechtswidrig sein; verwenden Sie das Programm nur in Netzwerken, die Sie verwalten dürfen oder für die Sie autorisiert sind.
+重新整理網卡	Schnittstellen aktualisieren
+沒有擷取權限：無法擷取。仍可「開啟」已有的 pcap 檔做分析。管理員可執行 setcap cap_net_raw+ep 授權輔助程式，或安裝 pkexec。	Keine Erfassungsberechtigung: Erfassen nicht möglich. Vorhandene pcap-Dateien können Sie weiterhin „Öffnen“ und analysieren. Ein Administrator kann setcap cap_net_raw+ep ausführen, um das Hilfsprogramm zu autorisieren, oder pkexec installieren.
+編號	Nr.
+時間	Zeit
+長度	Länge
+資訊	Info
+沒有符合過濾的封包	Keine Pakete passen zum Filter
+等待封包…	Warten auf Pakete…
+選一個封包，這裡會逐層展開	Paket auswählen, um es hier Schicht für Schicht aufzuklappen
+複製：值	Kopieren: Wert
+十六進位與 ASCII 視圖	Hex- und ASCII-Ansicht
+載入與分析中…	Wird geladen und analysiert…
+過濾中…	Filtern…
+套用為過濾	Als Filter anwenden
+在網路探索中查看這台設備	Dieses Gerät in der Netzwerkerkennung anzeigen
+端點	Endpunkte
+協定階層	Protokollhierarchie
+封包長度	Paketlängen
+I/O 圖	E/A-Diagramm
+先開啟檔案或開始擷取	Zuerst eine Datei öffnen oder eine Erfassung starten
+位址 A	Adresse A
+位址 B	Adresse B
+占封包比例	Anteil der Pakete
+全部（Frame）	Alle (Frame)
+封包長度分佈（位元組）	Verteilung der Paketlängen (Bytes)
+封包/秒	Pakete/s
+位元/秒	Bit/s
+位元組/秒	Bytes/s
+這張圖的過濾（可留空）	Filter für dieses Diagramm (optional)
+滾輪縮放時間範圍	Mausrad zoomt den Zeitbereich
+重設縮放	Zoom zurücksetzen
+%d 項	%d
+沒有專家資訊：沒有發現重傳、重設或其他異常	Keine Expertenhinweise: keine Neuübertragungen, Resets oder andere Auffälligkeiten gefunden
+遺失封包數	Verlorene Pakete
+序號與時間的連續性（斷點＝遺失，向下折＝亂序）	Kontinuität von Sequenznummer und Zeit (Sprung = Verlust, Rücksprung = Reihenfolge vertauscht)
+匯出 WAV（含通話內容）	WAV exportieren (enthält Gesprächsinhalt)
+匯出原始負載	Rohe Nutzlast exportieren
+匯出影像	Video exportieren
+這條串流不是 H.264 或 VP8	Dieser Stream ist weder H.264 noch VP8
+已匯出到 %s（內容含通話，請妥善保管）	Nach %s exportiert (enthält Gesprächsinhalt, bitte sicher aufbewahren)
+播放器與波形（A＝本串流方向，B＝反方向）	Player und Wellenform (A = Richtung dieses Streams, B = Gegenrichtung)
+暫停	Pause
+繼續	Fortsetzen
+播放	Wiedergabe
+停止	Stopp
+混音	Mischen
+只聽 A	Nur A
+只聽 B	Nur B
+%.1f／%.1f 秒　補洞 %zu 樣本　遲到丟棄 %zu	%.1f/%.1f s  %zu Samples aufgefüllt  %zu verspätet verworfen
+狀態	Status
+起始時間	Startzeit
+來電者	Anrufer
+被叫者	Angerufener
+持續	Dauer
+沒有找到 SIP 呼叫（這份擷取沒有訊令，RTP 串流在「RTP 串流」頁）	Keine SIP-Anrufe gefunden (diese Erfassung enthält keine Signalisierung; RTP-Streams sind auf der Seite „RTP-Streams“)
+準備過濾（這通呼叫的 SIP）	Filter vorbereiten (SIP dieses Anrufs)
+在網路探索中查看這台設備（來電者）	Dieses Gerät in der Netzwerkerkennung anzeigen (Anrufer)
+在網路探索中查看這台設備（被叫者）	Dieses Gerät in der Netzwerkerkennung anzeigen (Angerufener)
+選一通呼叫，看 SIP 流程圖、雙向 RTP 品質與建議	Anruf auswählen, um SIP-Ablaufdiagramm, RTP-Qualität in beide Richtungen und Empfehlungen zu sehen
+RTP 語音（雙向）	RTP-Sprache (beide Richtungen)
+%d 則 SIP 訊息　%d 條 RTP 串流	%d SIP-Nachrichten  %d RTP-Streams
+為什麼重要	Warum es wichtig ist
+建議做法	Empfohlenes Vorgehen
+SIP 訊息內容	Inhalt der SIP-Nachricht
+關閉	Schließen
+亂序／重複	Vertauscht/Doppelt
+抖動 max/平均	Jitter max/Ø
+啟發式	Heuristisch
+準備過濾（這條串流的 RTP）	Filter vorbereiten (RTP dieses Streams)
+* MOS 是依 E-model 簡化版的估計值，不是實際聆聽測試。選一條串流看分析圖。	* MOS ist eine Schätzung nach einem vereinfachten E-model, kein echter Hörtest. Wählen Sie einen Stream, um die Diagramme zu sehen.
+抖動（每 100 ms 的最大值）	Jitter (Maximum pro 100 ms)
+封包間隔 delta	Paketabstand delta
+遺失（問題時段以紅色標示）	Verlust (Problemzeiträume rot markiert)
+RTCP 回報：遺失 %.1f%%、抖動 %.1f ms（%d 份報告）→ 與上面統計%s	RTCP-Bericht: Verlust %.1f%%, Jitter %.1f ms (%d Berichte) → %s den obigen Statistiken
+相符	stimmt überein mit
+有差異	weicht ab von
+沒有 RTCP 報告可對照	Keine RTCP-Berichte zum Abgleich vorhanden
+擷取點視角：在接收端看到的遺失與抖動最接近使用者感受；在發送端只能看到送出的樣子；在中間點只代表那一段。MOS* 是估計值。	Sicht des Erfassungspunkts: Verlust und Jitter am empfangenden Ende kommen dem Nutzererlebnis am nächsten; am sendenden Ende sieht man nur, was gesendet wurde; an einem Zwischenpunkt gilt es nur für diesen Abschnitt. MOS* ist eine Schätzung.
+問題時段	Problemzeiträume
+遺失爆發：約 %.1f 秒處，%u 個封包	Verlustburst: bei ca. %.1f s, %u Pakete
+抖動尖峰：約 %.1f 秒處，%.0f ms	Jitter-Spitze: bei ca. %.1f s, %.0f ms
+沒有明顯的遺失爆發或抖動尖峰	Keine auffälligen Verlustbursts oder Jitter-Spitzen
+播放…（需授權）	Wiedergabe… (Autorisierung nötig)
+匯出 WAV…	WAV exportieren…
+匯出原始負載…	Rohe Nutzlast exportieren…
+匯出影像…	Video exportieren…
+準備過濾	Filter vorbereiten
+SRTP 已加密：只統計，不解密	SRTP verschlüsselt: nur Statistik, keine Entschlüsselung
+不支援解碼（編碼：%s）；可匯出原始負載	Dekodierung nicht unterstützt (Codec: %s); rohe Nutzlast kann exportiert werden
+返回分析	Zurück zur Analyse
+呼叫	Anrufe
+RTP 串流	RTP-Streams
+%d 通呼叫　%d 條 RTP 串流	%d Anrufe  %d RTP-Streams
+本工作階段已授權還原音訊（已記入稽核紀錄）	Wiederherstellung von Ton ist für diese Sitzung autorisiert (im Prüfprotokoll vermerkt)
+預設只統計；還原成可聽音訊需要授權	Standardmäßig nur Statistik; hörbaren Ton wiederherzustellen erfordert Autorisierung
+使用須知	Nutzungshinweise
+已同意（改版時會再問一次）	Zugestimmt (nach einem Update werden Sie erneut gefragt)
+尚未同意：不能開始擷取	Noch nicht zugestimmt: Erfassung kann nicht gestartet werden
+重新閱讀	Erneut lesen
+預設網卡	Standardschnittstelle
+下一張	Nächste
+混雜模式	Promiscuous-Modus
+環形緩衝大小	Größe des Ringpuffers
+完整	Vollständig
+快照長度（snaplen）	Snapshot-Länge (snaplen)
+VoIP 品質與還原	VoIP-Qualität und Wiederherstellung
+自適應	Adaptiv
+抖動緩衝（還原時的模擬）	Jitter-Puffer (Simulation bei der Wiederherstellung)
+MOS 門檻：高於此值＝綠燈	MOS-Schwelle: darüber = grün
+MOS 門檻：低於此值＝紅燈	MOS-Schwelle: darunter = rot
+MOS 是依 E-model 簡化版算出的估計值。還原成可聽音訊永遠需要在該工作階段另外勾選「我已取得授權」。	MOS ist eine Schätzung nach einem vereinfachten E-model. Hörbaren Ton wiederherzustellen erfordert immer, dass Sie in jeder Sitzung gesondert „Ich bin autorisiert“ ankreuzen.
+封包列表顏色規則	Farbregeln der Paketliste
+隱私與稽核紀錄	Datenschutz und Prüfprotokoll
+去識別化（預設開啟與否）	Anonymisieren (standardmäßig an oder aus)
+開啟後，畫面、複製與匯出會遮蔽 IP 末段、MAC 後半、SIP 帳號與電話號碼中間數字、主機名稱。	Wenn aktiviert, maskieren Anzeige, Kopieren und Export den letzten IP-Teil, die zweite MAC-Hälfte, die mittleren Ziffern von SIP-Konten und Telefonnummern sowie Hostnamen.
+查看稽核紀錄	Prüfprotokoll anzeigen
+清除稽核紀錄	Prüfprotokoll löschen
+已清除稽核紀錄	Prüfprotokoll gelöscht
+清除目前擷取資料	Aktuelle Erfassungsdaten löschen
+已清除記憶體中的封包資料	Paketdaten im Speicher gelöscht
+稽核紀錄	Prüfprotokoll
+只記錄時間、動作與串流，不含封包或通話內容；只存在本機（權限 0600）。	Es werden nur Zeit, Aktion und Stream protokolliert, nie Paket- oder Gesprächsinhalt; es wird nur lokal gespeichert (Rechte 0600).
+沒有紀錄	Keine Einträge
+使用須知（請先閱讀）	Nutzungshinweise (bitte zuerst lesen)
+擷取並重組網路通訊，等於監聽通訊。各國與地區對於擷取他人通訊有嚴格規範，未經授權可能違法。	Netzwerkkommunikation zu erfassen und zusammenzusetzen kommt dem Abhören gleich. Für das Erfassen fremder Kommunikation gelten in verschiedenen Ländern und Regionen strenge Regeln; ohne Autorisierung kann es rechtswidrig sein.
+請只在你自己有權管理、或已取得授權的網路與設備上使用。建議在公司或組織內先取得書面授權。	Verwenden Sie das Programm nur in Netzwerken und auf Geräten, die Sie verwalten dürfen oder für die Sie autorisiert sind. Es empfiehlt sich, innerhalb Ihres Unternehmens oder Ihrer Organisation vorab eine schriftliche Autorisierung einzuholen.
+預設只做品質與統計分析（RTP 的抖動、遺失、MOS 估計、SIP 呼叫流程）；不會把通話還原成可聽的聲音或影像。	Standardmäßig werden nur Qualität und Statistik analysiert (RTP-Jitter, Verlust, MOS-Schätzung, SIP-Anrufablauf); Gespräche werden nicht in hörbaren Ton oder Video zurückgewandelt.
+要還原成可聽音訊或影像檔，每個工作階段都要另外勾選「我已取得授權」並確認；播放與匯出都會寫入本機的稽核紀錄（時間、串流、動作，不含內容）。	Um hörbaren Ton oder Videodateien wiederherzustellen, müssen Sie in jeder Sitzung gesondert „Ich bin autorisiert“ ankreuzen und bestätigen; Wiedergabe und Export werden beide im lokalen Prüfprotokoll vermerkt (Zeit, Stream, Aktion; kein Inhalt).
+不會自動儲存或上傳任何封包；擷取需要你明確按下開始，結束時會詢問是否儲存。加密的流量（TLS、SRTP）不會被破解，只做統計。	Pakete werden weder automatisch gespeichert noch hochgeladen; die Erfassung erfordert, dass Sie ausdrücklich auf Start klicken, und am Ende werden Sie gefragt, ob gespeichert werden soll. Verschlüsselter Verkehr (TLS, SRTP) wird nicht geknackt, sondern nur statistisch erfasst.
+擷取範圍：在交換式網路上，預設只看得到進出本機的流量與廣播／多播；整段網路需要交換器的鏡像埠或混雜模式。沒有權限時不能擷取，但仍可開啟已有的 pcap 檔做分析。	Erfassungsbereich: In einem geswitchten Netzwerk sehen Sie standardmäßig nur den Verkehr von und zu diesem Rechner sowie Broadcast/Multicast; das ganze Netzwerk erfordert einen Mirror-Port am Switch oder den Promiscuous-Modus. Ohne Berechtigung ist keine Erfassung möglich, vorhandene pcap-Dateien lassen sich aber weiterhin analysieren.
+我已閱讀並了解，只會在有權限或已取得授權的網路上使用	Ich habe dies gelesen und verstanden und werde das Programm nur in Netzwerken verwenden, die ich verwalten darf oder für die ich autorisiert bin
+離開	Beenden
+同意並繼續	Zustimmen und fortfahren
+還原成可聽的內容需要授權	Hörbaren Inhalt wiederherzustellen erfordert Autorisierung
+把 RTP 還原成可播放的聲音或影像，等於還原通話內容。這可能涉及他人的通訊，未經授權可能違法。	RTP in abspielbaren Ton oder Video zurückzuwandeln bedeutet, den Gesprächsinhalt wiederherzustellen. Das kann die Kommunikation anderer betreffen und ohne Autorisierung rechtswidrig sein.
+這個選擇只對目前的擷取檔（工作階段）有效。播放與匯出都會寫入本機稽核紀錄（時間、串流、動作；不含內容），匯出的檔名與中繼資料會標示來源與時間。SRTP 等加密內容不會被解密。	Diese Auswahl gilt nur für die aktuelle Erfassungsdatei (Sitzung). Wiedergabe und Export werden beide im lokalen Prüfprotokoll vermerkt (Zeit, Stream, Aktion; kein Inhalt); Dateiname und Metadaten exportierter Dateien weisen Quelle und Zeit aus. Verschlüsselte Inhalte wie SRTP werden nicht entschlüsselt.
+我已取得授權（自己的通話，或已有書面授權的測試與障礙排除）	Ich bin autorisiert (eigene Gespräche oder Tests und Fehlerbehebung mit schriftlicher Autorisierung)
+確認並繼續	Bestätigen und fortfahren
+［缺口：缺 %d 位元組］	[Lücke: %d Bytes fehlen]
+匯出串流	Stream exportieren
+無法寫入	Schreiben nicht möglich
+已匯出到 %s	Nach %s exportiert
+%s → %s：%llu 位元組　%s → %s：%llu 位元組%s	%s → %s: %llu Bytes  %s → %s: %llu Bytes%s
+　（有缺口：封包遺失或沒擷取到）	　(Lücken: Pakete verloren oder nicht erfasst)
+十六進位	Hex
+原始	Roh
+匯出…	Exportieren…
+這條串流沒有資料	Dieser Stream enthält keine Daten
+紅＝第一個位址送出、藍＝對方送出（依序號重組，處理重傳與重疊）	Rot = von der ersten Adresse gesendet, Blau = von der Gegenseite gesendet (nach Sequenznummer zusammengesetzt, mit Behandlung von Neuübertragungen und Überlappungen)
+封包註解	Paketkommentar
+輸入註解…	Kommentar eingeben…
+第 %d 個字元附近：%s	Nahe Zeichen %d: %s
+按 Tab 自動完成	Tab zum automatischen Vervollständigen
+無法開啟	Öffnen nicht möglich
+擷取結束	Erfassung beendet
+不儲存	Nicht speichern
+儲存…	Speichern…
+尚未儲存的擷取	Ungespeicherte Erfassung
+這次擷取的封包只在記憶體裡，關閉後就會消失。要儲存嗎？	Die Pakete dieser Erfassung liegen nur im Speicher und gehen beim Schließen verloren. Speichern?
+SRTP 已加密：只做統計，不解密	SRTP verschlüsselt: nur Statistik, keine Entschlüsselung
+不支援（編碼：%s）；可匯出原始負載	Nicht unterstützt (Codec: %s); rohe Nutzlast kann exportiert werden
+不支援 Opus：系統沒有 libopus（請安裝 libopus0）	Opus nicht unterstützt: libopus fehlt im System (bitte libopus0 installieren)
+未取得授權：不能匯出可聽音訊	Nicht autorisiert: hörbarer Ton kann nicht exportiert werden
+沒有可匯出的音訊	Kein Ton zum Exportieren vorhanden
+兩個方向的取樣率不同，無法合併	Die beiden Richtungen haben unterschiedliche Abtastraten und lassen sich nicht zusammenführen
+無法寫入：%s	Schreiben nicht möglich: %s
+寫入失敗	Schreiben fehlgeschlagen
+未取得授權：不能匯出內容	Nicht autorisiert: Inhalt kann nicht exportiert werden
+未取得授權：不能還原影像	Nicht autorisiert: Video kann nicht wiederhergestellt werden
+不支援的影像編碼：%s（支援 H264、VP8）	Nicht unterstützter Videocodec: %s (unterstützt werden H264 und VP8)
+無法開啟檔案：%s	Datei kann nicht geöffnet werden: %s
+不是一般檔案	Keine reguläre Datei
+檔案太小，不是封包擷取檔	Datei ist zu klein für eine Paketerfassung
+無法映射檔案：%s	Datei kann nicht abgebildet werden: %s
+系統沒有 zlib（libz.so.1），不支援 .gz；請先解壓縮	Im System fehlt zlib (libz.so.1), daher wird .gz nicht unterstützt; bitte zuerst entpacken
+解壓縮失敗，或解壓後超過 2 GB 上限	Entpacken fehlgeschlagen oder entpackte Größe überschreitet das Limit von 2 GB
+解壓後太小	Nach dem Entpacken zu klein
+不認得的檔案格式（只支援 pcap 與 pcapng）	Unbekanntes Dateiformat (nur pcap und pcapng werden unterstützt)
+檔案損毀	Datei ist beschädigt
+沒有密碼	Kein Passwort
+系統沒有安裝 gpg，無法加密	gpg ist nicht installiert, Verschlüsselung nicht möglich
+gpg 加密失敗	gpg-Verschlüsselung fehlgeschlagen

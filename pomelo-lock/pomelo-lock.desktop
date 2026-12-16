@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Lock Screen
+Name[zh_TW]=鎖定螢幕
+Comment=鎖定螢幕，輸入密碼才能解鎖
+Keywords=lock;screen;鎖定;螢幕;離開;
+Exec=pomelo-lock
+Icon=system-lock-screen
+Type=Application
+Categories=System;

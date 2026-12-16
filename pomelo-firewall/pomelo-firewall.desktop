@@ -1,0 +1,36 @@
+[Desktop Entry]
+Name=Firewall Manager
+Name[zh_TW]=防火牆管理員
+Name[zh_CN]=防火墙管理员
+Name[ja]=ファイアウォール管理
+Name[ko]=방화벽 관리자
+Name[fr]=Gestionnaire de pare-feu
+Name[de]=Firewall-Verwaltung
+Name[es]=Administrador del cortafuegos
+Name[it]=Gestione firewall
+Name[pt_BR]=Gerenciador de firewall
+Name[ru]=Управление брандмауэром
+Name[vi]=Quản lý tường lửa
+Name[th]=ตัวจัดการไฟร์วอลล์
+Name[id]=Pengelola Firewall
+GenericName=Friendly manager for iptables
+GenericName[zh_TW]=iptables 的好用管理介面
+Comment=Read and edit your iptables rules in plain language, with warnings, backups and a 30-second automatic undo
+Comment[zh_TW]=用白話管理 iptables 規則：風險建議、備份、30 秒自動還原、攻擊防護與自動封鎖
+Keywords=firewall;iptables;ufw;firewalld;port;ban;ddos;防火牆;埠;封鎖;安全;
+Exec=pomelo-firewall
+Icon=pomelo-firewall
+Type=Application
+Categories=System;Security;X-Pomelo-Tools;
+StartupWMClass=pomelo-firewall
+Actions=protect;rules;
+
+[Desktop Action protect]
+Name=Protection
+Name[zh_TW]=攻擊防護
+Exec=pomelo-firewall --page protect
+
+[Desktop Action rules]
+Name=Rules
+Name[zh_TW]=規則
+Exec=pomelo-firewall --page rules

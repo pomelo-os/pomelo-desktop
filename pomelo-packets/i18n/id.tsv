@@ -1,0 +1,469 @@
+# pomelo-packets 翻譯
+TCP 重傳	TCP kirim ulang
+TCP 快速重傳	TCP kirim ulang cepat
+TCP 重複 ACK	TCP ACK ganda
+TCP 零視窗	TCP jendela nol
+TCP 視窗已滿	TCP jendela penuh
+TCP 亂序	TCP urutan terbalik
+TCP 重設（RST）	TCP reset (RST)
+TCP 連線建立失敗（SYN 無回應）	TCP gagal membuat koneksi (SYN tanpa balasan)
+DNS 錯誤回應	DNS respons error
+HTTP 錯誤回應	HTTP respons error
+ICMP 錯誤	ICMP error
+RTP 封包遺失	RTP paket hilang
+SIP 錯誤回應	SIP respons error
+ARP 位址可能重複	ARP alamat kemungkinan ganda
+TLS 警告	TLS peringatan
+成功	Berhasil
+忙線	Sibuk
+拒絕	Ditolak
+取消	Dibatalkan
+無應答	Tidak dijawab
+進行中	Berlangsung
+失敗	Gagal
+SRTP：加密，只做統計	SRTP: terenkripsi, hanya statistik
+需要驗證（401／407）	Perlu autentikasi (401/407)
+伺服器要求帳號密碼，若重送後仍失敗，通話會被拒絕。	Server meminta akun dan kata sandi; jika setelah dikirim ulang masih gagal, panggilan akan ditolak.
+檢查電話或 PBX 上設定的帳號、密碼與驗證領域（realm）是否正確。	Periksa akun, kata sandi, dan realm autentikasi yang diatur di telepon atau PBX.
+被禁止（403）	Dilarang (403)
+伺服器認得你，但不允許這次呼叫（權限、來源 IP 限制或撥號規則）。	Server mengenali Anda, tetapi tidak mengizinkan panggilan ini (izin, batasan IP asal, atau aturan panggilan).
+檢查 PBX 的撥號權限與來源 IP 白名單。	Periksa izin panggilan dan daftar IP asal yang diizinkan di PBX.
+找不到對方（404）	Tujuan tidak ditemukan (404)
+撥的號碼或帳號在伺服器上不存在。	Nomor atau akun yang dihubungi tidak ada di server.
+確認撥號規則與分機號碼，注意前置碼與國碼。	Pastikan aturan panggilan dan nomor ekstensi, perhatikan awalan dan kode negara.
+請求逾時（408）	Permintaan kedaluwarsa (408)
+對方或中間設備沒有回應，通常是網路不通或被防火牆擋住。	Pihak tujuan atau perangkat perantara tidak merespons, biasanya karena jaringan terputus atau diblokir firewall.
+檢查 SIP 的埠（5060／5061）是否被防火牆阻擋，以及路由是否正確。	Periksa apakah port SIP (5060/5061) diblokir firewall dan apakah rutenya benar.
+暫時無法接通（480）	Sementara tidak dapat dihubungi (480)
+對方電話沒有註冊或不在線上。	Telepon tujuan belum terdaftar atau sedang offline.
+確認對方分機已註冊，網路與電源正常。	Pastikan ekstensi tujuan sudah terdaftar, serta jaringan dan daya normal.
+對方忙線（486／600）	Tujuan sibuk (486/600)
+對方正在通話或設定了勿擾。	Tujuan sedang berbicara atau mengaktifkan mode jangan ganggu.
+這通常不是網路問題；確認是否需要啟用多線或語音信箱。	Biasanya bukan masalah jaringan; periksa apakah perlu mengaktifkan multi-saluran atau pesan suara.
+編碼不相容（488／606）	Codec tidak kompatibel (488/606)
+兩端沒有共同支援的編碼，通話無法建立。	Kedua ujung tidak memiliki codec yang sama-sama didukung, sehingga panggilan tidak bisa dibuat.
+在兩端電話或中繼設定共同的編碼（例如 G.711 PCMU／PCMA）。	Atur codec yang sama di telepon atau trunk kedua ujung (misalnya G.711 PCMU/PCMA).
+服務暫時不可用（503）	Layanan sementara tidak tersedia (503)
+伺服器過載或維護中，或中繼線路故障。	Server kelebihan beban atau sedang dalam pemeliharaan, atau jalur trunk bermasalah.
+查看 PBX 與電信業者中繼的狀態，稍後再試。	Periksa status PBX dan trunk operator, lalu coba lagi nanti.
+伺服器錯誤（5xx）	Error server (5xx)
+全域失敗（6xx）	Kegagalan global (6xx)
+呼叫被拒絕（4xx）	Panggilan ditolak (4xx)
+伺服器回應了錯誤碼，呼叫沒有建立。	Server membalas dengan kode error, sehingga panggilan tidak terbentuk.
+查看伺服器日誌，並對照回應碼的意義處理。	Lihat log server dan cocokkan arti kode respons untuk menanganinya.
+沒有看到 RTP 語音封包	Paket suara RTP tidak terlihat
+通話已接通但擷取不到語音：可能媒體走了別的路徑、被防火牆擋住，或擷取點看不到媒體流量。	Panggilan tersambung tetapi suara tidak tertangkap: media mungkin lewat jalur lain, diblokir firewall, atau titik tangkap tidak melihat lalu lintas media.
+確認擷取點在語音經過的位置（鏡像埠），並檢查防火牆與 NAT 是否允許 RTP 的 UDP 埠範圍。	Pastikan titik tangkap berada di jalur suara (port mirror) dan firewall serta NAT mengizinkan rentang port UDP RTP.
+單向語音（只有一個方向有 RTP）	Suara satu arah (RTP hanya satu arah)
+通話雙方有一方聽不到聲音，常見原因是 NAT 或防火牆只放行了一個方向。	Salah satu pihak tidak mendengar suara; penyebab umum adalah NAT atau firewall hanya meloloskan satu arah.
+檢查 NAT 的 SIP ALG 與 RTP 埠轉送，或在電話上啟用 NAT 穿透（STUN／rport）；也確認擷取點能看到兩個方向。	Periksa SIP ALG dan penerusan port RTP pada NAT, atau aktifkan NAT traversal di telepon (STUN/rport); pastikan juga titik tangkap bisa melihat kedua arah.
+可能的 NAT 問題	Kemungkinan masalah NAT
+SDP 裡宣告的是私有位址，但實際的 RTP 來自另一個位址，對方可能把語音送到了錯的地方。	SDP mengumumkan alamat privat, tetapi RTP sebenarnya datang dari alamat lain, sehingga suara mungkin dikirim ke tempat yang salah.
+在邊界設備啟用 SIP／RTP 的 NAT 轉換（如 SBC），或讓電話使用 STUN 取得對外位址。	Aktifkan translasi NAT untuk SIP/RTP di perangkat tepi (misalnya SBC), atau biarkan telepon memakai STUN untuk mendapatkan alamat luar.
+編碼不匹配	Codec tidak cocok
+RTP 使用的負載類型不在 SDP 協商的清單內，對方可能無法正確解碼。	Tipe payload yang dipakai RTP tidak ada dalam daftar yang dinegosiasikan di SDP, pihak tujuan mungkin tidak bisa mendekode dengan benar.
+檢查兩端的編碼清單與優先順序，讓雙方協商出相同編碼。	Periksa daftar dan prioritas codec di kedua ujung agar keduanya menegosiasikan codec yang sama.
+封包遺失偏高	Kehilangan paket tinggi
+遺失超過 3% 會明顯聽到斷續或雜音。	Kehilangan lebih dari 3 persen akan terdengar jelas sebagai suara putus-putus atau berderau.
+檢查路徑上的壅塞、Wi-Fi 訊號與介面錯誤；語音流量建議設定 QoS（DSCP EF）。	Periksa kemacetan di jalur, sinyal Wi-Fi, dan error antarmuka; disarankan mengatur QoS (DSCP EF) untuk lalu lintas suara.
+抖動偏高	Jitter tinggi
+抖動超過 30 ms 會讓抖動緩衝撐大，增加延遲或造成斷音。	Jitter di atas 30 ms membuat jitter buffer membesar, menambah latensi atau menyebabkan suara putus.
+檢查是否有大量下載擠占頻寬，並為語音啟用 QoS。	Periksa apakah ada unduhan besar yang menghabiskan bandwidth, dan aktifkan QoS untuk suara.
+使用 SRTP 加密	Memakai enkripsi SRTP
+語音已加密，本工具只統計品質，不嘗試解密。	Suara terenkripsi; alat ini hanya menghitung statistik kualitas dan tidak mencoba mendekripsi.
+如需分析內容請在端點上診斷，或暫時使用測試用的未加密設定。	Untuk menganalisis isi, lakukan diagnosis di perangkat ujung, atau gunakan pengaturan uji tanpa enkripsi sementara.
+過濾運算式太複雜	Ekspresi filter terlalu rumit
+「%s」不是 IP 位址（只支援位址，不做名稱解析）	"%s" bukan alamat IP (hanya mendukung alamat, tidak ada resolusi nama)
+遮罩長度不合法：%s	Panjang mask tidak valid: %s
+埠號必須在 0～65535 之間：%s	Nomor port harus antara 0 dan 65535: %s
+運算式不完整	Ekspresi belum lengkap
+少了右括號	Kurang tanda kurung tutup
+VLAN ID 必須在 0～4095	VLAN ID harus antara 0 dan 4095
+less／greater 後面要接長度	Setelah less/greater harus ada panjang
+host 後面要接位址	Setelah host harus ada alamat
+net 後面要接網段	Setelah net harus ada segmen jaringan
+port 後面要接埠號	Setelah port harus ada nomor port
+portrange 要寫成 起-迄	portrange harus ditulis sebagai awal-akhir
+看不懂「%s」	Tidak mengerti "%s"
+編譯後的程式太長	Program hasil kompilasi terlalu panjang
+過濾運算式太長（上限 500 字元）	Ekspresi filter terlalu panjang (maksimum 500 karakter)
+含有不合法的控制字元	Mengandung karakter kontrol yang tidak valid
+過濾運算式的詞太多	Ekspresi filter memiliki terlalu banyak token
+多出來的「%s」	"%s" berlebih
+過濾運算式太長，無法編譯	Ekspresi filter terlalu panjang untuk dikompilasi
+網卡名稱不合法	Nama antarmuka tidak valid
+擷取過濾有誤：%s	Filter tangkap salah: %s
+沒有擷取權限：需要 pkexec 與輔助程式，或由管理員執行 setcap cap_net_raw+ep；仍可開啟已有的 pcap 檔做分析	Tidak ada izin menangkap: perlu pkexec dan program bantu, atau administrator menjalankan setcap cap_net_raw+ep; file pcap yang sudah ada tetap bisa dibuka untuk dianalisis
+pomelo-packets — 封包分析器（pcap／pcapng 分析、擷取、RTP 與 VoIP 品質）	pomelo-packets — Penganalisis Paket (analisis pcap/pcapng, penangkapan, kualitas RTP dan VoIP)
+用法：	Penggunaan:
+  pomelo-packets [檔案]                              開啟視窗（可帶 pcap／pcapng／.gz 檔）	  pomelo-packets [file]                              buka jendela (bisa dengan file pcap/pcapng/.gz)
+  pomelo-packets 檔案 --summary [--filter 表達式]     摘要（封包數、時間、協定、對話、專家資訊、RTP 品質）	  pomelo-packets file --summary [--filter expr]      ringkasan (jumlah paket, waktu, protokol, percakapan, info pakar, kualitas RTP)
+  pomelo-packets 檔案 --conversations | --endpoints   對話表／端點表	  pomelo-packets file --conversations | --endpoints  tabel percakapan / titik akhir
+  pomelo-packets 檔案 --rtp-streams [--json]          RTP 串流清單（遺失、抖動、MOS 估計）	  pomelo-packets file --rtp-streams [--json]         daftar aliran RTP (kehilangan, jitter, perkiraan MOS)
+  pomelo-packets 檔案 --voip-calls [--json]           VoIP 呼叫清單	  pomelo-packets file --voip-calls [--json]          daftar panggilan VoIP
+  pomelo-packets 檔案 --follow tcp:N [--hex]          追蹤 TCP（或 udp:N）串流	  pomelo-packets file --follow tcp:N [--hex]         ikuti aliran TCP (atau udp:N)
+  pomelo-packets 檔案 --export-rtp 串流ID --out 檔 --i-have-authorization [--format wav|payload|h264|ivf] [--mix stereo|both|a|b]	  pomelo-packets file --export-rtp stream-id --out file --i-have-authorization [--format wav|payload|h264|ivf] [--mix stereo|both|a|b]
+  pomelo-packets --capture 網卡 [-f BPF] [-c 數量] [-w 輸出.pcap] [-s 快照長度] [--promisc] [--seconds N]	  pomelo-packets --capture iface [-f BPF] [-c count] [-w out.pcap] [-s snaplen] [--promisc] [--seconds N]
+  pomelo-packets --prepare [--iface 網卡] [--capture-filter BPF] [--display-filter 表達式] [--since 時間] [--until 時間] [--file 檔案] [--note 文字]	  pomelo-packets --prepare [--iface iface] [--capture-filter BPF] [--display-filter expr] [--since time] [--until time] [--file file] [--note text]
+選項：--json 以 JSON 輸出；--anonymize 輸出時遮蔽 IP 末段、MAC 後半、SIP 帳號與號碼、主機名稱；--help 本說明	Opsi: --json keluaran JSON; --anonymize menyamarkan bagian akhir IP, separuh akhir MAC, akun dan nomor SIP, serta nama host pada keluaran; --help bantuan ini
+結束碼：0 成功、1 用法錯誤、2 檔案或擷取錯誤、3 沒有授權或權限、4 擷取失敗、5 參數不合法	Kode keluar: 0 berhasil, 1 salah penggunaan, 2 error file atau penangkapan, 3 tanpa otorisasi atau izin, 4 penangkapan gagal, 5 parameter tidak valid
+還原成可聽音訊或影像等於還原通話內容：必須帶 --i-have-authorization，表示你已取得授權；操作會寫入本機稽核紀錄。	Memulihkan menjadi audio yang bisa didengar atau video sama dengan memulihkan isi percakapan: harus menyertakan --i-have-authorization untuk menyatakan Anda sudah memperoleh otorisasi; operasi ini dicatat dalam log audit lokal.
+良好	Baik
+注意	Perhatian
+不佳	Buruk
+網卡名稱不合法（只允許英數字與 . _ - @，最長 15 字元）	Nama antarmuka tidak valid (hanya huruf dan angka Latin serta . _ - @, maksimum 15 karakter)
+擷取過濾含有不合法字元或太長	Filter tangkap berisi karakter tidak valid atau terlalu panjang
+擷取過濾語法錯誤：%s	Sintaks filter tangkap salah: %s
+顯示過濾含有不合法字元或太長	Filter tampilan berisi karakter tidak valid atau terlalu panjang
+顯示過濾語法錯誤：%s	Sintaks filter tampilan salah: %s
+--since 時間格式不合法（例如 2026-11-14T09:30:00 或 2026-11-14T09:30:00+08:00）	Format waktu --since tidak valid (misalnya 2026-11-14T09:30:00 atau 2026-11-14T09:30:00+08:00)
+--until 時間格式不合法	Format waktu --until tidak valid
+--until 早於 --since	--until lebih awal dari --since
+檔案路徑不合法	Path file tidak valid
+無法讀取檔案：%s	Tidak dapat membaca file: %s
+註解含有不合法字元或太長（上限 300 字元，不可換行）	Catatan berisi karakter tidak valid atau terlalu panjang (maksimum 300 karakter, tanpa baris baru)
+檔案路徑太長	Path file terlalu panjang
+註解太長	Catatan terlalu panjang
+擷取並分析他人的通訊可能違法。請先在視窗中閱讀並同意使用須知（pomelo-packets），或在命令列設定環境變數 POMELO_PACKETS_ACCEPT_NOTICE=1，表示你只在自己有權管理或已取得授權的網路上使用。	Menangkap dan menganalisis komunikasi orang lain mungkin melanggar hukum. Baca dan setujui dulu ketentuan penggunaan di jendela (pomelo-packets), atau setel variabel lingkungan POMELO_PACKETS_ACCEPT_NOTICE=1 di baris perintah, yang menyatakan Anda hanya memakainya pada jaringan yang berwenang Anda kelola atau sudah Anda peroleh otorisasinya.
+擷取 %zu 個封包，核心回報丟棄 %llu 個\n	Menangkap %zu paket, kernel melaporkan membuang %llu paket\n
+已儲存到 %s（權限 0600）\n	Disimpan ke %s (izin 0600)\n
+拒絕：把 RTP 還原成可聽音訊或影像等於還原通話內容，可能涉及他人通訊。\n只有在你已取得授權（自己的通話，或書面授權的測試與障礙排除）時，才可加上 --i-have-authorization 重新執行。	Ditolak: memulihkan RTP menjadi audio yang bisa didengar atau video sama dengan memulihkan isi percakapan dan mungkin menyangkut komunikasi orang lain.\nTambahkan --i-have-authorization lalu jalankan ulang hanya jika Anda sudah memperoleh otorisasi (panggilan sendiri, atau pengujian dan pemecahan masalah dengan otorisasi tertulis).
+無法解碼	Tidak dapat didekode
+已匯出 %s（%zu 個樣本，%d Hz%s）；DTMF：%s\n	Diekspor %s (%zu sampel, %d Hz%s); DTMF: %s\n
+已匯出原始負載到 %s\n	Payload mentah diekspor ke %s\n
+已匯出影像到 %s（%s）\n	Video diekspor ke %s (%s)\n
+符合 %zu／%zu 個封包\n	Cocok %zu/%zu paket\n
+檔案：%s%s\n	File: %s%s\n
+（檔案有損毀或超過上限，只載入一部分）	(file rusak atau melebihi batas, hanya sebagian yang dimuat)
+封包：%zu（符合過濾 %zu）　位元組：%llu　時間：%s\n	Paket: %zu (cocok filter %zu)  Byte: %llu  Waktu: %s\n
+起訖：%s ～ %s\n	Rentang: %s sampai %s\n
+協定分布：	Sebaran protokol:
+主要對話（依流量）：\n	Percakapan utama (menurut lalu lintas):\n
+專家資訊：%d 項	Info pakar: %d item
+RTP 串流：%d 條（品質不佳或需注意 %d 條）；VoIP 呼叫：%d 通\n	Aliran RTP: %d (kualitas buruk atau perlu perhatian %d); panggilan VoIP: %d\n
+協定	Protokol
+對話	Percakapan
+封包	Paket
+位元組	Byte
+時間(s)	Waktu(s)
+位址	Alamat
+送出封包	Paket kirim
+收到封包	Paket terima
+送出位元組	Byte kirim
+收到位元組	Byte terima
+來源	Sumber
+目的	Tujuan
+編碼	Codec
+遺失	Hilang
+亂序	Tak berurutan
+重複	Ganda
+抖動max	Jitter maks
+品質	Kualitas
+（啟發式辨識）	(dikenali heuristik)
+* MOS 是依 E-model 簡化版的估計值（不是實際聆聽測試）；擷取點在接收端時最接近使用者感受。	* MOS adalah perkiraan berdasarkan E-model yang disederhanakan (bukan uji dengar sebenarnya); paling mendekati pengalaman pengguna jika titik tangkap berada di sisi penerima.
+沒有找到 SIP 呼叫	Panggilan SIP tidak ditemukan
+資料	Data
+資料（%zu 位元組）	Data (%zu byte)
+酬載（%zu 位元組）%s	Payload (%zu byte)%s
+（SRTP：已加密，只統計）	(SRTP: terenkripsi, hanya statistik)
+Frame：%u 位元組（%u 位元），擷取 %u 位元組，時間 %s	Frame: %u byte (%u bit), tertangkap %u byte, waktu %s
+運算式太複雜（節點超過 200）	Ekspresi terlalu rumit (lebih dari 200 simpul)
+字串常值太長（上限 200）	Literal string terlalu panjang (maksimum 200)
+字串少了結尾的雙引號	String kurang tanda kutip ganda penutup
+欄位 %s 不是文字，不能和字串比較	Bidang %s bukan teks, tidak bisa dibandingkan dengan string
+這裡需要一個值	Di sini diperlukan sebuah nilai
+「%s」不是數字	"%s" bukan angka
+遮罩長度不合法	Panjang mask tidak valid
+IPv6 位址格式錯誤	Format alamat IPv6 salah
+「%s」不是 IP 位址	"%s" bukan alamat IP
+集合太大	Himpunan terlalu besar
+「%s」不是 MAC 位址	"%s" bukan alamat MAC
+欄位 %s 是文字，要用雙引號	Bidang %s berupa teks, gunakan tanda kutip ganda
+括號巢狀太深	Tanda kurung bersarang terlalu dalam
+少了右括號 )	Kurang tanda kurung tutup )
+這裡不能出現「%c」	Di sini tidak boleh ada "%c"
+不認得的欄位或協定「%s」	Bidang atau protokol "%s" tidak dikenali
+相等要用 ==（兩個等號）	Kesamaan harus memakai == (dua tanda sama dengan)
+協定 %s 不能做比較，只能單獨寫來表示「有這個協定」	Protokol %s tidak bisa dibandingkan, hanya bisa ditulis sendiri untuk berarti "protokol ini ada"
+contains 與 matches 只能用在文字欄位	contains dan matches hanya bisa dipakai pada bidang teks
+大於、小於只能用在數字欄位	Lebih besar dan lebih kecil hanya bisa dipakai pada bidang angka
+in 後面要接 { 值 值 … }	Setelah in harus ada { nilai nilai … }
+少了右大括號 }	Kurang kurung kurawal tutup }
+集合太大（最多 15 個值）	Himpunan terlalu besar (maksimum 15 nilai)
+集合是空的	Himpunan kosong
+運算式太長（上限 1000 個字元）	Ekspresi terlalu panjang (maksimum 1000 karakter)
+這裡多出了「%s」（缺少 and／or？）	"%s" berlebih (kurang and/or?)
+摘要	Ringkasan
+擷取	Tangkap
+統計	Statistik
+專家資訊	Pakar
+設定	Pengaturan
+錯誤與重傳	Error & kirim ulang
+請先閱讀並同意使用須知	Baca dan setujui dulu ketentuan penggunaan
+找不到網卡	Antarmuka tidak ditemukan
+儲存封包	Simpan paket
+已儲存 %zu 個封包到 %s（權限 0600）	Menyimpan %zu paket ke %s (izin 0600)
+開啟封包檔	Buka file paket
+已複製	Disalin
+已將 UDP 埠 %u 解碼為 %s	Port UDP %u didekode sebagai %s
+套用為過濾：選取	Terapkan sebagai filter: yang dipilih
+套用為過濾：不是選取	Terapkan sebagai filter: bukan yang dipilih
+套用為過濾：且選取	Terapkan sebagai filter: dan yang dipilih
+套用為過濾：或選取	Terapkan sebagai filter: atau yang dipilih
+追蹤 TCP 串流	Ikuti aliran TCP
+追蹤 UDP 串流	Ikuti aliran UDP
+複製：摘要	Salin: ringkasan
+複製：十六進位	Salin: heksadesimal
+複製：欄位文字	Salin: teks bidang
+複製：JSON	Salin: JSON
+移除書籤	Hapus markah
+加書籤	Tambah markah
+取消標記	Hapus tanda
+標記封包	Tandai paket
+取消時間參考點	Hapus acuan waktu
+設為時間參考點	Jadikan acuan waktu
+加註解…	Tambah catatan…
+解碼為…RTP	Dekode sebagai… RTP
+解碼為…SIP	Dekode sebagai… SIP
+解碼為…DNS	Dekode sebagai… DNS
+匯出目前顯示的封包…	Ekspor paket yang ditampilkan…
+在網路探索中查看這台設備（來源）	Lihat perangkat ini di Penemuan Jaringan (sumber)
+在網路探索中查看這台設備（目的）	Lihat perangkat ini di Penemuan Jaringan (tujuan)
+在網路探索中查看衝突	Lihat konflik di Penemuan Jaringan
+封包分析器	Penganalisis Paket
+擷取 · 分析 · VoIP 品質	Tangkap · Analisis · Kualitas VoIP
+開啟	Buka
+儲存	Simpan
+■ 停止擷取	■ Hentikan penangkapan
+● 開始擷取	● Mulai menangkap
+顯示過濾，例如：ip.addr == 10.0.0.1 and tcp.port == 80	Filter tampilan, misalnya: ip.addr == 10.0.0.1 and tcp.port == 80
+套用	Terapkan
+去識別化	Anonimkan
+書籤	Markah
+載入與分析中… %d%%	Memuat dan menganalisis… %d%%
+過濾中… %d%%	Memfilter… %d%%
+擷取中　已收 %zu 個封包　已丟棄 %llu 個　顯示 %zu	Menangkap: diterima %zu paket, dibuang %llu, tampil %zu
+%zu 個封包（顯示 %zu）%s%s　%s	%zu paket (tampil %zu)%s%s  %s
+　核心丟棄 	; dibuang kernel 
+未儲存的擷取	Tangkapan belum disimpan
+　（檔案有損毀或超過上限，只載入一部分）	; file rusak atau melebihi batas, hanya sebagian yang dimuat
+尚未開啟檔案或擷取	Belum ada file atau tangkapan yang dibuka
+去識別化：開	Anonimkan: aktif
+已丟棄 %llu 個封包	%llu paket dibuang
+由網路探索帶入：%s%s%s%s%s	Dibawa dari Penemuan Jaringan: %s%s%s%s%s
+　時間 	; waktu 
+已預填過濾條件。不會自動開始擷取：請先同意使用須知，再自己按「開始擷取」，或開啟已有的 pcap 檔。	Filter sudah diisi. Penangkapan tidak dimulai otomatis: setujui dulu ketentuan penggunaan, lalu tekan sendiri "Mulai menangkap", atau buka file pcap yang sudah ada.
+開啟封包檔，或開始擷取	Buka file paket, atau mulai menangkap
+分析 pcap／pcapng 檔，或在你有權管理的網路上擷取封包。預設只做品質與統計分析（RTP 的抖動、遺失、MOS 估計、SIP 呼叫流程）；不會把通話還原成可聽的聲音。	Menganalisis file pcap/pcapng, atau menangkap paket di jaringan yang berwenang Anda kelola. Secara bawaan hanya menganalisis kualitas dan statistik (jitter, kehilangan, perkiraan MOS RTP, alur panggilan SIP); percakapan tidak dipulihkan menjadi suara yang bisa didengar.
+開啟檔案…	Buka file…
+開始擷取	Mulai menangkap
+擷取權限：可用（輔助程式已有權限）	Izin menangkap: tersedia (program bantu sudah memiliki izin)
+擷取權限：按「開始擷取」時會向系統要求管理員權限（pkexec）	Izin menangkap: saat menekan "Mulai menangkap", sistem akan meminta hak administrator (pkexec)
+沒有擷取權限：無法擷取，但仍可開啟已有的 pcap 檔做分析。管理員可執行 setcap cap_net_raw+ep 授權輔助程式。	Tidak ada izin menangkap: tidak dapat menangkap, tetapi file pcap yang sudah ada tetap bisa dibuka untuk dianalisis. Administrator dapat menjalankan setcap cap_net_raw+ep untuk memberi izin pada program bantu.
+這份擷取看起來正常	Tangkapan ini terlihat normal
+沒有專家警告，也沒有品質不佳的 RTP 串流。	Tidak ada peringatan pakar, dan tidak ada aliran RTP berkualitas buruk.
+有 %d 條 RTP 串流品質不佳	Ada %d aliran RTP berkualitas buruk
+另有 %d 項專家警告。到 VoIP 頁看遺失、抖動與建議。	Ada %d peringatan pakar lainnya. Lihat tab VoIP untuk kehilangan, jitter, dan saran.
+有 %d 項專家警告、%d 條 RTP 串流需要注意	Ada %d peringatan pakar dan %d aliran RTP yang perlu perhatian
+到專家資訊頁看哪些封包有問題。	Lihat tab Pakar untuk mengetahui paket mana yang bermasalah.
+封包數	Jumlah paket
+資料量	Volume data
+持續時間	Durasi
+對話數	Percakapan
+VoIP 呼叫	Panggilan VoIP
+時間範圍：%s ～ %s	Rentang waktu: %s sampai %s
+協定分布	Sebaran protokol
+主要對話	Percakapan utama
+在網路探索中查看	Lihat di Penemuan Jaringan
+專家警告	Peringatan pakar
+沒有專家警告	Tidak ada peringatan pakar
+RTP 串流品質	Kualitas aliran RTP
+沒有 RTP 串流	Tidak ada aliran RTP
+選一張網卡；擷取需要管理員權限，只讀取封包，不會送出任何封包。	Pilih satu antarmuka; menangkap memerlukan hak administrator, hanya membaca paket dan tidak mengirim paket apa pun.
+擷取過濾（BPF，可留空）	Filter tangkap (BPF, boleh kosong)
+例如：host 10.0.0.5 and port 5060	Contoh: host 10.0.0.5 and port 5060
+混雜模式（接收不是給本機的封包；預設關）	Mode promiscuous (menerima paket yang bukan untuk komputer ini; bawaan nonaktif)
+環形緩衝（只保留最後這麼多資料）	Buffer cincin (hanya menyimpan data terakhir sebesar ini)
+擷取範圍：在交換式網路上，預設只看得到進出本機的流量與廣播／多播；要看整段網路需要交換器的鏡像埠或混雜模式。擷取他人的通訊可能違法，請只在你有權管理或已取得授權的網路上使用。	Cakupan penangkapan: pada jaringan ber-switch, secara bawaan hanya terlihat lalu lintas keluar-masuk komputer ini serta broadcast/multicast; untuk melihat seluruh jaringan diperlukan port mirror switch atau mode promiscuous. Menangkap komunikasi orang lain mungkin melanggar hukum; gunakan hanya pada jaringan yang berwenang Anda kelola atau sudah Anda peroleh otorisasinya.
+重新整理網卡	Segarkan antarmuka
+沒有擷取權限：無法擷取。仍可「開啟」已有的 pcap 檔做分析。管理員可執行 setcap cap_net_raw+ep 授權輔助程式，或安裝 pkexec。	Tidak ada izin menangkap: tidak dapat menangkap. File pcap yang sudah ada tetap bisa "Buka" untuk dianalisis. Administrator dapat menjalankan setcap cap_net_raw+ep untuk memberi izin pada program bantu, atau memasang pkexec.
+編號	No.
+時間	Waktu
+長度	Panjang
+資訊	Info
+沒有符合過濾的封包	Tidak ada paket yang cocok dengan filter
+等待封包…	Menunggu paket…
+選一個封包，這裡會逐層展開	Pilih sebuah paket, di sini akan dibuka per lapisan
+複製：值	Salin: nilai
+十六進位與 ASCII 視圖	Tampilan heksadesimal dan ASCII
+載入與分析中…	Memuat dan menganalisis…
+過濾中…	Memfilter…
+套用為過濾	Terapkan sebagai filter
+在網路探索中查看這台設備	Lihat perangkat ini di Penemuan Jaringan
+端點	Titik akhir
+協定階層	Hierarki protokol
+封包長度	Panjang paket
+I/O 圖	Grafik I/O
+先開啟檔案或開始擷取	Buka file atau mulai menangkap dulu
+位址 A	Alamat A
+位址 B	Alamat B
+占封包比例	Persentase paket
+全部（Frame）	Semua (Frame)
+封包長度分佈（位元組）	Sebaran panjang paket (byte)
+封包/秒	Paket/detik
+位元/秒	Bit/detik
+位元組/秒	Byte/detik
+這張圖的過濾（可留空）	Filter untuk grafik ini (boleh kosong)
+滾輪縮放時間範圍	Gulir roda mouse untuk zoom rentang waktu
+重設縮放	Atur ulang zoom
+%d 項	%d item
+沒有專家資訊：沒有發現重傳、重設或其他異常	Tidak ada info pakar: tidak ditemukan kirim ulang, reset, atau anomali lain
+遺失封包數	Jumlah paket hilang
+序號與時間的連續性（斷點＝遺失，向下折＝亂序）	Kontinuitas nomor urut dan waktu (putus = hilang, turun = tak berurutan)
+匯出 WAV（含通話內容）	Ekspor WAV (berisi percakapan)
+匯出原始負載	Ekspor payload mentah
+匯出影像	Ekspor video
+這條串流不是 H.264 或 VP8	Aliran ini bukan H.264 atau VP8
+已匯出到 %s（內容含通話，請妥善保管）	Diekspor ke %s (berisi percakapan, simpan dengan hati-hati)
+播放器與波形（A＝本串流方向，B＝反方向）	Pemutar dan bentuk gelombang (A = arah aliran ini, B = arah sebaliknya)
+暫停	Jeda
+繼續	Lanjutkan
+播放	Putar
+停止	Berhenti
+混音	Campur
+只聽 A	Hanya A
+只聽 B	Hanya B
+%.1f／%.1f 秒　補洞 %zu 樣本　遲到丟棄 %zu	%.1f/%.1f detik  tambal %zu sampel  dibuang karena terlambat %zu
+狀態	Status
+起始時間	Waktu mulai
+來電者	Penelepon
+被叫者	Penerima
+持續	Durasi
+沒有找到 SIP 呼叫（這份擷取沒有訊令，RTP 串流在「RTP 串流」頁）	Panggilan SIP tidak ditemukan (tangkapan ini tidak memiliki sinyal; aliran RTP ada di tab "Aliran RTP")
+準備過濾（這通呼叫的 SIP）	Siapkan filter (SIP panggilan ini)
+在網路探索中查看這台設備（來電者）	Lihat perangkat ini di Penemuan Jaringan (penelepon)
+在網路探索中查看這台設備（被叫者）	Lihat perangkat ini di Penemuan Jaringan (penerima)
+選一通呼叫，看 SIP 流程圖、雙向 RTP 品質與建議	Pilih satu panggilan untuk melihat diagram alir SIP, kualitas RTP dua arah, dan saran
+RTP 語音（雙向）	Suara RTP (dua arah)
+%d 則 SIP 訊息　%d 條 RTP 串流	%d pesan SIP  %d aliran RTP
+為什麼重要	Mengapa penting
+建議做法	Langkah yang disarankan
+SIP 訊息內容	Isi pesan SIP
+關閉	Tutup
+亂序／重複	Tak berurutan/ganda
+抖動 max/平均	Jitter maks/rata-rata
+啟發式	Heuristik
+準備過濾（這條串流的 RTP）	Siapkan filter (RTP aliran ini)
+* MOS 是依 E-model 簡化版的估計值，不是實際聆聽測試。選一條串流看分析圖。	* MOS adalah perkiraan berdasarkan E-model yang disederhanakan, bukan uji dengar sebenarnya. Pilih satu aliran untuk melihat grafik analisis.
+抖動（每 100 ms 的最大值）	Jitter (nilai maksimum tiap 100 ms)
+封包間隔 delta	Jarak antar paket delta
+遺失（問題時段以紅色標示）	Kehilangan (periode bermasalah diberi warna merah)
+RTCP 回報：遺失 %.1f%%、抖動 %.1f ms（%d 份報告）→ 與上面統計%s	Laporan RTCP: hilang %.1f%%, jitter %.1f ms (%d laporan) → dibandingkan statistik di atas: %s
+相符	cocok
+有差異	berbeda
+沒有 RTCP 報告可對照	Tidak ada laporan RTCP sebagai pembanding
+擷取點視角：在接收端看到的遺失與抖動最接近使用者感受；在發送端只能看到送出的樣子；在中間點只代表那一段。MOS* 是估計值。	Sudut pandang titik tangkap: kehilangan dan jitter yang terlihat di sisi penerima paling mendekati pengalaman pengguna; di sisi pengirim hanya terlihat apa yang dikirim; di titik tengah hanya mewakili segmen itu. MOS* adalah perkiraan.
+問題時段	Periode bermasalah
+遺失爆發：約 %.1f 秒處，%u 個封包	Lonjakan kehilangan: sekitar detik %.1f, %u paket
+抖動尖峰：約 %.1f 秒處，%.0f ms	Lonjakan jitter: sekitar detik %.1f, %.0f ms
+沒有明顯的遺失爆發或抖動尖峰	Tidak ada lonjakan kehilangan atau jitter yang jelas
+播放…（需授權）	Putar… (perlu otorisasi)
+匯出 WAV…	Ekspor WAV…
+匯出原始負載…	Ekspor payload mentah…
+匯出影像…	Ekspor video…
+準備過濾	Siapkan filter
+SRTP 已加密：只統計，不解密	SRTP terenkripsi: hanya statistik, tidak didekripsi
+不支援解碼（編碼：%s）；可匯出原始負載	Dekode tidak didukung (codec: %s); payload mentah bisa diekspor
+返回分析	Kembali ke analisis
+呼叫	Panggilan
+RTP 串流	Aliran RTP
+%d 通呼叫　%d 條 RTP 串流	%d panggilan  %d aliran RTP
+本工作階段已授權還原音訊（已記入稽核紀錄）	Sesi ini sudah diotorisasi memulihkan audio (tercatat di log audit)
+預設只統計；還原成可聽音訊需要授權	Secara bawaan hanya statistik; memulihkan audio yang bisa didengar memerlukan otorisasi
+使用須知	Ketentuan penggunaan
+已同意（改版時會再問一次）	Sudah disetujui (akan ditanyakan lagi saat versi berganti)
+尚未同意：不能開始擷取	Belum disetujui: tidak dapat mulai menangkap
+重新閱讀	Baca lagi
+預設網卡	Antarmuka bawaan
+下一張	Berikutnya
+混雜模式	Mode promiscuous
+環形緩衝大小	Ukuran buffer cincin
+完整	Penuh
+快照長度（snaplen）	Panjang snapshot (snaplen)
+VoIP 品質與還原	Kualitas VoIP dan pemulihan
+自適應	Adaptif
+抖動緩衝（還原時的模擬）	Jitter buffer (simulasi saat pemulihan)
+MOS 門檻：高於此值＝綠燈	Ambang MOS: di atas nilai ini = hijau
+MOS 門檻：低於此值＝紅燈	Ambang MOS: di bawah nilai ini = merah
+MOS 是依 E-model 簡化版算出的估計值。還原成可聽音訊永遠需要在該工作階段另外勾選「我已取得授權」。	MOS adalah perkiraan berdasarkan E-model yang disederhanakan. Memulihkan audio yang bisa didengar selalu memerlukan centang terpisah "Saya sudah memperoleh otorisasi" pada setiap sesi.
+封包列表顏色規則	Aturan warna daftar paket
+隱私與稽核紀錄	Privasi dan log audit
+去識別化（預設開啟與否）	Anonimkan (aktif secara bawaan atau tidak)
+開啟後，畫面、複製與匯出會遮蔽 IP 末段、MAC 後半、SIP 帳號與電話號碼中間數字、主機名稱。	Jika aktif, tampilan, salin, dan ekspor akan menyamarkan bagian akhir IP, separuh akhir MAC, akun SIP, angka tengah nomor telepon, dan nama host.
+查看稽核紀錄	Lihat log audit
+清除稽核紀錄	Hapus log audit
+已清除稽核紀錄	Log audit sudah dihapus
+清除目前擷取資料	Hapus data tangkapan saat ini
+已清除記憶體中的封包資料	Data paket di memori sudah dihapus
+稽核紀錄	Log audit
+只記錄時間、動作與串流，不含封包或通話內容；只存在本機（權限 0600）。	Hanya mencatat waktu, tindakan, dan aliran, tanpa isi paket atau percakapan; hanya disimpan di komputer ini (izin 0600).
+沒有紀錄	Tidak ada catatan
+使用須知（請先閱讀）	Ketentuan penggunaan (harap baca dulu)
+擷取並重組網路通訊，等於監聽通訊。各國與地區對於擷取他人通訊有嚴格規範，未經授權可能違法。	Menangkap dan menyusun ulang komunikasi jaringan sama dengan menyadap komunikasi. Berbagai negara dan wilayah punya aturan ketat soal menangkap komunikasi orang lain; tanpa otorisasi hal ini mungkin melanggar hukum.
+請只在你自己有權管理、或已取得授權的網路與設備上使用。建議在公司或組織內先取得書面授權。	Gunakan hanya pada jaringan dan perangkat yang berwenang Anda kelola atau sudah Anda peroleh otorisasinya. Disarankan memperoleh otorisasi tertulis lebih dulu di perusahaan atau organisasi.
+預設只做品質與統計分析（RTP 的抖動、遺失、MOS 估計、SIP 呼叫流程）；不會把通話還原成可聽的聲音或影像。	Secara bawaan hanya menganalisis kualitas dan statistik (jitter, kehilangan, perkiraan MOS RTP, alur panggilan SIP); percakapan tidak dipulihkan menjadi suara atau video yang bisa dinikmati.
+要還原成可聽音訊或影像檔，每個工作階段都要另外勾選「我已取得授權」並確認；播放與匯出都會寫入本機的稽核紀錄（時間、串流、動作，不含內容）。	Untuk memulihkan menjadi audio yang bisa didengar atau file video, setiap sesi harus dicentang terpisah "Saya sudah memperoleh otorisasi" dan dikonfirmasi; pemutaran dan ekspor dicatat di log audit lokal (waktu, aliran, tindakan, tanpa isi).
+不會自動儲存或上傳任何封包；擷取需要你明確按下開始，結束時會詢問是否儲存。加密的流量（TLS、SRTP）不會被破解，只做統計。	Tidak ada paket yang disimpan atau diunggah otomatis; penangkapan memerlukan Anda menekan mulai secara eksplisit, dan saat selesai akan ditanya apakah ingin disimpan. Lalu lintas terenkripsi (TLS, SRTP) tidak dibobol, hanya statistik.
+擷取範圍：在交換式網路上，預設只看得到進出本機的流量與廣播／多播；整段網路需要交換器的鏡像埠或混雜模式。沒有權限時不能擷取，但仍可開啟已有的 pcap 檔做分析。	Cakupan penangkapan: pada jaringan ber-switch, secara bawaan hanya terlihat lalu lintas keluar-masuk komputer ini serta broadcast/multicast; untuk seluruh jaringan diperlukan port mirror switch atau mode promiscuous. Tanpa izin tidak dapat menangkap, tetapi file pcap yang sudah ada tetap bisa dibuka untuk dianalisis.
+我已閱讀並了解，只會在有權限或已取得授權的網路上使用	Saya sudah membaca dan memahami, hanya akan memakainya pada jaringan yang saya berwenang atau sudah memperoleh otorisasinya
+離開	Keluar
+同意並繼續	Setuju dan lanjutkan
+還原成可聽的內容需要授權	Memulihkan isi yang bisa didengar memerlukan otorisasi
+把 RTP 還原成可播放的聲音或影像，等於還原通話內容。這可能涉及他人的通訊，未經授權可能違法。	Memulihkan RTP menjadi suara atau video yang bisa diputar sama dengan memulihkan isi percakapan. Ini mungkin menyangkut komunikasi orang lain; tanpa otorisasi mungkin melanggar hukum.
+這個選擇只對目前的擷取檔（工作階段）有效。播放與匯出都會寫入本機稽核紀錄（時間、串流、動作；不含內容），匯出的檔名與中繼資料會標示來源與時間。SRTP 等加密內容不會被解密。	Pilihan ini hanya berlaku untuk file tangkapan saat ini (sesi). Pemutaran dan ekspor dicatat di log audit lokal (waktu, aliran, tindakan; tanpa isi), dan nama file serta metadata hasil ekspor menandai sumber dan waktunya. Isi terenkripsi seperti SRTP tidak didekripsi.
+我已取得授權（自己的通話，或已有書面授權的測試與障礙排除）	Saya sudah memperoleh otorisasi (panggilan sendiri, atau pengujian dan pemecahan masalah dengan otorisasi tertulis)
+確認並繼續	Konfirmasi dan lanjutkan
+［缺口：缺 %d 位元組］	[celah: kurang %d byte]
+匯出串流	Ekspor aliran
+無法寫入	Tidak dapat menulis
+已匯出到 %s	Diekspor ke %s
+%s → %s：%llu 位元組　%s → %s：%llu 位元組%s	%s → %s: %llu byte  %s → %s: %llu byte%s
+　（有缺口：封包遺失或沒擷取到）	; ada celah: paket hilang atau tidak tertangkap
+十六進位	Heksadesimal
+原始	Mentah
+匯出…	Ekspor…
+這條串流沒有資料	Aliran ini tidak memiliki data
+紅＝第一個位址送出、藍＝對方送出（依序號重組，處理重傳與重疊）	Merah = dikirim dari alamat pertama, biru = dikirim pihak lain (disusun ulang menurut nomor urut, menangani kirim ulang dan tumpang tindih)
+封包註解	Catatan paket
+輸入註解…	Masukkan catatan…
+第 %d 個字元附近：%s	Dekat karakter ke-%d: %s
+按 Tab 自動完成	Tekan Tab untuk melengkapi otomatis
+無法開啟	Tidak dapat dibuka
+擷取結束	Penangkapan selesai
+不儲存	Jangan simpan
+儲存…	Simpan…
+尚未儲存的擷取	Tangkapan belum disimpan
+這次擷取的封包只在記憶體裡，關閉後就會消失。要儲存嗎？	Paket hasil tangkapan ini hanya ada di memori dan akan hilang setelah ditutup. Simpan sekarang?
+SRTP 已加密：只做統計，不解密	SRTP terenkripsi: hanya statistik, tidak didekripsi
+不支援（編碼：%s）；可匯出原始負載	Tidak didukung (codec: %s); payload mentah bisa diekspor
+不支援 Opus：系統沒有 libopus（請安裝 libopus0）	Opus tidak didukung: sistem tidak memiliki libopus (pasang libopus0)
+未取得授權：不能匯出可聽音訊	Tidak ada otorisasi: tidak dapat mengekspor audio yang bisa didengar
+沒有可匯出的音訊	Tidak ada audio untuk diekspor
+兩個方向的取樣率不同，無法合併	Laju sampel kedua arah berbeda, tidak dapat digabung
+無法寫入：%s	Tidak dapat menulis: %s
+寫入失敗	Gagal menulis
+未取得授權：不能匯出內容	Tidak ada otorisasi: tidak dapat mengekspor isi
+未取得授權：不能還原影像	Tidak ada otorisasi: tidak dapat memulihkan video
+不支援的影像編碼：%s（支援 H264、VP8）	Codec video tidak didukung: %s (mendukung H264, VP8)
+無法開啟檔案：%s	Tidak dapat membuka file: %s
+不是一般檔案	Bukan file biasa
+檔案太小，不是封包擷取檔	File terlalu kecil, bukan file tangkapan paket
+無法映射檔案：%s	Tidak dapat memetakan file: %s
+系統沒有 zlib（libz.so.1），不支援 .gz；請先解壓縮	Sistem tidak memiliki zlib (libz.so.1), .gz tidak didukung; ekstrak dulu
+解壓縮失敗，或解壓後超過 2 GB 上限	Gagal mengekstrak, atau ukuran setelah diekstrak melebihi batas 2 GB
+解壓後太小	Terlalu kecil setelah diekstrak
+不認得的檔案格式（只支援 pcap 與 pcapng）	Format file tidak dikenali (hanya mendukung pcap dan pcapng)
+檔案損毀	File rusak
+沒有密碼	Tidak ada kata sandi
+系統沒有安裝 gpg，無法加密	Sistem belum memasang gpg, tidak dapat mengenkripsi
+gpg 加密失敗	Enkripsi gpg gagal

@@ -1,0 +1,4 @@
+#!/bin/sh
+# 假的 sysctl：只記錄被呼叫的參數（測試用，絕不改真的系統）
+echo "sysctl $*" >> "$FAKE_LOG"
+exit 0

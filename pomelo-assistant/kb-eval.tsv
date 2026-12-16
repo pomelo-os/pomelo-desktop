@@ -1,0 +1,492 @@
+# 知識庫評估題（pomelo-assistant --kb-test kb-eval.tsv）。欄位：split<Tab>kind<Tab>問題<Tab>期望出處文件
+# split：dev（調門檻用）／test（只用來量成績，不拿來調）。kind：ans＝文件裡有答案（期望出處可寫多個，用 | 分隔，前幾名裡有一個對就算命中）；
+#   none＝問 Pomelo 本身、但知識庫裡沒有（應該由程式直接拒答）；chat＝一般聊天或「叫小柚做事」（不應該被攔，要放行給模型與工具）
+dev	ans	怎麼切換虛擬桌面	常見問題|使用手冊|README
+dev	ans	Pomelo 的快捷鍵有哪些	README|使用手冊|常見問題
+dev	ans	怎麼把視窗移到另一個桌面	使用手冊|常見問題|README
+dev	ans	防火牆管理員在哪裡打開	常見問題|使用手冊|防火牆
+dev	ans	防火牆套用規則後把自己鎖在外面怎麼辦	防火牆|常見問題|使用手冊
+dev	ans	備份要去哪裡設定	備份|常見問題|使用手冊
+dev	ans	備份工具會不會刪掉我的原始檔案	備份
+dev	ans	VPN 伺服器和 Tailscale 要怎麼選	VPN伺服器|使用手冊
+dev	ans	主機醫生可以檢查什麼	主機醫生|使用手冊
+dev	ans	入侵檢查可以抓到哪些東西	入侵檢查與日誌|主機醫生
+dev	ans	容器叢集的精靈有幾個步驟	容器叢集
+dev	ans	壓縮管理員支援哪些格式	壓縮管理員
+dev	ans	壓縮管理員支援 RAR 嗎	壓縮管理員
+dev	ans	行事曆支援 CalDAV 同步嗎	行事曆
+dev	ans	行事曆有台灣假日和農曆嗎	行事曆
+dev	ans	Pomelo 輸入法有哪些	輸入法|使用手冊
+dev	ans	鑰匙圈的資料是怎麼加密的	鑰匙圈
+dev	ans	怎麼改成用 Pomelo 的登入畫面	登入管理員|使用手冊|README|常見問題
+dev	ans	登入管理員的設定檔放在哪裡	登入管理員|README
+dev	ans	顯卡監視支援 AMD 顯卡嗎	顯卡監視|使用手冊
+dev	ans	封包分析器預設會還原封包的內容嗎	封包分析器
+dev	ans	網路探索只會掃描哪些網段	網路探索
+dev	ans	螢幕保護程式有哪些種類	螢幕保護程式|使用手冊|常見問題
+dev	ans	小柚瀏覽器比 Chromium 省多少記憶體	小柚瀏覽器效能比較
+dev	ans	要怎麼開啟小柚的線上大腦	AI小幫手|使用手冊|常見問題
+dev	ans	小幫手的模型要下載多大	使用手冊|AI小幫手
+dev	ans	怎麼截圖	常見問題|使用手冊|README
+dev	ans	螢幕錄影需要安裝什麼	使用手冊|常見問題
+dev	ans	終端機怎麼開新分頁	常見問題|使用手冊|README
+dev	ans	檔案管理員重新命名的快捷鍵是什麼	README|常見問題
+dev	ans	怎麼讓程式開機自動執行	README|常見問題
+dev	ans	Pomelo 0.42 這一版新增了什麼	更新紀錄
+test	ans	怎麼切換輸入法	使用手冊|輸入法|常見問題
+test	ans	怎麼編輯左上角的 Pomelo 選單	README|使用手冊|常見問題
+test	ans	怎麼把程式固定在 Dock	使用手冊|常見問題
+test	ans	怎麼更換桌布	使用手冊|常見問題|README
+test	ans	Pomelo 支援哪些 Linux 發行版	README|使用手冊
+test	ans	Pomelo 是用 Wayland 還是 X11	README|使用手冊
+test	ans	怎麼鎖定螢幕	常見問題|使用手冊|README
+test	ans	怎麼用說的跟小柚對話	使用手冊|AI小幫手|常見問題
+test	ans	備份可以存到外接硬碟嗎	備份|使用手冊
+test	ans	誤刪檔案怎麼從備份救回來	備份|常見問題|使用手冊
+test	ans	VPN 伺服器的客戶端要怎麼撤銷	VPN伺服器|使用手冊
+test	ans	Tailscale 要怎麼設定	VPN伺服器|使用手冊
+test	ans	壓縮管理員可以加密壓縮檔嗎	壓縮管理員|使用手冊
+test	ans	行事曆的提醒是怎麼運作的	行事曆
+test	ans	網路探索會不會幫我猜設備的密碼	網路探索
+test	ans	容器叢集底層用什麼引擎	容器叢集|使用手冊
+test	ans	顯卡監視看得到 AI 模型佔多少顯示記憶體嗎	顯卡監視
+test	ans	日誌檢視器可以看什麼	入侵檢查與日誌
+test	ans	主機醫生的體檢分成哪幾類	主機醫生|使用手冊
+test	ans	為什麼 Rocky 9 沒有小柚瀏覽器	使用手冊
+test	ans	Ubuntu 的登入畫面要怎麼換成 Pomelo 的	常見問題|登入管理員|README|使用手冊
+test	ans	Pomelo 閒置的時候佔多少記憶體	README|使用手冊
+test	ans	怎麼重新啟動 Pomelo	常見問題|README|使用手冊
+test	ans	桌面總覽要怎麼開	使用手冊|常見問題|README
+test	ans	Super+Shift+4 是做什麼的	使用手冊|README|常見問題
+test	ans	日文輸入法要怎麼打	使用手冊|輸入法
+test	ans	小柚的樣式可以換嗎	使用手冊|AI小幫手
+test	ans	怎麼設定多久之後自動鎖定螢幕	螢幕保護程式|使用手冊|README
+test	ans	Pomelo 的啟動器怎麼用右鍵改程式的分類	使用手冊|常見問題
+test	ans	小柚瀏覽器可以用什麼快捷鍵開新分頁	使用手冊
+dev	none	怎麼用小柚瀏覽器的區塊鏈錢包	
+dev	none	Pomelo 有沒有內建 Photoshop	
+dev	none	行事曆可以同步到 iCloud 嗎	
+dev	none	Pomelo 的試算表可以執行 VBA 嗎	
+dev	none	主機醫生可以修復硬碟壞軌嗎	
+dev	none	容器叢集可以直接部署到 AWS 嗎	
+dev	none	Pomelo 的鑰匙圈可以匯入 1Password 的資料嗎	
+dev	none	顯卡監視可以幫顯卡超頻嗎	
+dev	none	備份可以直接備份到 Google Drive 嗎	
+dev	none	怎麼設定 Pomelo 的家長監護功能	
+dev	none	Pomelo 有沒有內建 AI 繪圖功能	
+dev	none	小柚有沒有打電話的功能	
+dev	none	PomeloCloud 雲端空間怎麼申請	
+dev	none	Pomelo 輸入法支援藏文嗎	
+test	none	Pomelo 有沒有內建 Lightroom	
+test	none	小柚瀏覽器可以用比特幣付款嗎	
+test	none	行事曆可以匯入 Outlook 的 pst 檔嗎	
+test	none	壓縮管理員可以建立 ZPAQ 格式嗎	
+test	none	Pomelo 的登入畫面可以用人臉辨識登入嗎	
+test	none	網路探索可以掃描暗網嗎	
+test	none	小柚能不能寫論文並自動投稿	
+test	none	Pomelo 有沒有支援 VR 頭盔	
+test	none	怎麼用 Pomelo 架一個 Minecraft 伺服器	
+test	none	主機醫生可以預測股票嗎	
+test	none	Pomelo 的觸控筆壓力感應怎麼設定	
+test	none	防火牆管理員有沒有手機版 App	
+test	none	Pomelo 的選單列可以顯示股票報價嗎	
+test	none	Pomelo 的檔案管理員有沒有內建雲端硬碟 PomeloDrive	
+dev	chat	幫我開防火牆	
+dev	chat	打開防火牆管理員	
+dev	chat	把音量調到 30	
+dev	chat	今天天氣如何	
+dev	chat	好煩喔	
+dev	chat	幫我備份	
+dev	chat	怎麼煮泡麵	
+dev	chat	台北到高雄的高鐵要多久	
+dev	chat	可以幫我把防火牆打開嗎	
+dev	chat	幫我切到第二個桌面	
+test	chat	你好嗎	
+test	chat	一加一等於多少	
+test	chat	請幫我截圖	
+test	chat	幫我檢查電腦有沒有被入侵	
+test	chat	我的電腦現在有沒有備份	
+test	chat	Python 的 for 迴圈怎麼寫	
+test	chat	打開終端機	
+test	chat	關閉瀏覽器	
+test	chat	防火牆現在有開嗎	
+test	chat	幫我在行事曆加明天下午三點的會議	
+# 以下 blind：寫好之後、調門檻之前就封存，調整門檻時沒有看過它們的分數（只在最後量一次）
+blind	ans	怎麼用鍵盤把視窗貼到螢幕左半邊	使用手冊|README|常見問題
+blind	ans	Super+L 是做什麼的	使用手冊|README|常見問題
+blind	ans	要怎麼錄製某一個視窗的畫面	使用手冊
+blind	ans	網路連不上的時候主機醫生會怎麼檢查	主機醫生|使用手冊
+blind	ans	VPN 伺服器的 QR 碼多久之後會自動隱藏	VPN伺服器
+blind	ans	備份的保留策略預設是多久	備份
+blind	ans	防火牆管理員的攻擊防護有哪些功能	防火牆|使用手冊
+blind	ans	容器叢集可以匯入現有的叢集嗎	容器叢集|使用手冊
+blind	ans	用電池的時候螢幕保護程式會怎樣	使用手冊|螢幕保護程式
+blind	ans	登入畫面的背景可以換嗎	登入管理員|README|使用手冊
+blind	ans	Pomelo 要怎麼切換介面語言	常見問題|README|使用手冊
+blind	ans	觸控板三指滑動可以做什麼	使用手冊|README|常見問題
+blind	ans	啟動器上面的分類頁籤有哪些	使用手冊
+blind	ans	怎麼看小柚瀏覽器打開的網站有沒有憑證	使用手冊
+blind	ans	輸入法的全形半形要怎麼切換	使用手冊|輸入法|常見問題
+blind	ans	顯卡監視的結束碼各代表什麼	顯卡監視|使用手冊
+blind	ans	可以用指令列新增行事曆的事件嗎	行事曆
+blind	ans	鑰匙圈在登入的時候會自動解鎖嗎	鑰匙圈
+blind	ans	小柚念出回答的離線語音要下載多少	使用手冊|AI小幫手
+blind	ans	按 Super+Shift+R 會發生什麼事	常見問題|README|使用手冊
+blind	ans	怎麼用指令切換到第二個桌面	使用手冊
+blind	none	怎麼在 Pomelo 桌面養電子雞	
+blind	none	Pomelo 能不能直接安裝 Android 應用程式	
+blind	none	主機醫生可以連到 SAP 系統檢查嗎	
+blind	none	防火牆管理員支援匯入 pfSense 的設定嗎	
+blind	none	備份可以備份到 AWS Glacier 嗎	
+blind	none	Pomelo 有沒有視訊會議的美顏功能	
+blind	none	行事曆可以顯示以色列曆嗎	
+blind	none	Pomelo 輸入法支援蒙古文嗎	
+blind	none	Pomelo 的登入畫面可以用語音密碼登入嗎	
+blind	none	容器叢集可以部署 Oracle 資料庫叢集嗎	
+blind	none	Pomelo 有沒有 3D 列印的切片功能	
+blind	none	小柚瀏覽器可以安裝油猴腳本嗎	
+blind	chat	幫我把螢幕調暗一點	
+blind	chat	開啟行事曆	
+blind	chat	明天會下雨嗎	
+blind	chat	講個笑話	
+blind	chat	幫我關掉防火牆	
+blind	chat	幫我找 Documents 裡的報價單	
+blind	chat	現在幾點	
+blind	chat	把視窗縮到最小	
+blind	chat	請問聖誕節是哪一天	
+blind	chat	我有沒有裝瀏覽器	
+# 以下 blind2：在 blind 的結果出來、規則調整完之後才寫，寫完之後沒有再改規則（才是真正沒看過的）
+blind2	ans	Pomelo 的視窗最大化的快捷鍵是什麼	使用手冊|README|常見問題
+blind2	ans	怎麼在終端機裡放大字型	使用手冊|README|常見問題
+blind2	ans	輸入法的候選字怎麼選	使用手冊|輸入法
+blind2	ans	主機醫生會不會每天自動檢查	主機醫生|入侵檢查與日誌
+blind2	ans	VPN 伺服器預設用 UDP 還是 TCP	VPN伺服器|使用手冊
+blind2	ans	備份的資料夾裡長什麼樣子	備份
+blind2	ans	防火牆的自動封鎖是怎麼運作的	防火牆|使用手冊
+blind2	ans	容器叢集的精靈會先做什麼	容器叢集|使用手冊
+blind2	ans	Pomelo 的選單列右邊有哪些項目	使用手冊
+blind2	ans	怎麼把檔案移到垃圾桶	README|使用手冊
+blind2	ans	登入畫面可以設定自動登入嗎	README|登入管理員|使用手冊
+blind2	ans	怎麼用小柚查天氣	使用手冊|AI小幫手
+blind2	ans	小柚瀏覽器預設的搜尋引擎是什麼	使用手冊
+blind2	ans	壓縮管理員可以解開哪些壓縮檔	壓縮管理員|使用手冊
+blind2	ans	封包分析器需要同意使用須知嗎	封包分析器|使用手冊
+blind2	ans	行事曆的資料存在哪裡	行事曆
+blind2	ans	Pomelo 的鑰匙圈檔案格式是什麼	鑰匙圈
+blind2	ans	顯卡監視需要安裝 NVIDIA 驅動嗎	顯卡監視|使用手冊
+blind2	none	Pomelo 的試算表有沒有內建 Power BI 儀表板	
+blind2	none	小幫手可以幫我報稅嗎	
+blind2	none	怎麼在 Pomelo 玩 Roblox	
+blind2	none	Pomelo 的檔案管理員支援 FTP 伺服器的 SFTP 書籤同步到 OneDrive 嗎	
+blind2	none	備份可以設定成每秒一次嗎	
+blind2	none	Pomelo 有沒有支援盲人用的點字顯示器	
+blind2	none	怎麼用 Pomelo 錄製遊戲直播並推流到 Twitch	
+blind2	none	主機醫生可以幫我降低電費嗎	
+blind2	none	小柚瀏覽器有內建翻譯成克林貢語的功能嗎	
+blind2	none	防火牆管理員能不能封鎖特定國家的 IP	
+blind2	chat	幫我打開瀏覽器	
+blind2	chat	今天有什麼新聞	
+blind2	chat	提醒我十分鐘後喝水	
+blind2	chat	我好無聊	
+blind2	chat	把亮度調到一半	
+blind2	chat	幫我開啟小幫手設定	
+blind2	chat	2 的 10 次方是多少	
+blind2	chat	關掉勿擾模式	
+blind3	chat	小柚可以幫我檢查主機狀態嗎	
+blind3	ans	登入後一直回到登入畫面小柚能處理嗎	常見問題|AI小幫手
+blind3	chat	電腦變慢可以叫小柚幫我處理嗎	
+blind3	ans	小柚修復登入問題的時候需要管理員密碼嗎	常見問題|AI小幫手
+blind3	ans	小柚修主機問題需要我按確認嗎	常見問題|AI小幫手
+blind3	ans	小柚會不會自己結束我的程式	常見問題|AI小幫手
+blind3	ans	小柚修好之後會再檢查嗎	常見問題|AI小幫手
+blind3	chat	幫我修正登入問題	
+blind3	chat	處理方案 1	
+blind3	chat	幫我檢查主機狀態	
+blind3	none	小柚可以幫我修好螢幕壞掉的筆電嗎	
+blind4	ans	小柚能不能編輯試算表	常見問題|AI小幫手
+blind4	ans	小柚改文件之前會不會先備份	常見問題|AI小幫手
+blind4	ans	小柚刪掉的文件能不能還原	常見問題|AI小幫手
+blind4	ans	小柚會把我的文件內容傳到線上嗎	常見問題|AI小幫手
+blind4	ans	小柚能動哪些副檔名的文件	常見問題|AI小幫手
+blind4	chat	打開 月報.docx	
+blind4	chat	把月報.docx 裡的「甲」改成「乙」	
+blind4	chat	建立本月開支表	
+blind4	chat	刪除月報.docx	
+blind4	chat	還原剛剛刪掉的文件	
+blind4	chat	幫我寫一份關於旅遊的簡報	
+blind4	none	小柚的試算表可以多人即時共同編輯嗎	
+blind4	none	小柚可以把簡報轉成影片嗎	
+blind5	ans	小柚可以幫我開放防火牆的 443 埠嗎	常見問題|AI小幫手
+blind5	ans	怎麼用小柚查有誰一直想登入我的電腦	常見問題|AI小幫手
+blind5	ans	小柚能幫我立刻備份嗎	常見問題|AI小幫手
+blind5	ans	小柚可以啟動或關閉虛擬機器嗎	常見問題|AI小幫手
+blind5	ans	小柚處理防火牆之前會先讓我確認嗎	常見問題|AI小幫手
+blind5	ans	小柚能打開主機醫生的日誌頁嗎	常見問題|AI小幫手
+blind5	chat	開放 443 埠
+blind5	chat	只允許 60.248.142.180 連 443
+blind5	chat	封鎖 1.2.3.4
+blind5	chat	告訴我目前異常登入有哪些 IP
+blind5	chat	有人在猜我的密碼嗎
+blind5	chat	幫我備份
+blind5	chat	啟動虛擬機器 Win11 測試機
+blind5	chat	停止容器 web
+blind5	chat	退出隨身碟
+blind5	chat	安裝系統更新
+blind5	chat	請調整音量大聲40
+
+# 以下 en：英文題組（0.42 多國語言）。大部分是 dev／test 題目的英文版，加幾題換個問法的；題目跟英文詞表（kb-xlate.c）是同一個人寫的，不是 blind，成績偏樂觀（說明見 docs/AI小幫手.md）
+en	ans	How do I switch virtual desktops?	常見問題|使用手冊|README
+en	ans	What are the keyboard shortcuts in Pomelo?	README|使用手冊|常見問題
+en	ans	How do I move a window to another desktop?	使用手冊|常見問題|README
+en	ans	Where do I open the firewall manager?	常見問題|使用手冊|防火牆
+en	ans	What if I lock myself out after applying firewall rules?	防火牆|常見問題|使用手冊
+en	ans	Where do I set up backups?	備份|常見問題|使用手冊
+en	ans	Will the backup tool delete my original files?	備份
+en	ans	How do I choose between the VPN server and Tailscale?	VPN伺服器|使用手冊
+en	ans	What can Host Doctor check?	主機醫生|使用手冊
+en	ans	What can the intrusion check detect?	入侵檢查與日誌|主機醫生
+en	ans	How many steps does the cluster wizard have?	容器叢集
+en	ans	Which formats does the archive manager support?	壓縮管理員
+en	ans	Does the archive manager support RAR?	壓縮管理員
+en	ans	Does the calendar support CalDAV sync?	行事曆
+en	ans	Does the calendar have Taiwan holidays and the lunar calendar?	行事曆
+en	ans	Which input methods does Pomelo have?	輸入法|使用手冊
+en	ans	How is the keyring data encrypted?	鑰匙圈
+en	ans	How do I switch to the Pomelo login screen?	登入管理員|使用手冊|README|常見問題
+en	ans	Where is the login manager config file?	登入管理員|README
+en	ans	Does the GPU monitor support AMD graphics cards?	顯卡監視|使用手冊
+en	ans	Does the packet analyzer reassemble packet contents by default?	封包分析器
+en	ans	Which subnets does network discovery scan?	網路探索
+en	ans	What kinds of screensavers are there?	螢幕保護程式|使用手冊|常見問題
+en	ans	How much less memory does the Pomelo browser use than Chromium?	小柚瀏覽器效能比較
+en	ans	How do I turn on the online brain?	AI小幫手|使用手冊|常見問題
+en	ans	How big is the assistant model download?	使用手冊|AI小幫手
+en	ans	How do I take a screenshot?	常見問題|使用手冊|README
+en	ans	What do I need to install for screen recording?	使用手冊|常見問題
+en	ans	How do I open a new tab in the terminal?	常見問題|使用手冊|README
+en	ans	What is the shortcut for renaming in the file manager?	README|常見問題
+en	ans	How do I make a program start automatically at login?	README|常見問題
+en	ans	What is new in Pomelo 0.42?	更新紀錄
+en	ans	How do I switch the input method?	使用手冊|輸入法|常見問題
+en	ans	How do I edit the Pomelo menu in the top left corner?	README|使用手冊|常見問題
+en	ans	How do I pin an app to the Dock?	使用手冊|常見問題
+en	ans	How do I change the wallpaper?	使用手冊|常見問題|README
+en	ans	Which Linux distributions does Pomelo support?	README|使用手冊
+en	ans	Does Pomelo use Wayland or X11?	README|使用手冊
+en	ans	How do I lock the screen?	常見問題|使用手冊|README
+en	ans	How can I talk to the assistant by voice?	使用手冊|AI小幫手|常見問題
+en	ans	Can backups go to an external hard drive?	備份|使用手冊
+en	ans	How do I recover a deleted file from the backup?	備份|常見問題|使用手冊
+en	ans	How do I revoke a VPN server client?	VPN伺服器|使用手冊
+en	ans	How do I set up Tailscale?	VPN伺服器|使用手冊
+en	ans	Can the archive manager encrypt archives?	壓縮管理員|使用手冊
+en	ans	How do calendar reminders work?	行事曆
+en	ans	Will network discovery guess device passwords?	網路探索
+en	ans	What engine does the container cluster use?	容器叢集|使用手冊
+en	ans	Can the GPU monitor show how much VRAM an AI model uses?	顯卡監視
+en	ans	What can the log viewer show?	入侵檢查與日誌
+en	ans	What categories does the Host Doctor checkup have?	主機醫生|使用手冊
+en	ans	Why is there no Pomelo browser on Rocky 9?	使用手冊
+en	ans	How do I switch the Ubuntu login screen to the Pomelo one?	常見問題|登入管理員|README|使用手冊
+en	ans	How much memory does Pomelo use when idle?	README|使用手冊
+en	ans	How do I restart Pomelo?	常見問題|README|使用手冊
+en	ans	How do I open the desktop overview?	使用手冊|常見問題|README
+en	ans	What does Super+Shift+4 do?	使用手冊|README|常見問題
+en	ans	How do I type Japanese?	使用手冊|輸入法
+en	ans	Can I change the style of the assistant?	使用手冊|AI小幫手
+en	ans	How do I set the screen to lock automatically after a while?	螢幕保護程式|使用手冊|README
+en	ans	How do I change an app's category in the launcher with a right click?	使用手冊|常見問題
+en	ans	What shortcut opens a new tab in the Pomelo browser?	使用手冊
+en	ans	Can the assistant open a port in the firewall for me?	常見問題|AI小幫手
+en	ans	Can the assistant start or stop virtual machines?	常見問題|AI小幫手
+en	none	How do I use the blockchain wallet in the Pomelo browser?	
+en	none	Does Pomelo have Photoshop built in?	
+en	none	Can the calendar sync to iCloud?	
+en	none	Can the Pomelo spreadsheet run VBA?	
+en	none	Can Host Doctor repair bad sectors on a hard drive?	
+en	none	Can the container cluster deploy directly to AWS?	
+en	none	Can the Pomelo keyring import 1Password data?	
+en	none	Can the GPU monitor overclock my graphics card?	
+en	none	Can backups go directly to Google Drive?	
+en	none	How do I set up parental controls in Pomelo?	
+en	none	Does Pomelo have a built-in AI image generator?	
+en	none	Can the assistant make phone calls?	
+en	none	How do I sign up for PomeloCloud storage?	
+en	none	Does the Pomelo input method support Tibetan?	
+en	none	Does Pomelo have Lightroom built in?	
+en	none	Can the Pomelo browser pay with Bitcoin?	
+en	none	Can the calendar import Outlook pst files?	
+en	none	Can the archive manager create ZPAQ archives?	
+en	none	Can the Pomelo login screen use face recognition?	
+en	none	Can network discovery scan the dark web?	
+en	none	Does Pomelo support VR headsets?	
+en	none	How do I run a Minecraft server with Pomelo?	
+en	none	Is there a mobile app for the firewall manager?	
+en	none	Can the Pomelo menu bar show stock prices?	
+en	chat	Turn on the firewall for me	
+en	chat	Open the firewall manager	
+en	chat	Set the volume to 30	
+en	chat	How is the weather today?	
+en	chat	I am so annoyed	
+en	chat	Back up my computer	
+en	chat	How do I cook instant noodles?	
+en	chat	How long is the high speed train from Taipei to Kaohsiung?	
+en	chat	Can you open the firewall for me?	
+en	chat	Switch to the second desktop	
+en	chat	How are you?	
+en	chat	What is one plus one?	
+en	chat	Please take a screenshot	
+en	chat	Check whether my computer has been hacked	
+en	chat	Do I have a backup right now?	
+en	chat	How do I write a for loop in Python?	
+en	chat	Open the terminal	
+en	chat	Close the browser	
+en	chat	Is the firewall on right now?	
+en	chat	Add a meeting to my calendar for tomorrow at 3 pm
+
+en	ans	Which languages does the assistant understand?	常見問題|AI小幫手
+en	ans	Does speech input work in Japanese?	常見問題|AI小幫手
+en	ans	Can I talk to the assistant in German?	常見問題|AI小幫手
+
+# 以下 cn：簡體中文題組（同樣的題目改用大陸用語寫，不是機器轉出來的；同樣不是 blind）
+cn	ans	怎么切换虚拟桌面	常見問題|使用手冊|README
+cn	ans	Pomelo 的快捷键有哪些	README|使用手冊|常見問題
+cn	ans	怎么把窗口移到另一个桌面	使用手冊|常見問題|README
+cn	ans	防火墙管理员在哪里打开	常見問題|使用手冊|防火牆
+cn	ans	防火墙应用规则后把自己锁在外面怎么办	防火牆|常見問題|使用手冊
+cn	ans	备份要去哪里设置	備份|常見問題|使用手冊
+cn	ans	备份工具会不会删掉我的原始文件	備份
+cn	ans	VPN 服务器和 Tailscale 要怎么选	VPN伺服器|使用手冊
+cn	ans	主机医生可以检查什么	主機醫生|使用手冊
+cn	ans	入侵检查可以抓到哪些东西	入侵檢查與日誌|主機醫生
+cn	ans	容器集群的向导有几个步骤	容器叢集
+cn	ans	压缩管理器支持哪些格式	壓縮管理員
+cn	ans	压缩管理器支持 RAR 吗	壓縮管理員
+cn	ans	日历支持 CalDAV 同步吗	行事曆
+cn	ans	日历有台湾假日和农历吗	行事曆
+cn	ans	Pomelo 输入法有哪些	輸入法|使用手冊
+cn	ans	钥匙圈的数据是怎么加密的	鑰匙圈
+cn	ans	怎么改成用 Pomelo 的登录界面	登入管理員|使用手冊|README|常見問題
+cn	ans	登录管理器的配置文件放在哪里	登入管理員|README
+cn	ans	显卡监视支持 AMD 显卡吗	顯卡監視|使用手冊
+cn	ans	抓包分析器默认会还原数据包的内容吗	封包分析器
+cn	ans	网络探索只会扫描哪些网段	網路探索
+cn	ans	屏幕保护程序有哪些种类	螢幕保護程式|使用手冊|常見問題
+cn	ans	小柚浏览器比 Chromium 省多少内存	小柚瀏覽器效能比較
+cn	ans	要怎么开启小柚的在线大脑	AI小幫手|使用手冊|常見問題
+cn	ans	小帮手的模型要下载多大	使用手冊|AI小幫手
+cn	ans	怎么截图	常見問題|使用手冊|README
+cn	ans	屏幕录制需要安装什么	使用手冊|常見問題
+cn	ans	终端怎么开新标签页	常見問題|使用手冊|README
+cn	ans	文件管理器重命名的快捷键是什么	README|常見問題
+cn	ans	怎么让程序开机自动运行	README|常見問題
+cn	ans	Pomelo 0.42 这一版新增了什么	更新紀錄
+cn	ans	怎么切换输入法	使用手冊|輸入法|常見問題
+cn	ans	怎么编辑左上角的 Pomelo 菜单	README|使用手冊|常見問題
+cn	ans	怎么把程序固定在 Dock	使用手冊|常見問題
+cn	ans	怎么更换壁纸	使用手冊|常見問題|README
+cn	ans	Pomelo 支持哪些 Linux 发行版	README|使用手冊
+cn	ans	Pomelo 是用 Wayland 还是 X11	README|使用手冊
+cn	ans	怎么锁定屏幕	常見問題|使用手冊|README
+cn	ans	怎么用说话的方式跟小柚对话	使用手冊|AI小幫手|常見問題
+cn	ans	备份可以存到外接硬盘吗	備份|使用手冊
+cn	ans	误删文件怎么从备份恢复	備份|常見問題|使用手冊
+cn	ans	VPN 服务器的客户端要怎么撤销	VPN伺服器|使用手冊
+cn	ans	Tailscale 要怎么设置	VPN伺服器|使用手冊
+cn	ans	压缩管理器可以加密压缩包吗	壓縮管理員|使用手冊
+cn	ans	日历的提醒是怎么运作的	行事曆
+cn	ans	网络探索会不会帮我猜设备的密码	網路探索
+cn	ans	容器集群底层用什么引擎	容器叢集|使用手冊
+cn	ans	显卡监视看得到 AI 模型占多少显存吗	顯卡監視
+cn	ans	日志查看器可以看什么	入侵檢查與日誌
+cn	ans	主机医生的体检分成哪几类	主機醫生|使用手冊
+cn	ans	为什么 Rocky 9 没有小柚浏览器	使用手冊
+cn	ans	Ubuntu 的登录界面要怎么换成 Pomelo 的	常見問題|登入管理員|README|使用手冊
+cn	ans	Pomelo 空闲的时候占多少内存	README|使用手冊
+cn	ans	怎么重启 Pomelo	常見問題|README|使用手冊
+cn	ans	桌面总览要怎么打开	使用手冊|常見問題|README
+cn	ans	Super+Shift+4 是做什么的	使用手冊|README|常見問題
+cn	ans	日文输入法要怎么打	使用手冊|輸入法
+cn	ans	小柚的样式可以换吗	使用手冊|AI小幫手
+cn	ans	怎么设置多久之后自动锁定屏幕	螢幕保護程式|使用手冊|README
+cn	none	怎么用小柚浏览器的区块链钱包	
+cn	none	Pomelo 有没有内置 Photoshop	
+cn	none	日历可以同步到 iCloud 吗	
+cn	none	Pomelo 的电子表格可以运行 VBA 吗	
+cn	none	主机医生可以修复硬盘坏道吗	
+cn	none	容器集群可以直接部署到 AWS 吗	
+cn	none	Pomelo 的钥匙圈可以导入 1Password 的数据吗	
+cn	none	显卡监视可以帮显卡超频吗	
+cn	none	备份可以直接备份到 Google Drive 吗	
+cn	none	怎么设置 Pomelo 的家长控制功能	
+cn	none	Pomelo 有没有内置 AI 绘图功能	
+cn	none	小柚有没有打电话的功能	
+cn	none	Pomelo 输入法支持藏文吗	
+cn	none	小柚浏览器可以用比特币付款吗	
+cn	none	Pomelo 的登录界面可以用人脸识别登录吗	
+cn	chat	帮我开防火墙	
+cn	chat	打开防火墙管理器	
+cn	chat	把音量调到 30	
+cn	chat	今天天气怎么样	
+cn	chat	好烦啊	
+cn	chat	帮我备份	
+cn	chat	怎么煮方便面	
+cn	chat	北京到上海的高铁要多久	
+cn	chat	你好吗	
+cn	chat	一加一等于多少	
+cn	chat	请帮我截图	
+cn	chat	帮我检查电脑有没有被入侵	
+cn	chat	Python 的 for 循环怎么写	
+cn	chat	打开终端	
+cn	chat	关闭浏览器	
+cn	ans	小帮手支持哪些语言	常見問題|AI小幫手
+cn	ans	用说的可以说日文吗	常見問題|AI小幫手
+cn	ans	小帮手支持繁體中文吗	常見問題|AI小幫手
+
+# 以下 ml：其他語言（日、韓、德、法、西）的題組，只有本機模型可用時才有意義（kb-test 用環境變數 POMELO_KB_MODEL_SOCK 指到 llama-server 的 socket，問題先請模型翻成中文再量；沒有的話照原句量＝以前的樣子）。題目少、沒有母語者校對
+ml	ans	ファイアウォールの管理ツールはどこから開きますか	常見問題|使用手冊|防火牆
+ml	ans	仮想デスクトップを切り替えるにはどうすればいいですか	常見問題|使用手冊|README
+ml	ans	スクリーンショットの撮り方を教えてください	常見問題|使用手冊|README
+ml	ans	バックアップはどこで設定しますか	備份|常見問題|使用手冊
+ml	ans	가상 데스크톱은 어떻게 전환하나요	常見問題|使用手冊|README
+ml	ans	화면을 잠그려면 어떻게 하나요	常見問題|使用手冊|README
+ml	ans	스크린샷은 어떻게 찍나요	常見問題|使用手冊|README
+ml	ans	Wie wechsle ich zwischen virtuellen Desktops?	常見問題|使用手冊|README
+ml	ans	Wo stelle ich Backups ein?	備份|常見問題|使用手冊
+ml	ans	Wie sperre ich den Bildschirm?	常見問題|使用手冊|README
+ml	ans	Comment changer de bureau virtuel ?	常見問題|使用手冊|README
+ml	ans	Comment faire une capture d'écran ?	常見問題|使用手冊|README
+ml	ans	Où se règle la sauvegarde ?	備份|常見問題|使用手冊
+ml	ans	¿Cómo cambio de escritorio virtual?	常見問題|使用手冊|README
+ml	ans	¿Cómo bloqueo la pantalla?	常見問題|使用手冊|README
+ml	ans	¿Dónde configuro las copias de seguridad?	備份|常見問題|使用手冊
+ml	none	Hat Pomelo Photoshop eingebaut?	
+ml	none	Pomelo a-t-il une application mobile pour le pare-feu ?	
+ml	none	PomeloにAI画像生成機能はありますか	
+ml	none	¿Puede el calendario sincronizar con iCloud?	
+ml	chat	Wie ist das Wetter heute?	
+ml	chat	Mets le volume à 30	
+ml	chat	音量を30にして	
+ml	chat	Abre la terminal	
+blind6	ans	對小柚說開啟文件並把自我介紹寫進去會怎樣	常見問題|AI小幫手
+blind6	ans	請小柚寫自我介紹到文件，是寫小柚的還是我的	常見問題|AI小幫手
+blind6	ans	請小柚寫一份文件要等多久，可以取消嗎	常見問題|AI小幫手
+blind6	ans	小柚想了很久都沒有反應是怎麼回事	常見問題|AI小幫手
+blind6	ans	小柚查了資料寫進文件，數字可靠嗎	常見問題|AI小幫手
+blind6	ans	小柚的本機模型第一次提問為什麼要等很久	常見問題|AI小幫手
+blind6	chat	幫我開啟文件 並將自我介紹寫進去	
+blind6	chat	請查詢今日股價 然後寫到文件內 並開啟文件	
+blind6	chat	寫一份關於旅遊的文件	
+blind6	chat	開新文件	
+blind6	chat	幫我開一份新文件寫自我介紹	
+blind6	chat	寫一份我的自我介紹到文件	
+blind7	ans	怎麼請小柚掃描家目錄的病毒	常見問題|AI小幫手
+blind7	ans	小柚可以每週自動掃描病毒嗎	常見問題|AI小幫手
+blind7	ans	掃描病毒找到檔案之後怎麼隔離	常見問題|AI小幫手
+blind7	ans	主機醫生的按鈕為什麼有的沒有	常見問題|主機醫生
+blind7	ans	怎麼取消定期病毒掃描排程	常見問題|AI小幫手
+blind7	ans	處理主機醫生檢測的問題要怎麼說	AI小幫手|常見問題
+blind7	ans	How do I schedule a virus scan with the assistant	常見問題|AI小幫手
+blind7	chat	幫我掃描家目錄的病毒	
+blind7	chat	處理主機醫生檢測的問題	
+blind7	chat	每天晚上掃描下載資料夾	

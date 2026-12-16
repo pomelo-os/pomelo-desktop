@@ -272,7 +272,9 @@ static void tr_load(void)
 		char shortl[32];
 		snprintf(shortl, sizeof shortl, "%s", full);
 		shortl[strcspn(shortl, "_")] = 0;
-		if (tr_try(full) || tr_try(shortl)) {
+		/* 葡萄牙文：pt_PT 沒有檔（或使用者只有 pt）時，後援順序 pt_PT → pt_BR；pt_BR 不退到 pt_PT（兩者用字差很多，但互相看得懂比看到中文好）
+		 * 其他：完整代碼（fil_PH、ar_SA…）→ 底線前面（fil、ar） */
+		if (tr_try(full) || tr_try(shortl) || (!strcmp(shortl, "pt") && tr_try("pt_BR"))) {
 			snprintf(cur_lang, sizeof cur_lang, "%s", full);
 			return;
 		}

@@ -1,0 +1,9 @@
+#!/bin/sh
+echo "ufw $*" >> "$FAKE_LOG"
+mkdir -p "$FAKE_ROOT/etc/ufw" "$FAKE_ROOT/etc/default"
+case "$*" in
+"default deny incoming") echo 'DEFAULT_INPUT_POLICY="DROP"' > "$FAKE_ROOT/etc/default/ufw" ;;
+"--force enable") echo 'ENABLED=yes' > "$FAKE_ROOT/etc/ufw/ufw.conf"; echo 'new-rules' >> "$FAKE_ROOT/etc/ufw/user.rules" ;;
+disable) echo 'ENABLED=no' > "$FAKE_ROOT/etc/ufw/ufw.conf" ;;
+esac
+exit 0

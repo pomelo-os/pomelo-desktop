@@ -1,0 +1,10 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# pomelo-doctor-harden-admin — 主機醫生「安全強化」的管理員那一份（經過 pkexec 以 root 執行）。
+# 會寫設定檔（sysctl、sshd 的 drop-in、自動更新、防火牆、權限），所以跟只讀的 pomelo-doctor-admin／-intr-admin 分開，
+# polkit 動作 tw.fedora.pomelo.doctor-harden 每次都要輸入管理員密碼（不記住）。
+# 只接受兩種操作，參數在 pomelo-doctor --harden-admin 裡逐項驗證（白名單）：
+#     apply basic|recommended|項目,項目… [--confirm-risk]
+#     restore [項目]
+# 其他一律拒絕（結束碼 2）；沒有任何參數能指定路徑或指令。
+exec /usr/bin/pomelo-doctor --harden-admin "$@"

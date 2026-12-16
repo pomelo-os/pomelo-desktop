@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=GPU Monitor
+Name[zh_TW]=顯卡監視
+Comment=GPU usage, video memory, temperature, processes and AI models
+Comment[zh_TW]=顯卡使用率、顯示記憶體、溫度、處理程序與 AI 模型
+Keywords=gpu;nvidia;amd;intel;vram;cuda;nvidia-smi;ollama;llm;顯卡;顯示卡;顯示記憶體;模型;
+Exec=pomelo-gpu
+Icon=pomelo-gpu
+Type=Application
+Categories=System;Monitor;
+X-Pomelo-Tools=true
+StartupWMClass=pomelo-gpu

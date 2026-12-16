@@ -1,0 +1,7 @@
+#!/bin/sh
+# 假的 pomelo-vm（測試用）
+case "$1" in
+--list) printf 'vm1\tWin11 測試機\t已關機\nvm2\tUbuntu 伺服器\t執行中\n'; exit 0;;
+--start|--stop|--kill) echo "pomelo-vm $*" >> "$CTL_LOG"; exit 0;;
+esac
+exit 1

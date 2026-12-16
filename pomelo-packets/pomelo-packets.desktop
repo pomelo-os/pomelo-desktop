@@ -1,0 +1,26 @@
+[Desktop Entry]
+Name=Packet Analyzer
+Name[zh_TW]=封包分析器
+Name[zh_CN]=数据包分析器
+Name[ja]=パケットアナライザー
+Name[ko]=패킷 분석기
+Name[fr]=Analyseur de paquets
+Name[de]=Paketanalysator
+Name[es]=Analizador de paquetes
+Name[it]=Analizzatore di pacchetti
+Name[pt_BR]=Analisador de pacotes
+Name[ru]=Анализатор пакетов
+Name[vi]=Trình phân tích gói tin
+Name[th]=ตัววิเคราะห์แพ็กเก็ต
+Name[id]=Penganalisis Paket
+GenericName=Packet capture and VoIP quality analysis
+GenericName[zh_TW]=封包擷取與 VoIP 品質分析
+Comment=Capture and analyze network packets, SIP calls and RTP streams (statistics only by default)
+Comment[zh_TW]=擷取並分析網路封包、SIP 呼叫與 RTP 串流（預設只做統計）
+Keywords=packet;capture;pcap;pcapng;wireshark;rtp;sip;voip;network;tcp;封包;擷取;網管;通話品質;
+Exec=pomelo-packets %f
+Icon=pomelo-packets
+Type=Application
+Categories=System;Network;Monitor;X-Pomelo-Tools;
+MimeType=application/vnd.tcpdump.pcap;application/x-pcapng;
+StartupWMClass=pomelo-packets

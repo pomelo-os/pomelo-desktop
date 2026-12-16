@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "docker $*" >> "$CTL_LOG"
+exit 0

@@ -8,7 +8,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
  && apt-get install -y --no-install-recommends build-essential pkg-config dpkg-dev file fakeroot \
       curl ca-certificates \
-      libx11-dev libxext-dev libxrandr-dev libxcomposite-dev libxft-dev libfontconfig-dev \
+      libx11-dev libxext-dev libxrandr-dev libxcomposite-dev libxft-dev libfontconfig-dev libharfbuzz-dev libfribidi-dev \
       libcairo2-dev libjpeg-dev libpam0g-dev libdbus-1-dev libpolkit-agent-1-dev libssl-dev \
       libxcb1-dev libxcb-shape0-dev libxcb-keysyms1-dev libxcb-imdkit-dev libchewing3-dev \
       libgif-dev libwebp-dev libarchive-dev libmpg123-dev libsndfile1-dev libpulse-dev libxcursor-dev libxfixes-dev zlib1g-dev \

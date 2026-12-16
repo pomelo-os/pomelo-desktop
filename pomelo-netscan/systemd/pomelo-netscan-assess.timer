@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# 預設關閉：不在 timers.target.wants 裡；設定頁的開關執行 systemctl --user enable --now pomelo-netscan-assess.timer
+[Unit]
+Description=Pomelo Network Discovery weekly assessment
+
+[Timer]
+OnCalendar=weekly
+Persistent=true
+RandomizedDelaySec=2h
+
+[Install]
+WantedBy=timers.target

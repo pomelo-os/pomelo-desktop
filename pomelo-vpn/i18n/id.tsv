@@ -1,0 +1,797 @@
+不認得的參數	Parameter tidak dikenal
+找不到 easy-rsa，請先安裝	easy-rsa tidak ditemukan, pasang dulu
+找不到 openvpn，請先安裝	openvpn tidak ditemukan, pasang dulu
+已經有 PKI 了；要重建請先解除安裝並刪除全部資料	PKI sudah ada; untuk membuat ulang, hapus pemasangan dan semua data dulu
+CA 密碼至少 8 個字元	Kata sandi CA minimal 8 karakter
+無法建立 PKI 目錄	Tidak bisa membuat folder PKI
+easy-rsa 初始化失敗	Inisialisasi easy-rsa gagal
+建立 CA 失敗	Gagal membuat CA
+建立伺服器憑證失敗	Gagal membuat sertifikat server
+建立撤銷清單失敗	Gagal membuat daftar pencabutan
+無法產生 tls-crypt 金鑰	Tidak bisa membuat kunci tls-crypt
+無法產生設定檔	Tidak bisa membuat berkas konfigurasi
+無法建立設定目錄	Tidak bisa membuat folder konfigurasi
+無法寫入設定檔	Tidak bisa menulis berkas konfigurasi
+無法寫入公開資訊	Tidak bisa menulis info publik
+還沒有設定伺服器	Server belum diatur
+讀不到 CA 憑證	Sertifikat CA tidak terbaca
+找不到這個客戶端的憑證	Sertifikat klien ini tidak ditemukan
+找不到這個客戶端的私鑰（可能已刪除）	Kunci privat klien ini tidak ditemukan (mungkin sudah dihapus)
+讀不到 tls-crypt 金鑰	Kunci tls-crypt tidak terbaca
+無法產生客戶端設定檔	Tidak bisa membuat berkas konfigurasi klien
+客戶端名稱不合法（只能用字母數字與 - _ .）	Nama klien tidak valid (hanya huruf, angka, dan - _ .)
+需要 CA 密碼	Perlu kata sandi CA
+這個 CA 有密碼，需要輸入 CA 密碼	CA ini memakai kata sandi, masukkan kata sandi CA
+已經有同名的客戶端	Klien dengan nama sama sudah ada
+簽發憑證失敗（CA 密碼不對？）	Gagal menerbitkan sertifikat (kata sandi CA salah?)
+沒有這個客戶端	Klien tidak ada
+這個客戶端已經撤銷	Klien ini sudah dicabut
+續期失敗	Perpanjangan gagal
+撤銷舊憑證失敗	Gagal mencabut sertifikat lama
+更新撤銷清單失敗	Gagal memperbarui daftar pencabutan
+撤銷失敗（CA 密碼不對？）	Pencabutan gagal (kata sandi CA salah?)
+systemctl 執行失敗	systemctl gagal dijalankan
+無法寫入 sysctl 設定	Tidak bisa menulis konfigurasi sysctl
+無法寫入 systemd 單元	Tidak bisa menulis unit systemd
+套用防火牆設定失敗；已備份原本的設定	Gagal menerapkan pengaturan firewall; pengaturan lama sudah dicadangkan
+無法設定 SELinux 連接埠標籤	Tidak bisa mengatur label port SELinux
+需要輸入伺服器名稱確認	Perlu mengetik nama server untuk konfirmasi
+需要完整路徑與 gpg	Perlu path lengkap dan gpg
+封存密碼至少 8 個字元	Kata sandi arsip minimal 8 karakter
+無法切換身分	Tidak bisa berganti identitas
+無法建立輸出檔（已存在或沒有權限）	Tidak bisa membuat berkas keluaran (sudah ada atau tanpa izin)
+加密封存失敗	Gagal mengenkripsi arsip
+不認得的軟體庫代號	Kode repositori tidak dikenal
+需要 gpg 才能核對金鑰指紋；請先安裝 gnupg（Debian／Ubuntu）或 gnupg2（Fedora／Rocky）	Perlu gpg untuk memeriksa sidik jari kunci; pasang gnupg (Debian/Ubuntu) atau gnupg2 (Fedora/Rocky) dulu
+需要 curl 才能下載金鑰；請先安裝 curl	Perlu curl untuk mengunduh kunci; pasang curl dulu
+無法建立暫存資料夾	Tidak bisa membuat folder sementara
+下載簽章金鑰失敗（網路或 TLS 驗證失敗）；稍後重試	Gagal mengunduh kunci tanda tangan (jaringan atau verifikasi TLS gagal); coba lagi nanti
+金鑰指紋與預期不符，已中止，沒有新增軟體庫	Sidik jari kunci tidak cocok, dihentikan, tidak ada repositori yang ditambahkan
+無法寫入軟體庫設定	Tidak bisa menulis pengaturan repositori
+軟體庫已新增，但更新套件清單失敗	Repositori ditambahkan, tetapi gagal memperbarui daftar paket
+需要透過 pkexec 執行	Harus dijalankan lewat pkexec
+無法判斷使用者	Tidak bisa menentukan pengguna
+使用者名稱不合法	Nama pengguna tidak valid
+設定 Tailscale 操作者失敗	Gagal mengatur operator Tailscale
+用法：pomelo-vpn-admin 子命令 …	Penggunaan: pomelo-vpn-admin subperintah …
+需要管理員權限	Perlu hak administrator
+不認得的子命令	Subperintah tidak dikenal
+用法：pomelo-vpn [選項]\n  （沒有選項）           開啟圖形介面\n  --status [--json]      顯示 VPN 狀態（結束碼 0 正常、1 注意、2 問題、3 尚未設定）\n  --page 名稱            開啟指定頁面：overview、openvpn、tailscale、install\n  --clients              列出 OpenVPN 客戶端\n  --add-client 名稱 --out 檔   新增客戶端並存成 .ovpn（權限 0600，不覆蓋既有檔案）\n  --revoke 名稱          撤銷客戶端\n  --diagnose             為什麼連不上：逐項檢查\n  --help                 顯示這段說明\n	Penggunaan: pomelo-vpn [opsi]\n  (tanpa opsi)           buka antarmuka grafis\n  --status [--json]      tampilkan status VPN (kode keluar 0 normal, 1 perhatian, 2 masalah, 3 belum diatur)\n  --page nama            buka halaman tertentu: overview, openvpn, tailscale, install\n  --clients              daftar klien OpenVPN\n  --add-client nama --out berkas   tambah klien dan simpan sebagai .ovpn (izin 0600, tidak menimpa berkas lama)\n  --revoke nama          cabut klien\n  --diagnose             kenapa tidak bisa terhubung: periksa satu per satu\n  --help                 tampilkan bantuan ini\n
+正常	Normal
+注意	Perhatian
+問題	Masalah
+未設定	Belum diatur
+OpenVPN：%s，%s %d，子網路 %s，已連線 %d 台，客戶端 %d 個（已撤銷 %d）\n	OpenVPN: %s, %s %d, subnet %s, %d terhubung, %d klien (%d dicabut)\n
+運作中	Berjalan
+已停止	Berhenti
+對外位址：%s\n	Alamat publik: %s\n
+OpenVPN：已安裝，尚未設定	OpenVPN: terpasang, belum diatur
+OpenVPN：尚未安裝	OpenVPN: belum terpasang
+Tailscale：%s %s %s，對等裝置 %d 台\n	Tailscale: %s %s %s, %d perangkat sejawat\n
+狀態不明	Status tidak diketahui
+Tailscale：尚未安裝	Tailscale: belum terpasang
+尚未設定 OpenVPN 伺服器	Server OpenVPN belum diatur
+已撤銷	Dicabut
+已連線	Terhubung
+離線	Offline
+客戶端名稱不合法（只能用字母數字與 - _ .，最長 32 字元）	Nama klien tidak valid (hanya huruf, angka, dan - _ ., maks. 32 karakter)
+請用 --out 指定要存的檔案（內含私鑰，不會印在螢幕上）	Tentukan berkas dengan --out (berisi kunci privat, tidak ditampilkan di layar)
+CA 密碼：	Kata sandi CA:
+失敗：	Gagal:
+輸出檔已經存在，沒有覆蓋	Berkas keluaran sudah ada, tidak ditimpa
+無法寫入輸出檔	Tidak bisa menulis berkas keluaran
+已建立客戶端 %s，設定檔存到 %s（權限 0600）\n	Klien %s dibuat, konfigurasi disimpan ke %s (izin 0600)\n
+客戶端名稱不合法	Nama klien tidak valid
+已撤銷 %s，連線中的也已中斷\n	%s dicabut, koneksi yang aktif juga diputus\n
+監聽的連接埠	Port yang didengarkan
+通訊協定：TCP（穿越嚴格網路比較容易，但速度與延遲較差）	Protokol: TCP (lebih mudah melewati jaringan ketat, tetapi lebih lambat dan tunda lebih besar)
+通訊協定：UDP（預設，速度最好）	Protokol: UDP (bawaan, tercepat)
+使用 tun（路由模式）虛擬網卡	Pakai kartu jaringan virtual tun (mode routing)
+每個客戶端各拿一個位址（現代做法）	Tiap klien mendapat satu alamat sendiri (cara modern)
+VPN 子網路；伺服器自己是第一個位址	Subnet VPN; server sendiri adalah alamat pertama
+信任的 CA 憑證（只有這個 CA 簽的客戶端才能連）	Sertifikat CA tepercaya (hanya klien yang ditandatangani CA ini bisa terhubung)
+伺服器憑證	Sertifikat server
+伺服器私鑰（權限只有 root 能讀）	Kunci privat server (hanya root yang bisa membaca)
+不使用 DH 參數檔，改用橢圓曲線金鑰交換	Tanpa berkas parameter DH, pakai pertukaran kunci kurva eliptik
+橢圓曲線金鑰交換使用的曲線	Kurva untuk pertukaran kunci kurva eliptik
+加密並驗證控制通道：沒有金鑰的人連握手都不行，能擋掃描與阻斷服務	Enkripsi dan verifikasi kanal kontrol: tanpa kunci, jabat tangan pun tidak bisa; menahan pemindaian dan serangan DoS
+撤銷清單：被撤銷的客戶端憑證不能再連線	Daftar pencabutan: sertifikat klien yang dicabut tidak bisa terhubung lagi
+TLS 1.2 以上（支援 1.3），不接受更舊的版本	TLS 1.2 ke atas (mendukung 1.3), versi lebih lama ditolak
+對方憑證必須是「客戶端」用途	Sertifikat pihak lain harus berperan sebagai "klien"
+一定要出示有效的客戶端憑證	Wajib menunjukkan sertifikat klien yang valid
+TLS 1.2 只允許橢圓曲線加上 AEAD 加密套件	TLS 1.2 hanya mengizinkan kurva eliptik dengan suite enkripsi AEAD
+資料通道只用 AES-256-GCM（沒有硬體加速的手機用 ChaCha20）	Kanal data hanya pakai AES-256-GCM (ponsel tanpa akselerasi perangkat keras pakai ChaCha20)
+相容模式：額外允許 AES-256-CBC（舊客戶端用；較不安全）	Mode kompatibel: tambahan mengizinkan AES-256-CBC (untuk klien lama; kurang aman)
+相容模式：沒有協商能力的舊客戶端回退到 AES-256-CBC	Mode kompatibel: klien lama tanpa negosiasi kembali ke AES-256-CBC
+封包驗證用 SHA-256	Verifikasi paket pakai SHA-256
+每小時更換一次資料通道金鑰	Ganti kunci kanal data tiap jam
+每 10 秒確認一次，60 秒沒回應視為斷線	Cek tiap 10 detik, 60 detik tanpa respons dianggap putus
+客戶端離開時通知伺服器，立即釋放連線	Klien memberi tahu server saat keluar, koneksi langsung dilepas
+允許客戶端之間互相通訊（你選了這個）	Izinkan klien saling berkomunikasi (kamu memilih ini)
+讓客戶端經由 VPN 存取這個區網網段	Beri klien akses ke segmen LAN ini lewat VPN
+客戶端所有網路流量都走 VPN（需要 NAT 與 DNS）	Semua lalu lintas jaringan klien lewat VPN (perlu NAT dan DNS)
+推送 DNS 伺服器給客戶端	Kirim server DNS ke klien
+啟動後降權：不再以 root 身分執行	Setelah mulai, turunkan hak: tidak lagi berjalan sebagai root
+降權使用的群組	Grup untuk penurunan hak
+降權後仍保有金鑰	Tetap menyimpan kunci setelah penurunan hak
+重新啟動時保留虛擬網卡	Pertahankan kartu jaringan virtual saat restart
+每 5 秒寫出連線狀態（管理畫面用這個檔案顯示誰在線上）	Tulis status koneksi tiap 5 detik (layar pengelola memakai berkas ini untuk menampilkan siapa yang online)
+狀態檔格式（以 Tab 分隔，方便解析）	Format berkas status (dipisah Tab, mudah diurai)
+只在本機的 UNIX 通訊端（不開網路埠），撤銷客戶端時用來立即中斷連線	Soket UNIX lokal saja (tidak membuka port jaringan), dipakai untuk langsung memutus koneksi saat klien dicabut
+日誌詳細程度（一般）	Tingkat detail log (biasa)
+重複的日誌訊息最多連續顯示 20 次	Pesan log berulang ditampilkan maksimal 20 kali berturut-turut
+沒有收到任何輸出。	Tidak ada keluaran.
+無法連到網路或軟體庫。請確認網路連線（可以先打開瀏覽器試試），再按一次「下載並安裝」重試。	Tidak bisa terhubung ke jaringan atau repositori. Periksa koneksi internet (coba buka peramban), lalu tekan "Unduh dan pasang" lagi.
+找不到這個套件。Rocky Linux／RHEL 的 openvpn、easy-rsa、qrencode 在 EPEL 軟體庫裡，請先按「啟用 EPEL 與 CRB」。	Paket ini tidak ditemukan. openvpn, easy-rsa, qrencode di Rocky Linux/RHEL ada di repositori EPEL, tekan "Aktifkan EPEL dan CRB" dulu.
+找不到這個套件。請先更新套件清單（apt update／dnf makecache），或確認軟體庫設定沒有被停用。	Paket ini tidak ditemukan. Perbarui daftar paket dulu (apt update/dnf makecache), atau pastikan repositori tidak dinonaktifkan.
+另一個安裝程式正在使用套件系統（例如系統更新）。等它結束後再試一次。	Pemasang lain sedang memakai sistem paket (misalnya pembaruan sistem). Coba lagi setelah selesai.
+沒有取得管理員授權（密碼視窗被取消）。	Otorisasi administrator tidak didapat (jendela kata sandi dibatalkan).
+安裝沒有成功。下面是輸出的最後幾行，可以複製給懂的人看。	Pemasangan tidak berhasil. Berikut beberapa baris terakhir keluarannya, bisa disalin untuk ditunjukkan ke yang paham.
+為了安全，已經中止，沒有新增這個軟體庫。可能是網路被竄改或軟體庫換了金鑰；請不要手動繼續。	Demi keamanan, dihentikan, repositori ini tidak ditambahkan. Mungkin jaringan dirusak atau repositori mengganti kunci; jangan lanjutkan secara manual.
+%s 完成	%s selesai
+安裝沒有成功	Pemasangan tidak berhasil
+目前有其他工作在進行，或這個系統無法安裝這個套件	Ada pekerjaan lain berjalan, atau sistem ini tidak bisa memasang paket ini
+要下載並安裝「%s」。\n來源：%s\n授權：%s\n只會安裝這個套件與它必要的相依套件，不裝建議套件。需要管理員密碼。\n\n將執行的指令（等同）：	Akan mengunduh dan memasang "%s".\nSumber: %s\nLisensi: %s\nHanya paket ini dan dependensi wajibnya yang dipasang, tanpa paket yang disarankan. Perlu kata sandi administrator.\n\nPerintah yang akan dijalankan (setara):
+下載並安裝	Unduh dan pasang
+這個系統的套件管理員無法安裝這個套件	Pengelola paket sistem ini tidak bisa memasang paket ini
+目前有其他工作在進行	Ada pekerjaan lain berjalan
+解除安裝	Hapus pemasangan
+要解除安裝這個軟體嗎？已經設定好的伺服器與憑證不會被刪除（它們在 /etc 與 /var/lib，要刪除請用「OpenVPN」頁的解除安裝）。	Hapus pemasangan perangkat lunak ini? Server dan sertifikat yang sudah diatur tidak dihapus (ada di /etc dan /var/lib; untuk menghapusnya pakai Hapus pemasangan di halaman "OpenVPN").
+正在啟用 EPEL…	Mengaktifkan EPEL…
+EPEL 與 CRB 已啟用	EPEL dan CRB sudah aktif
+啟用沒有成功	Pengaktifan tidak berhasil
+啟用 EPEL 沒有成功	Pengaktifan EPEL tidak berhasil
+正在啟用 CRB…	Mengaktifkan CRB…
+啟用 EPEL 與 CRB	Aktifkan EPEL dan CRB
+Rocky Linux 9 的預設軟體庫沒有 openvpn、easy-rsa、qrencode，它們在 EPEL（Fedora 社群維護的額外套件庫，免費開源）。\n要先安裝 epel-release，再啟用 CRB（開發工具庫，EPEL 的相依需要）。需要管理員密碼。\n\n將執行的指令（等同）：	Repositori bawaan Rocky Linux 9 tidak punya openvpn, easy-rsa, qrencode; paket itu ada di EPEL (repositori tambahan dari komunitas Fedora, gratis dan open source).\nPasang epel-release dulu, lalu aktifkan CRB (repositori alat pengembang, dibutuhkan dependensi EPEL). Perlu kata sandi administrator.\n\nPerintah yang akan dijalankan (setara):
+啟用	Aktifkan
+正在新增 Tailscale 官方軟體庫…	Menambahkan repositori resmi Tailscale…
+新增軟體庫沒有成功	Gagal menambahkan repositori
+正在安裝 Tailscale…	Memasang Tailscale…
+這個系統沒有官方軟體庫資料	Sistem ini tidak punya data repositori resmi
+Tailscale 官方沒有提供這個發行版版本的軟體庫，或我們還沒收錄。請到 tailscale.com/download 依照官方說明安裝；裝好後回到這裡就能設定。	Tailscale tidak menyediakan repositori resmi untuk versi distro ini, atau belum kami catat. Buka tailscale.com/download dan ikuti petunjuk resminya; setelah terpasang, kembali ke sini untuk mengatur.
+這是第三方軟體庫（%s）：由 Tailscale 公司維護，不是你的發行版官方庫。\n下載簽章金鑰時一律使用 HTTPS，並核對指紋必須是：\n%s\n不符就中止，什麼都不會新增。（指紋核對日期 2026-11-18，來源 pkgs.tailscale.com）\n\n將新增的檔案：	Ini repositori pihak ketiga (%s): dikelola perusahaan Tailscale, bukan repositori resmi distromu.\nKunci tanda tangan selalu diunduh lewat HTTPS, dan sidik jarinya harus:\n%s\nJika tidak cocok, dihentikan dan tidak ada yang ditambahkan. (Sidik jari diperiksa 2026-11-18, sumber pkgs.tailscale.com)\n\nBerkas yang akan ditambahkan:
+新增 Tailscale 官方軟體庫並安裝	Tambah repositori resmi Tailscale dan pasang
+我了解這是第三方軟體庫	Saya paham ini repositori pihak ketiga
+新增並安裝	Tambah dan pasang
+已移除 Tailscale 軟體庫	Repositori Tailscale dihapus
+移除沒有成功	Penghapusan tidak berhasil
+正在移除軟體庫…	Menghapus repositori…
+移除 Tailscale 軟體庫	Hapus repositori Tailscale
+會刪除 Tailscale 的軟體庫設定與簽章金鑰；已安裝的 Tailscale 不受影響，但之後不會再從這個軟體庫收到更新。	Pengaturan repositori dan kunci tanda tangan Tailscale akan dihapus; Tailscale yang sudah terpasang tidak terpengaruh, tetapi tidak akan menerima pembaruan dari repositori ini lagi.
+移除軟體庫	Hapus repositori
+Fedora 軟體庫（版本可能比官方舊）	Repositori Fedora (versi bisa lebih lama dari resmi)
+Tailscale 官方軟體庫（pkgs.tailscale.com，第三方）	Repositori resmi Tailscale (pkgs.tailscale.com, pihak ketiga)
+EPEL 軟體庫（需先啟用）	Repositori EPEL (aktifkan dulu)
+Fedora 軟體庫	Repositori Fedora
+發行版官方軟體庫	Repositori resmi distro
+下載與安裝	Unduh dan Pasang
+OpenVPN 伺服器需要的軟體都在這裡：按「下載並安裝」就會從你的發行版軟體庫取回，需要管理員密碼。每一項都會先顯示來源與將執行的指令，由你確認。	Semua perangkat lunak untuk server OpenVPN ada di sini: tekan "Unduh dan pasang" untuk mengambilnya dari repositori distromu, perlu kata sandi administrator. Setiap item menampilkan sumber dan perintahnya dulu untuk kamu konfirmasi.
+Rocky Linux：先啟用 EPEL 與 CRB	Rocky Linux: aktifkan EPEL dan CRB dulu
+openvpn、easy-rsa、qrencode 在 EPEL 軟體庫裡；沒有啟用的話安裝會找不到套件。	openvpn, easy-rsa, qrencode ada di repositori EPEL; kalau tidak diaktifkan, paketnya tidak akan ditemukan.
+正在檢查已安裝的軟體…	Memeriksa perangkat lunak terpasang…
+已安裝	Terpasang
+未安裝	Belum terpasang
+選用	Opsional
+來源：%s　授權：%s　大小：%s	Sumber: %s　Lisensi: %s　Ukuran: %s
+Tailscale 的用戶端（tailscale、tailscaled）是開源軟體（BSD-3-Clause），但它要靠 Tailscale 公司的協調伺服器才能運作：需要登入帳號（有免費方案），這是第三方雲端服務。不想用雲端的話，可以在 Tailscale 設定裡改用自架的開源登入伺服器 Headscale（這裡只提供輸入欄位，不會幫你安裝 Headscale）。	Klien Tailscale (tailscale, tailscaled) adalah perangkat lunak open source (BSD-3-Clause), tetapi baru bisa bekerja dengan server koordinasi milik perusahaan Tailscale: perlu login akun (ada paket gratis), dan ini layanan cloud pihak ketiga. Kalau tidak mau cloud, di pengaturan Tailscale bisa beralih ke server login open source yang dihosting sendiri, Headscale (di sini hanya ada kolom isian, Headscale tidak dipasangkan).
+關於 Tailscale 與它的服務	Tentang Tailscale dan layanannya
+開啟 Tailscale 官網	Buka situs Tailscale
+目前還沒有圖形化的離線包匯入。可以先在有網路的電腦下載套件檔，放到資料夾後在終端機用 sudo apt install ./*.deb 或 sudo dnf install ./*.rpm 安裝；裝好後回到這裡就會顯示「已安裝」。	Belum ada impor paket offline lewat antarmuka grafis. Unduh berkas paket di komputer yang online, taruh di satu folder, lalu di terminal pasang dengan sudo apt install ./*.deb atau sudo dnf install ./*.rpm; setelah terpasang, kembali ke sini dan akan tampil "Terpasang".
+沒有網路時（離線安裝）	Tanpa jaringan (pemasangan offline)
+客戶端	Klien
+憑證健檢	Cek Sertifikat
+診斷	Diagnosis
+日誌	Log
+伺服器	Server
+完成	Selesai
+操作沒有成功	Operasi tidak berhasil
+正在執行…	Menjalankan…
+OpenVPN 伺服器	Server OpenVPN
+尚未安裝	Belum terpasang
+尚未設定	Belum diatur
+啟動失敗	Gagal dimulai
+還沒有建立伺服器。用精靈幾個步驟就能設好：憑證、設定檔、防火牆、第一個客戶端。	Server belum dibuat. Dengan wizard, beberapa langkah saja: sertifikat, konfigurasi, firewall, klien pertama.
+需要先安裝 OpenVPN 與 easy-rsa，精靈的第一步會幫你下載。	Perlu memasang OpenVPN dan easy-rsa dulu; langkah pertama wizard akan mengunduhnya.
+設定 OpenVPN 伺服器	Atur Server OpenVPN
+客戶端憑證	Sertifikat klien
+已過期	Kedaluwarsa
+%.0f 天	%.0f hari
+憑證剩餘	Sisa sertifikat
+子網路 %s　防火牆：%s	Subnet %s　Firewall: %s
+已放行	Sudah dibuka
+尚未確認	Belum dipastikan
+管理	Kelola
+新增客戶端	Tambah Klien
+名稱只能用字母、數字與 - _ .（例如 my-phone）。	Nama hanya boleh huruf, angka, dan - _ . (misalnya my-phone).
+客戶端名稱	Nama klien
+CA 密碼	Kata sandi CA
+簽發	Terbitkan
+服務未啟動	Layanan tidak berjalan
+需要登入	Perlu login
+等待核准	Menunggu persetujuan
+已斷線	Terputus
+不用開連接埠、不用公網 IP，適合自己的裝置互連。需要登入 Tailscale 帳號（第三方雲端服務，有免費方案）。	Tanpa membuka port atau IP publik, cocok untuk menghubungkan perangkatmu sendiri. Perlu login akun Tailscale (layanan cloud pihak ketiga, ada paket gratis).
+下載並安裝 Tailscale	Unduh dan pasang Tailscale
+還沒登入。按下面的按鈕用精靈登入，並選擇要不要通告子網路由或當出口節點。	Belum login. Tekan tombol di bawah untuk login lewat wizard, dan pilih apakah mengiklankan rute subnet atau jadi exit node.
+Tailscale 目前沒有連線。	Tailscale sedang tidak terhubung.
+登入與設定	Login dan Pengaturan
+這台的 Tailscale IP	IP Tailscale komputer ini
+對等裝置	Perangkat sejawat
+通告中	Diiklankan
+出口節點	Exit node
+無	Tidak ada
+子網路由／出口	Rute subnet/exit
+正在使用出口節點：	Sedang memakai exit node:
+版本：	Versi:
+VPN 總覽	Ikhtisar VPN
+正在讀取狀態…	Membaca status…
+該選哪一種？	Pilih yang mana?
+OpenVPN 伺服器：你自己架、自己管理憑證，適合讓外面的人連回你的網路；需要有固定網址與連接埠轉發。	Server OpenVPN: kamu bangun dan kelola sendiri sertifikatnya, cocok agar orang di luar bisa terhubung ke jaringanmu; perlu alamat tetap dan penerusan port.
+Tailscale：不用開連接埠、不用公網 IP，適合自己的裝置互連；但依賴 Tailscale 的服務（需登入帳號）。	Tailscale: tanpa membuka port atau IP publik, cocok untuk menghubungkan perangkatmu sendiri; tetapi bergantung pada layanan Tailscale (perlu login akun).
+注意事項	Perhatian
+建議：	Saran:
+正在續期…	Memperpanjang…
+正在撤銷並更新撤銷清單…	Mencabut dan memperbarui daftar pencabutan…
+正在刪除…	Menghapus…
+輸入 CA 密碼	Masukkan kata sandi CA
+這個 CA 有密碼；簽發、撤銷都需要它。密碼不會存放。	CA ini memakai kata sandi; diperlukan untuk menerbitkan dan mencabut. Kata sandi tidak disimpan.
+確定	OK
+要撤銷「%s」嗎？\n撤銷後這個客戶端永遠不能再連線（憑證進入撤銷清單），目前的連線會立刻中斷。想再用要重新建立新的客戶端。	Cabut "%s"?\nSetelah dicabut, klien ini tidak bisa terhubung lagi selamanya (sertifikat masuk daftar pencabutan) dan koneksi saat ini langsung putus. Untuk memakainya lagi, buat klien baru.
+撤銷客戶端	Cabut klien
+撤銷	Cabut
+要刪除「%s」嗎？\n等於撤銷，並刪除伺服器上保存的私鑰（之後無法重新匯出它的設定檔）。	Hapus "%s"?\nSama dengan mencabut, ditambah menghapus kunci privat yang tersimpan di server (setelah itu berkas konfigurasinya tidak bisa diekspor ulang).
+刪除客戶端	Hapus klien
+刪除	Hapus
+要為「%s」續期嗎？\n會簽發新憑證並撤銷舊的；新的設定檔需要重新發給使用者。	Perpanjang "%s"?\nSertifikat baru akan diterbitkan dan yang lama dicabut; berkas konfigurasi baru perlu dikirim ulang ke pengguna.
+續期	Perpanjang
+匯出沒有成功	Ekspor tidak berhasil
+正在匯出…	Mengekspor…
+顯示 QR 碼	Tampilkan kode QR
+警告：這個 QR 碼包含你的私鑰，任何人掃到就等於拿到你的 VPN 帳號。\n只在沒有別人看得到螢幕的地方顯示；60 秒後自動隱藏。	Peringatan: kode QR ini berisi kunci privatmu; siapa pun yang memindainya sama dengan memegang akun VPN-mu.\nTampilkan hanya di tempat yang layarnya tidak terlihat orang lain; otomatis tersembunyi setelah 60 detik.
+我了解，四周沒有別人	Saya paham, tidak ada orang lain di sekitar
+顯示	Tampilkan
+這個客戶端目前沒有連線	Klien ini sedang tidak terhubung
+名稱只能用字母、數字與 - _ .（例如 my-phone）。每個人、每台裝置各用一個，遺失時才能只撤銷它。	Nama hanya boleh huruf, angka, dan - _ . (misalnya my-phone). Pakai satu per orang dan per perangkat, supaya kalau hilang hanya itu yang dicabut.
+連線狀態檔讀不到：只顯示憑證資料	Berkas status koneksi tidak terbaca: hanya data sertifikat yang ditampilkan
+還沒有客戶端。按「新增客戶端」建立第一個。	Belum ada klien. Tekan "Tambah klien" untuk membuat yang pertama.
+撤銷於 %s	Dicabut pada %s
+虛擬 IP %s　來源 %s　連線 %s　↓%s ↑%s	IP virtual %s　Asal %s　Terhubung %s　↓%s ↑%s
+憑證到期 %s	Sertifikat berakhir %s
+憑證已過期	Sertifikat kedaluwarsa
+匯出設定檔	Ekspor konfigurasi
+重新匯出設定檔	Ekspor ulang konfigurasi
+顯示 QR 碼…	Tampilkan kode QR…
+複製虛擬 IP	Salin IP virtual
+續期…	Perpanjang…
+撤銷…	Cabut…
+刪除…	Hapus…
+提示：在客戶端上按右鍵可以重新匯出、顯示 QR、複製虛擬 IP、續期、撤銷或刪除。	Tips: klik kanan pada klien untuk ekspor ulang, tampilkan QR, salin IP virtual, perpanjang, cabut, atau hapus.
+續期沒有成功	Perpanjangan tidak berhasil
+正在續期伺服器憑證…	Memperpanjang sertifikat server…
+正在更新撤銷清單…	Memperbarui daftar pencabutan…
+續期需要用 CA 簽發。	Perpanjangan perlu ditandatangani CA.
+更新撤銷清單需要用 CA 簽發。	Pembaruan daftar pencabutan perlu ditandatangani CA.
+最早到期的客戶端憑證：%s（%s）	Sertifikat klien yang paling cepat berakhir: %s (%s)
+還有幾天	Sisa hari
+讀不到憑證資訊（需要管理員建立過伺服器）。	Info sertifikat tidak terbaca (administrator harus sudah membuat server).
+建議做法	Saran
+憑證都在有效期內	Semua sertifikat masih berlaku
+有憑證需要處理	Ada sertifikat yang perlu ditangani
+到期前 30 天會在總覽以橘色提醒。CA 憑證預設 10 年、伺服器與客戶端憑證預設 3 年。	Sebelum 30 hari berakhir, ikhtisar akan memberi pengingat berwarna oranye. Sertifikat CA bawaan 10 tahun, sertifikat server dan klien bawaan 3 tahun.
+憑證過期後，客戶端會連不上。伺服器憑證與撤銷清單可以直接續期（客戶端不用更新）；CA 過期必須重建並重新發給所有客戶端。	Setelah sertifikat kedaluwarsa, klien tidak bisa terhubung. Sertifikat server dan daftar pencabutan bisa langsung diperpanjang (klien tidak perlu diperbarui); jika CA kedaluwarsa, harus dibuat ulang dan dikirim ulang ke semua klien.
+續期伺服器憑證	Perpanjang sertifikat server
+更新撤銷清單	Perbarui daftar pencabutan
+看起來都正常	Tampaknya semua normal
+有幾項需要注意	Ada beberapa hal yang perlu diperhatikan
+有問題需要處理	Ada masalah yang perlu ditangani
+重新檢查	Periksa lagi
+你的帳號沒有權限讀取系統日誌。請把你加入 systemd-journal 群組，或在終端機執行：\nsudo journalctl -r -n 500 -u openvpn-server@pomelo	Akunmu tidak berhak membaca log sistem. Tambahkan dirimu ke grup systemd-journal, atau jalankan di terminal:\nsudo journalctl -r -n 500 -u openvpn-server@pomelo
+正在讀取日誌…	Membaca log…
+重新整理	Muat ulang
+複製	Salin
+最近 500 行（新的在上面），錯誤以紅色標示	500 baris terakhir (terbaru di atas), kesalahan ditandai merah
+已匯出加密封存	Arsip terenkripsi diekspor
+兩次密碼不一致，或少於 8 個字元	Kedua kata sandi tidak sama, atau kurang dari 8 karakter
+正在加密並匯出…	Mengenkripsi dan mengekspor…
+儲存加密備份	Simpan Cadangan Terenkripsi
+設定封存密碼	Atur Kata Sandi Arsip
+備份包含 CA 私鑰與所有客戶端私鑰，會用 gpg（AES-256）加密。密碼不會存放在任何地方，忘記就無法還原。	Cadangan berisi kunci privat CA dan semua klien, dienkripsi dengan gpg (AES-256). Kata sandi tidak disimpan di mana pun; jika lupa, tidak bisa dipulihkan.
+密碼（至少 8 個字元）	Kata sandi (minimal 8 karakter)
+再輸入一次	Ketik sekali lagi
+加密並匯出	Enkripsi dan ekspor
+已解除安裝伺服器	Server dihapus pemasangannya
+解除安裝沒有成功	Penghapusan pemasangan tidak berhasil
+正在解除安裝…	Menghapus pemasangan…
+正在刪除全部…	Menghapus semuanya…
+名稱不符，沒有刪除	Nama tidak cocok, tidak dihapus
+刪除全部資料	Hapus Semua Data
+這會刪除 CA 與所有客戶端憑證、私鑰與伺服器設定，無法復原；所有客戶端都會失效。請輸入伺服器名稱「pomelo」確認。	Ini menghapus CA, semua sertifikat dan kunci privat klien, serta konfigurasi server; tidak bisa dibatalkan, dan semua klien tidak berlaku lagi. Ketik nama server "pomelo" untuk konfirmasi.
+伺服器名稱	Nama server
+全部刪除	Hapus semua
+設定開機自動啟動…	Mengatur mulai otomatis saat boot…
+取消開機自動啟動…	Membatalkan mulai otomatis saat boot…
+服務	Layanan
+狀態：%s　%s:%d／%s　子網路 %s	Status: %s　%s:%d/%s　Subnet %s
+啟動	Mulai
+停止	Hentikan
+重新啟動	Mulai ulang
+重新載入	Muat ulang
+開機自動啟動	Mulai otomatis saat boot
+設定與備份	Pengaturan dan Cadangan
+編輯網路設定…	Ubah pengaturan jaringan…
+備份 PKI 與設定…	Cadangkan PKI dan konfigurasi…
+編輯網路設定會重新產生設定檔並重新啟動服務；如果對外位址、連接埠或通訊協定改了，要重新匯出客戶端的設定檔。備份是用 gpg 密碼加密的單一檔案；也可以改用「備份」程式把 /etc/openvpn/pomelo-pki 與 /var/lib/pomelo-vpn 納入備份（需要管理員）。	Mengubah pengaturan jaringan akan membuat ulang berkas konfigurasi dan memulai ulang layanan; jika alamat publik, port, atau protokol berubah, ekspor ulang konfigurasi klien. Cadangan adalah satu berkas terenkripsi dengan kata sandi gpg; bisa juga memakai program "Cadangan" untuk memasukkan /etc/openvpn/pomelo-pki dan /var/lib/pomelo-vpn ke cadangan (perlu administrator).
+會停止服務，並還原由 pomelo-vpn 做的防火牆、NAT 與轉送設定。	Layanan dihentikan, dan pengaturan firewall, NAT, serta penerusan dari pomelo-vpn dikembalikan.
+解除安裝（保留憑證與客戶端紀錄）	Hapus pemasangan (simpan sertifikat dan catatan klien)
+解除安裝伺服器	Hapus Pemasangan Server
+會停止並關閉服務、還原防火牆與 NAT 設定、刪除伺服器設定檔。CA 與客戶端憑證會保留，之後重新設定就能繼續用。	Layanan dihentikan dan dinonaktifkan, pengaturan firewall dan NAT dikembalikan, berkas konfigurasi server dihapus. CA dan sertifikat klien disimpan, jadi setelah diatur ulang bisa dipakai lagi.
+解除安裝並刪除全部…	Hapus pemasangan dan hapus semuanya…
+用精靈幾個步驟建立憑證、設定檔、防火牆與第一個客戶端。	Dengan wizard, beberapa langkah membuat sertifikat, konfigurasi, firewall, dan klien pertama.
+先安裝 OpenVPN 與 easy-rsa；精靈的第一步會幫你下載。	Pasang OpenVPN dan easy-rsa dulu; langkah pertama wizard akan mengunduhnya.
+開始設定	Mulai Atur
+設定	Pengaturan
+偵測公網 IP 用的服務	Layanan untuk mendeteksi IP publik
+只有在精靈裡按「偵測公網 IP」並確認後才會連線，只用 HTTPS，對方只看得到連線來源位址。要改用自己信任的服務可以在這裡修改（必須是 https:// 開頭）。	Hanya tersambung bila di wizard kamu menekan "Deteksi IP publik" dan mengonfirmasi, hanya lewat HTTPS, dan pihak sana hanya melihat alamat asal koneksimu. Mau memakai layanan yang kamu percayai, ubah di sini (harus diawali https://).
+儲存	Simpan
+已儲存	Tersimpan
+關於安全與隱私	Tentang Keamanan dan Privasi
+這個程式不常駐、不自己連到外部網站（除非你按了偵測或下載）。所有會改變系統的動作都經由管理員驗證（polkit）的輔助程式 pomelo-vpn-admin，它只接受固定的子命令與驗證過的參數。CA 密碼、auth key 只經管道傳遞，不上命令列、不寫檔、不進日誌。	Program ini tidak berjalan terus-menerus dan tidak menyambung sendiri ke situs luar (kecuali kamu menekan deteksi atau unduh). Semua tindakan yang mengubah sistem lewat pembantu pomelo-vpn-admin dengan autentikasi administrator (polkit), yang hanya menerima subperintah tetap dan parameter yang sudah divalidasi. Kata sandi CA dan auth key hanya lewat pipa, tidak masuk baris perintah, tidak ditulis ke berkas, dan tidak masuk log.
+版本與授權	Versi dan Lisensi
+Pomelo VPN %s　GPL-3.0-or-later　OpenVPN（GPL-2.0 加 OpenSSL 例外）、easy-rsa（GPL-2.0）、Tailscale 用戶端（BSD-3-Clause）	Pomelo VPN %s　GPL-3.0-or-later　OpenVPN (GPL-2.0 dengan pengecualian OpenSSL), easy-rsa (GPL-2.0), klien Tailscale (BSD-3-Clause)
+裝置	Perangkat
+網路檢查	Cek Jaringan
+選項	Opsi
+登入完成	Login selesai
+需要管理員權限。按「允許我操作 Tailscale（只需要一次）」後再試一次。	Perlu hak administrator. Tekan "Izinkan saya mengoperasikan Tailscale (sekali saja)" lalu coba lagi.
+連不到 tailscaled 服務。按「啟動 Tailscale 服務」。	Tidak bisa terhubung ke layanan tailscaled. Tekan "Mulai layanan Tailscale".
+登入沒有完成：	Login belum selesai:
+設定不合法	Pengaturan tidak valid
+等待登入完成…	Menunggu login selesai…
+套用失敗：	Gagal diterapkan:
+設定不合法（主機名稱只能用小寫字母、數字與 -）	Pengaturan tidak valid (nama host hanya huruf kecil, angka, dan -)
+正在套用 Tailscale 設定…	Menerapkan pengaturan Tailscale…
+開啟 IP 轉送沒有成功	Gagal mengaktifkan penerusan IP
+正在開啟 IP 轉送…	Mengaktifkan penerusan IP…
+已允許你操作 Tailscale	Kamu diizinkan mengoperasikan Tailscale
+設定沒有成功	Pengaturan tidak berhasil
+正在設定…	Mengatur…
+Tailscale 服務已啟動	Layanan Tailscale dimulai
+啟動沒有成功	Gagal dimulai
+正在啟動 Tailscale 服務…	Memulai layanan Tailscale…
+正在登出…	Logout…
+正在做網路檢查（約 10 秒）…	Menjalankan cek jaringan (sekitar 10 detik)…
+正在切換出口節點…	Mengganti exit node…
+正在取消出口節點…	Membatalkan exit node…
+登出 Tailscale	Logout dari Tailscale
+登出後這台電腦會離開你的 Tailscale 網路，需要重新登入才能再連線。	Setelah logout, komputer ini keluar dari jaringan Tailscale-mu dan perlu login lagi untuk terhubung.
+登出	Logout
+Tailscale 服務沒有運作	Layanan Tailscale tidak berjalan
+tailscaled 沒有在跑，Tailscale 無法連線。	tailscaled tidak berjalan, Tailscale tidak bisa terhubung.
+讀不到 Tailscale 狀態	Status Tailscale tidak terbaca
+tailscale status 沒有回應。	tailscale status tidak merespons.
+有注意事項：%s	Ada hal yang perlu diperhatikan: %s
+已連線，這台的 Tailscale IP 是 %s。	Terhubung, IP Tailscale komputer ini %s.
+Tailscale 已連線	Tailscale terhubung
+這台電腦在你的 Tailscale 網路裡，有 %d 台對等裝置。	Komputer ini ada di jaringan Tailscale-mu, dengan %d perangkat sejawat.
+還沒登入，請用下面的精靈登入。	Belum login, silakan login lewat wizard di bawah.
+等待管理員核准這台裝置	Menunggu administrator menyetujui perangkat ini
+到 Tailscale 管理後台核准後就會連線。	Setelah disetujui di konsol admin Tailscale, akan terhubung.
+Tailscale 已斷線	Tailscale terputus
+你按過斷線。按「連線」就會重新加入。	Kamu menekan putus. Tekan "Hubungkan" untuk bergabung lagi.
+Tailscale 正在啟動	Tailscale sedang dimulai
+稍等幾秒。	Tunggu beberapa detik.
+步驟 1：登入	Langkah 1: Login
+按「登入」後會產生一個登入網址，用瀏覽器打開並登入 Tailscale 帳號即可。這個帳號與協調服務由 Tailscale 公司提供（有免費方案）；這台電腦會把裝置資訊註冊在它的伺服器上。	Setelah menekan "Login", akan muncul alamat login; buka di peramban dan login ke akun Tailscale. Akun dan layanan koordinasi ini disediakan perusahaan Tailscale (ada paket gratis); komputer ini akan mendaftarkan info perangkat di servernya.
+如實說明	Penjelasan jujur
+Tailscale 用戶端是開源的，但登入與裝置協調依賴 Tailscale 公司的雲端服務。想完全自己掌控，可以在下面的進階選項填入自架的登入伺服器（Headscale，開源）；本程式不會幫你安裝 Headscale。	Klien Tailscale itu open source, tetapi login dan koordinasi perangkat bergantung pada layanan cloud perusahaan Tailscale. Kalau mau mengendalikan sepenuhnya sendiri, isi server login hosting sendiri (Headscale, open source) di opsi lanjutan di bawah; program ini tidak memasangkan Headscale.
+請在瀏覽器打開這個網址登入	Buka alamat ini di peramban untuk login
+正在取得登入網址…	Mengambil alamat login…
+在瀏覽器開啟	Buka di peramban
+等待登入完成…（%ld 秒後逾時）	Menunggu login selesai… (batas waktu %ld detik)
+取消	Batal
+等了 5 分鐘沒有登入，已取消。可以再按一次登入。	Menunggu 5 menit tanpa login, dibatalkan. Tekan login lagi untuk mencoba.
+允許我操作 Tailscale（只需要一次）	Izinkan saya mengoperasikan Tailscale (sekali saja)
+啟動 Tailscale 服務	Mulai layanan Tailscale
+改用 auth key 登入（進階，不用開瀏覽器）	Login dengan auth key (lanjutan, tanpa peramban)
+auth key 只經管道交給 tailscale，不放在命令列、不寫入檔案；用完立刻清除。注意：auth key 等於登入權限，外洩的人可以把裝置加到你的網路，請用「一次性」且有時效的 key。	auth key hanya diberikan ke tailscale lewat pipa, tidak di baris perintah dan tidak ditulis ke berkas; langsung dihapus setelah dipakai. Perhatian: auth key sama dengan hak login; kalau bocor, orang bisa menambahkan perangkat ke jaringanmu, jadi pakai key "sekali pakai" yang ada masa berlakunya.
+進階：使用自架的登入伺服器（Headscale）	Lanjutan: pakai server login hosting sendiri (Headscale)
+登入	Login
+步驟 2：選項	Langkah 2: Opsi
+每一項都有白話說明；不確定就維持預設。可以隨時回到這裡修改。	Setiap item punya penjelasan sederhana; kalau ragu, biarkan bawaan. Bisa kembali ke sini kapan saja untuk mengubahnya.
+接受其他裝置通告的子網路由	Terima rute subnet yang diiklankan perangkat lain
+讓這台電腦能直接存取別的裝置分享出來的網段（例如家裡的區網）。風險：網路裡的其他管理員可以影響你的路由。	Komputer ini bisa langsung mengakses segmen jaringan yang dibagikan perangkat lain (misalnya LAN rumah). Risiko: admin lain di jaringan bisa memengaruhi rutemu.
+使用 Tailscale 的 DNS（MagicDNS）	Pakai DNS Tailscale (MagicDNS)
+可以用裝置名稱連線，但會改變這台電腦的 DNS 設定。	Bisa terhubung dengan nama perangkat, tetapi mengubah pengaturan DNS komputer ini.
+啟用 Tailscale SSH	Aktifkan Tailscale SSH
+讓 Tailscale 代為驗證 SSH 連線，不用管理金鑰。風險：能連到這台的人可以依 ACL 規則登入；請確認 ACL。	Tailscale membantu memverifikasi koneksi SSH, tanpa mengelola kunci. Risiko: yang bisa menjangkau komputer ini dapat login sesuai aturan ACL; periksa ACL-nya.
+當作出口節點	Jadikan exit node
+讓其他裝置的所有上網流量經由這台電腦出去。需要 IP 轉送與管理後台核准；風險：別人的流量會從你家的網路出去。	Semua lalu lintas internet perangkat lain keluar lewat komputer ini. Perlu penerusan IP dan persetujuan di konsol admin; risiko: lalu lintas orang lain keluar lewat jaringan rumahmu.
+通告子網路由：讓你的 Tailscale 裝置能存取這台電腦所在的區網	Iklankan rute subnet: agar perangkat Tailscale-mu bisa mengakses LAN tempat komputer ini berada
+沒有偵測到私有區網網段	Segmen LAN privat tidak terdeteksi
+需要兩件事	Perlu dua hal
+通告路由與出口節點都要在 Tailscale 管理後台核准才會生效（Machines → 該裝置 → Edit route settings）。	Iklan rute dan exit node harus disetujui di konsol admin Tailscale agar berlaku (Machines → perangkat itu → Edit route settings).
+① 要開啟 IP 轉送（按「套用」時會一併幫你寫入 /etc/sysctl.d/99-pomelo-tailscale.conf）。② 路由與出口節點要在 Tailscale 管理後台核准才會生效。	① Aktifkan penerusan IP (saat menekan "Terapkan" akan sekaligus ditulis ke /etc/sysctl.d/99-pomelo-tailscale.conf). ② Rute dan exit node harus disetujui di konsol admin Tailscale agar berlaku.
+本機主機名稱（可留空）	Nama host lokal (boleh kosong)
+套用	Terapkan
+略過	Lewati
+步驟 3：完成	Langkah 3: Selesai
+這台電腦已加入 Tailscale 網路	Komputer ini sudah bergabung ke jaringan Tailscale
+IPv4：%s\nIPv6：%s\nMagicDNS 名稱：%s\n版本：%s　狀態：%s	IPv4: %s\nIPv6: %s\nNama MagicDNS: %s\nVersi: %s　Status: %s
+下一步：到管理後台核准	Berikutnya: setujui di konsol admin
+你通告的子網路由或出口節點要到 Tailscale 管理後台（Machines 頁面）核准才會生效。也建議檢查 ACL（存取控制），決定哪些裝置可以互相連線。	Rute subnet atau exit node yang kamu iklankan baru berlaku setelah disetujui di konsol admin Tailscale (halaman Machines). Sebaiknya periksa juga ACL (kontrol akses) untuk menentukan perangkat mana yang boleh saling terhubung.
+提示	Tips
+建議到 Tailscale 管理後台檢查 ACL（存取控制），決定哪些裝置可以互相連線；也可以在後台設定金鑰到期時間。	Sebaiknya periksa ACL (kontrol akses) di konsol admin Tailscale untuk menentukan perangkat mana yang boleh saling terhubung; masa berlaku kunci juga bisa diatur di konsol.
+前往管理頁	Buka halaman admin
+IPv4 %s　IPv6 %s　版本 %s%s%s	IPv4 %s　IPv6 %s　Versi %s%s%s
+　網路 	　Jaringan 
+出口節點：已通告　	Exit node: diiklankan　
+已核准的子網路由：	Rute subnet yang disetujui:
+斷線	Putus
+正在斷線…	Memutuskan…
+連線	Hubungkan
+正在連線…	Menghubungkan…
+重新驗證	Autentikasi ulang
+網路裡還沒有其他裝置。	Belum ada perangkat lain di jaringan.
+直連	Langsung
+中繼	Relay
+使用中的出口節點	Exit node yang dipakai
+可當出口節點	Bisa jadi exit node
+線上	Online
+最後看到 	Terakhir terlihat 
+不再使用出口	Berhenti pakai exit
+使用這個出口	Pakai exit ini
+複製 IP	Salin IP
+複製名稱	Salin nama
+不再使用這個出口節點	Berhenti pakai exit node ini
+使用這個出口節點	Pakai exit node ini
+MTU 提示：若網頁能開但大檔案卡住，可能是路徑 MTU 太小；Tailscale 預設 1280，一般不用調整。	Tips MTU: kalau halaman web terbuka tetapi berkas besar macet, MTU jalur mungkin terlalu kecil; bawaan Tailscale 1280, biasanya tidak perlu diubah.
+執行網路檢查	Jalankan cek jaringan
+網路檢查會測試 UDP 是否通、有沒有 IPv4／IPv6、到最近中繼伺服器（DERP）的延遲。需要連到 Tailscale 的伺服器。	Cek jaringan menguji apakah UDP tembus, ada tidaknya IPv4/IPv6, dan tunda ke server relay (DERP) terdekat. Perlu terhubung ke server Tailscale.
+可用	Tersedia
+不可用	Tidak tersedia
+最近的中繼：%s（%d ms）	Relay terdekat: %s (%d ms)
+UDP 不通	UDP tidak tembus
+沒有 UDP 就只能走中繼，速度會慢。請確認防火牆沒有擋 UDP（尤其 41641），或路由器沒有封鎖。	Tanpa UDP hanya bisa lewat relay, jadi lambat. Pastikan firewall tidak memblokir UDP (terutama 41641) dan router tidak memblokirnya.
+tailscaled 最近 300 行（新的在上面）	300 baris terakhir tailscaled (terbaru di atas)
+還沒有安裝 Tailscale	Tailscale belum terpasang
+按「下載並安裝」取得軟體；之後回到這裡登入與設定。	Tekan "Unduh dan pasang" untuk mengambil perangkat lunaknya; setelah itu kembali ke sini untuk login dan mengatur.
+先了解	Pahami dulu
+Tailscale 不用開連接埠、不用公網 IP，適合自己的裝置互連。但它依賴 Tailscale 公司的協調伺服器（免費方案，第三方雲端服務，需要登入帳號）；用戶端本身是開源的。也可以改用自架的 Headscale。	Tailscale tanpa membuka port atau IP publik, cocok untuk menghubungkan perangkatmu sendiri. Namun ia bergantung pada server koordinasi perusahaan Tailscale (paket gratis, layanan cloud pihak ketiga, perlu login akun); kliennya sendiri open source. Bisa juga beralih ke Headscale yang dihosting sendiri.
+前往下載與安裝	Ke Unduh dan Pasang
+按下面的按鈕啟動 tailscaled 並設成開機自動啟動。	Tekan tombol di bawah untuk memulai tailscaled dan mengatur mulai otomatis saat boot.
+確認軟體	Pastikan perangkat lunak
+網路設定	Pengaturan jaringan
+安全等級	Tingkat keamanan
+建立憑證與設定	Buat sertifikat dan konfigurasi
+防火牆與轉送	Firewall dan penerusan
+啟動服務	Mulai layanan
+建立客戶端	Buat klien
+上一步	Sebelumnya
+離開精靈	Keluar dari wizard
+偵測到公網位址 %s（若它每隔一陣子會變，建議改用固定網域名稱或 DDNS）	Alamat publik terdeteksi %s (kalau berubah-ubah, sebaiknya pakai nama domain tetap atau DDNS)
+偵測失敗：連不到偵測服務。你可以自己輸入位址，或到瀏覽器搜尋「我的 IP」。	Deteksi gagal: tidak bisa terhubung ke layanan deteksi. Kamu bisa mengetik alamat sendiri, atau cari "IP saya" di peramban.
+正在偵測公網位址…	Mendeteksi alamat publik…
+會用 HTTPS 連到這個公開服務查詢你的公網位址：\n%s\n\n對方只會看到你的連線來源位址（本來就會被看到的那個位址），不會傳出任何個人資料或這台電腦的資訊。服務網址可以在「設定」頁修改。	Akan terhubung lewat HTTPS ke layanan publik ini untuk menanyakan alamat publikmu:\n%s\n\nPihak sana hanya melihat alamat asal koneksimu (alamat yang memang selalu terlihat), tidak ada data pribadi atau info komputer ini yang dikirim. Alamat layanan bisa diubah di halaman "Pengaturan".
+偵測公網 IP	Deteksi IP publik
+連線並偵測	Hubungkan dan deteksi
+決定客戶端要連到哪裡、用什麼方式連，以及連進來後能存取什麼。預設值都是安全的，通常只要填對外位址。	Tentukan ke mana klien terhubung, dengan cara apa, dan apa yang bisa diakses setelah masuk. Nilai bawaan sudah aman, biasanya cukup mengisi alamat publik.
+對外位址	Alamat publik
+例如 vpn.example.com 或 203.0.113.5	Misalnya vpn.example.com atau 203.0.113.5
+偵測公網 IP…	Deteksi IP publik…
+客戶端會連到這個位址。建議用固定的網域名稱（DDNS 也可以）。我們不會自動連到外部網站查詢你的位址。	Klien akan terhubung ke alamat ini. Disarankan nama domain tetap (DDNS juga boleh). Kami tidak otomatis menyambung ke situs luar untuk menanyakan alamatmu.
+這台電腦的位址	Alamat komputer ini
+找不到網路介面	Antarmuka jaringan tidak ditemukan
+這台電腦用的是私有位址（%s），應該是在路由器後面。外面的客戶端要連進來，必須在路由器設定「連接埠轉發」：把 %s %s 轉發到 %s。設定好後，可以請朋友或用手機行動網路（不要用家裡 Wi-Fi）測試連線。	Komputer ini memakai alamat privat (%s), tampaknya di belakang router. Agar klien dari luar bisa masuk, atur "penerusan port" di router: teruskan %s %s ke %s. Setelah diatur, minta teman mencoba atau pakai data seluler ponsel (bukan Wi-Fi rumah) untuk menguji koneksi.
+在路由器後面（NAT）	Di belakang router (NAT)
+通訊協定與連接埠	Protokol dan port
+UDP（建議）	UDP (disarankan)
+TCP 443（穿越嚴格網路）	TCP 443 (menembus jaringan ketat)
+連接埠	Port
+TCP 比 UDP 慢、延遲較高（TCP 包 TCP 會互相干擾重送），只在 UDP 被擋時才建議使用。	TCP lebih lambat dari UDP dan tundanya lebih tinggi (TCP di dalam TCP saling mengganggu dan mengirim ulang); hanya disarankan jika UDP diblokir.
+這個連接埠已經被占用	Port ini sedang dipakai
+本機有別的程式正在使用這個連接埠，OpenVPN 會啟動失敗。換一個連接埠，或先停掉那個程式。	Ada program lain di komputer ini yang memakai port ini, OpenVPN akan gagal dimulai. Ganti port, atau hentikan program itu dulu.
+VPN 子網路	Subnet VPN
+VPN 客戶端會從這個網段拿到位址（私有網段，/16 到 /29）	Klien VPN mendapat alamat dari segmen ini (segmen privat, /16 sampai /29)
+這個網段與本機的 %s 重疊，客戶端會分不清封包該往哪走。建議改用 %s。	Segmen ini tumpang tindih dengan %s di komputer ini, klien tidak bisa membedakan ke mana paket harus pergi. Disarankan memakai %s.
+VPN 子網路衝突	Subnet VPN bentrok
+改用建議的網段	Pakai segmen yang disarankan
+客戶端連進來後可以存取	Setelah masuk, klien bisa mengakses
+只有這台電腦	Komputer ini saja
+整個區網	Seluruh LAN
+所有流量走 VPN	Semua lalu lintas lewat VPN
+最安全：客戶端只能存取這台電腦上的服務，到不了你的區網。	Paling aman: klien hanya bisa mengakses layanan di komputer ini, tidak bisa menjangkau LAN-mu.
+客戶端可以存取你選的區網網段（需要 IP 轉送與 NAT，下一步幫你設定）。	Klien bisa mengakses segmen LAN yang kamu pilih (perlu penerusan IP dan NAT, diatur di langkah berikutnya).
+找不到私有區網網段；請改選其他模式	Segmen LAN privat tidak ditemukan; pilih mode lain
+客戶端的所有網路流量（包含上網）都會經過這台電腦。需要 IP 轉送與 NAT，也建議設定 DNS，並確認這台電腦的頻寬夠用。	Semua lalu lintas jaringan klien (termasuk internet) lewat komputer ini. Perlu penerusan IP dan NAT, sebaiknya atur DNS juga, dan pastikan bandwidth komputer ini cukup.
+DNS	DNS
+本機路由器	Router lokal
+自己輸入	Ketik sendiri
+不推送	Jangan kirim
+所有流量走 VPN 卻不推送 DNS，客戶端的網域查詢可能還是走原本的網路，有洩漏的風險。建議推送 DNS。	Kalau semua lalu lintas lewat VPN tanpa mengirim DNS, pencarian domain klien mungkin masih lewat jaringan asal, ada risiko bocor. Disarankan mengirim DNS.
+允許客戶端互相通訊	Izinkan klien saling berkomunikasi
+開啟後，任何一個客戶端都能存取其他客戶端。預設關閉比較安全。	Jika aktif, setiap klien bisa mengakses klien lain. Lebih aman dibiarkan mati (bawaan).
+需要修正	Perlu diperbaiki
+下一步	Berikutnya
+建立 VPN 伺服器需要 OpenVPN 與 easy-rsa（憑證工具）。缺少的話，在這裡按一下就會下載並安裝。	Membuat server VPN perlu OpenVPN dan easy-rsa (alat sertifikat). Kalau belum ada, tekan di sini untuk mengunduh dan memasangnya.
+openvpn、easy-rsa、qrencode 在 EPEL 軟體庫裡。	openvpn, easy-rsa, qrencode ada di repositori EPEL.
+沒有網路也可以先把套件檔放在資料夾裡自己安裝（見「下載與安裝」頁最下方的說明）。	Tanpa jaringan pun bisa menaruh berkas paket di satu folder lalu memasangnya sendiri (lihat penjelasan di bagian bawah halaman "Unduh dan Pasang").
+預設的「現代」等級已經是目前建議的做法，大多數人不用改。下面可以看到將產生的設定檔，每一行都有白話說明。	Tingkat "Modern" bawaan sudah cara yang disarankan saat ini, kebanyakan orang tidak perlu mengubah. Di bawah bisa dilihat berkas konfigurasi yang akan dibuat, setiap baris ada penjelasan sederhana.
+現代（建議）	Modern (disarankan)
+相容舊客戶端	Kompatibel dengan klien lama
+TLS 1.2 以上（支援 1.3）、tls-crypt 控制通道加密、AES-256-GCM 與 ChaCha20-Poly1305、橢圓曲線憑證、客戶端憑證必備、撤銷清單、降權執行。	TLS 1.2 ke atas (mendukung 1.3), enkripsi kanal kontrol tls-crypt, AES-256-GCM dan ChaCha20-Poly1305, sertifikat kurva eliptik, sertifikat klien wajib, daftar pencabutan, berjalan dengan hak turun.
+不安全：相容舊客戶端	Tidak aman: kompatibel dengan klien lama
+額外允許 AES-256-CBC（舊版 OpenVPN 或某些路由器的用戶端才需要）。CBC 沒有內建驗證，安全性比 GCM 低。只有在確定有舊客戶端連不上時才選，並計畫之後升級。	Tambahan mengizinkan AES-256-CBC (hanya perlu untuk OpenVPN versi lama atau klien di beberapa router). CBC tanpa verifikasi bawaan, keamanannya di bawah GCM. Pilih hanya jika yakin ada klien lama yang tidak bisa terhubung, dan rencanakan peningkatan nanti.
+憑證曲線	Kurva sertifikat
+secp384r1（建議）	secp384r1 (disarankan)
+prime256v1（較快）	prime256v1 (lebih cepat)
+替 CA 私鑰加上密碼（進階）	Beri kata sandi pada kunci privat CA (lanjutan)
+好處：就算有人拿到伺服器上的檔案，也不能擅自簽發憑證。代價：之後每次新增或撤銷客戶端都要輸入這個密碼。密碼不會存放在任何地方，忘記就無法再簽發。最安全的做法是把 CA 私鑰離線保存。	Manfaat: sekalipun ada yang mendapat berkas di server, tidak bisa sembarang menerbitkan sertifikat. Harga: setiap menambah atau mencabut klien nanti harus mengetik kata sandi ini. Kata sandi tidak disimpan di mana pun; jika lupa, tidak bisa menerbitkan lagi. Cara teraman: simpan kunci privat CA secara offline.
+CA 密碼（至少 8 個字元）	Kata sandi CA (minimal 8 karakter)
+預設不加密 CA 私鑰，方便之後新增客戶端。私鑰只有 root 讀得到（權限 0600，目錄 0700）。	Bawaan tidak mengenkripsi kunci privat CA, agar mudah menambah klien nanti. Kunci privat hanya bisa dibaca root (izin 0600, folder 0700).
+將產生的設定檔（/etc/openvpn/server/pomelo.conf）	Berkas konfigurasi yang akan dibuat (/etc/openvpn/server/pomelo.conf)
+請先回上一步完成網路設定	Kembali ke langkah sebelumnya dan selesaikan pengaturan jaringan
+憑證與設定檔都建立好了。	Sertifikat dan berkas konfigurasi sudah dibuat.
+正在寫入伺服器設定…	Menulis konfigurasi server…
+正在建立 CA 與憑證（需要幾秒鐘）…	Membuat CA dan sertifikat (perlu beberapa detik)…
+會用新的設定重新產生伺服器設定檔。已經發出去的客戶端憑證不受影響；如果對外位址、連接埠或通訊協定改了，客戶端的 .ovpn 需要重新匯出。	Berkas konfigurasi server akan dibuat ulang dengan pengaturan baru. Sertifikat klien yang sudah dikirim tidak terpengaruh; jika alamat publik, port, atau protokol berubah, .ovpn klien perlu diekspor ulang.
+接下來會在受保護的資料夾（/etc/openvpn/pomelo-pki，只有管理員讀得到）建立你自己的 CA、伺服器憑證、tls-crypt 金鑰與撤銷清單，再寫出伺服器設定檔。	Selanjutnya, di folder terlindungi (/etc/openvpn/pomelo-pki, hanya administrator yang bisa membaca) akan dibuat CA-mu sendiri, sertifikat server, kunci tls-crypt, dan daftar pencabutan, lalu berkas konfigurasi server ditulis.
+對外位址：%s\n連接埠：%d／%s　子網路：%s\n客戶端可存取：%s\n安全等級：%s　曲線：%s　CA 密碼：%s	Alamat publik: %s\nPort: %d/%s　Subnet: %s\nKlien bisa mengakses: %s\nTingkat keamanan: %s　Kurva: %s　Kata sandi CA: %s
+現代	Modern
+有	Ada
+沒有	Tidak ada
+建議	Disarankan
+CA 私鑰等於整個 VPN 的鑰匙，外洩就全盤失守。建立完成後，請用「備份 PKI」做一份加密備份，放在這台電腦以外的地方；更安全的做法是把 CA 私鑰離線保存。	Kunci privat CA sama dengan kunci seluruh VPN; kalau bocor, semuanya jebol. Setelah selesai, buat cadangan terenkripsi lewat "Cadangkan PKI" dan simpan di luar komputer ini; yang lebih aman, simpan kunci privat CA secara offline.
+套用並重新產生設定檔	Terapkan dan buat ulang konfigurasi
+建立憑證與設定檔	Buat sertifikat dan konfigurasi
+建立中…	Membuat…
+沒有成功	Tidak berhasil
+重試	Coba lagi
+正在重新啟動服務…	Memulai ulang layanan…
+設定已更新；若位址或連接埠改了，請重新匯出客戶端設定檔	Pengaturan diperbarui; jika alamat atau port berubah, ekspor ulang konfigurasi klien
+防火牆與轉送已設定好（改動前已自動備份）。	Firewall dan penerusan sudah diatur (otomatis dicadangkan sebelum perubahan).
+正在設定防火牆與轉送…	Mengatur firewall dan penerusan…
+建議指令	Perintah yang disarankan
+如果你想自己設定，可以照下面的指令做（不會自動執行）。按「複製」放到剪貼簿。	Kalau mau mengatur sendiri, ikuti perintah di bawah (tidak dijalankan otomatis). Tekan "Salin" untuk ke papan klip.
+要讓外面的人連進來，防火牆要放行 VPN 連接埠；要讓客戶端存取區網或走 VPN 上網，還需要開啟 IP 轉送與 NAT。這一步可以一鍵設定。	Agar orang luar bisa masuk, firewall harus membuka port VPN; agar klien bisa mengakses LAN atau berselancar lewat VPN, perlu juga penerusan IP dan NAT. Langkah ini bisa diatur sekali klik.
+沒有偵測到啟用中的防火牆管理員（將使用 iptables 自己的規則）	Tidak ada pengelola firewall aktif yang terdeteksi (akan memakai aturan iptables sendiri)
+偵測到的防火牆：%s	Firewall terdeteksi: %s
+① 開放 %d/%s（讓客戶端連進來）	① Buka %d/%s (agar klien bisa masuk)
+② 開啟 IP 轉送（寫入 /etc/sysctl.d/99-pomelo-vpn.conf）	② Aktifkan penerusan IP (ditulis ke /etc/sysctl.d/99-pomelo-vpn.conf)
+③ NAT 與轉送規則：只加在自己的鏈（POMELO_VPN_*）或標記區塊，可隨時還原	③ Aturan NAT dan penerusan: hanya ditambahkan di chain sendiri (POMELO_VPN_*) atau blok bertanda, bisa dikembalikan kapan saja
+安全與並存	Aman dan hidup berdampingan
+改動前會自動備份（iptables-save、ufw 與 firewalld 設定）。規則由 pomelo-vpn 管理，會在防火牆管理員（pomelo-firewall）的 NAT 表顯示為「由 pomelo-vpn 管理（唯讀）」，不會和它衝突。不確定時可以改成只顯示指令自己做。	Sebelum perubahan otomatis dicadangkan (iptables-save, pengaturan ufw dan firewalld). Aturan dikelola pomelo-vpn, dan di tabel NAT pengelola firewall (pomelo-firewall) tampil sebagai "dikelola pomelo-vpn (hanya baca)", tidak bentrok. Kalau ragu, ubah jadi hanya menampilkan perintah untuk kamu kerjakan sendiri.
+你用的是非標準連接埠；在 Fedora／Rocky 的 SELinux 下，下一步啟動前會先替它加上 openvpn_port_t 標籤。	Kamu memakai port nonstandar; di Fedora/Rocky dengan SELinux, sebelum dimulai di langkah berikutnya akan diberi label openvpn_port_t dulu.
+一鍵設定	Atur sekali klik
+顯示建議指令	Tampilkan perintah yang disarankan
+設定中…	Mengatur…
+略過，下一步	Lewati, berikutnya
+服務沒有啟動。	Layanan tidak dimulai.
+無法設定開機自動啟動。	Tidak bisa mengatur mulai otomatis saat boot.
+正在啟動 OpenVPN 伺服器…	Memulai server OpenVPN…
+正在設定開機自動啟動…	Mengatur mulai otomatis saat boot…
+正在檢查 SELinux 標籤…	Memeriksa label SELinux…
+啟動 OpenVPN 伺服器，並設成開機自動啟動。啟動後會自動檢查：服務、連接埠、虛擬網卡。	Mulai server OpenVPN dan atur mulai otomatis saat boot. Setelah mulai akan diperiksa otomatis: layanan, port, kartu jaringan virtual.
+啟動伺服器	Mulai server
+啟動中…	Memulai…
+服務正在運作	Layanan berjalan
+連接埠正在監聽	Port sedang didengarkan
+虛擬網卡 tun 已建立	Kartu jaringan virtual tun sudah dibuat
+服務沒有成功啟動	Layanan gagal dimulai
+看一下下面的日誌。常見原因：連接埠被占用、設定語法錯誤、tun 裝置不可用、SELinux 擋住。	Lihat log di bawah. Penyebab umum: port dipakai, kesalahan sintaks konfigurasi, perangkat tun tidak tersedia, diblokir SELinux.
+需要 qrencode	Perlu qrencode
+產生 QR 碼需要先安裝 qrencode（到「下載與安裝」頁）。	Membuat kode QR perlu memasang qrencode dulu (di halaman "Unduh dan Pasang").
+設定檔太大，無法用 QR 碼	Berkas konfigurasi terlalu besar untuk kode QR
+這份設定檔含有憑證與金鑰，超過 QR 碼能容納的大小。請改用「存成檔案」再傳到手機（用 USB、AirDrop 類的近距離傳輸或加密的通訊軟體）。	Berkas konfigurasi ini berisi sertifikat dan kunci, melebihi muatan kode QR. Pakai "Simpan sebagai berkas" lalu kirim ke ponsel (lewat USB, transfer jarak dekat, atau aplikasi pesan terenkripsi).
+用手機掃描	Pindai dengan ponsel
+建立客戶端失敗	Gagal membuat klien
+正在簽發客戶端憑證…	Menerbitkan sertifikat klien…
+儲存客戶端設定檔	Simpan berkas konfigurasi klien
+覆蓋	Timpa
+檔案已經存在	Berkas sudah ada
+這個檔案已經存在，要覆蓋嗎？	Berkas ini sudah ada, timpa?
+已存到 %s（權限 0600）	Disimpan ke %s (izin 0600)
+無法存檔（路徑不可寫入或是特殊檔案）	Tidak bisa menyimpan (path tidak bisa ditulis atau berkas khusus)
+已匯入到這台電腦的 VPN 客戶端（網路設定的 VPN 區）	Diimpor ke klien VPN komputer ini (bagian VPN di pengaturan jaringan)
+匯入沒有成功	Impor tidak berhasil
+無法建立暫存檔	Tidak bisa membuat berkas sementara
+正在匯入…	Mengimpor…
+警告：這個 QR 碼包含你的私鑰，任何人掃到就等於拿到你的 VPN 帳號。\n只在沒有別人看得到螢幕、也沒有攝影機拍到的地方顯示；60 秒後會自動隱藏。	Peringatan: kode QR ini berisi kunci privatmu; siapa pun yang memindainya sama dengan memegang akun VPN-mu.\nTampilkan hanya di tempat yang layarnya tidak terlihat orang lain dan tidak terekam kamera; otomatis tersembunyi setelah 60 detik.
+每個人、每台裝置各用一個客戶端，這樣某一台遺失時可以只撤銷它。名稱只能用字母、數字與 - _ .。	Pakai satu klien per orang dan per perangkat, supaya kalau satu hilang hanya itu yang dicabut. Nama hanya boleh huruf, angka, dan - _ .
+例如 my-phone	Misalnya my-phone
+名稱不合法	Nama tidak valid
+簽發憑證需要 CA 密碼	Menerbitkan sertifikat perlu kata sandi CA
+簽發憑證並產生設定檔	Terbitkan sertifikat dan buat konfigurasi
+客戶端「%s」已建立	Klien "%s" dibuat
+下面的設定檔是單一檔案，內含 CA、憑證、私鑰與 tls-crypt 金鑰。它等於這個客戶端的 VPN 帳號：請妥善保管，不要貼在聊天室或寄給不信任的人。	Berkas konfigurasi di bawah adalah satu berkas yang berisi CA, sertifikat, kunci privat, dan kunci tls-crypt. Ini sama dengan akun VPN klien ini: simpan baik-baik, jangan tempel di obrolan atau kirim ke orang yang tidak dipercaya.
+存成檔案…	Simpan sebagai berkas…
+匯入到這台電腦的 VPN 客戶端	Impor ke klien VPN komputer ini
+手機：安裝 OpenVPN Connect（iOS／Android）或 OpenVPN for Android，匯入這個 .ovpn。電腦：安裝 OpenVPN 客戶端（Linux 用 NetworkManager 的 VPN 匯入；Windows 與 macOS 用 OpenVPN Connect）。	Ponsel: pasang OpenVPN Connect (iOS/Android) atau OpenVPN for Android, lalu impor .ovpn ini. Komputer: pasang klien OpenVPN (Linux lewat impor VPN NetworkManager; Windows dan macOS pakai OpenVPN Connect).
+略過，稍後再建立	Lewati, buat nanti
+OpenVPN 伺服器設定好了。下面是摘要與建議的下一步。	Server OpenVPN sudah diatur. Berikut ringkasan dan langkah berikutnya yang disarankan.
+對外位址：%s　連接埠：%d／%s\n子網路：%s　安全等級：%s\n客戶端：%d 個	Alamat publik: %s　Port: %d/%s\nSubnet: %s　Tingkat keamanan: %s\nKlien: %d
+OpenVPN 伺服器運作中	Server OpenVPN berjalan
+伺服器尚未運作	Server belum berjalan
+建議的下一步	Langkah berikutnya yang disarankan
+備份 CA 與伺服器設定（OpenVPN 頁 → 伺服器 → 備份 PKI）。CA 私鑰只存在這台電腦上，壞了就得重發所有客戶端。	Cadangkan CA dan konfigurasi server (halaman OpenVPN → Server → Cadangkan PKI). Kunci privat CA hanya ada di komputer ini; kalau rusak, semua klien harus diterbitkan ulang.
+1　備份 CA	1　Cadangkan CA
+在路由器把 %s %d 轉發到 %s，然後用手機行動網路測試連線。	Di router, teruskan %s %d ke %s, lalu uji koneksi dengan data seluler ponsel.
+2　在路由器設定連接埠轉發	2　Atur penerusan port di router
+3　定期撤銷不用的客戶端	3　Cabut klien yang tidak dipakai secara berkala
+2　定期撤銷不用的客戶端	2　Cabut klien yang tidak dipakai secara berkala
+人離開或裝置遺失時，到「OpenVPN → 客戶端」撤銷對應的客戶端，連線中的也會立刻中斷。	Kalau orang pergi atau perangkat hilang, buka "OpenVPN → Klien" dan cabut klien terkait; yang sedang terhubung juga langsung diputus.
+前往 OpenVPN 管理頁	Ke halaman admin OpenVPN
+總覽	Ikhtisar
+OpenVPN	OpenVPN
+Tailscale	Tailscale
+%ld 秒前	%ld detik lalu
+%ld 分鐘前	%ld menit lalu
+%ld 小時前	%ld jam lalu
+%ld 天前	%ld hari lalu
+已複製	Disalin
+找不到可用的剪貼簿工具	Alat papan klip tidak ditemukan
+用手機掃描這個 QR 碼，會開啟登入頁面。	Pindai kode QR ini dengan ponsel untuk membuka halaman login.
+警告：這個 QR 碼包含你的私鑰，任何人掃到就等於拿到你的 VPN 帳號。請只在沒有別人看得到的地方使用。	Peringatan: kode QR ini berisi kunci privatmu; siapa pun yang memindainya sama dengan memegang akun VPN-mu. Pakai hanya di tempat yang tidak terlihat orang lain.
+%ld 秒後自動隱藏	Tersembunyi otomatis dalam %ld detik
+關閉	Tutup
+伺服器精靈	Wizard Server
+工作進行中…	Pekerjaan berjalan…
+不常駐、不自己連網	Tidak berjalan terus-menerus, tidak menyambung sendiri
+只在需要時才執行	Hanya berjalan saat diperlukan
+載入中…	Memuat…
+VPN	VPN
+OpenVPN 伺服器與客戶端程式（建立 VPN 伺服器必要）	Server dan klien OpenVPN (wajib untuk membuat server VPN)
+憑證工具：建立 CA、伺服器與客戶端憑證（必要）	Alat sertifikat: membuat CA, sertifikat server dan klien (wajib)
+產生手機掃描用的 QR 碼（選用）	Membuat kode QR untuk dipindai ponsel (opsional)
+Tailscale 用戶端（tailscale 與 tailscaled）	Klien Tailscale (tailscale dan tailscaled)
+OpenVPN 服務啟動失敗	Layanan OpenVPN gagal dimulai
+伺服器沒有跑起來，客戶端現在連不上。看一下日誌找原因。	Server tidak berjalan, klien tidak bisa terhubung sekarang. Lihat log untuk mencari penyebabnya.
+服務啟動失敗	Layanan gagal dimulai
+openvpn 沒有成功啟動，常見原因是連接埠被占用、設定語法錯誤或 tun 裝置不可用。	openvpn tidak berhasil dimulai; penyebab umum: port dipakai, kesalahan sintaks konfigurasi, atau perangkat tun tidak tersedia.
+到「OpenVPN」頁看日誌；或按「診斷」。	Lihat log di halaman "OpenVPN"; atau tekan "Diagnosis".
+OpenVPN 伺服器已停止	Server OpenVPN berhenti
+伺服器已經設定好，但目前沒有在跑，客戶端連不上。	Server sudah diatur, tetapi sedang tidak berjalan, klien tidak bisa terhubung.
+服務已停止	Layanan berhenti
+伺服器沒有在運作，所以沒有人能連進來。	Server tidak berjalan, jadi tidak ada yang bisa masuk.
+按「啟動」讓它運作。	Tekan "Mulai" untuk menjalankannya.
+OpenVPN 伺服器運作中，%d 台已連線	Server OpenVPN berjalan, %d terhubung
+一切正常，客戶端可以連進來。	Semua normal, klien bisa masuk.
+CA 憑證已過期	Sertifikat CA kedaluwarsa
+CA 過期後所有客戶端都連不上。	Setelah CA kedaluwarsa, semua klien tidak bisa terhubung.
+需要重建 CA 並重新發給所有客戶端。	Perlu membuat ulang CA dan menerbitkan ulang ke semua klien.
+CA 憑證將在 %ld 天內到期	Sertifikat CA berakhir dalam %ld hari
+到期前重建 CA 並重新發給所有客戶端。	Buat ulang CA dan terbitkan ulang ke semua klien sebelum berakhir.
+伺服器憑證已過期	Sertifikat server kedaluwarsa
+客戶端會因為伺服器憑證過期而拒絕連線。	Klien akan menolak terhubung karena sertifikat server kedaluwarsa.
+到「OpenVPN」頁的憑證健檢，續期伺服器憑證。	Di halaman "OpenVPN", buka Cek Sertifikat dan perpanjang sertifikat server.
+伺服器憑證將在 %ld 天內到期	Sertifikat server berakhir dalam %ld hari
+憑證過期後客戶端會拒絕連線。	Setelah sertifikat kedaluwarsa, klien akan menolak terhubung.
+到期前到憑證健檢續期伺服器憑證。	Perpanjang sertifikat server di Cek Sertifikat sebelum berakhir.
+撤銷清單（CRL）已過期	Daftar pencabutan (CRL) kedaluwarsa
+撤銷清單過期後，伺服器會拒絕所有客戶端。	Setelah daftar pencabutan kedaluwarsa, server menolak semua klien.
+到憑證健檢更新撤銷清單。	Perbarui daftar pencabutan di Cek Sertifikat.
+撤銷清單將在 %ld 天內到期	Daftar pencabutan berakhir dalam %ld hari
+有客戶端憑證將在 %ld 天內到期	Sertifikat klien akan berakhir dalam %ld hari
+憑證過期的客戶端會連不上。	Klien dengan sertifikat kedaluwarsa tidak bisa terhubung.
+到客戶端清單，替它續期並重新匯出設定檔。	Buka daftar klien, perpanjang, dan ekspor ulang konfigurasinya.
+防火牆沒有開放 %d/%s	Firewall tidak membuka %d/%s
+這台電腦的防火牆還沒放行 VPN 連接埠，外面的客戶端連不進來。	Firewall komputer ini belum membuka port VPN, klien dari luar tidak bisa masuk.
+到精靈的「防火牆與轉送」一頁，一鍵放行。	Buka halaman "Firewall dan penerusan" di wizard, buka sekali klik.
+這台電腦在路由器後面，需要在路由器設定連接埠轉發	Komputer ini di belakang router, perlu penerusan port di router
+在路由器把 %s %d 轉發到這台電腦（%s）。	Di router, teruskan %s %d ke komputer ini (%s).
+這台電腦用的是私有位址，網際網路上的客戶端要靠路由器轉發才找得到它。	Komputer ini memakai alamat privat; klien di internet baru bisa menemukannya lewat penerusan port router.
+IP 轉送沒有開啟	Penerusan IP tidak aktif
+客戶端要存取區網或走 VPN 上網，這台電腦必須開啟 IP 轉送。	Agar klien bisa mengakses LAN atau berselancar lewat VPN, komputer ini harus mengaktifkan penerusan IP.
+到精靈的「防火牆與轉送」一頁，一鍵開啟。	Buka halaman "Firewall dan penerusan" di wizard, aktifkan sekali klik.
+系統時間沒有校準	Jam sistem belum disinkronkan
+憑證驗證依賴時間，時間不對會讓客戶端連不上。	Verifikasi sertifikat bergantung pada waktu; waktu yang salah membuat klien tidak bisa terhubung.
+開啟網路校時（timedatectl set-ntp true）。	Aktifkan sinkronisasi waktu jaringan (timedatectl set-ntp true).
+使用「相容舊客戶端」安全等級	Memakai tingkat keamanan "Kompatibel dengan klien lama"
+允許 AES-256-CBC 這類較舊的加密，安全性較低。	Mengizinkan enkripsi lama seperti AES-256-CBC, keamanannya lebih rendah.
+所有客戶端都更新後，改回「現代」。	Setelah semua klien diperbarui, kembalikan ke "Modern".
+伺服器運作中，%d 台已連線；但下面的事項建議處理，否則客戶端可能連不上。	Server berjalan, %d terhubung; tetapi hal di bawah sebaiknya ditangani, kalau tidak klien mungkin tidak bisa terhubung.
+Tailscale 運作中	Tailscale berjalan
+這台電腦已加入你的 Tailscale 網路，有 %d 台對等裝置。	Komputer ini sudah bergabung ke jaringan Tailscale-mu, dengan %d perangkat sejawat.
+尚未設定 VPN	VPN belum diatur
+想讓外面的人連回你的網路，或讓自己的裝置互連？從下面開始設定。	Mau orang luar terhubung ke jaringanmu, atau menghubungkan perangkatmu sendiri? Mulai atur dari bawah.
+Tailscale 需要登入	Tailscale perlu login
+Tailscale 已安裝但還沒登入，不會連線。	Tailscale sudah terpasang tetapi belum login, tidak akan terhubung.
+到「Tailscale」頁登入。	Buka halaman "Tailscale" untuk login.
+Tailscale 裝置等待核准	Perangkat Tailscale menunggu persetujuan
+管理員還沒在 Tailscale 後台核准這台裝置。	Administrator belum menyetujui perangkat ini di konsol Tailscale.
+到 Tailscale 管理後台核准。	Setujui di konsol admin Tailscale.
+還沒有設定 OpenVPN 伺服器	Server OpenVPN belum diatur
+沒有可以診斷的伺服器。	Tidak ada server untuk didiagnosis.
+用精靈建立一個。	Buat satu dengan wizard.
+openvpn 伺服器的 systemd 單元是 active。	Unit systemd server openvpn berstatus active.
+systemd 回報這個服務失敗。	systemd melaporkan layanan ini gagal.
+看日誌找原因：埠被占用、設定錯誤或 tun 不可用。	Lihat log untuk mencari penyebab: port dipakai, konfigurasi salah, atau tun tidak tersedia.
+服務沒有運作	Layanan tidak berjalan
+伺服器沒有在跑，沒有人連得進來。	Server tidak berjalan, tidak ada yang bisa masuk.
+按「啟動」。	Tekan "Mulai".
+連接埠 %d/%s 正在監聽	Port %d/%s sedang didengarkan
+有程式在這個埠等客戶端。	Ada program yang menunggu klien di port ini.
+沒有程式在監聽 %d/%s	Tidak ada program yang mendengarkan %d/%s
+伺服器沒有開啟這個埠。	Server tidak membuka port ini.
+先啟動服務；若已啟動仍沒有，看日誌（可能被別的程式占用）。	Mulai layanan dulu; kalau sudah mulai tetap tidak ada, lihat log (mungkin dipakai program lain).
+防火牆已放行 VPN 連接埠	Firewall sudah membuka port VPN
+沒有防火牆擋住，或已由 Pomelo 放行。	Tidak ada firewall yang memblokir, atau sudah dibuka oleh Pomelo.
+防火牆沒有放行 %d/%s	Firewall tidak membuka %d/%s
+偵測到的防火牆尚未放行 VPN 連接埠。	Firewall yang terdeteksi belum membuka port VPN.
+到精靈的「防火牆與轉送」一頁一鍵放行。	Buka halaman "Firewall dan penerusan" di wizard, buka sekali klik.
+在路由器把 %s %d 轉發到 %s。	Di router, teruskan %s %d ke %s.
+這台電腦在路由器後面（NAT）	Komputer ini di belakang router (NAT)
+外面的客戶端要經過路由器的連接埠轉發才找得到這台電腦。	Klien dari luar baru bisa menemukan komputer ini lewat penerusan port router.
+這台電腦有直接的對外位址（或已確認不在 NAT 後面）	Komputer ini punya alamat publik langsung (atau sudah dipastikan tidak di belakang NAT)
+不需要路由器的連接埠轉發。	Tidak perlu penerusan port di router.
+不需要 IP 轉送	Penerusan IP tidak diperlukan
+客戶端只存取這台電腦。	Klien hanya mengakses komputer ini.
+IP 轉送已開啟	Penerusan IP aktif
+封包可以在 VPN 與區網之間轉送。	Paket bisa diteruskan antara VPN dan LAN.
+客戶端能連上但上不了網或到不了區網。	Klien bisa terhubung tetapi tidak bisa berselancar atau menjangkau LAN.
+到精靈的「防火牆與轉送」一頁一鍵開啟。	Buka halaman "Firewall dan penerusan" di wizard, aktifkan sekali klik.
+NAT 與轉送規則已設定	Aturan NAT dan penerusan sudah diatur
+來自 VPN 子網路的封包會偽裝成這台電腦的位址送出。	Paket dari subnet VPN disamarkan sebagai alamat komputer ini saat dikirim keluar.
+NAT 規則沒有確認	Aturan NAT belum dipastikan
+沒有看到由 Pomelo 設定的 NAT 規則。	Aturan NAT yang diatur Pomelo tidak terlihat.
+到精靈的「防火牆與轉送」一頁設定。	Buka halaman "Firewall dan penerusan" di wizard untuk mengaturnya.
+有憑證快到期	Ada sertifikat yang hampir berakhir
+有憑證已過期	Ada sertifikat yang kedaluwarsa
+憑證過期後客戶端會連不上。	Setelah sertifikat kedaluwarsa, klien tidak bisa terhubung.
+到憑證健檢處理。	Tangani di Cek Sertifikat.
+系統時間正確	Jam sistem benar
+憑證驗證依賴時間，時間差太多會連不上。	Verifikasi sertifikat bergantung pada waktu; selisih waktu terlalu besar membuat klien tidak bisa terhubung.
+開啟網路校時。	Aktifkan sinkronisasi waktu jaringan.
+tun 虛擬網卡存在	Kartu jaringan virtual tun ada
+伺服器已建立 VPN 網卡。	Server sudah membuat kartu jaringan VPN.
+找不到 tun 虛擬網卡	Kartu jaringan virtual tun tidak ditemukan
+服務沒有建立 VPN 網卡（可能沒跑起來，或這個環境沒有 /dev/net/tun）。	Layanan tidak membuat kartu jaringan VPN (mungkin tidak berjalan, atau lingkungan ini tidak punya /dev/net/tun).
+看日誌；在虛擬機或容器內要允許 tun 裝置。	Lihat log; di mesin virtual atau kontainer, izinkan perangkat tun.
+CA 憑證	Sertifikat CA
+重建 CA，並重新發給所有客戶端。	Buat ulang CA dan terbitkan ulang ke semua klien.
+續期伺服器憑證（客戶端不用更新）。	Perpanjang sertifikat server (klien tidak perlu diperbarui).
+撤銷清單（CRL）	Daftar pencabutan (CRL)
+更新撤銷清單。	Perbarui daftar pencabutan.
+已在 %s 過期	Kedaluwarsa pada %s
+%s 到期（還有 %ld 天）	Berakhir %s (sisa %ld hari)
+沒有可以診斷的對象。	Tidak ada yang bisa didiagnosis.
+到「下載與安裝」安裝。	Pasang di "Unduh dan Pasang".
+tailscaled 正在運作	tailscaled berjalan
+tailscaled 沒有運作	tailscaled tidak berjalan
+tailscaled 是 Tailscale 的背景服務。	tailscaled adalah layanan latar belakang Tailscale.
+啟動 tailscaled 服務（systemctl enable --now tailscaled）。	Mulai layanan tailscaled (systemctl enable --now tailscaled).
+確認 tailscaled 有在跑。	Pastikan tailscaled berjalan.
+已登入並連線	Sudah login dan terhubung
+這台電腦在你的 Tailscale 網路裡。	Komputer ini ada di jaringan Tailscale-mu.
+還沒登入 Tailscale 帳號（或登入用的 Headscale 登入伺服器）。	Belum login ke akun Tailscale (atau server login Headscale yang dipakai).
+按「登入」。	Tekan "Login".
+網路設定了裝置核准，管理員還沒核准。	Jaringan mengatur persetujuan perangkat, administrator belum menyetujui.
+你按過斷線，或登出了。	Kamu menekan putus, atau sudah logout.
+按「連線」。	Tekan "Hubungkan".
+狀態是 Starting 或未知。	Statusnya Starting atau tidak diketahui.
+Tailscale 回報警告	Tailscale melaporkan peringatan
+依警告內容處理；多數是網路或 DNS 問題。	Tangani sesuai isi peringatan; kebanyakan masalah jaringan atau DNS.
+對等裝置都靠中繼（relay）連線	Semua perangkat sejawat terhubung lewat relay
+沒有直連時速度較慢；常見原因是防火牆擋住 UDP 41641 或雙方都在嚴格的 NAT 後面。	Tanpa koneksi langsung lebih lambat; penyebab umum: firewall memblokir UDP 41641 atau kedua pihak di belakang NAT yang ketat.
+在防火牆放行 UDP 41641，並執行網路檢查。	Buka UDP 41641 di firewall, lalu jalankan cek jaringan.
+有對等裝置直連	Ada perangkat sejawat yang terhubung langsung
+UDP 打洞成功，速度最好。	Hole punching UDP berhasil, paling cepat.
+通告了子網路由但 IP 轉送沒有開啟	Rute subnet diiklankan tetapi penerusan IP tidak aktif
+其他裝置經由這台電腦存取區網時封包不會被轉送。	Saat perangkat lain mengakses LAN lewat komputer ini, paket tidak diteruskan.
+到選項頁一鍵開啟 IP 轉送。	Aktifkan penerusan IP sekali klik di halaman opsi.
+對外位址不是合法的網域名稱或 IP	Alamat publik bukan nama domain atau IP yang valid
+連接埠必須在 1 到 65535 之間	Port harus antara 1 dan 65535
+VPN 子網路必須是私有網段（10／172.16／192.168），大小在 /16 到 /29 之間	Subnet VPN harus segmen privat (10/172.16/192.168), ukuran antara /16 dan /29
+區網網段必須是私有網段	Segmen LAN harus segmen privat
+要讓客戶端存取區網，請至少選一個區網網段	Agar klien bisa mengakses LAN, pilih minimal satu segmen LAN
+DNS 必須是 IPv4 位址	DNS harus berupa alamat IPv4
+VPN 子網路與區網網段重疊	Subnet VPN tumpang tindih dengan segmen LAN
+只允許 root 連到上面的通訊端（其他本機使用者不能操作伺服器）	Hanya root yang boleh memakai soket di atas (pengguna lokal lain tidak dapat mengendalikan server)
+CA 私鑰或 PKI 目錄的權限不安全	Izin kunci privat CA atau folder PKI tidak aman
+CA 私鑰外洩等於整個 VPN 失守；它必須是 root 擁有、權限 0600，PKI 目錄 0700。	Jika kunci privat CA bocor, seluruh VPN terancam; harus dimiliki root dengan mode 0600 (folder 0700).
+在終端機執行：sudo chmod 700 /etc/openvpn/pomelo-pki && sudo chmod 600 /etc/openvpn/pomelo-pki/pki/private/*.key	Di terminal jalankan: sudo chmod 700 /etc/openvpn/pomelo-pki && sudo chmod 600 /etc/openvpn/pomelo-pki/pki/private/*.key
+開啟 VPN 伺服器	Buka Server VPN
+開啟「VPN 伺服器」的診斷頁，照建議處理；憑證過期、CA 私鑰權限不對都會讓客戶端連不上或讓 VPN 失守。	Buka halaman diagnosis "Server VPN" dan ikuti sarannya; sertifikat kedaluwarsa atau izin CA yang salah membuat klien tidak bisa terhubung atau membahayakan VPN.
+VPN 連接埠對外開放是預期的。建議確認已經撤銷不用的客戶端，並備份 CA。	Port VPN terbuka ke internet itu wajar. Pastikan klien yang tidak dipakai sudah dicabut dan cadangkan CA.
+想讓外面的人連回來？用精靈建立自己的 VPN 伺服器	Ingin orang luar terhubung kembali? Buat server VPN sendiri dengan panduan
+建立 VPN 伺服器…	Buat server VPN…

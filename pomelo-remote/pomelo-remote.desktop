@@ -1,0 +1,25 @@
+[Desktop Entry]
+Name=Remote Desktop
+Name[zh_TW]=遠端桌面
+Name[zh_CN]=远程桌面
+Name[ja]=リモートデスクトップ
+Name[ko]=원격 데스크톱
+Name[fr]=Bureau à distance
+Name[de]=Remotedesktop
+Name[es]=Escritorio remoto
+Name[it]=Desktop remoto
+Name[pt_BR]=Área de trabalho remota
+Name[ru]=Удалённый рабочий стол
+Name[vi]=Máy tính từ xa
+Name[th]=เดสก์ท็อประยะไกล
+Name[id]=Desktop Jarak Jauh
+GenericName=Remote Desktop
+GenericName[zh_TW]=遠端桌面
+Comment=連到 Windows 電腦的遠端桌面（RDP）
+Comment[en]=Connect to Windows computers over RDP
+Keywords=remote;desktop;rdp;windows;mstsc;遠端;桌面;遠端桌面;連線;
+Exec=pomelo-remote
+Icon=pomelo-remote
+Type=Application
+Categories=Network;RemoteAccess;
+StartupWMClass=pomelo-remote

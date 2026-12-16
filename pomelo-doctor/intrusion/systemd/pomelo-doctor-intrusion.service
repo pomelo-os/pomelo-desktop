@@ -1,0 +1,12 @@
+[Unit]
+Description=Pomelo Host Doctor: weekly light intrusion check (read only)
+ConditionPathExists=/usr/bin/pomelo-doctor
+
+[Service]
+Type=oneshot
+# --light：只做不需要管理員、讀取很少磁碟的項目；--scheduled：使用者在設定裡關掉每週檢查就直接結束；--notify：高度可疑才通知（同一件 24 小時內一次）
+ExecStart=/usr/bin/pomelo-doctor --intrusion --light --quiet --notify --scheduled
+Nice=19
+IOSchedulingClass=idle
+CPUSchedulingPolicy=idle
+TimeoutStartSec=10min

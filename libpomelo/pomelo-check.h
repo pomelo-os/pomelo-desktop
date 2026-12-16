@@ -59,6 +59,8 @@ PmReport *pm_check_take(PmCheckJob *j);          /* 會釋放 j；報告用 pm_r
 
 /* 修正動作：寫出要執行的指令（argv 指向靜態或 c 裡的字串）、需不需要管理員權限、給確認視窗的說明。
  * 回傳 argv 個數；0＝沒有修正動作或這台電腦做不到。特殊情況：argv[0] 是 "@open" 時是開啟程式或網址（argv[1]）。 */
+/* 沒有自動修正的項目的備用建議（可能原因、可以試試；已翻譯） */
+const char *pm_check_hint(const PmCheck *c);
 int pm_check_fix_argv(const PmCheck *c, char **argv, int max, int *admin, char *msg, size_t n);
 
 /* 直接執行修正動作（呼叫者要先問過使用者；pm_ui_check 會在畫面上問）。需要管理員權限時經過 pkexec。

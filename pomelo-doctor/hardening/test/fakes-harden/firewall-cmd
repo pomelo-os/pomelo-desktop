@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "firewall-cmd $*" >> "$FAKE_LOG"
+exit 0

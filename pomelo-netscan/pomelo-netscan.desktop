@@ -1,0 +1,36 @@
+[Desktop Entry]
+Name=Network Discovery
+Name[zh_TW]=網路探索
+Name[zh_CN]=网络探索
+Name[ja]=ネットワーク探索
+Name[ko]=네트워크 탐색
+Name[fr]=Découverte du réseau
+Name[de]=Netzwerkerkennung
+Name[es]=Descubrimiento de red
+Name[it]=Scoperta della rete
+Name[pt_BR]=Descoberta de rede
+Name[ru]=Обнаружение сети
+Name[vi]=Khám phá mạng
+Name[th]=ค้นหาอุปกรณ์ในเครือข่าย
+Name[id]=Penemuan Jaringan
+GenericName=Network inventory, conflicts, topology and security overview
+GenericName[zh_TW]=網路盤點、衝突偵測、拓樸圖與安全評估
+Comment=Find the devices on your network, open ports, operating systems, conflicts and security problems (read only)
+Comment[zh_TW]=找出網路上有哪些設備、開了哪些埠、跑什麼系統，並檢查衝突與安全問題（唯讀）
+Keywords=network;scan;discovery;topology;ip;conflict;port;switch;printer;arp;lldp;網路;掃描;拓樸;衝突;埠;交換器;印表機;盤點;
+Exec=pomelo-netscan
+Icon=pomelo-netscan
+Type=Application
+Categories=System;Network;Monitor;X-Pomelo-Tools;
+StartupWMClass=pomelo-netscan
+Actions=topology;assess;
+
+[Desktop Action topology]
+Name=Network topology
+Name[zh_TW]=拓樸圖
+Exec=pomelo-netscan
+
+[Desktop Action assess]
+Name=Network security assessment
+Name[zh_TW]=整體網路安全評估
+Exec=pomelo-netscan

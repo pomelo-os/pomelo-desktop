@@ -1,6 +1,6 @@
 # Pomelo 小幫手（pomelo-assistant）設計與評估
 
-最後更新：2026-11-20（0.42：主機醫生處理、文件／試算表／簡報操作）
+最後更新：2026-11-27（0.42：主機醫生處理與檢測的問題、病毒掃描與排程、文件／試算表／簡報操作）
 
 ## 目前做到的（第一步：文字版）
 
@@ -455,6 +455,27 @@ Pomelo 桌面本身只佔約 15 MB 記憶體，已經沒有什麼可以再省的
 
 `make -C pomelo-assistant host-test`（`htest.sh`，16 項）：假根目錄（`POMELO_DOCTOR_ROOT`、`POMELO_CHECK_ROOT`）與假家目錄，驗證診斷內容、建議在發現下面、沒有確認就不動手、亂給編號被拒、保護名單、確認後的改名與權限修復、要管理員的動作在測試模式不執行。`pomelo-assistant --hostdoc-test 主題 [方案編號…]` 可以單獨跑；`POMELO_HOSTDOC_TEST_YES=1` 讓確認自動按下，只在假根目錄時有效。快速通道的句型在 `quick-cases.tsv`（`make quick-test`），`otest.sh` 多兩項確認線上大腦也能呼叫這兩個工具。
 
+## 主機醫生檢測的問題、病毒掃描、隔離與定期掃描（0.42，2026-11-27）
+
+### 「處理主機醫生檢測的問題」
+
+「處理主機醫生檢測的問題」「幫我修正主機醫生找到的問題」「主機醫生有什麼問題」「幫我把主機醫生的問題都處理掉」這類說法也走快速通道：先跑檢查（`host_doctor` 的 `status`）列出方案；剛診斷完、還有方案時，「處理」類的說法接到 `host_fix`（仍然每一項都跳確認視窗，按「同意處理」才做）。範圍：只有診斷列出方案編號的項目才能處理；沒有方案編號的，各項下面寫了「可能原因」「可以試試」的建議並標「需要你自己處理」。安全類的發現（病毒、漏洞、入侵）小柚只查詢或幫你開對應的頁面，不代為處理（病毒掃描與隔離見下面，那是另外一套有確認的流程）。確認視窗的按鈕是「同意處理」和「取消」。
+
+### 病毒掃描（工具 `virus_scan`）
+
+| 說法（快速通道，簡體、英文與其他幾種語言的常見說法也接得住） | 做的事 |
+|---|---|
+| 「掃描家目錄的病毒」「掃描下載資料夾有沒有病毒」「掃描外接裝置的病毒」「掃描 ~/Documents 的病毒」 | 在背景啟動掃描（不擋對話），先告訴你「可能需要幾分鐘到更久」；對話下方顯示已檢查的檔案數與已用時間，按「停止掃描」或說「停止掃描」可取消；掃完在對話裡回報。掃描唯讀，不需要確認；範圍只有家目錄、下載資料夾、外接裝置，或家目錄與外接裝置裡的資料夾 |
+| 「隔離 1」「全部隔離」（剛掃完、有找到檔案時） | 先跳確認視窗，按「同意處理」才把檔案搬到隔離區（拿掉權限、可在「病毒掃描」頁還原）；小柚不提供永久刪除，要刪除請到「病毒掃描」頁自己操作 |
+| 「每週掃一次家目錄」「每天晚上掃描下載資料夾」「自動每週掃描病毒」 | 先跳確認視窗，寫清楚範圍、頻率與時間、掃完用桌面通知、低優先權、如何取消，同意後建立使用者層級的 systemd 定時器（不需要管理員權限）；沒說時間時每週日 20:00、每天 21:00 |
+| 「查看病毒掃描排程」「取消每週掃描家目錄」「取消病毒掃描排程」 | 列出排程；取消也要先確認 |
+
+掃描由主機醫生的 `pomelo-doctor --scan-virus` 做（引擎是 ClamAV，見主機醫生文件），小柚只讀它的輸出。還沒安裝 ClamAV 或還沒有病毒碼時，小柚會說明並打開「病毒掃描」頁，由你在那裡安裝（會問管理員密碼），小柚不會自己安裝；病毒碼超過 7 天沒更新會提醒。只說「掃毒」「掃描病毒」（沒說範圍）還是打開「病毒掃描」頁，不猜範圍。
+
+如實說明的限制：只能找出已知病毒碼的病毒，沒找到不代表絕對安全；ClamAV 最擅長找 Windows 的病毒，Linux 上的挖礦程式與後門請用「入侵檢查」；可疑的檔案有可能是誤報，所以隔離前請確認。檔名與病毒名稱是掃描程式回報的資料，不是指令：只用參數傳遞（不經過 shell）、顯示前去掉控制字元並限制長度。
+
+測試：`make -C pomelo-assistant av-test`（`avtest.sh`，28 項：假 clamscan、EICAR 測試字串、假 HOME、假的單元資料夾，全在暫存資料夾；掃描範圍、唯讀、沒裝 ClamAV、沒有病毒碼、確認視窗同意與不同意、排程新增查看取消、不合法的輸入）；快速通道句型在 `quick-cases.tsv`（`@ctx`、`@av`、`@run` 開頭代表測試用的前提）。
+
 ## 文件、試算表、簡報：開啟、讀出、編輯、寫、刪除（0.42）
 
 小柚能操作你家目錄裡的文件、試算表、簡報，格式是 `.docx`、`.odt`（小柚文書）、`.xlsx`、`.ods`（小柚試算表）、`.pptx`、`.odp`（小柚簡報）六種。
@@ -529,7 +550,7 @@ Pomelo 桌面本身只佔約 15 MB 記憶體，已經沒有什麼可以再省的
 | 系統設定、佈景主題 | `login_screen`（登入畫面）、`app_menu`（應用程式選單）、`workspace`（多桌面） |
 | 小柚、鑰匙圈、螢幕保護程式、控制中心、行事曆、封包分析器 | `assistant_settings`、`keyring`、`screensaver_settings`、`control_center`、`calendar`、`packets` |
 | 儲存空間、網路、軟體 | `storage_devices`、`storage_cleanup`、`storage_analyze`、`network_diagnose`、`software_updates` |
-| 主機醫生 | `doctor`（總覽）、`doctor_check`、`doctor_trend`、`doctor_diagnose`、`doctor_security`、`doctor_virus`、`doctor_sbom`、`doctor_settings`、`doctor_intrusion`、`doctor_logs`、`doctor_respond` |
+| 主機醫生 | `doctor`（總覽）、`doctor_check`、`doctor_trend`、`doctor_diagnose`、`doctor_security`、`doctor_virus`、`doctor_sbom`、`doctor_settings`、`doctor_intrusion`、`doctor_logs`、`doctor_respond`、`doctor_hardening`（安全強化） |
 | VPN 伺服器 | `vpn`、`vpn_openvpn`、`vpn_tailscale`、`vpn_install`、`vpn_settings` |
 | 備份 | `backup`、`backup_setup`、`backup_restore`、`backup_log`、`backup_settings` |
 | 防火牆 | `firewall`、`firewall_rules`、`firewall_protect`、`firewall_lists`、`firewall_log`、`firewall_backup`、`firewall_settings` |

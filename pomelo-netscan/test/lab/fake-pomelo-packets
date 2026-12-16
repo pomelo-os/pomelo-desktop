@@ -1,0 +1,3 @@
+#!/bin/sh
+# 假的 pomelo-packets：只把收到的 argv 一個一行寫到 $FAKE_PP_LOG（測試呼叫參數與注入防護用；不擷取任何東西）
+{ echo "ARGS $#"; for a in "$@"; do printf '[%s]\n' "$a"; done; echo END; } >> "${FAKE_PP_LOG:-/dev/null}"

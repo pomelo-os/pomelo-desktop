@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Sound
+Name[zh_TW]=音效
+Comment=音量與音訊裝置
+Keywords=sound;volume;audio;speaker;microphone;音效;音量;喇叭;麥克風;
+Exec=pomelo-sound
+Icon=pomelo-sound
+Type=Application
+Categories=Settings;HardwareSettings;Audio;
+StartupWMClass=pomelo-sound

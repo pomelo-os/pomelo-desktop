@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Software
+Name[zh_TW]=軟體中心
+Comment=尋找、安裝與移除軟體，安裝系統更新
+Keywords=software;store;install;remove;update;apt;軟體;安裝;移除;更新;商店;
+Exec=pomelo-software %u
+Icon=pomelo-software
+Type=Application
+Categories=System;PackageManager;
+StartupWMClass=pomelo-software

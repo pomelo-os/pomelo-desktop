@@ -1,0 +1,564 @@
+用法：pomelo-backup [選項]\n  （不加選項）          開啟備份視窗\n  --setup               開啟設定精靈\n  --status [--json]     有沒有備份、最近一次是什麼時候（給主機醫生讀取）\n  --list                列出備份計畫\n  --detect [--json]     偵測電腦上既有的備份跡象（唯讀）\n  --run 計畫            立刻備份（systemd 服務也是呼叫它）\n  --estimate 計畫       只預估這次要傳多少，不寫入\n  --run-all-due         補跑到期的計畫\n  --run-all             立刻跑全部（沒暫停、不需要密碼、備份位置有接上的計畫）\n  --pause 計畫 / --resume 計畫\n  --snapshots 計畫      列出快照\n  --restore 計畫 日期 路徑… [--to 資料夾] [--overwrite|--both] [--dry-run]\n                        還原；預設不覆蓋現有檔案。路徑可以是原本的完整路徑，或快照裡的「標籤/子路徑」\n  --verify 計畫 [日期] [--full]\n  --prune 計畫 [--dry-run]    依保留策略清掉舊快照\n  --delete-snapshot 計畫 日期 --yes\n  --new 計畫代號 --name 名稱 --src 資料夾… --dest 備份位置 [--freq daily|weekly|…] [--at HH:MM] …（建立計畫）\n  --delete-plan 計畫 [--yes]  只刪設定與排程，不刪既有備份\n  --install-timer 計畫 [--unit-dir 資料夾] [--no-systemctl]\n  --ack [天數] / --unack      標為正常（我用其他方式備份）\n  --notify-check        太久沒備份時通知（24 小時節流）\n  --json  --help\n結束碼：0 成功、1 警告、2 失敗、3 備份位置沒接上、4 另一個備份正在進行\n	Uso: pomelo-backup [opzioni]\n  (senza opzioni)       apre la finestra dei backup\n  --setup               apre la configurazione guidata\n  --status [--json]     indica se c'è un backup e quando è stato fatto l'ultimo (lo legge il Medico del sistema)\n  --list                elenca i piani di backup\n  --detect [--json]     rileva tracce di backup già presenti sul computer (sola lettura)\n  --run piano           esegue subito il backup (lo chiama anche il servizio systemd)\n  --estimate piano      stima solo quanto verrebbe trasferito, senza scrivere\n  --run-all-due         recupera i piani scaduti\n  --run-all             esegue subito tutto (piani non in pausa, senza password, con destinazione collegata)\n  --pause piano / --resume piano\n  --snapshots piano     elenca le istantanee\n  --restore piano data percorso… [--to cartella] [--overwrite|--both] [--dry-run]\n                        ripristina; per impostazione predefinita non sovrascrive i file esistenti. Il percorso può essere quello originale completo o «etichetta/sottopercorso» nell'istantanea\n  --verify piano [data] [--full]\n  --prune piano [--dry-run]   elimina le vecchie istantanee secondo la retention\n  --delete-snapshot piano data --yes\n  --new id --name nome --src cartella… --dest destinazione [--freq daily|weekly|…] [--at HH:MM] …  (crea un piano)\n  --delete-plan piano [--yes] elimina solo impostazioni e pianificazione, non i backup esistenti\n  --install-timer piano [--unit-dir cartella] [--no-systemctl]\n  --ack [giorni] / --unack    segna come a posto (faccio backup in altro modo)\n  --notify-check        avvisa se non si fa backup da troppo (al massimo ogni 24 ore)\n  --json  --help\nCodici di uscita: 0 riuscito, 1 avviso, 2 errore, 3 destinazione non collegata, 4 un altro backup è in corso\n
+正常	Ok
+注意	Attenzione
+沒有備份	Nessun backup
+無法判斷	Indeterminato
+還沒有備份計畫。用 pomelo-backup --setup 建立。	Non c'è ancora nessun piano di backup. Creane uno con pomelo-backup --setup.
+沒有偵測到任何備份工具、排程或快照。	Non è stato rilevato alcuno strumento di backup, pianificazione o istantanea.
+預估：來源共 %s、%ld 個檔案，這次大約要寫入 %s\n	Stima: origine di %s in %ld file; questa volta verranno scritti circa %s\n
+找不到這份快照	Istantanea non trovata
+這個路徑不在這份快照的來源裡：%s\n	Questo percorso non fa parte dell'origine dell'istantanea: %s\n
+請指定要還原的路徑	Indica il percorso da ripristinare
+預估：%ld 個檔案（%llu 位元組），%ld 個同名衝突\n	Stima: %ld file (%llu byte), %ld conflitti di nome\n
+還原完成：複製 %ld 個檔案（%llu 位元組），同名衝突 %ld 個，略過 %ld 個，失敗 %ld 個\n	Ripristino completato: %ld file copiati (%llu byte), %ld conflitti di nome, %ld saltati, %ld non riusciti\n
+被覆蓋的檔案已先移到：%s\n	I file sovrascritti sono stati prima spostati in: %s\n
+已建立計畫 %s\n	Piano %s creato\n
+無法列出這個資料夾	Impossibile elencare questa cartella
+已暫停 %s\n	%s messo in pausa\n
+已繼續 %s\n	%s ripreso\n
+沒有可驗證的快照	Nessuna istantanea da verificare
+會刪除 %d 份快照：\n%s	Verranno eliminate %d istantanee:\n%s
+已刪除 %d 份快照：\n%s	Eliminate %d istantanee:\n%s
+這會永久刪除那份快照；確定的話加上 --yes	Questo elimina definitivamente l'istantanea; se sei sicuro, aggiungi --yes
+已刪除	Eliminata
+這會刪除計畫的設定與排程（不會刪除已經做好的備份）；確定的話加上 --yes	Questo elimina impostazioni e pianificazione del piano (non i backup già fatti); se sei sicuro, aggiungi --yes
+已刪除計畫（備份資料沒有動）	Piano eliminato (i dati del backup non sono stati toccati)
+已標為正常，%d 天後再提醒\n	Segnato come a posto; nuovo avviso tra %d giorni\n
+SSH 備份位置目前還不支援	La destinazione SSH non è ancora supportata
+備份用的外接硬碟（%s）沒有接上	Il disco esterno del backup (%s) non è collegato
+備份用的網路位置（%s）沒有連上	La posizione di rete del backup (%s) non è connessa
+掛載點上接的不是原本設定的那顆硬碟	Sul punto di mount c'è un disco diverso da quello configurato
+備份資料夾不存在：%s	La cartella di backup non esiste: %s
+備份位置（%s）在要備份的資料夾（%s）裡面，會一直備份自己；請換一個位置	La destinazione (%s) si trova dentro la cartella da salvare (%s) e salverebbe sé stessa; scegli un'altra posizione
+要備份的資料夾（%s）在備份位置裡面；請換一個位置	La cartella da salvare (%s) si trova dentro la destinazione; scegli un'altra posizione
+在外接硬碟或網路位置上找到 restic 備份庫	Trovato un repository restic su un disco esterno o una posizione di rete
+在外接硬碟或網路位置上找到 Borg 備份庫	Trovato un repository Borg su un disco esterno o una posizione di rete
+在外接硬碟上找到 Timeshift 快照	Trovate istantanee Timeshift su un disco esterno
+systemd 定時器裡有備份用的排程（只能確認有排程，不能確認備份內容）	Nei timer systemd c'è una pianificazione di backup (conferma la pianificazione, non il contenuto del backup)
+cron 排程裡有備份用的指令碼	Nella pianificazione cron c'è uno script di backup
+ZFS 快照在同一個儲存池上；硬碟壞掉時快照也一起不見，不是異地備份	Le istantanee ZFS sono nello stesso pool; se il disco si guasta spariscono insieme: non sono un backup esterno
+LVM 快照在同一組硬碟上，不是異地備份	Le istantanee LVM sono sugli stessi dischi; non sono un backup esterno
+Timeshift 只備份系統檔案（不含個人資料夾），而且通常和系統在同一顆硬碟上	Timeshift salva solo i file di sistema (non le cartelle personali) e di solito sta sullo stesso disco del sistema
+找到 Timeshift 的設定，但沒有快照	Trovata la configurazione di Timeshift, ma nessuna istantanea
+btrfs 快照在同一顆硬碟上，不是異地備份	Le istantanee btrfs sono sullo stesso disco; non sono un backup esterno
+偵測到 restic 的設定，但找不到備份庫；請確認備份真的有在跑	Rilevata la configurazione di restic, ma non il repository; verifica che il backup venga davvero eseguito
+偵測到 borgmatic 的設定；備份庫的最近時間要看 systemd 定時器或外接硬碟	Rilevata la configurazione di borgmatic; la data dell'ultimo backup nel repository va vista nel timer systemd o sul disco esterno
+找到 rsnapshot 的快照資料夾	Trovata la cartella delle istantanee di rsnapshot
+找到 rsnapshot 的設定，但快照資料夾是空的	Trovata la configurazione di rsnapshot, ma la cartella delle istantanee è vuota
+從快取資料夾推測最近一次執行時間；備份實際放在哪裡要看它的設定	L'ultima esecuzione è dedotta dalla cartella della cache; dove finisce il backup lo dice la sua configurazione
+找到 Back In Time 的快照資料夾	Trovata la cartella delle istantanee di Back In Time
+找到 Back In Time 的設定，但沒有找到快照	Trovata la configurazione di Back In Time, ma nessuna istantanea
+這台電腦有備份伺服器的用戶端；最近一次備份要到伺服器上看，這裡無法判斷	Questo computer ha un client per server di backup; l'ultimo backup si vede sul server e qui non è possibile saperlo
+只是設定了雲端帳號；有沒有排程在同步，看下面的 systemd 與 cron	È configurato solo un account cloud; per sapere se c'è una sincronizzazione pianificata guarda systemd e cron qui sotto
+這是「同步」不是「備份」：在一邊刪掉或被勒索軟體加密，另一邊也會跟著變	Questa è «sincronizzazione», non «backup»: se cancelli da una parte o un ransomware cifra i file, anche l'altra parte cambia
+已暫停	In pausa
+硬碟故障、誤刪、勒索軟體、被入侵時，備份是唯一能救回資料的方法。	In caso di guasto del disco, cancellazione accidentale, ransomware o intrusione, il backup è l'unico modo per recuperare i dati.
+建議做法：設定自動備份，並遵守 3-2-1 原則——3 份資料、2 種儲存媒體、1 份放在異地（例如另一棟房子或雲端）。按「設定備份」用精靈建立。	Consigliato: imposta il backup automatico e segui la regola 3-2-1: 3 copie dei dati, su 2 tipi di supporto, 1 in un altro luogo (ad esempio un'altra casa o il cloud). Premi «Imposta backup» per usare la procedura guidata.
+備份幾乎是空的	Il backup è quasi vuoto
+%s（%s）最後一次備份是 %s，但裡面只有一點點資料。	%s (%s) ha fatto l'ultimo backup il %s, ma contiene pochissimi dati.
+為什麼重要：備份是空的，等於沒有備份。請檢查備份的來源資料夾有沒有設對。	Perché è importante: un backup vuoto equivale a nessun backup. Controlla di aver scelto le cartelle di origine giuste.
+有備份，最後一次是 %s，存在 %s	C'è un backup, l'ultimo è del %s, salvato in %s
+有備份，最後一次是 %s	C'è un backup, l'ultimo è del %s
+%s：%s，存在 %s。每次備份後會自動驗證。	%s: %s, salvato in %s. Viene verificato in automatico dopo ogni backup.
+%s：%s（%s）。偵測到備份工具或排程，不代表備份內容一定能還原；建議偶爾試著還原一個檔案。	%s: %s (%s). Rilevare uno strumento o una pianificazione non garantisce che il backup sia ripristinabile; ogni tanto prova a ripristinare un file.
+備份和原始資料在同一顆硬碟上，不是真正的備份	Il backup è sullo stesso disco dei dati originali, quindi non è un vero backup
+%s 最後一次是 %s，但放在同一顆硬碟上（%s）。硬碟壞掉時，資料和備份會一起不見。	L'ultimo backup di %s è del %s, ma si trova sullo stesso disco (%s). Se il disco si guasta, perdi sia i dati sia il backup.
+建議做法：把備份改存到外接硬碟、另一台電腦或網路位置。	Consigliato: salva il backup su un disco esterno, su un altro computer o in una posizione di rete.
+最近一次備份失敗了（%s）	L'ultimo backup non è riuscito (%s)
+已經 %ld 天沒有備份了	Sono passati %ld giorni dall'ultimo backup
+最後一次成功的備份是 %s（%s，%s）。	L'ultimo backup riuscito è del %s (%s, %s).
+偵測到 %s，但無法判斷最近一次備份是什麼時候	Rilevato %s, ma non si può sapere quando è stato fatto l'ultimo backup
+請打開那個備份工具確認最近一次備份的時間；確定有在備份的話，可以按「標為正常」。	Apri quello strumento per vedere la data dell'ultimo backup; se sei sicuro che funzioni, premi «Segna come a posto».
+沒有偵測到任何備份	Nessun backup rilevato
+只找到雲端同步工具。同步不是備份：在一邊刪掉檔案、或被勒索軟體加密，另一邊也會跟著變。	Trovati solo strumenti di sincronizzazione cloud. Sincronizzare non è fare backup: se cancelli un file da una parte o un ransomware lo cifra, anche l'altra parte cambia.
+沒有找到備份工具、備份排程、快照或外接硬碟上的備份。	Non è stato trovato alcuno strumento di backup, pianificazione, istantanea o backup su dischi esterni.
+已標為正常（我用其他方式備份），%s 前不再提醒	Segnato come a posto (faccio backup in altro modo); nessun avviso fino al %s
+備份	Backup
+正在檢查有沒有備份…	Controllo dei backup in corso…
+無法判斷有沒有備份（沒有安裝備份程式）	Impossibile sapere se c'è un backup (il programma di backup non è installato)
+開啟備份	Apri backup
+設定備份	Imposta backup
+標為正常	Segna come a posto
+無法判斷有沒有備份	Impossibile sapere se c'è un backup
+備份檢查沒有回應。	Il controllo dei backup non ha risposto.
+沒有安裝「備份」程式，主機醫生沒辦法檢查備份。	Il programma «Backup» non è installato, quindi il Medico del sistema non può controllare i backup.
+硬碟故障、誤刪、勒索軟體、被入侵時，備份是唯一能救回資料的方法。安裝 Pomelo 備份就能自動備份，並由主機醫生追蹤。	In caso di guasto del disco, cancellazione accidentale, ransomware o intrusione, il backup è l'unico modo per recuperare i dati. Installa Pomelo Backup per fare backup automatici controllati dal Medico del sistema.
+找不到要備份的資料夾：%s（已略過）	Cartella da salvare non trovata: %s (saltata)
+已取消	Annullato
+無法預估備份大小（rsync 結束碼 %d）：%s	Impossibile stimare la dimensione del backup (rsync è terminato con codice %d): %s
+沒有任何可以備份的資料夾	Nessuna cartella da salvare
+備份位置的空間不夠：這次大約要 %s（外加安全餘量），只剩 %s。已停止，沒有動到原有的備份	Spazio insufficiente nella destinazione: servono circa %s (più un margine di sicurezza) e ne restano %s. Interrotto senza toccare i backup esistenti
+預估完成	Stima completata
+無法在備份位置建立資料夾	Impossibile creare la cartella nella destinazione
+備份被中斷，已清掉未完成的部分；原有的備份沒有動	Il backup è stato interrotto e la parte incompleta è stata eliminata; i backup esistenti non sono stati toccati
+備份失敗（rsync 結束碼 %d）：%s	Backup non riuscito (rsync è terminato con codice %d): %s
+無法寫入快照標記檔	Impossibile scrivere il file marcatore dell'istantanea
+無法完成快照（改名失敗）	Impossibile completare l'istantanea (rinomina non riuscita)
+找不到壓縮程式 %s，請先安裝	Programma di compressione %s non trovato; installalo prima
+找不到 tar，請先安裝	tar non trovato; installalo prima
+加密備份需要 gpg 與你輸入的密碼	Il backup cifrato richiede gpg e la password che inserisci
+無法在備份位置建立檔案	Impossibile creare il file nella destinazione
+封存失敗（tar %d、壓縮 %d、加密 %d）：%s	Archivio non riuscito (tar %d, compressione %d, cifratura %d): %s
+封存檔是空的	L'archivio è vuoto
+無法完成封存檔（改名失敗）	Impossibile completare l'archivio (rinomina non riuscita)
+無法寫入標記檔	Impossibile scrivere il file marcatore
+不支援這種備份位置	Questo tipo di destinazione non è supportato
+名稱不是備份快照	Il nome non è quello di un'istantanea di backup
+這個資料夾不是 Pomelo 備份建立的（沒有標記檔），不會刪除	Questa cartella non è stata creata da Pomelo Backup (manca il file marcatore); non verrà eliminata
+無法刪除	Impossibile eliminare
+備份失敗：%s	Backup non riuscito: %s
+備份完成，但有些檔案沒有備份：%s	Backup completato, ma alcuni file non sono stati salvati: %s
+略過了 %d 個檔案。	Saltati %d file.
+備份完成：%s	Backup completato: %s
+這個計畫已經有備份正在進行	Per questo piano c'è già un backup in corso
+現在用電池，依設定略過這次備份	Il computer è a batteria; secondo le impostazioni questo backup viene saltato
+SSH 備份位置目前還不支援，請先把遠端位置掛載（例如 SMB、NFS、sshfs）再選它	La destinazione SSH non è ancora supportata; monta prima la posizione remota (ad esempio SMB, NFS, sshfs) e poi sceglila
+找不到 rsync，請先安裝（備份快照要用它）	rsync non trovato; installalo prima (serve per le istantanee)
+無法建立備份資料夾	Impossibile creare la cartella di backup
+無法在備份位置建立資料夾（沒有寫入權限？）	Impossibile creare la cartella nella destinazione (manca il permesso di scrittura?)
+備份位置裡已經有一個不是這個計畫建立的同名資料夾，為了不混在一起，已停止	Nella destinazione esiste già una cartella con lo stesso nome non creata da questo piano; interrotto per non mescolare i dati
+無法寫入備份位置（沒有寫入權限？）	Impossibile scrivere nella destinazione (manca il permesso di scrittura?)
+備份位置不能寫入	La destinazione non è scrivibile
+這個備份位置的檔案系統不支援硬連結（例如 FAT／exFAT），請改用「封存模式」	Il file system della destinazione non supporta gli hard link (ad esempio FAT o exFAT); usa la «modalità archivio»
+系統磁碟的剩餘空間太少（不到 64 MB），已停止備份	Spazio libero sul disco di sistema troppo scarso (meno di 64 MB); backup interrotto
+快速驗證發現 %d 個檔案與來源不同、%d 個遺失	La verifica rapida ha trovato %d file diversi dall'origine e %d mancanti
+備份完成：封存檔大小 %s	Backup completato: archivio di %s
+備份完成：%ld 個檔案，這次新增 %s	Backup completato: %ld file, %s di nuovo questa volta
+備份完成，但有 %d 個檔案沒有備份（沒有權限或備份時消失）	Backup completato, ma %d file non sono stati salvati (senza permesso o spariti durante il backup)
+；依保留策略清掉 %d 份舊快照	; eliminate %d vecchie istantanee secondo la retention
+整個家目錄	Tutta la cartella personale
+ 等 %d 個資料夾	 e altre %d cartelle
+每小時（第 %d 分）	Ogni ora (al minuto %d)
+每天 %02d:%02d	Ogni giorno alle %02d:%02d
+每週%s %02d:%02d	Ogni settimana, %s alle %02d:%02d
+每月 %d 日 %02d:%02d	Ogni mese, il giorno %d alle %02d:%02d
+外接硬碟插上時	Quando si collega il disco esterno
+只在手動時備份	Solo manualmente
+開始備份：%s	Avvio del backup: %s
+輸入備份密碼	Inserisci la password del backup
+這個計畫的備份是加密的。密碼不會存在這台電腦上；忘記就無法找回備份，請務必記好。	Il backup di questo piano è cifrato. La password non viene salvata su questo computer; se la dimentichi non potrai recuperare il backup, quindi ricordala bene.
+正在取消…	Annullamento in corso…
+無法儲存	Impossibile salvare
+已暫停：%s	In pausa: %s
+已繼續：%s	Ripreso: %s
+找不到備份資料夾（外接硬碟沒接上？）	Cartella di backup non trovata (disco esterno non collegato?)
+還沒有可以驗證的快照	Non ci sono ancora istantanee da verificare
+%s（複本）	%s (copia)
+無法複製	Impossibile duplicare
+已複製為新計畫（已暫停）：%s	Duplicato come nuovo piano (in pausa): %s
+刪除這個備份計畫？	Eliminare questo piano di backup?
+只會刪除計畫的設定與排程，之後不再自動備份。已經做好的備份資料夾預設不會動，你仍然可以用檔案管理員取回檔案。	Vengono eliminate solo impostazioni e pianificazione del piano; non si faranno più backup automatici. Le cartelle di backup già fatte non vengono toccate e puoi comunque recuperare i file con File.
+同時刪除這個計畫所有的備份資料（無法復原）	Elimina anche tutti i dati di backup di questo piano (non si può annullare)
+會刪除所有由 Pomelo 備份建立的快照。刪除之前請確定你不再需要它們。其他不是這個工具建立的檔案不會被刪除。	Verranno eliminate tutte le istantanee create da Pomelo Backup. Prima di eliminarle, assicurati di non averne più bisogno. I file non creati da questo strumento non vengono eliminati.
+刪除計畫	Elimina piano
+取消	Annulla
+取消備份	Annulla backup
+立即備份	Esegui backup ora
+繼續	Riprendi
+暫停	Pausa
+編輯…	Modifica…
+還原…	Ripristina…
+複製為新計畫	Duplica come nuovo piano
+開啟備份資料夾	Apri cartella di backup
+驗證最新的快照	Verifica l'ultima istantanea
+檢視紀錄	Vedi log
+刪除計畫…	Elimina piano…
+已標為正常，90 天後再提醒	Segnato come a posto; nuovo avviso tra 90 giorni
+標為正常？	Segnare come a posto?
+如果你已經用別的方式備份（例如另一個備份程式、雲端備份服務、公司的備份系統），可以標為正常。90 天後會再問你一次。\n\n要記得：同步（Dropbox、Nextcloud 之類）不是備份。	Se fai già backup in altro modo (un altro programma, un servizio di backup cloud, il sistema aziendale), puoi segnarlo come a posto. Te lo chiederemo di nuovo dopo 90 giorni.\n\nRicorda: la sincronizzazione (Dropbox, Nextcloud e simili) non è un backup.
+立即備份全部	Esegui tutti i backup ora
+開始備份	Avvia backup
+＋ 新增計畫	＋ Nuovo piano
+正在檢查電腦上的備份…	Controllo dei backup sul computer…
+沒有設定備份	Nessun backup configurato
+電腦壞掉、誤刪檔案或中了勒索軟體時，沒有備份就救不回來。設定只要三步，之後會自動執行。	Se il computer si rompe, cancelli un file per sbaglio o arriva un ransomware, senza backup non si recupera nulla. L'impostazione richiede tre passaggi, poi tutto parte da solo.
+正在備份…	Backup in corso…
+備份在背景進行，可以關掉這個視窗；進度會在下面顯示。	Il backup procede in background; puoi chiudere questa finestra. L'avanzamento è mostrato qui sotto.
+還沒有成功備份過	Nessun backup riuscito finora
+計畫已經設定好了。按計畫上的「立即備份」做第一次備份。	Il piano è pronto. Premi «Esegui backup ora» sul piano per fare il primo backup.
+備份正常：最近一次 %s成功	Backup ok: l'ultimo %s è riuscito
+為什麼重要，怎麼做	Perché è importante e cosa fare
+標為正常（我用其他方式備份）	Segna come a posto (faccio backup in altro modo)
+已標為正常，%s 前不再提醒	Segnato come a posto; nessun avviso fino al %s
+取消標記	Rimuovi segno
+為什麼要備份？	Perché fare backup?
+硬碟壞掉：硬碟遲早會壞，壞了裡面的照片與文件就拿不回來。	Guasto del disco: prima o poi i dischi si rompono e le foto e i documenti che contengono non si recuperano.
+誤刪或改壞：備份可以回到昨天、上個月的樣子。	Cancellazione o danno accidentale: il backup permette di tornare a com'era ieri o il mese scorso.
+勒索軟體、被入侵：檔案被加密時，沒被碰到的備份是唯一的出路。	Ransomware o intrusione: quando i file sono cifrati, un backup intatto è l'unica via d'uscita.
+三步設定：選要備份什麼 → 選存到哪裡 → 選多久備份一次。之後由系統排程自動執行，不用一直開著。	Tre passaggi: scegli cosa salvare, dove salvarlo e ogni quanto. Poi lo esegue la pianificazione di sistema, senza dover tenere aperto il programma.
+最近備份	Backup recente
+還沒有成功的備份	Nessun backup riuscito finora
+下次排程	Prossima esecuzione
+沒有自動排程	Nessuna pianificazione automatica
+備份資料量	Dati salvati
+最新一份快照	Ultima istantanea
+快照數	Istantanee
+每份都是完整的資料夾	Ognuna è una cartella completa
+備份位置沒接上	Destinazione non collegata
+備份位置剩餘空間	Spazio libero nella destinazione
+近 30 天 %d 次成功、%d 次失敗	Ultimi 30 giorni: %d riusciti, %d non riusciti
+成功率	Percentuale di successo
+還沒有紀錄	Ancora nessun log
+備份計畫	Piani di backup
+%s　→　%s	%s　→　%s
+%s　下次：%s	%s　Prossimo: %s
+備份中	Backup in corso
+還沒有執行過	Mai eseguito
+最近：%s　%s	Ultimo: %s　%s
+成功	Riuscito
+成功（有警告）	Riuscito (con avvisi)
+失敗	Non riuscito
+%s：已處理 %ld／%ld 個檔案　%s　速度 %s/秒　剩下約 %s	%s: %ld di %ld file elaborati　%s　velocità %s/s　mancano circa %s
+計算中	Calcolo in corso
+驗證	Verifica
+整理	Pulizia
+編輯	Modifica
+還原	Ripristina
+紀錄	Log
+電腦上其他的備份跡象	Altre tracce di backup sul computer
+偵測到備份工具的設定，不等於備份有效；只有「最後一次」的時間可信。	Rilevare la configurazione di uno strumento non significa che il backup sia valido; l'unico dato affidabile è l'ora dell'«ultimo» backup.
+同步，不算備份	Sincronizzazione, non backup
+最後一次：%s	Ultimo: %s
+最後一次：未知	Ultimo: sconosciuto
+和系統在同一顆硬碟上：硬碟壞掉就一起不見	Sullo stesso disco del sistema: se si guasta, si perde tutto
+好	Ok
+選擇資料夾	Scegli cartella
+↑ 上一層	↑ Su
+家目錄	Home
+（這裡沒有其他資料夾）	(qui non ci sono altre cartelle)
+顯示隱藏的資料夾	Mostra cartelle nascoste
+選擇這個資料夾	Scegli questa cartella
+輸入密碼	Inserisci la password
+確定	OK
+還原：複製 %ld 個檔案，略過 %ld 個，失敗 %ld 個%s%s	Ripristino: %ld file copiati, %ld saltati, %ld non riusciti%s%s
+已刪除 %d 份快照	Eliminate %d istantanee
+無法開始	Impossibile avviare
+無法建立背景工作。	Impossibile creare l'attività in background.
+正在驗證…	Verifica in corso…
+正在計算要還原的內容…	Calcolo di cosa ripristinare…
+正在還原…	Ripristino in corso…
+正在刪除…	Eliminazione in corso…
+可以取消；已經還原的檔案不會被刪除	Si può annullare; i file già ripristinati non vengono eliminati
+一次最多選 48 項；可以改選上一層的資料夾	Si possono scegliere al massimo 48 elementi alla volta; puoi scegliere la cartella superiore
+已刪除這份快照	Istantanea eliminata
+刪除這份快照？	Eliminare questa istantanea?
+只會刪除這一份由 Pomelo 備份建立的快照；其他日期的快照不受影響（共用的檔案仍然保留在其他快照裡）。\n\n刪除後無法復原。	Viene eliminata solo questa istantanea creata da Pomelo Backup; quelle di altre date non sono toccate (i file condivisi restano nelle altre istantanee).\n\nL'operazione non si può annullare.
+刪除快照	Elimina istantanea
+還原整份快照…	Ripristina l'intera istantanea…
+在檔案管理員開啟	Apri in File
+驗證（快速）	Verifica (rapida)
+完整驗證（比對每個檔案）	Verifica completa (confronta ogni file)
+刪除此快照…	Elimina questa istantanea…
+載入中…	Caricamento…
+還沒有備份計畫	Ancora nessun piano di backup
+設定備份並做過一次之後，就能在這裡挑日期、挑檔案還原。	Dopo aver impostato un backup ed eseguito il primo, qui potrai scegliere data e file da ripristinare.
+這個計畫還沒有備份	Questo piano non ha ancora backup
+到備份頁按「立即備份」做第一次備份，或檢查備份位置有沒有接上。	Vai alla pagina dei backup e premi «Esegui backup ora» per il primo backup, oppure controlla che la destinazione sia collegata.
+這個檔案在以下的備份裡有舊版本。挑一個還原，現在的檔案不會被蓋掉（會另存成帶時間的副本）。	Questo file ha versioni precedenti nei backup qui sotto. Scegline una da ripristinare; il file attuale non viene sovrascritto (viene salvata una copia con data e ora).
+備份裡找不到這個檔案的舊版本。	Nei backup non ci sono versioni precedenti di questo file.
+大小 %s　修改時間 %s	Dimensione %s　Modificato %s
+還原這個版本	Ripristina questa versione
+瀏覽整份備份…	Sfoglia l'intero backup…
+選一個日期	Scegli una data
+%s　%s　%ld 個檔案　%s	%s　%s　%ld file　%s
+有警告	Con avvisi
+這份是「封存檔」（tar 壓縮檔）：不能逐一瀏覽，但可以還原整份，或在終端機用 pomelo-backup --restore 指定路徑。\n還原整份時會依照上面的衝突規則處理，不會蓋掉現有的檔案。	Questo è un «archivio» (tar compresso): non si può sfogliare file per file, ma si può ripristinare per intero o, da terminale, con pomelo-backup --restore indicando il percorso.\nIl ripristino completo segue le regole sui conflitti qui sopra e non sovrascrive i file esistenti.
+‹ 上一層	‹ Su
+備份內容	Contenuto del backup
+搜尋這個資料夾的檔名	Cerca per nome in questa cartella
+沒有符合的檔名	Nessun nome corrisponde
+這個資料夾是空的	Questa cartella è vuota
+%d 項　（載入 %ld 毫秒）	%d elementi　(caricati in %ld ms)
+還原到	Ripristina in
+原位置（不會蓋掉現有檔案）	Posizione originale (non sovrascrive i file esistenti)
+另一個資料夾	Un'altra cartella
+變更…	Cambia…
+同名的檔案預設保留現有的；預覽時可以改成「用備份覆蓋」（現有的先移到「還原前備份」）或「兩者都保留」。	Di norma i file con lo stesso nome restano quelli attuali; nell'anteprima puoi scegliere «sovrascrivi con il backup» (gli attuali vanno prima in «backup prima del ripristino») o «tieni entrambi».
+還原所選的 %d 項…	Ripristina i %d elementi scelti…
+在清單勾選要還原的檔案或資料夾	Seleziona nell'elenco i file o le cartelle da ripristinare
+開啟資料夾	Apri cartella
+略過	Saltati
+全部	Tutti
+%ld 個檔案　%s　耗時 %ld 秒	%ld file　%s　%ld s
+快照：%s　結束碼 %d	Istantanea: %s　codice di uscita %d
+略過 %d 個檔案	%d file saltati
+還沒有紀錄。備份、驗證與還原做過之後會記在這裡（只記時間、數量與訊息，不含檔案內容）。	Ancora nessun log. Qui verranno annotati backup, verifiche e ripristini (solo ora, quantità e messaggi; mai il contenuto dei file).
+設定	Impostazioni
+提醒	Avvisi
+超過幾天沒有備份就提醒	Avvisa se non si fa backup da più di questi giorni
+%d 天	%d giorni
+提醒會用桌面通知（同一件事 24 小時只通知一次），點通知會開啟這個程式。	Gli avvisi usano le notifiche del desktop (una sola volta ogni 24 ore per lo stesso problema); toccando la notifica si apre questo programma.
+已標為正常（我用其他方式備份），%s 之前不再提醒。	Segnato come a posto (faccio backup in altro modo); nessun avviso prima del %s.
+沒有標記。如果你用別的程式或服務備份，可以在備份頁的建議下方按「標為正常」，90 天後會再問。	Nessun segno. Se fai backup con un altro programma o servizio, premi «Segna come a posto» sotto il consiglio nella pagina dei backup; te lo richiederemo dopo 90 giorni.
+排程與需要的程式	Pianificazione e programmi necessari
+排程：systemd 使用者定時器（時間到才執行，跑完就結束；關機時錯過的，開機後補跑）	Pianificazione: timer utente systemd (parte all'ora stabilita e termina; se il computer era spento, recupera all'avvio)
+排程：這個工作階段沒有 systemd 使用者服務，請用 crontab 或登入時執行 pomelo-backup --run-all-due	Pianificazione: questa sessione non ha servizi utente systemd; usa crontab o esegui pomelo-backup --run-all-due all'accesso
+快照備份必須	Necessario per le istantanee
+封存檔必須	Necessario per gli archivi
+封存檔壓縮（建議）	Compressione degli archivi (consigliata)
+封存檔壓縮的備用	Alternativa per la compressione degli archivi
+加密封存檔（選用）	Cifratura degli archivi (facoltativa)
+找不到：請用軟體中心安裝	Non trovato: installalo dal Centro software
+資料放在哪裡	Dove sono i dati
+設定：%s	Impostazioni: %s
+紀錄：%s	Log: %s
+開啟設定資料夾	Apri cartella delle impostazioni
+主機醫生	Medico del sistema
+主機醫生會檢查「有沒有備份」，並在總覽顯示備份卡片。	Il Medico del sistema controlla se «c'è un backup» e mostra una scheda sui backup nel riepilogo.
+開啟主機醫生	Apri il Medico del sistema
+完整驗證結果	Risultato della verifica completa
+驗證結果	Risultato della verifica
+無法還原	Impossibile ripristinare
+找不到要還原的項目	Elemento da ripristinare non trovato
+複製了 %ld 個檔案（%s）。\n同名衝突 %ld 個，其中略過 %ld 個。%s%s	Copiati %ld file (%s).\n%ld conflitti di nome, di cui %ld saltati.%s%s
+\n有檔案失敗：	\nFile non riusciti:
+\n\n被覆蓋的檔案已先移到：\n%s	\n\nI file sovrascritti sono stati prima spostati in:\n%s
+還原已取消	Ripristino annullato
+還原完成，但有問題	Ripristino completato, con problemi
+還原完成	Ripristino completato
+還原整份快照？	Ripristinare l'intera istantanea?
+還原預覽	Anteprima del ripristino
+會還原 %ld 個檔案、%ld 個資料夾（%s）到：%s	Verranno ripristinati %ld file e %ld cartelle (%s) in: %s
+原來的位置	Posizione originale
+其中 %ld 個檔案已經存在。要怎麼處理？	%ld di questi file esistono già. Cosa fare?
+保留現有的	Tieni quelli attuali
+用備份覆蓋	Sovrascrivi con il backup
+兩者都保留	Tieni entrambi
+同名的檔案不動，只還原現在沒有的。（最安全，預設）	I file con lo stesso nome non vengono toccati; si ripristinano solo quelli mancanti. (Il più sicuro, predefinito)
+現有的同名檔案會先被移到「還原前備份」資料夾，再放回備份的版本；不會直接蓋掉。	I file attuali con lo stesso nome vengono prima spostati nella cartella «backup prima del ripristino», poi si rimette la versione del backup; non vengono mai sovrascritti direttamente.
+現有的檔案不動，備份的版本另存成帶時間後綴的副本。	I file attuali non vengono toccati e la versione del backup è salvata come copia con data e ora nel nome.
+沒有同名的檔案，不會覆蓋任何東西。	Nessun file con lo stesso nome; non verrà sovrascritto nulla.
+這是整份還原：資料量可能很大，會寫入很多檔案。建議先還原到「另一個資料夾」確認內容，再自己搬。	È un ripristino completo: i dati possono essere molti e verranno scritti tanti file. Meglio ripristinare prima in «Un'altra cartella», controllare e poi spostare a mano.
+我了解，繼續	Ho capito, continua
+不限	Nessun limite
+略過大於 100 MB	Salta oltre 100 MB
+略過大於 1 GB	Salta oltre 1 GB
+略過大於 5 GB	Salta oltre 5 GB
+文件	Documenti
+文件、試算表、簡報	Documenti, fogli di calcolo, presentazioni
+圖片	Immagini
+照片與圖片	Foto e immagini
+影片	Video
+影片檔案（通常很大）	File video (di solito molto grandi)
+音樂	Musica
+音樂檔案	File musicali
+桌面	Scrivania
+放在桌面上的檔案	File sulla scrivania
+下載	Download
+下載資料夾（常常只是暫時的）	Cartella dei download (spesso solo temporanea)
+瀏覽器與郵件資料	Dati di browser e posta
+書籤、密碼庫、郵件（快取會自動排除）	Segnalibri, password, posta (la cache è esclusa in automatico)
+Pomelo 設定	Impostazioni di Pomelo
+桌面設定、行事曆等（~/.config/pomelo、~/.local/share/pomelo）	Impostazioni del desktop, calendario, ecc. (~/.config/pomelo, ~/.local/share/pomelo)
+系統設定（選用，需要管理員權限）	Impostazioni di sistema (facoltativo, richiede i permessi di amministratore)
+/etc、已安裝套件清單、crontab、系統單元、使用者清單	/etc, elenco dei pacchetti installati, crontab, unità di sistema, elenco degli utenti
+家目錄裡的全部（自動排除快取與垃圾桶）	Tutto nella cartella personale (cache e cestino esclusi in automatico)
+本機的「Backups」資料夾	Cartella «Backups» locale
+無法開啟計畫	Impossibile aprire il piano
+不能用這個資料夾	Questa cartella non può essere usata
+自訂資料夾最多 8 個	Al massimo 8 cartelle personalizzate
+不能用這個位置	Questa posizione non può essere usata
+備份什麼	Cosa salvare
+備份到哪裡	Dove salvare
+多久備份一次	Ogni quanto
+確認	Conferma
+不能寫入：請檢查權限，或選別的位置	Non scrivibile: controlla i permessi o scegli un'altra posizione
+空間可能不夠：預估要 %s（含餘量），只剩 %s	Spazio forse insufficiente: stimati %s (con margine), ne restano %s
+備份在同一顆硬碟上，硬碟壞掉就一起不見——最好選外接硬碟或另一台電腦	Il backup è sullo stesso disco; se si guasta, si perde tutto. Meglio un disco esterno o un altro computer
+和要備份的資料在同一顆硬碟上，硬碟壞掉就一起不見	È sullo stesso disco dei dati da salvare; se si guasta, si perde tutto
+這個檔案系統（例如 FAT／exFAT）不支援硬連結與權限：會改用「封存模式」（壓縮成 tar 檔）	Questo file system (ad esempio FAT o exFAT) non supporta hard link e permessi: si userà la «modalità archivio» (compressa in tar)
+可以寫入，空間夠	Scrivibile, spazio sufficiente
+外接硬碟	Disco esterno
+磁碟	Disco
+網路位置	Posizione di rete
+本機	Locale
+找不到 pomelo-backup-admin：系統設定的備份需要安裝它	pomelo-backup-admin non trovato: serve per il backup delle impostazioni di sistema
+計畫已儲存，但無法建立排程：%s\n\n沒有 systemd 使用者服務時，可以把這一行加進 crontab（crontab -e）：\n%s\n\n登入時執行 pomelo-backup --run-all-due 也能補跑錯過的備份。	Piano salvato, ma non è stato possibile creare la pianificazione: %s\n\nSenza servizio utente systemd puoi aggiungere questa riga a crontab (crontab -e):\n%s\n\nEseguire pomelo-backup --run-all-due all'accesso recupera anche i backup saltati.
+排程需要手動設定	La pianificazione va impostata a mano
+這個登入工作階段沒有 systemd 使用者服務，所以沒有自動建立排程。\n\n請把這一行加進 crontab（crontab -e）：\n%s\n\n也可以讓登入時執行 pomelo-backup --run-all-due，補跑錯過的備份。	Questa sessione non ha servizi utente systemd, quindi la pianificazione non è stata creata in automatico.\n\nAggiungi questa riga a crontab (crontab -e):\n%s\n\nPuoi anche eseguire pomelo-backup --run-all-due all'accesso per recuperare i backup saltati.
+已儲存，開始第一次備份：%s	Salvato; avvio del primo backup: %s
+已儲存：%s	Salvato: %s
+我的備份	Il mio backup
+要備份什麼？	Cosa vuoi salvare?
+勾選要保護的東西。右邊的大小是估計值，在背景計算，不會卡住畫面。	Spunta ciò che vuoi proteggere. La dimensione a destra è una stima calcolata in background, senza bloccare la finestra.
+已包含在「整個家目錄」裡	Già incluso in «Tutta la cartella personale»
+找不到這個資料夾	Cartella non trovata
+需要管理員同意	Serve il consenso dell'amministratore
+估計中…	Stima in corso…
+自訂資料夾	Cartelle personalizzate
+＋ 新增資料夾…	＋ Aggiungi cartella…
+移除	Rimuovi
+可以加入任何資料夾；沒有加也沒關係。	Puoi aggiungere qualsiasi cartella; non è obbligatorio.
+不備份這些	Non salvare questi
+快取、垃圾桶、虛擬機與容器的大型映像檔預設不備份（那些請在各自的程式裡備份）	Cache, cestino e immagini grandi di macchine virtuali e container non vengono salvati in via predefinita (salvali dai rispettivi programmi).
+新增排除規則，例如 *.iso 或 node_modules（萬用字元 * ?，不是正規表示式）	Aggiungi una regola di esclusione, ad esempio *.iso o node_modules (caratteri jolly * ?, non espressioni regolari)
+新增	Aggiungi
+這個規則不合法（不能以空白或 + - ! # ; : 開頭）	Questa regola non è valida (non può iniziare con spazio o + - ! # ; :)
+還原預設	Ripristina predefiniti
+大檔案：	File grandi:
+要備份到哪裡？	Dove salvare il backup?
+最好是另一顆硬碟（例如外接硬碟）；和資料在同一顆硬碟上，硬碟壞掉時就一起不見。	L'ideale è un altro disco (ad esempio esterno); sullo stesso disco dei dati, se si guasta si perde tutto.
+%s　可用 %s／共 %s　%s	%s　%s liberi su %s　%s
+沒有偵測到外接硬碟。插上硬碟之後按「重新偵測」，或選下面的自訂位置。	Nessun disco esterno rilevato. Collegalo e premi «Rileva di nuovo», oppure scegli qui sotto una posizione personalizzata.
+重新偵測	Rileva di nuovo
+選擇其他資料夾…	Scegli un'altra cartella…
+網路位置請先掛載（SMB、NFS、sshfs）再選它；SSH 目的地目前還不支援。	Monta prima le posizioni di rete (SMB, NFS, sshfs) e poi scegli; le destinazioni SSH non sono ancora supportate.
+備份格式	Formato del backup
+快照（建議）	Istantanea (consigliato)
+封存檔（tar＋壓縮）	Archivio (tar + compressione)
+每次備份是一個完整的資料夾，用檔案管理員就能瀏覽；沒有變的檔案共用硬連結，不佔額外空間。	Ogni backup è una cartella completa che puoi sfogliare con File; i file invariati condividono hard link e non occupano spazio in più.
+每次備份壓縮成一個 .tar 檔，可以選擇加密；不需要檔案系統支援硬連結，但每次都是完整備份，比較佔空間。	Ogni backup viene compresso in un unico file .tar, con cifratura facoltativa; non servono hard link nel file system, ma ogni backup è completo e occupa più spazio.
+多久備份一次，保留多久？	Ogni quanto e per quanto tempo conservare?
+時間到會由系統排程自動備份；電腦關機時錯過的，開機後會補跑。	All'ora stabilita il backup parte dalla pianificazione di sistema; se il computer era spento, recupera all'avvio.
+頻率	Frequenza
+每小時	Ogni ora
+每天	Ogni giorno
+每週	Ogni settimana
+每月	Ogni mese
+手動	Manuale
+週一	Lun
+週二	Mar
+週三	Mer
+週四	Gio
+週五	Ven
+週六	Sab
+週日	Dom
+星期	Giorno della settimana
+%d 日	Giorno %d
+每小時的第	Ogni ora, al minuto
+%d 分	%d min
+時間	Ora
+預設凌晨 2 點，電腦通常沒人用	Predefinito: le 2 di notte, quando di solito il computer non si usa
+備份用的外接硬碟插上之後，每 30 分鐘內會偵測到並備份一次（目的地沒接上時會立刻結束，不耗電）。一次插上只備份一次。	Quando colleghi il disco esterno del backup, entro 30 minuti viene rilevato e parte un backup (se la destinazione non è collegata termina subito, senza consumare energia). Un solo backup per collegamento.
+不自動備份，需要時按「立即備份」。很容易忘記，建議選一個頻率。	Nessun backup automatico; premi «Esegui backup ora» quando serve. È facile dimenticarsene, quindi meglio scegliere una frequenza.
+保留多久	Quanto conservare
+每天一份，保留最近	Uno al giorno, conserva gli ultimi
+每週一份，保留	Uno a settimana, conserva
+%d 週	%d settimane
+每月一份，保留	Uno al mese, conserva
+%d 月	%d mesi
+封存模式每份都是完整的壓縮檔，保留 %d 份大約會佔用 %s（沒壓縮前的資料量乘以份數）。	In modalità archivio ogni backup è un archivio compresso completo; conservarne %d occuperà circa %s (i dati non compressi per il numero di backup).
+大約會佔用 %s ～ %s：第一份是全部資料，之後只多出有變動的檔案（沒變的共用硬連結）。照每天約 5%% 的檔案有變動估計。	Occuperà circa da %s a %s: il primo contiene tutti i dati, i successivi solo i file modificati (quelli invariati condividono hard link). Stima basata sul 5%% dei file modificati al giorno.
+空間不足時，自動刪掉最舊的快照（預設關閉）	Se manca spazio, elimina automaticamente le istantanee più vecchie (disattivato in via predefinita)
+關閉時，空間不夠就停止備份並通知你，不會動既有的備份。	Se è disattivato, quando manca spazio il backup si ferma e ricevi un avviso, senza toccare i backup esistenti.
+其他選項	Altre opzioni
+只在插電時備份	Fai backup solo con alimentazione collegata
+低優先權（不拖慢你正在做的事）	Priorità bassa (non rallenta quello che stai facendo)
+備份後快速驗證（比對檔案數與抽樣內容）	Verifica rapida dopo il backup (confronta numero di file e un campione di contenuto)
+通知	Notifiche
+只在失敗時	Solo in caso di errore
+每次都通知	Sempre
+不通知	Mai
+用密碼加密（gpg）	Cifra con password (gpg)
+加密只能用在「封存檔」格式（上一步可以選）；也可以把備份放在已加密的硬碟上。	La cifratura funziona solo con il formato «archivio» (si sceglie nel passaggio precedente); puoi anche mettere il backup su un disco già cifrato.
+密碼不會存在這台電腦上，每次備份與還原都要你輸入；忘記就無法找回。加密的備份只能手動執行。	La password non viene salvata su questo computer: va inserita a ogni backup e ripristino, e se la dimentichi non si recupera. I backup cifrati si eseguono solo a mano.
+計畫名稱	Nome del piano
+例如：文件 → 外接硬碟	Ad esempio: Documenti → disco esterno
+看一下摘要，沒問題就儲存。之後隨時可以在備份頁修改。	Controlla il riepilogo e, se va bene, salva. Potrai modificarlo in qualsiasi momento dalla pagina dei backup.
+%s　（%s%s）	%s　(%s%s)
+備份到	Salva in
+格式	Formato
+快照（可用檔案管理員瀏覽）	Istantanea (si può sfogliare con File)
+封存檔，加密	Archivio, cifrato
+多久一次	Ogni quanto
+保留	Retention
+最近 %d 天每天一份、%d 週每週一份、%d 個月每月一份	Ultimi %d giorni uno al giorno, %d settimane uno a settimana, %d mesi uno al mese
+第一次備份	Primo backup
+約 %s（依硬碟速度而定；之後只傳有變動的檔案，通常很快）	Circa %s (dipende dalla velocità del disco; poi si trasferiscono solo i file modificati, di solito molto in fretta)
+1 分鐘內	Meno di 1 minuto
+不備份	Non salvare
+%d 項排除規則%s	%d regole di esclusione%s
+，並略過大檔案	, saltando i file grandi
+你勾選了「系統設定」：按儲存後會跳出管理員密碼視窗，由 pomelo-backup-admin 安裝每天一次的匯出（只讀 /etc 與套件清單）。不同意的話，這一項就不會有內容，其他備份照常進行。	Hai spuntato «Impostazioni di sistema»: dopo il salvataggio comparirà la finestra della password di amministratore e pomelo-backup-admin installerà un'esportazione giornaliera (legge solo /etc e l'elenco dei pacchetti). Se non acconsenti, questa voce resterà vuota e il resto del backup procede normalmente.
+加密的備份只能手動執行（按「立即備份」會問你密碼）。記好密碼：忘記就無法找回。	I backup cifrati si eseguono solo a mano («Esegui backup ora» chiederà la password). Ricorda bene la password: se la dimentichi non si recupera.
+編輯備份計畫	Modifica piano di backup
+上一步	Indietro
+下一步	Avanti
+請至少選一項要備份的東西	Scegli almeno una cosa da salvare
+請選一個可以用的備份位置	Scegli una destinazione utilizzabile
+只儲存	Solo salva
+儲存並現在備份第一次	Salva e fai subito il primo backup
+今天	Oggi
+明天	Domani
+昨天	Ieri
+%ld 秒	%ld s
+%ld 分鐘	%ld min
+%ld 小時	%ld h
+自動備份與還原	Backup e ripristino automatici
+排程：systemd	Pianificazione: systemd
+排程：手動／cron	Pianificazione: manuale / cron
+不常駐：到時間才執行	Non resta in esecuzione: parte solo all'ora stabilita
+計畫代號只能用小寫英文、數字與連字號（最長 32 字）	L'identificativo del piano può contenere solo lettere minuscole, numeri e trattini (massimo 32 caratteri)
+計畫名稱不能是空的，也不能含換行	Il nome del piano non può essere vuoto né contenere a capo
+請至少選一個要備份的資料夾	Scegli almeno una cartella da salvare
+要備份的資料夾太多	Troppe cartelle da salvare
+排除規則不合法：%s	Regola di esclusione non valida: %s
+檔案大小上限不合理	Limite di dimensione dei file non valido
+網路位置要寫成 使用者@主機:/路徑	La posizione di rete va scritta come utente@host:/percorso
+備份位置：%s	Destinazione: %s
+掛載點：%s	Punto di mount: %s
+備份位置必須在掛載點之內	La destinazione deve trovarsi dentro il punto di mount
+不認得的備份位置種類	Tipo di destinazione sconosciuto
+不認得的備份格式	Formato di backup sconosciuto
+加密只能用在封存模式	La cifratura funziona solo in modalità archivio
+不認得的備份頻率	Frequenza di backup sconosciuta
+時間不合理	Ora non valida
+星期或日期不合理（每月只能選 1～28 日）	Giorno della settimana o data non validi (ogni mese si può scegliere solo dal 1 al 28)
+保留數量不合理	Numero di conservazione non valido
+頻寬限制不合理	Limite di banda non valido
+加密的備份需要你輸入密碼，所以只能手動執行（密碼不會存在電腦上）	I backup cifrati richiedono l'inserimento della password, quindi si eseguono solo a mano (la password non viene salvata sul computer)
+無法建立設定資料夾	Impossibile creare la cartella delle impostazioni
+無法寫入設定檔	Impossibile scrivere il file di configurazione
+計畫代號不合法	Identificativo del piano non valido
+找不到這個備份計畫	Piano di backup non trovato
+這個設定檔是比較新的版本，請更新 Pomelo	Questo file di configurazione è di una versione più recente; aggiorna Pomelo
+設定檔損壞：代號與檔名不符	File di configurazione danneggiato: l'identificativo non corrisponde al nome del file
+設定檔損壞或內容不合法：%s	File di configurazione danneggiato o con contenuto non valido: %s
+加密的封存檔需要密碼才能檢查內容（只確認檔案存在）	Un archivio cifrato richiede la password per controllarne il contenuto (si conferma solo che esiste)
+封存檔損壞，無法解壓縮	Archivio danneggiato, impossibile estrarlo
+封存檔完整	Archivio integro
+驗證發現問題：%d 個抽樣檔案與來源不同、少了 %d 個檔案	La verifica ha trovato problemi: %d file del campione diversi dall'origine e %d file mancanti
+快速驗證通過：檔案數相符，抽樣 %d 個檔案內容一致	Verifica rapida superata: il numero di file corrisponde e %d file del campione hanno lo stesso contenuto
+完整驗證：%d 個檔案內容與來源不同、%d 個來源檔案不在快照裡（可能是備份之後來源改過，也可能是快照損壞，請看清單）	Verifica completa: %d file con contenuto diverso dall'origine e %d file di origine assenti dall'istantanea (l'origine potrebbe essere cambiata dopo il backup, oppure l'istantanea è danneggiata; guarda l'elenco)
+完整驗證通過：快照與目前的來源完全一致	Verifica completa superata: l'istantanea coincide esattamente con l'origine attuale
+無法讀取備份	Impossibile leggere il backup
+無法寫入	Impossibile scrivere
+寫入失敗	Scrittura non riuscita
+無法完成	Impossibile completare
+無法建立「還原前備份」資料夾	Impossibile creare la cartella «backup prima del ripristino»
+無法把現有的檔案移到還原前備份	Impossibile spostare il file attuale nel backup prima del ripristino
+無法建立資料夾	Impossibile creare la cartella
+無法建立符號連結	Impossibile creare il collegamento simbolico
+路徑不合法：%s	Percorso non valido: %s
+快照裡沒有這個項目：%s	Questo elemento non è nell'istantanea: %s
+路徑跑出快照之外：%s	Il percorso esce dall'istantanea: %s
+無法建立暫存資料夾	Impossibile creare la cartella temporanea
+這個封存檔有加密，需要密碼	Questo archivio è cifrato e richiede la password
+找不到封存檔	Archivio non trovato
+無法解開封存檔（密碼錯誤或檔案損壞）	Impossibile estrarre l'archivio (password errata o file danneggiato)
+無法解開封存檔	Impossibile estrarre l'archivio
+找不到備份資料夾	Cartella di backup non trovata
+快照不是資料夾（或是符號連結），不會刪除	L'istantanea non è una cartella (o è un collegamento simbolico); non verrà eliminata
+路徑不合法	Percorso non valido
+快照路徑跑出備份資料夾之外，不會刪除	Il percorso dell'istantanea esce dalla cartella di backup; non verrà eliminata
+這份快照沒有 Pomelo 備份的標記檔，不會刪除	Questa istantanea non ha il file marcatore di Pomelo Backup; non verrà eliminata
+無法刪除這份快照	Impossibile eliminare questa istantanea
+刪除快照時發生錯誤	Errore durante l'eliminazione dell'istantanea
+無法建立 systemd 使用者單元資料夾	Impossibile creare la cartella delle unità utente systemd
+無法寫入單元檔	Impossibile scrivere il file unità
+無法寫入排程	Impossibile scrivere la pianificazione
+systemctl 無法啟用定時器（這個登入工作階段可能沒有 systemd 使用者服務）	systemctl non è riuscito ad attivare il timer (questa sessione potrebbe non avere servizi utente systemd)
+備份用的硬碟已經 %ld 天沒有接上	Il disco del backup non è collegato da %ld giorni
+「%s」要接上備份位置才會備份。	«%s» viene salvato solo se la destinazione è collegata.
+「%s」超過 %d 天沒有成功備份。	«%s» non ha un backup riuscito da più di %d giorni.
+剛剛	Adesso
+%ld 分鐘前	%ld minuti fa
+%ld 小時前	%ld ore fa
+%ld 天前	%ld giorni fa
+路徑是空的	Il percorso è vuoto
+必須是完整路徑（以 / 開頭）	Deve essere un percorso completo (che inizia con /)
+路徑太長	Il percorso è troppo lungo
+不能使用根目錄	Non si può usare la cartella radice
+路徑含有換行或控制字元	Il percorso contiene a capo o caratteri di controllo
+路徑不能包含「..」	Il percorso non può contenere «..»
+從備份還原此檔案的舊版本…	Ripristina una versione precedente di questo file dal backup…

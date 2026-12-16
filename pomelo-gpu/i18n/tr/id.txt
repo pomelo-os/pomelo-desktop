@@ -1,0 +1,342 @@
+1|Suhu terlalu tinggi
+2|Sekarang %.0f °C, sudah mencapai %d °C atau lebih
+3|GPU yang terlalu panas akan menurunkan kecepatannya sendiri, pada kasus parah bisa hang, dan panas berkepanjangan memperpendek umurnya.
+4|Turunkan beban dulu (hentikan pekerjaan komputasi yang tidak perlu). Bersihkan debu pada casing dan kipas, pastikan kipas berputar dan sirkulasi udara baik; angkat laptop agar lebih dingin.
+5|Suhu agak tinggi
+6|Sekarang %.0f °C, di atas %d °C
+7|Saat suhu tinggi, GPU bisa mulai menurunkan kecepatan dan kinerja memburuk.
+8|Periksa sirkulasi udara casing dan kipas, bersihkan debu; untuk pekerjaan beban penuh yang lama, pertimbangkan membatasi daya atau menambah pendinginan.
+9|Memori video hampir penuh
+10|%.0f%% terpakai, di atas %d%%
+11|Saat memori video habis, program menampilkan error «out of memory» atau dipaksa keluar, dan layar bisa membeku.
+12|Buka halaman «Proses», cari program yang paling banyak memakai lalu tutup; atau bongkar model yang tidak perlu di halaman «Model AI»; gunakan model lebih kecil, resolusi atau ukuran batch lebih rendah.
+13|Pemakaian memori video tinggi
+14|Memuat satu model lagi atau memulai pekerjaan besar mungkin tidak muat lagi.
+15|Perhatikan program dan model mana yang memakainya (halaman «Proses» dan «Model AI») dan tutup yang tidak perlu.
+16|Diperlambat karena terlalu panas
+17|Driver melaporkan: %s
+18|GPU menurunkan clock sendiri untuk mendinginkan diri, sehingga kinerja komputasi dan game turun jelas.
+19|Perbaiki pendinginan (debu, kipas, aliran udara); jika sering terjadi, sesuaikan kurva kipas atau turunkan batas daya (alat ini hanya membaca, tidak mengubah apa pun).
+20|Diperlambat oleh batas daya
+21|Daya mencapai batasnya dan clock ditahan; ini umum saat komputasi beban penuh, tetapi jika tidak diharapkan, periksa catu daya dan pengaturan.
+22|Pastikan catu daya dan kabel daya terpasang dengan baik; jika batas itu tidak disengaja, periksa pengaturannya dengan alat resmi NVIDIA (alat ini tidak pernah mengubahnya).
+23|Kipas tidak berputar tetapi suhu tinggi
+24|Kipas 0 RPM, suhu %.0f °C
+25|Kipas berhenti saat sangat panas berarti GPU bisa terlalu panas dengan sangat cepat.
+26|Pastikan kipas tidak tersangkut dan konektor tidak longgar; jika kipas rusak, segera hentikan beban berat lalu perbaiki atau ganti.
+27|Error ECC pada memori video
+28|Error yang tidak dapat dikoreksi sejauh ini: %.0f
+29|Error ECC berarti memori video mungkin bermasalah dan hasil komputasi bisa tidak dapat diandalkan.
+30|Mulai ulang dan amati apakah jumlahnya terus bertambah; jika ya, hubungi penyedia untuk pengujian perangkat keras atau penggantian.
+31|Lebar PCIe berkurang
+32|Sekarang x%.0f, maksimum x%d
+33|Tautan PCIe yang lebih sempit memperlambat transfer data; penyebab umum adalah kartu tidak terpasang rapat atau masalah slot.
+34|Matikan, pasang ulang kartu dan pastikan berada di slot yang terhubung langsung ke CPU; jika tetap terjadi, lihat manual motherboard.
+35|Ada GPU NVIDIA tetapi driver belum dimuat
+36|%s
+37|Tanpa driver, GPU tidak bisa dipakai untuk komputasi atau akselerasi 3D penuh, dan pemakaian serta suhu tidak bisa dibaca.
+38|Halaman «Bantuan driver» berisi cara pemasangan resmi tiap distribusi (driver proprietary NVIDIA bukan perangkat lunak bebas; memasangnya atau tidak adalah keputusan Anda).
+39|Menggunakan driver sumber terbuka nouveau
+40|nouveau tidak bisa menampilkan informasi pemakaian lengkap, kinerjanya lebih rendah, dan tidak bisa menjalankan CUDA.
+41|Untuk fitur lengkap, lihat halaman «Bantuan driver» tentang cara memasang driver resmi NVIDIA (perangkat lunak proprietary, pilihan Anda).
+42|Tidak dapat berkomunikasi dengan driver NVIDIA
+43|Driver tidak berfungsi dengan benar, sehingga pemakaian dan status GPU tidak bisa dibaca dan program komputasi tidak bisa berjalan.
+44|Penyebab umum: modul driver tidak dibangun ulang setelah pembaruan kernel, Secure Boot memblokir modul yang belum ditandatangani, atau versi driver dan pustaka berbeda (mulai ulang setelah pembaruan). Lihat perintah pemeriksaan di halaman «Bantuan driver».
+45|GPU terputus
+46|GPU hilang dari sistem (GPU has fallen off the bus), biasanya masalah perangkat keras atau daya.
+47|Mulai ulang; jika masih terjadi, periksa kabel daya, slot, dan pendinginan, serta cari error Xid di dmesg.
+48|%s terdeteksi, tetapi driver NVIDIA belum dimuat
+49|%s memakai nouveau
+50|nvidia-smi tidak dapat berkomunikasi dengan driver
+51|(GPU NVIDIA tidak terdeteksi; mungkin hanya sisa paket driver)
+52|Tidak ada GPU terdeteksi
+53|%d GPU berfungsi normal
+54|%s (GPU %d)
+55|Masalah: %s
+56|Perlu perhatian: %s
+57|GPU terintegrasi
+58|GPU virtual
+59|GPU terpisah
+60|Dilaporkan layanan
+61|Dari baris perintah
+62|Perkiraan
+63|Kemungkinan muat
+64|Tidak muat di satu GPU, mungkin dibagi ke beberapa GPU
+65|Kemungkinan tidak muat (perlu offload ke CPU)
+66|Tidak diketahui
+67|Menggunakan driver sumber terbuka nouveau: informasi pemakaian tidak lengkap dan kinerja lebih rendah
+68|Driver belum dimuat, hanya model yang dapat ditampilkan
+69|Hanya nama dan clock; pemakaian diperkirakan dari RC6/fdinfo; memori video dipakai bersama sistem
+70|GPU mesin virtual, tidak ada data pemakaian
+71|Hanya nama dan driver, tidak ada data pemakaian
+72|Dipakai bersama sistem
+73|Sumber data
+74|Driver NVIDIA
+75|%d GPU, memori video %s / %s, total daya %.0f W
+76|Tidak dapat berkomunikasi dengan driver
+77|Pemakaian
+78|Memori video
+79|Suhu
+80|Kipas
+81|Daya
+82|Clock
+83|Memori
+84|Status kinerja
+85|Alasan penurunan kecepatan
+86|Layar terhubung
+87|Peringatan:
+88|Sedang dimuat: %d model, memakai %s memori video
+89|Tidak diketahui
+90|Izin administrator diperlukan untuk melihat semua proses
+91|Nama
+92|Pengguna
+93|Jenis
+94|Kontainer / layanan
+95|Komputasi + grafis
+96|Grafis
+97|Komputasi
+98|Tidak ada proses yang memakai GPU
+99|Sedang dimuat:
+100|Tidak ada model yang sedang dimuat
+101|Terpasang:
+102|Tidak ada model terpasang yang ditemukan
+103|pomelo-gpu — pemantau GPU (hanya baca)
+104|Kode keluar: 0 normal, 1 peringatan, 2 masalah, 3 tidak ada GPU
+105|Opsi tidak dikenal
+106|Pemakaian GPU
+107|Pengendali memori
+108|Clock grafis
+109|Ringkasan
+110|Proses
+111|Model AI
+112|Bantuan driver
+113|Pengaturan
+114|Disalin
+115|Terintegrasi
+116|Virtual
+117|Terpisah
+118|Pemantau GPU
+119|Pemakaian · suhu · model AI
+120|Dijeda
+121|Menyegarkan…
+122|Masalah
+123|Perhatian
+124|Normal
+125|Buka bantuan driver
+126|Tidak ada data
+127|Diturunkan
+128|Salin ringkasan
+129|Lihat detail
+130|Segarkan
+131|Lanjutkan pengambilan sampel
+132|Jeda pengambilan sampel
+133|Pengaturan…
+134|Membaca data GPU…
+135|Total daya
+136|Model dimuat
+137|Memeriksa driver NVIDIA (nvidia-smi)…
+138|Lihat proses
+139|Lihat model AI
+140|Lihat detail dan tren
+141|Rekomendasi
+142|Mengapa penting
+143|Yang perlu dilakukan
+144|Memuat…
+145|nvidia-smi terpasang tetapi tidak dapat berkomunikasi dengan driver, dan tidak ada GPU lain yang terdeteksi.
+146|Tidak ada GPU terdeteksi. Jika ini mesin virtual, mungkin tidak menyediakan GPU.
+147|Izin administrator diperlukan untuk melihat semua proses (di halaman «Proses» Anda dapat melihatnya dengan izin administrator)
+148|60 dtk lalu
+149|10 mnt lalu
+150|Sekarang
+151|Mengumpulkan data…
+152|Tidak ada yang digambar (pilih metrik di bawah)
+153|%d mnt lalu
+154|%d dtk lalu
+155|Ekspor CSV
+156|Diekspor ke %s
+157|Ekspor gagal
+158|Ekspor gambar
+159|‹ Ringkasan
+160|60 detik terakhir
+161|10 menit terakhir
+162|Ekspor PNG
+163|Lanjutkan
+164|Jeda
+165|Rata-rata
+166|Maks
+167|Semua kolom
+168|Model
+169|Vendor
+170|Driver
+171|CUDA (didukung driver)
+172|Kemampuan komputasi
+173|Alamat PCI
+174|Versi VBIOS
+175|Perangkat DRM
+176|kosong
+177|GTT (memori sistem)
+178|Pemakaian encoder
+179|Pemakaian decoder
+180|Kecepatan kipas
+181|Batas daya
+182|Batas clock grafis
+183|Clock SM
+184|Clock memori
+185|Batas clock memori
+186|Throughput PCIe
+187|Aktif
+188|Nonaktif
+189|Error ECC yang tidak dapat dikoreksi
+190|Tidak ada
+191|Catatan
+192|Instans MIG
+193|Proses yang memakai GPU ini
+194|Tidak ada proses yang memakai GPU ini
+195|Batal
+196|Tutup %s (PID %d)?\n\nProgram menerima permintaan keluar (SIGTERM) dan dapat menyimpan datanya sebelum keluar.
+197|Paksa tutup %s (PID %d)?\n\nIni menghentikannya seketika (SIGKILL); data yang belum disimpan akan hilang.
+198|Tutup
+199|Paksa tutup
+200|Konfirmasi sekali lagi: paksa tutup dapat menghilangkan data. Yakin?
+201|Ya, paksa tutup
+202|Terkirim
+203|Proses ini milik orang lain (atau sistem). Izin administrator diperlukan dan proses baru diakhiri setelah autentikasi. Lanjutkan?
+204|Gunakan izin administrator
+205|Terkirim (menunggu autentikasi administrator)
+206|Proses yang memakai GPU (NVIDIA dari driver, AMD/Intel dari fdinfo di /proc)
+207|Hanya menampilkan
+208|Dibaca dengan izin administrator (hanya PID, nama, dan memori video)
+209|Menunggu autentikasi…
+210|Lihat dengan izin administrator
+211|Porsi
+212|Salin PID
+213|Salin baris perintah
+214|Tutup proses…
+215|Paksa tutup…
+216|Lihat di pemantau sistem
+217|Lihat kontainernya
+218|Hapus filter
+219|Hanya tampilkan proses ini
+220|Tidak ada proses yang cocok
+221|Saat ini tidak ada proses yang memakai GPU
+222|Tampilan administrator (hanya PID, nama, dan memori video)
+223|Sedang dimuat: %d model (pemakaian memori video tidak diketahui)
+224|Ollama: berjalan
+225|Ollama: layanan dimulai tetapi tidak merespons
+226|Ollama: terpasang, belum berjalan
+227|Layanan Ollama tidak terdeteksi; hanya komputer ini yang diperiksa (127.0.0.1 dan UNIX socket), jaringan tidak pernah dipindai
+228|Mendeteksi…
+229|Di GPU
+230|Menetap
+231|Dibongkar dalam %ld menit
+232|Dibongkar dalam %ld detik
+233|Bongkar
+234|Bongkar %s?\n\nIni meminta Ollama mengeluarkannya dari memori video (keep_alive=0); berkas model tidak dihapus.
+235|Dibongkar
+236|Salin jalur
+237|Salin nama
+238|Tampilkan di pengelola berkas
+239|Terpasang (belum dimuat): %d
+240|Tidak ada model terpasang yang ditemukan (Ollama, Hugging Face, folder .gguf, LM Studio)
+241|Perkiraan ini kasar: ukuran model ditambah sekitar 10%  dan cadangan cache KV 512 MiB, dibandingkan dengan memori video yang kosong saat ini; kebutuhan sebenarnya juga bergantung pada panjang konteks dan ukuran batch.
+242|Semuanya hanya baca: hanya nama dan ukuran berkas yang dibaca, tidak pernah isi model, dan model tidak pernah dimuat atau dihapus. Deteksi hanya berhubungan dengan komputer ini (127.0.0.1 dan UNIX socket) dengan batas waktu 1 detik.
+243|Salin perintah
+244|Driver NVIDIA tidak bermasalah, atau komputer ini tidak punya GPU NVIDIA. Di bawah ini perintah pemeriksaan bila diperlukan.
+245|Komputer ini
+246|Cara pemasangan resmi per distribusi
+247|Secure Boot: %s
+248|Aktif
+249|Nonaktif
+250|Perintah pemeriksaan (hanya teks, tidak pernah dijalankan otomatis)
+251|Driver proprietary NVIDIA bukan perangkat lunak bebas: Pomelo tidak menyertakan, mengemas, atau mengunduhnya dan tidak pernah memasangnya otomatis; memasangnya atau tidak adalah keputusan Anda. Perintah hanya untuk disalin dan tidak pernah dijalankan oleh program ini.
+252|Pengambilan sampel
+253|Interval pengambilan sampel
+254|Otomatis: coba NVML dulu (efisien), gunakan nvidia-smi jika tidak ada atau gagal
+255|Otomatis
+256|Hanya NVML
+257|Hanya nvidia-smi
+258|Ambang peringatan
+259|Suhu: perhatian (oranye)
+260|Suhu: kritis (merah)
+261|Memori video: perhatian (oranye)
+262|Memori video: kritis (merah)
+263|Hal yang perlu diingatkan
+264|Notifikasi
+265|Ingatkan dengan notifikasi desktop saat ada peringatan
+266|Peringatan yang sama hanya diberitahukan sekali per 30 menit; diperiksa hanya saat jendela terbuka
+267|Periksa juga secara berkala saat jendela tertutup (opsional)
+268|Pindai port layanan AI lokal yang umum
+269|8000, 8080, 1234, 5000, 7860; secara bawaan hanya Ollama dan port proses yang dikenal yang ditanyai
+270|Izinkan pengelolaan model Ollama
+271|Tombol «Bongkar» hanya muncul bila ini aktif (dengan konfirmasi; penghapusan tidak pernah ditawarkan)
+272|Folder model tambahan
+273|Pisahkan beberapa folder dengan titik dua
+274|Program ini sepenuhnya hanya baca: tidak pernah mengubah kecepatan kipas, batas daya, atau clock, dan semua data tetap di komputer ini tanpa pernah diunggah.
+275|Tidak ada GPU terdeteksi.
+276|Jika ini mesin virtual, mungkin tidak menyediakan GPU; pada mesin fisik pastikan kartu terpasang rapat dan jalankan lspci | grep -i vga.
+277|Menggunakan driver sumber terbuka nouveau: informasi pemakaian tidak lengkap dan kinerja lebih rendah.
+278|%s terdeteksi, tetapi driver NVIDIA belum dipasang (driver menyertakan nvidia-smi).
+279|Kemungkinan penyebab:
+280|Driver NVIDIA belum dipasang
+281|Menggunakan driver sumber terbuka nouveau (tanpa informasi pemakaian lengkap)
+282|DKMS tidak membangun ulang modul driver setelah pembaruan kernel
+283|Secure Boot memblokir modul kernel yang belum ditandatangani
+284|Driver proprietary NVIDIA bukan perangkat lunak bebas; Pomelo tidak menyertakan, mengunduh, atau memasangnya otomatis, dan memasangnya atau tidak adalah keputusan Anda. Di bawah ini cara pemasangan resmi per distribusi, hanya dicantumkan sebagai perintah untuk disalin; tidak ada yang dijalankan otomatis.
+285|Perlu mulai ulang setelah pemasangan.
+286|atau pilih versi
+287|versi
+288|Repositori resmi Ubuntu (restricted)
+289|Aktifkan dulu contrib / non-free / non-free-firmware di sumber perangkat lunak
+290|Repositori non-free Debian (harus diaktifkan dulu)
+291|RPM Fusion adalah repositori pihak ketiga
+292|RPM Fusion nonfree (repositori pihak ketiga)
+293|Repositori CUDA resmi NVIDIA (repositori pihak ketiga; kmod-nvidia dari ELRepo juga bisa)
+294|Repositori CUDA resmi NVIDIA atau ELRepo (repositori pihak ketiga)
+295|Pasang driver NVIDIA sesuai dokumentasi resmi distribusi Anda
+296|Secure Boot aktif: pemasangan meminta Anda membuat kata sandi; pada mulai ulang berikutnya pilih «Enroll MOK» di layar biru dan masukkan kata sandi itu agar modul driver dapat dimuat.
+297|%s dan nvidia-smi (%s) terdeteksi, tetapi tidak dapat berkomunikasi dengan driver.
+298|nvidia-smi (%s) terpasang tetapi tidak dapat berkomunikasi dengan driver; tidak ada GPU NVIDIA di antara perangkat PCI komputer ini, mungkin hanya sisa paket driver.
+299|Pesan dari nvidia-smi:
+300|Modul driver belum dimuat (coba mulai ulang dulu)
+301|Secure Boot memblokir modul kernel yang belum ditandatangani (perlu pendaftaran MOK)
+302|Versi driver dan kernel atau pustaka berbeda (belum mulai ulang sejak pembaruan)
+303|Driver sumber terbuka nouveau bertentangan dengan driver proprietary
+304|Secure Boot aktif; kemungkinan besar modul belum ditandatangani atau MOK belum didaftarkan.
+305|Layanan tidak merespons, ditentukan dari baris perintah
+306|Ditentukan dari nama proses, berkas model tidak ditemukan
+307|Folder
+308|NVML_ERROR_DRIVER_NOT_LOADED: driver NVIDIA belum dimuat
+309|NVML_ERROR_LIB_RM_VERSION_MISMATCH: versi driver dan pustaka berbeda (biasanya belum mulai ulang setelah pembaruan)
+310|Inisialisasi NVML gagal
+311|libnvidia-ml.so.1 tidak ditemukan
+312|Pustaka tidak memiliki nvmlInit
+313|Terlalu banyak GPU
+314|Proses ini tidak dapat diakhiri
+315|Tidak ada izin (proses pengguna lain memerlukan izin administrator)
+316|Proses sudah tidak ada
+317|nvidia-smi tidak ditemukan
+318|nvidia-smi tidak mengembalikan data GPU
+319|nvidia-smi habis waktu (tidak merespons)
+320|nvidia-smi dihentikan
+321|Penurunan kecepatan termal oleh perangkat keras
+322|Penurunan kecepatan termal oleh perangkat lunak
+323|Penurunan kecepatan power brake
+324|Penurunan kecepatan oleh perangkat keras
+325|Clock aplikasi ditetapkan
+326|Sync boost
+327|Pengaturan clock layar
+328|GPU
+329|Pemakaian GPU, memori video, suhu, dan model AI
+330|Buka pemantau GPU
+331|%s: memori video terpakai %.0f%%
+332|%s: pemakaian GPU %.0f%%
+333|Suhu GPU %.0f °C
+334|%s: driver melaporkan penurunan kecepatan karena %s
+335|terlalu panas
+336|Memori video GPU hampir penuh (%2$.0f%% terpakai)
+337|Saat memori video menipis, program yang memakai GPU (layar, game, model AI) menjadi lambat atau crash. Buka pemantau GPU untuk melihat program atau model AI mana yang memakainya dan tutup yang tidak perlu.
+338|Buka pemantau GPU
+339|GPU berbeban penuh (pemakaian %2$.0f%%)
+340|Ada program yang memakai GPU sepenuhnya, sehingga layar dan program GPU lain bisa melambat. Buka pemantau GPU untuk melihat program mana.
+341|GPU diperlambat karena terlalu panas atau batas daya
+342|GPU menurunkan clock untuk mendinginkan diri atau membatasi daya, sehingga kinerja komputasi dan grafis turun jelas. Periksa pendinginan (debu, kipas, aliran udara); batas daya ditentukan oleh driver atau pengaturan.

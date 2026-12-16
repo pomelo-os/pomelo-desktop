@@ -1,0 +1,26 @@
+[Desktop Entry]
+Name=Paint
+Name[zh_TW]=繪圖
+Name[zh_CN]=画图
+Name[ja]=ペイント
+Name[ko]=그림판
+Name[fr]=Dessin
+Name[de]=Malen
+Name[es]=Dibujo
+Name[it]=Disegno
+Name[pt_BR]=Desenho
+Name[ru]=Рисование
+Name[vi]=Vẽ
+Name[th]=วาดภาพ
+Name[id]=Gambar
+GenericName=Drawing Program
+GenericName[zh_TW]=繪圖程式
+Comment=畫圖、在截圖或照片上加箭頭與文字、裁切與調整大小
+Comment[en]=Draw pictures, mark up screenshots and photos, crop and resize
+Keywords=paint;draw;drawing;sketch;image;edit;crop;annotate;繪圖;畫圖;畫畫;小畫家;塗鴉;編輯圖片;裁切;標註;
+Exec=pomelo-paint %f
+Icon=pomelo-paint
+Type=Application
+Categories=Graphics;2DGraphics;RasterGraphics;
+MimeType=image/png;image/jpeg;image/bmp;image/x-bmp;image/x-ms-bmp;image/gif;image/webp;image/x-portable-anymap;image/x-portable-pixmap;image/x-portable-graymap;image/x-portable-bitmap;image/tiff;image/svg+xml;
+StartupWMClass=pomelo-paint

@@ -1,0 +1,11 @@
+[Unit]
+Description=Pomelo Host Doctor: weekly light intrusion check
+
+[Timer]
+# 每週一次；沒有常駐行程，時間到才由 systemd 叫起來，檢查完就結束。睡眠期間錯過的不補（Persistent=false）
+OnCalendar=weekly
+RandomizedDelaySec=8h
+Persistent=false
+
+[Install]
+WantedBy=timers.target

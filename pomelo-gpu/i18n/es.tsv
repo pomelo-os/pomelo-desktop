@@ -1,0 +1,340 @@
+# Pomelo GPU Monitor（顯卡監視）— es
+溫度過高	Temperatura demasiado alta
+目前 %.0f °C，已達 %d °C 以上	Ahora %.0f °C, se alcanzaron al menos %d °C
+顯卡太熱會自動降速，嚴重時會當機，長期高溫也會縮短壽命。	Una GPU demasiado caliente se reduce la velocidad sola, puede bloquearse en casos graves, y el calor prolongado acorta su vida útil.
+先降低負載（結束不需要的運算程式）。清理機殼與風扇的灰塵、確認風扇有轉、機殼通風良好；筆電請墊高散熱。	Primero reduzca la carga (cierre los cálculos innecesarios). Limpie el polvo de la caja y los ventiladores, compruebe que giran y que hay buena ventilación; eleve el portátil.
+溫度偏高	Temperatura alta
+目前 %.0f °C，超過 %d °C	Ahora %.0f °C, por encima de %d °C
+溫度偏高時顯卡可能開始降速，效能會變差。	Con temperatura alta la GPU puede empezar a reducir su velocidad y el rendimiento empeora.
+檢查機殼風流與風扇、清理灰塵；長時間滿載的工作可以考慮限制功耗或增加散熱。	Revise la ventilación de la caja y los ventiladores y limpie el polvo; en trabajos largos a plena carga limite la potencia o mejore la refrigeración.
+顯示記憶體快要用完	Memoria de vídeo casi llena
+已使用 %.0f%%，超過 %d%%	%.0f %% usado, por encima de %d %%
+顯示記憶體用完時，程式會出現「out of memory」錯誤或被迫結束，也可能讓畫面卡住。	Cuando se agota la memoria de vídeo, los programas dan errores «out of memory» o se cierran a la fuerza, y la pantalla puede congelarse.
+到「處理程序」頁找出佔用最多的程式並結束它；或到「AI 模型」頁卸載不需要的模型；改用較小的模型或較低的解析度、批次大小。	Abra la página «Procesos», busque el programa que más usa y ciérrelo; o descargue los modelos que no necesite en la página «Modelos de IA»; use un modelo más pequeño, menor resolución o menor tamaño de lote.
+顯示記憶體用量偏高	Uso alto de memoria de vídeo
+再多載入一個模型或開一個大型工作就可能放不下。	Cargar un modelo más o iniciar un trabajo grande podría no caber ya.
+留意是哪些程式與模型佔用（「處理程序」與「AI 模型」頁），不需要的先關閉。	Observe qué programas y modelos la usan (páginas «Procesos» y «Modelos de IA») y cierre lo que no necesite.
+因過熱而降速	Reducida por sobrecalentamiento
+驅動回報：%s	El controlador informa: %s
+顯卡為了降溫自動降低時脈，運算與遊戲效能會明顯下降。	La GPU baja sus frecuencias por sí misma para enfriarse, por lo que el rendimiento de cálculo y de juegos cae notablemente.
+改善散熱（清灰、風扇、通風）；如果長期如此，考慮調整風扇曲線或降低功耗上限（本工具只讀取，不會替你調整）。	Mejore la refrigeración (polvo, ventiladores, flujo de aire); si persiste, ajuste la curva de ventiladores o baje el límite de potencia (esta herramienta solo lee, no cambia nada).
+因功耗上限而降速	Reducida por el límite de potencia
+功耗達到上限，時脈被壓住；滿載運算時這是常見狀況，但若不是預期的就要留意電源與設定。	El consumo llegó a su límite y las frecuencias se mantienen bajas; es habitual a plena carga de cálculo, pero si no lo esperaba, revise la fuente de alimentación y los ajustes.
+確認電源供應器與電源線接好；若不是刻意限制，可用 NVIDIA 官方工具檢查功耗上限設定（本工具不會更改）。	Compruebe que la fuente y los cables de alimentación estén bien conectados; si el límite no es intencionado, revíselo con las herramientas oficiales de NVIDIA (esta herramienta nunca lo cambia).
+風扇沒有轉但溫度偏高	Ventilador parado pero temperatura alta
+風扇 0 RPM，溫度 %.0f °C	Ventilador 0 RPM, temperatura %.0f °C
+風扇停轉又很熱，顯卡可能很快過熱。	Un ventilador parado con mucho calor significa que la GPU puede sobrecalentarse muy rápido.
+確認風扇沒有被卡住、接頭沒鬆脫；若是風扇故障請盡快停止高負載並維修或更換。	Compruebe que el ventilador no esté bloqueado ni el conector suelto; si está averiado, detenga de inmediato las cargas altas y repárelo o sustitúyalo.
+顯示記憶體有 ECC 錯誤	Errores ECC en la memoria de vídeo
+累計無法修正的錯誤：%.0f 次	Errores no corregibles hasta ahora: %.0f
+ECC 錯誤代表顯示記憶體可能有問題，運算結果可能不可靠。	Los errores ECC indican que la memoria de vídeo puede estar defectuosa y que los resultados de cálculo pueden no ser fiables.
+重新啟動後觀察是否持續增加；持續增加請聯絡供應商做硬體檢測或更換。	Reinicie y observe si el número sigue creciendo; si es así, contacte con el proveedor para una prueba de hardware o un reemplazo.
+PCIe 寬度降低	Ancho de PCIe reducido
+目前 x%.0f，最大 x%d	Ahora x%.0f, máximo x%d
+PCIe 頻寬變小會拖慢資料搬運，常見原因是顯卡沒插緊或插槽問題。	Un enlace PCIe más estrecho ralentiza las transferencias; causas habituales: tarjeta mal insertada o problema de la ranura.
+關機後重新插拔顯卡、確認插在 CPU 直連的插槽；仍然如此請查看主機板手冊。	Apague, vuelva a insertar la tarjeta y asegúrese de que esté en una ranura conectada directamente a la CPU; si persiste, consulte el manual de la placa base.
+有 NVIDIA 顯卡但沒有載入驅動	Hay una GPU NVIDIA pero no se ha cargado ningún controlador
+沒有驅動就無法使用顯卡做運算與完整的 3D 加速，也看不到使用率與溫度。	Sin controlador, la GPU no se puede usar para cálculo ni para aceleración 3D completa, y no se pueden leer el uso ni la temperatura.
+到「驅動說明」頁看各發行版的官方安裝方式（NVIDIA 專有驅動不是自由軟體，是否安裝由你決定）。	La página «Ayuda de controladores» muestra el método oficial de instalación de cada distribución (el controlador propietario de NVIDIA no es software libre; instalarlo o no es decisión suya).
+目前使用開源 nouveau 驅動	Usando el controlador libre nouveau
+nouveau 無法顯示完整的用量資訊，效能也比較低，也不能跑 CUDA。	nouveau no puede mostrar toda la información de uso, rinde menos y no puede ejecutar CUDA.
+需要完整功能時，到「驅動說明」頁看如何安裝 NVIDIA 官方驅動（專有軟體，自行決定）。	Para tener todas las funciones, la página «Ayuda de controladores» explica cómo instalar el controlador oficial de NVIDIA (software propietario, decisión suya).
+無法與 NVIDIA 驅動通訊	No se puede comunicar con el controlador de NVIDIA
+驅動沒有正常運作，顯卡的用量與狀態都讀不到，運算程式也跑不起來。	El controlador no funciona bien, así que no se pueden leer el uso ni el estado de la GPU y los programas de cálculo no pueden ejecutarse.
+常見原因：核心更新後驅動模組沒重建、Secure Boot 擋住未簽署的模組、驅動與函式庫版本不一致（升級後要重新開機）。到「驅動說明」頁看檢查指令。	Causas habituales: el módulo del controlador no se reconstruyó tras actualizar el kernel, Secure Boot bloquea el módulo sin firmar, o las versiones del controlador y la biblioteca difieren (reinicie tras actualizar). Vea los comandos de comprobación en «Ayuda de controladores».
+顯卡失去連線	GPU perdida
+顯卡從系統掉了（GPU has fallen off the bus），通常是硬體或供電問題。	La GPU ha desaparecido del sistema (GPU has fallen off the bus), normalmente un problema de hardware o de alimentación.
+重新開機；仍然發生請檢查電源線、插槽與散熱，並查看 dmesg 是否有 Xid 錯誤。	Reinicie; si sigue ocurriendo, revise los cables de alimentación, la ranura y la refrigeración, y busque errores Xid en dmesg.
+偵測到 %s，但沒有載入 NVIDIA 驅動	Se detectó %s, pero no hay controlador NVIDIA cargado
+%s 使用 nouveau	%s usa nouveau
+nvidia-smi 無法與驅動通訊	nvidia-smi no puede comunicarse con el controlador
+（沒有偵測到 NVIDIA 顯示卡，可能只是殘留的驅動套件）	(No se detectó ninguna GPU NVIDIA; puede que solo queden paquetes del controlador)
+沒有偵測到顯示卡	No se detectó ninguna GPU
+%d 張顯卡運作正常	%d GPU funcionan con normalidad
+有問題：%s	Problema: %s
+有注意事項：%s	Requiere atención: %s
+內建顯示卡	Gráficos integrados
+虛擬顯示卡	Gráficos virtuales
+獨立顯示卡	GPU dedicada
+服務回報	Informado por el servicio
+指令行判斷	De la línea de comandos
+推斷	Inferido
+可能放得下	Probablemente cabe
+單卡放不下，可能分到多卡	No cabe en una GPU, quizá repartido entre varias
+可能放不下（需 CPU 卸載）	Probablemente no cabe (requiere descarga a la CPU)
+不知道	Desconocido
+目前使用開源 nouveau 驅動，無法顯示完整的用量資訊，且效能較低	Usando el controlador libre nouveau: no hay información de uso completa y el rendimiento es menor
+沒有載入驅動，只能顯示型號	Sin controlador cargado, solo se puede mostrar el modelo
+只有名稱與時脈，使用率由 RC6／fdinfo 推估；顯示記憶體與系統共用	Solo nombre y frecuencias; uso estimado por RC6/fdinfo; la memoria de vídeo se comparte con el sistema
+虛擬機器的顯示卡，沒有用量資料	GPU de una máquina virtual, sin datos de uso
+只有名稱與驅動，沒有用量資料	Solo nombre y controlador, sin datos de uso
+與系統共用	Compartida con el sistema
+資料來源	Origen de los datos
+NVIDIA 驅動	Controlador NVIDIA
+共 %d 張顯卡，顯示記憶體 %s / %s，總功耗 %.0f W	%d GPU, memoria de vídeo %s / %s, potencia total %.0f W
+無法與驅動通訊	No se puede comunicar con el controlador
+使用率	Uso
+顯示記憶體	Memoria de vídeo
+溫度	Temperatura
+風扇	Ventilador
+功耗	Potencia
+時脈	Frecuencia
+記憶體	Memoria
+效能狀態	Estado de rendimiento
+降頻原因	Motivo de la reducción
+連接的螢幕	Pantallas conectadas
+警示：	Alertas:
+目前載入：%d 個模型，共佔 %s 顯示記憶體	Cargados ahora: %d modelos, ocupan %s de memoria de vídeo
+未知	Desconocido
+需要管理員權限才能看到全部處理程序	Se necesitan permisos de administrador para ver todos los procesos
+名稱	Nombre
+{欄位}使用者	Usuario
+類型	Tipo
+容器／服務	Contenedor / servicio
+運算＋圖形	Cálculo + gráficos
+圖形	Gráficos
+運算	Cálculo
+沒有處理程序在使用顯卡	Ningún proceso usa una GPU
+載入中：	Cargados:
+沒有偵測到載入中的模型	No se detectaron modelos cargados
+已安裝：	Instalados:
+沒有找到已安裝的模型	No se encontraron modelos instalados
+pomelo-gpu — 顯卡監視（唯讀）	pomelo-gpu — monitor de GPU (solo lectura)
+結束碼：0 正常、1 有警示、2 有問題、3 沒有顯卡	Códigos de salida: 0 normal, 1 alertas, 2 problemas, 3 sin GPU
+不認得的選項	Opción desconocida
+GPU 使用率	Uso de la GPU
+記憶體控制器	Controlador de memoria
+圖形時脈	Frecuencia gráfica
+總覽	Resumen
+處理程序	Procesos
+AI 模型	Modelos de IA
+驅動說明	Ayuda de controladores
+{顯卡監視}設定	Ajustes
+已複製	Copiado
+內建	Integrada
+虛擬	Virtual
+獨立	Dedicada
+顯卡監視	Monitor de GPU
+用量 · 溫度 · AI 模型	Uso · temperatura · modelos de IA
+已暫停	En pausa
+重新整理中…	Actualizando…
+問題	Problema
+{狀態}注意	Atención
+正常	Correcto
+查看驅動說明	Abrir ayuda de controladores
+沒有資料	Sin datos
+降頻	Reducida
+複製摘要	Copiar resumen
+查看詳情	Ver detalles
+重新整理	Actualizar
+繼續取樣	Reanudar muestreo
+暫停取樣	Pausar muestreo
+設定…	Ajustes…
+讀取顯卡資料中…	Leyendo datos de la GPU…
+總功耗	Potencia total
+載入的模型	Modelos cargados
+正在檢查 NVIDIA 驅動（nvidia-smi）…	Comprobando el controlador de NVIDIA (nvidia-smi)…
+查看處理程序	Ver procesos
+查看 AI 模型	Ver modelos de IA
+查看詳情與趨勢	Ver detalles y tendencia
+{標題}建議	Recomendaciones
+為什麼重要	Por qué importa
+建議做法	Qué hacer
+載入中…	Cargando…
+有 nvidia-smi，但它無法與驅動通訊；沒有偵測到其他顯示卡。	nvidia-smi está instalado pero no puede comunicarse con el controlador, y no se detectó otra GPU.
+沒有偵測到任何顯示卡。如果這是虛擬機器，可能沒有提供顯示卡。	No se detectó ninguna GPU. Si es una máquina virtual, puede que no proporcione ninguna.
+需要管理員權限才能看到全部處理程序（到「處理程序」頁可以用管理員權限檢視）	Se necesitan permisos de administrador para ver todos los procesos (en la página «Procesos» puede verlos con permisos de administrador)
+{時間}60 秒前	hace 60 s
+{時間}10 分鐘前	hace 10 min
+現在	Ahora
+資料收集中…	Recopilando datos…
+沒有可畫的資料（選擇下方的指標）	Nada que dibujar (elija una métrica abajo)
+{時間}%d 分鐘前	hace %d min
+{時間}%d 秒前	hace %d s
+匯出 CSV	Exportar CSV
+已匯出到 %s	Exportado a %s
+匯出失敗	Error al exportar
+匯出圖片	Exportar imagen
+‹ 總覽	‹ Resumen
+最近 60 秒	Últimos 60 segundos
+最近 10 分鐘	Últimos 10 minutos
+匯出 PNG	Exportar PNG
+繼續	Reanudar
+暫停	Pausar
+平均	Media
+最大	Máx.
+全部欄位	Todos los campos
+型號	Modelo
+廠商	Fabricante
+驅動	Controlador
+CUDA（驅動支援）	CUDA (compatible con el controlador)
+運算能力	Capacidad de cálculo
+PCI 位址	Dirección PCI
+VBIOS 版本	Versión de VBIOS
+DRM 裝置	Dispositivo DRM
+剩餘	libre
+GTT（系統記憶體）	GTT (memoria del sistema)
+編碼器使用率	Uso del codificador
+解碼器使用率	Uso del decodificador
+風扇轉速	Velocidad del ventilador
+功耗上限	Límite de potencia
+圖形時脈上限	Límite de frecuencia gráfica
+SM 時脈	Frecuencia SM
+記憶體時脈	Frecuencia de memoria
+記憶體時脈上限	Límite de frecuencia de memoria
+PCIe 吞吐量	Caudal PCIe
+{狀態}啟用	Activado
+{狀態}停用	Desactivado
+ECC 無法修正錯誤	Errores ECC no corregibles
+沒有	Ninguno
+備註	Nota
+MIG 實例	Instancias MIG
+使用這張卡的處理程序	Procesos que usan esta GPU
+沒有處理程序在使用這張卡	Ningún proceso usa esta GPU
+取消	Cancelar
+要結束 %s（PID %d）嗎？\n\n程式會收到結束要求（SIGTERM），可以先儲存資料再離開。	¿Cerrar %s (PID %d)?\n\nEl programa recibe una solicitud de cierre (SIGTERM) y puede guardar sus datos antes de salir.
+要強制結束 %s（PID %d）嗎？\n\n這會立刻中止它（SIGKILL），沒有儲存的資料會遺失。	¿Forzar el cierre de %s (PID %d)?\n\nLo detiene de inmediato (SIGKILL); se perderán los datos sin guardar.
+結束	Cerrar
+強制結束	Forzar cierre
+再確認一次：強制結束可能造成資料遺失，確定要這麼做嗎？	Confirme otra vez: forzar el cierre puede perder datos. ¿Seguro?
+確定強制結束	Sí, forzar cierre
+已送出	Enviado
+這是別人（或系統）的處理程序，需要管理員權限，驗證後才會結束它。要繼續嗎？	Este proceso pertenece a otra persona (o al sistema). Se necesitan permisos de administrador y solo se cerrará tras autenticarse. ¿Continuar?
+使用管理員權限	Usar permisos de administrador
+已送出（等待管理員驗證）	Enviado (esperando la autenticación de administrador)
+正在使用顯卡的處理程序（NVIDIA 取自驅動，AMD／Intel 取自 /proc 的 fdinfo）	Procesos que usan una GPU (NVIDIA por el controlador, AMD/Intel por /proc fdinfo)
+只顯示	Mostrando solo
+已用管理員權限讀取（只有 PID、名稱與顯示記憶體）	Leído con permisos de administrador (solo PID, nombre y memoria de vídeo)
+等待驗證…	Esperando autenticación…
+以管理員權限檢視	Ver con permisos de administrador
+佔比	Proporción
+複製 PID	Copiar PID
+複製指令行	Copiar línea de comandos
+結束處理程序…	Cerrar proceso…
+強制結束…	Forzar cierre…
+在活動監視器中查看	Ver en el monitor del sistema
+查看所屬容器	Ver su contenedor
+清除過濾	Quitar filtro
+只顯示這個處理程序	Mostrar solo este proceso
+沒有符合的處理程序	Ningún proceso coincide
+目前沒有處理程序在使用顯卡	Ahora mismo ningún proceso usa una GPU
+管理員檢視（只有 PID、名稱、顯示記憶體）	Vista de administrador (solo PID, nombre y memoria de vídeo)
+目前載入：%d 個模型（顯示記憶體用量未知）	Cargados ahora: %d modelos (uso de memoria de vídeo desconocido)
+Ollama：運作中	Ollama: en ejecución
+Ollama：服務已啟動但沒有回應	Ollama: servicio iniciado pero no responde
+Ollama：已安裝，未啟動	Ollama: instalado, no iniciado
+沒有偵測到 Ollama 服務；只查本機（127.0.0.1 與 UNIX socket），不掃描網路	No se detectó el servicio Ollama; solo se consulta este equipo (127.0.0.1 y sockets UNIX), nunca se escanea la red
+偵測中…	Detectando…
+所在顯卡	En la GPU
+常駐	Residente
+%ld 分鐘後卸載	Se descarga en %ld min
+%ld 秒後卸載	Se descarga en %ld s
+卸載	Descargar
+要卸載 %s 嗎？\n\n這會請 Ollama 把它從顯示記憶體移除（keep_alive=0），不會刪除模型檔。	¿Descargar %s?\n\nEsto pide a Ollama que lo quite de la memoria de vídeo (keep_alive=0); los archivos del modelo no se borran.
+已卸載	Descargado
+複製路徑	Copiar ruta
+複製名稱	Copiar nombre
+在檔案管理員中顯示	Mostrar en el gestor de archivos
+已安裝（未載入）：%d	Instalados (sin cargar): %d
+沒有找到已安裝的模型（Ollama、Hugging Face、.gguf 資料夾、LM Studio）	No se encontraron modelos instalados (Ollama, Hugging Face, carpetas .gguf, LM Studio)
+估計只是粗估：模型大小加約 10% 與 512 MiB 的 KV cache 餘量，對照目前剩餘的顯示記憶體；實際還要看 context 長度與批次大小。	La estimación es aproximada: tamaño del modelo más un 10 %  y 512 MiB de margen para la caché KV, comparado con la memoria de vídeo libre ahora; la necesidad real depende también de la longitud de contexto y del tamaño de lote.
+全部只讀：只讀取檔名與大小，不讀模型內容，也不會載入或刪除模型。偵測只連本機（127.0.0.1 與 UNIX socket），逾時 1 秒。	Todo es de solo lectura: solo se leen nombres y tamaños de archivo, nunca el contenido de los modelos, y nunca se cargan ni borran modelos. La detección solo habla con este equipo (127.0.0.1 y sockets UNIX) con 1 segundo de tiempo límite.
+複製指令	Copiar comandos
+NVIDIA 驅動沒有問題，或這台電腦沒有 NVIDIA 顯卡。下面是需要時可以用的檢查指令。	El controlador de NVIDIA está bien, o este equipo no tiene GPU NVIDIA. Abajo hay comandos de comprobación por si los necesita.
+這台電腦	Este equipo
+各發行版的官方安裝方式	Métodos oficiales de instalación por distribución
+{狀態}開啟	Activado
+{狀態}關閉	Desactivado
+檢查指令（只提供文字，不會自動執行）	Comandos de comprobación (solo texto, nunca se ejecutan automáticamente)
+NVIDIA 專有驅動不是自由軟體：Pomelo 不隨附、不打包、不下載，也不會在安裝流程自動安裝；是否安裝由你自己決定。指令只供複製，不會由本程式執行。	El controlador propietario de NVIDIA no es software libre: Pomelo no lo incluye, empaqueta ni descarga, y nunca lo instala automáticamente; instalarlo o no es decisión suya. Los comandos son solo para copiar y este programa nunca los ejecuta.
+取樣	Muestreo
+取樣間隔	Intervalo de muestreo
+自動：先用 NVML（效率高），沒有或失敗再用 nvidia-smi	Automático: primero NVML (eficiente), nvidia-smi si falta o falla
+自動	Automático
+只用 NVML	Solo NVML
+只用 nvidia-smi	Solo nvidia-smi
+警示門檻	Umbrales de alerta
+溫度：注意（橘）	Temperatura: atención (naranja)
+溫度：嚴重（紅）	Temperatura: crítica (rojo)
+顯示記憶體：注意（橘）	Memoria de vídeo: atención (naranja)
+顯示記憶體：嚴重（紅）	Memoria de vídeo: crítica (rojo)
+要提醒的項目	Elementos sobre los que avisar
+通知	Notificaciones
+警示時用桌面通知提醒	Avisar con una notificación de escritorio ante alertas
+同一個警示 30 分鐘內只通知一次；只在視窗開著時檢查	La misma alerta se notifica una vez cada 30 minutos; solo se comprueba con la ventana abierta
+視窗關著時也定期檢查（選用）	Comprobar también periódicamente con la ventana cerrada (opcional)
+掃描本機常見的 AI 服務埠	Escanear puertos habituales de servicios de IA locales
+8000、8080、1234、5000、7860；預設只查 Ollama 與已知處理程序的埠	8000, 8080, 1234, 5000, 7860; por defecto solo se consulta Ollama y los puertos de procesos conocidos
+允許管理 Ollama 模型	Permitir gestionar modelos de Ollama
+開啟後才會出現「卸載」按鈕（需確認；不提供刪除）	El botón «Descargar» solo aparece con esto activado (con confirmación; nunca se ofrece borrar)
+額外的模型資料夾	Carpetas de modelos adicionales
+多個用冒號分隔	Separe varias con dos puntos
+這個程式全部只讀：不會調整風扇、功耗上限或時脈，所有資料只在本機，不會上傳。	Este programa es totalmente de solo lectura: nunca cambia la velocidad de los ventiladores, el límite de potencia ni las frecuencias, y todos los datos se quedan en este equipo sin enviarse nunca.
+沒有偵測到顯示卡。	No se detectó ninguna GPU.
+如果這是虛擬機器，可能沒有提供顯示卡；實體機器請確認顯卡已插好，並檢查 lspci | grep -i vga。	Si es una máquina virtual puede que no proporcione GPU; en un equipo físico compruebe que la tarjeta esté bien insertada y ejecute lspci | grep -i vga.
+目前使用開源 nouveau 驅動，無法顯示完整的用量資訊，且效能較低。	Usando el controlador libre nouveau: no hay información de uso completa y el rendimiento es menor.
+偵測到 %s，但還沒有安裝 NVIDIA 驅動（驅動會附帶 nvidia-smi）。	Se detectó %s, pero el controlador de NVIDIA aún no está instalado (el controlador incluye nvidia-smi).
+可能原因：	Causas posibles:
+還沒安裝 NVIDIA 驅動	El controlador de NVIDIA no está instalado
+使用開源 nouveau 驅動（沒有完整的用量資訊）	Usando el controlador libre nouveau (sin información de uso completa)
+核心更新後，DKMS 沒有重建驅動模組	DKMS no reconstruyó el módulo del controlador tras actualizar el kernel
+Secure Boot 擋住未簽署的核心模組	Secure Boot bloquea el módulo del kernel sin firmar
+NVIDIA 專有驅動不是自由軟體，Pomelo 不會隨附、下載或自動安裝它；要不要安裝由你自己決定。下列是各發行版的官方安裝方式，只列出指令供你複製，不會自動執行。	El controlador propietario de NVIDIA no es software libre; Pomelo no lo incluye, descarga ni instala automáticamente, y instalarlo o no es decisión suya. Abajo están los métodos oficiales de instalación por distribución, solo como comandos para copiar; no se ejecuta nada automáticamente.
+安裝後需要重新開機。	Se necesita reiniciar después de instalar.
+或指定版本	o elegir una versión
+版本	versión
+Ubuntu 官方軟體庫（restricted）	Repositorio oficial de Ubuntu (restricted)
+先在軟體來源啟用 contrib／non-free／non-free-firmware	Primero active contrib / non-free / non-free-firmware en las fuentes de software
+Debian non-free 軟體庫（需要先啟用）	Repositorio non-free de Debian (hay que activarlo primero)
+RPM Fusion 是第三方軟體庫	RPM Fusion es un repositorio de terceros
+RPM Fusion nonfree（第三方軟體庫）	RPM Fusion nonfree (repositorio de terceros)
+NVIDIA 官方 CUDA 軟體庫（第三方軟體庫；也可使用 ELRepo 的 kmod-nvidia）	Repositorio CUDA oficial de NVIDIA (repositorio de terceros; también sirve kmod-nvidia de ELRepo)
+NVIDIA 官方 CUDA 軟體庫或 ELRepo（第三方軟體庫）	Repositorio CUDA oficial de NVIDIA o ELRepo (repositorio de terceros)
+請依你的發行版官方文件安裝 NVIDIA 驅動	Instale el controlador de NVIDIA siguiendo la documentación oficial de su distribución
+這台電腦開著 Secure Boot：安裝時會要求設定一組密碼，重新開機時在藍色畫面選「Enroll MOK」並輸入該密碼，驅動模組才能載入。	Secure Boot está activado: la instalación pide una contraseña; en el próximo reinicio elija «Enroll MOK» en la pantalla azul e introduzca esa contraseña para que el módulo del controlador pueda cargarse.
+偵測到 %s，也有 nvidia-smi（%s），但它無法與驅動通訊。	Se detectó %s y nvidia-smi (%s), pero no puede comunicarse con el controlador.
+有 nvidia-smi（%s），但它無法與驅動通訊；這台電腦的 PCI 裝置裡沒有看到 NVIDIA 顯示卡，可能是殘留的驅動套件。	nvidia-smi (%s) está instalado pero no puede comunicarse con el controlador; no se encontró ninguna GPU NVIDIA entre los dispositivos PCI de este equipo, quizá sean paquetes del controlador sobrantes.
+nvidia-smi 的訊息：	Mensaje de nvidia-smi:
+驅動模組沒有載入（可以先重新開機）	El módulo del controlador no está cargado (pruebe a reiniciar primero)
+Secure Boot 擋住未簽署的核心模組（需要註冊 MOK）	Secure Boot bloquea el módulo del kernel sin firmar (hace falta registrar MOK)
+驅動與核心或函式庫版本不符（升級後尚未重新開機）	Las versiones del controlador y del kernel o la biblioteca difieren (no se reinició tras actualizar)
+使用 nouveau 開源驅動，與專有驅動衝突	El controlador libre nouveau entra en conflicto con el propietario
+這台電腦開著 Secure Boot，很可能是模組沒有簽署或沒有註冊 MOK。	Secure Boot está activado; lo más probable es que el módulo no esté firmado o el MOK no esté registrado.
+服務沒有回應，由指令行判斷	El servicio no responde, determinado por la línea de comandos
+由處理程序名稱判斷，沒有找到模型檔	Determinado por el nombre del proceso, no se encontró archivo de modelo
+資料夾	Carpeta
+NVML_ERROR_DRIVER_NOT_LOADED：NVIDIA 驅動沒有載入	NVML_ERROR_DRIVER_NOT_LOADED: el controlador de NVIDIA no está cargado
+NVML_ERROR_LIB_RM_VERSION_MISMATCH：驅動與函式庫版本不一致（通常是升級後還沒重新開機）	NVML_ERROR_LIB_RM_VERSION_MISMATCH: las versiones del controlador y de la biblioteca difieren (normalmente no se reinició tras actualizar)
+NVML 初始化失敗	Falló la inicialización de NVML
+找不到 libnvidia-ml.so.1	No se encontró libnvidia-ml.so.1
+函式庫缺少 nvmlInit	A la biblioteca le falta nvmlInit
+顯卡數量超過上限	Demasiadas GPU
+不能結束這個處理程序	Este proceso no se puede finalizar
+沒有權限（別人的處理程序需要管理員權限）	Sin permiso (los procesos de otros usuarios requieren permisos de administrador)
+處理程序已經不在了	El proceso ya no existe
+沒有 nvidia-smi	No se encontró nvidia-smi
+nvidia-smi 沒有回傳顯卡資料	nvidia-smi no devolvió datos de GPU
+nvidia-smi 逾時（沒有回應）	nvidia-smi agotó el tiempo (sin respuesta)
+nvidia-smi 被中止	nvidia-smi fue interrumpido
+硬體過熱降速	Reducción térmica por hardware
+軟體過熱降速	Reducción térmica por software
+電源煞車降速	Reducción por freno de potencia
+硬體降速	Reducción por hardware
+應用程式指定時脈	Frecuencias de aplicación fijadas
+同步升頻	Sync boost
+顯示時脈設定	Ajuste de frecuencia de pantalla
+顯卡	GPU
+顯卡使用率、顯示記憶體、溫度與 AI 模型	Uso de la GPU, memoria de vídeo, temperatura y modelos de IA
+開啟顯卡監視	Abrir el monitor de GPU
+%s：顯示記憶體已用 %.0f%%	%s: memoria de vídeo usada al %.0f %%
+%s：GPU 使用率 %.0f%%	%s: uso de la GPU %.0f %%
+顯卡溫度 %.0f °C	Temperatura de la GPU %.0f °C
+%s：驅動回報因為%s而降速	%s: el controlador informa de una reducción por %s
+過熱	sobrecalentamiento
+顯卡的顯示記憶體快滿了（已用 %2$.0f%%）	La memoria de vídeo de la GPU está casi llena (%2$.0f %% usado)
+顯示記憶體不夠時，使用顯卡的程式（畫面、遊戲、AI 模型）會變慢甚至當掉。到顯卡監視看是哪些程式或 AI 模型佔用，關掉不需要的。	Cuando la memoria de vídeo escasea, los programas que usan la GPU (pantalla, juegos, modelos de IA) se ralentizan o fallan. Abra el monitor de GPU para ver qué programas o modelos de IA la usan y cierre lo que no necesite.
+打開顯卡監視	Abrir el monitor de GPU
+顯卡正在滿載（使用率 %2$.0f%%）	La GPU está a plena carga (uso %2$.0f %%)
+有程式把顯卡用滿了，畫面和其他使用顯卡的程式可能變慢。到顯卡監視看是哪個程式在用。	Un programa está usando la GPU por completo, por lo que la pantalla y otros programas de GPU pueden ralentizarse. Abra el monitor de GPU para ver cuál es.
+顯卡因為過熱或功耗上限而降速	La GPU se redujo por sobrecalentamiento o por el límite de potencia
+顯卡降低時脈來降溫或限制功耗，運算與畫面效能會明顯下降。檢查散熱（清灰、風扇、通風）；功耗上限是驅動或設定的限制。	La GPU baja sus frecuencias para enfriarse o limitar la potencia, por lo que el rendimiento de cálculo y gráfico cae notablemente. Revise la refrigeración (polvo, ventiladores, flujo de aire); el límite de potencia lo fijan el controlador o los ajustes.

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- 網路探索的特權輔助程式：只做 ARP 探測、被動收 LLDP／CDP、DHCP Discover（只聽 Offer）、被動封包監聽。
+     經過 pkexec 執行 /usr/libexec/pomelo/pomelo-netscan-helper；程式開好 raw socket 就立刻降權並清空 capability。 -->
+<policyconfig>
+  <vendor>Pomelo</vendor>
+  <vendor_url>https://fedora.tw</vendor_url>
+  <action id="tw.fedora.pomelo.netscan-helper">
+    <description>Probe the local network with raw sockets (ARP, LLDP, DHCP discover, passive capture)</description>
+    <description xml:lang="zh_TW">用 raw socket 探測本機所在的網路（ARP、LLDP、DHCP 探測、被動封包監聽）</description>
+    <description xml:lang="zh_CN">用 raw socket 探测本机所在的网络（ARP、LLDP、DHCP 探测、被动抓包）</description>
+    <message>Network Discovery needs administrator permission to send ARP probes and listen for LLDP/CDP and packet headers on your local network (read only; it never changes other devices).</message>
+    <message xml:lang="zh_TW">網路探索需要管理員權限，才能在你的網路上送出 ARP 探測、聆聽 LLDP／CDP 與封包標頭（只讀取，不會改動任何設備）。</message>
+    <message xml:lang="zh_CN">网络探索需要管理员权限，才能在你的网络上发送 ARP 探测、监听 LLDP／CDP 与数据包头（只读取，不会改动任何设备）。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/pomelo/pomelo-netscan-helper</annotate>
+  </action>
+</policyconfig>

@@ -1,0 +1,9 @@
+# pomelo-netscan 外部檢測：弱加密套件（Tab 分隔）
+# 欄位：id ⇥ OpenSSL 密碼組字串（只限制成這一類，看伺服器是否肯協商）⇥ 嚴重度 ⇥ 標題 ⇥ 為什麼要在意 ⇥ 怎麼修
+# 本機的 OpenSSL 若已移除該密碼組（例如 EXPORT），該項會標示「無法檢查」，不會當作通過。
+tls.rc4	RC4	4	伺服器接受 RC4 加密套件	RC4 已被攻破，可還原部分明文。	停用 RC4 套件。
+tls.3des	3DES	3	伺服器接受 3DES 加密套件	64 位元區塊的 3DES 有 Sweet32 攻擊風險。	停用 3DES 套件。
+tls.null	eNULL	5	伺服器接受不加密的 NULL 套件	連線內容完全不加密。	停用所有 NULL 套件。
+tls.anon	aNULL	5	伺服器接受匿名（無驗證）套件	沒有伺服器驗證，可被中間人冒充。	停用 aNULL 套件。
+tls.des	DES:!3DES	4	伺服器接受單 DES 套件	56 位元金鑰可被暴力破解。	停用 DES 套件。
+tls.export	EXPORT	5	伺服器接受 EXPORT 等級套件	出口等級金鑰極短（FREAK／Logjam）。	停用 EXPORT 套件。

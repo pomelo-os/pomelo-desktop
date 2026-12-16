@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- 主機醫生「安全總覽」的管理員那一份（只讀）：經過 pkexec 執行 /usr/libexec/pomelo/pomelo-doctor-admin -->
+<policyconfig>
+  <vendor>Pomelo</vendor>
+  <vendor_url>https://fedora.tw</vendor_url>
+  <action id="tw.fedora.pomelo.doctor-admin">
+    <description>Read security settings that need administrator permission</description>
+    <description xml:lang="zh_TW">讀取需要管理員權限的安全設定</description>
+    <description xml:lang="zh_CN">读取需要管理员权限的安全设置</description>
+    <message>Host Doctor needs administrator permission to read sudo settings, account passwords status, firewall rules and other users' connections (read only).</message>
+    <message xml:lang="zh_TW">主機醫生需要管理員權限，才能讀取 sudo 設定、帳號密碼狀態、防火牆規則與別的使用者的連線（只會讀取，不會修改）。</message>
+    <message xml:lang="zh_CN">主机医生需要管理员权限，才能读取 sudo 设置、账号密码状态、防火墙规则与其他用户的连接（只会读取，不会修改）。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/pomelo/pomelo-doctor-admin</annotate>
+  </action>
+</policyconfig>

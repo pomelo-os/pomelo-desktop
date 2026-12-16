@@ -1,0 +1,13 @@
+
+Report:
+	* UDP: true
+	* IPv4: yes, 203.0.113.9:34512
+	* IPv6: no, but OS has support
+	* MappingVariesByDestIP: false
+	* HairPinning: false
+	* PortMapping: 
+	* Nearest DERP: Tokyo
+	* DERP latency:
+		- tok: 36.4ms  (Tokyo)
+		- hkg: 61.0ms  (Hong Kong)
+		- sin: 88.2ms  (Singapore)

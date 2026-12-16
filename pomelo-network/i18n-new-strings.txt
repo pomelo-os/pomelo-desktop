@@ -1,0 +1,86 @@
+# pomelo-network 新增的 UI 字串（VPN、企業 Wi-Fi）。格式：原文<Tab>English；其餘 12 種語言還沒翻。
+# \n 是換行、\t 是 Tab（跟 libpomelo/i18n/*.tsv 一樣）。「・」開頭的是接在別的字串後面的片段。
+# 加進 tsv：每個語言檔 append 一行「原文<Tab>譯文」，再跑 python3 libpomelo/i18n/check.py <檔>。
+其他 VPN	Other VPN
+這個 VPN 需要帳號與密碼。填好以後按右上角的「連線」。	This VPN needs a username and password. Fill them in, then press "Connect" at the top right.
+正在中斷 VPN…	Disconnecting VPN…
+密碼裡有逗號或反斜線，沒辦法記住（nmcli 的格式限制）。請關掉「記住密碼」，每次連線時輸入。	A password containing a comma or backslash cannot be remembered (nmcli format limitation). Turn off "Remember password" and enter it each time you connect.
+正在儲存並連線…	Saving and connecting…
+正在儲存…	Saving…
+確定要刪除 VPN「%s」？\n\n儲存的設定和密碼都會一起刪掉，沒辦法復原。	Delete VPN "%s"?\n\nThe saved settings and password will be deleted too. This cannot be undone.
+刪除 VPN	Delete VPN
+匯入完成。這個 VPN 需要帳號與密碼，填好以後按右上角的「連線」。	Import complete. This VPN needs a username and password. Fill them in, then press "Connect" at the top right.
+匯入完成。按右上角的「連線」就可以使用。	Import complete. Press "Connect" at the top right to use it.
+匯入完成	Import complete
+打不開這個檔案	Cannot open this file
+看不出這是 WireGuard 還是 OpenVPN 的設定檔	Cannot tell whether this is a WireGuard or OpenVPN configuration file
+要匯入 OpenVPN 設定檔，需要先安裝 NetworkManager-openvpn	To import an OpenVPN configuration, install NetworkManager-openvpn first
+VPN 太多了，先刪掉不用的	Too many VPNs. Delete the ones you do not use first
+正在匯入…	Importing…
+WireGuard 設定檔	WireGuard configuration
+OpenVPN 設定檔	OpenVPN configuration
+匯入 WireGuard 設定檔	Import WireGuard Configuration
+匯入 OpenVPN 設定檔	Import OpenVPN Configuration
+這個系統沒有 NetworkManager-openvpn 套件	This system has no NetworkManager-openvpn package
+正在安裝 NetworkManager-openvpn…（需要輸入管理員密碼）	Installing NetworkManager-openvpn… (administrator password required)
+CA 憑證	CA certificate
+選擇 CA 憑證	Choose CA Certificate
+企業 Wi-Fi	Enterprise Wi-Fi
+這個網路用公司或學校的帳號登入（WPA-Enterprise）。帳號和密碼請向網路管理員詢問。	This network uses a company or school account (WPA-Enterprise). Ask your network administrator for the username and password.
+EAP 方法	EAP method
+階段 2 驗證	Phase 2 authentication
+身分（使用者名稱）	Identity (username)
+匿名身分（選填）	Anonymous identity (optional)
+指定憑證檔	Certificate file
+系統憑證	System certificates
+不驗證	Do not verify
+伺服器憑證（CA）	Server certificate (CA)
+驗證方式	Verification
+還沒有選擇憑證檔（.crt、.pem、.cer）	No certificate file chosen (.crt, .pem, .cer)
+更換…	Change…
+選擇…	Choose…
+不驗證伺服器憑證很危險	Not verifying the server certificate is dangerous
+別人可以假冒這個網路，騙走你的帳號和密碼。	Someone can impersonate this network and steal your username and password.
+只有在你確定附近沒有惡意網路、又拿不到 CA 憑證時才這樣做。	Only do this if you are sure there is no malicious network nearby and you cannot get the CA certificate.
+系統憑證只適用於伺服器憑證由公開機構簽發的網路；多數公司、學校用自己的 CA，請選「指定憑證檔」。	System certificates only work when the server certificate is issued by a public authority. Most companies and schools use their own CA; choose "Certificate file" for those.
+連線（不驗證伺服器）	Connect (server not verified)
+用這個帳號連線	Connect with this account
+仍要連線	Connect anyway
+不驗證伺服器憑證	Do Not Verify Server Certificate
+不驗證的話，別人可以假冒這個網路騙走你的密碼。\n\n確定要這樣連線嗎？	Without verification, someone can impersonate this network and steal your password.\n\nConnect this way anyway?
+還不能連線	Cannot connect yet
+請填身分	Enter the identity
+請填密碼	Enter the password
+請選擇憑證檔	Choose a certificate file
+所有網路流量都經過這個 VPN	All network traffic goes through this VPN
+只有要去 VPN 內部的流量經過這個 VPN	Only traffic to the VPN's own network goes through this VPN
+按右邊的按鈕連線	Press the button on the right to connect
+中斷	Disconnect
+需要先安裝 NetworkManager-openvpn	NetworkManager-openvpn must be installed first
+這個 VPN 需要帳號與密碼，請在下面填好再連線。	This VPN needs a username and password. Fill them in below, then connect.
+Pomelo 只能設定 WireGuard 和 OpenVPN；這種 VPN 可以在這裡連線、中斷或刪除，要改內容請用 nm-connection-editor。	Pomelo can only configure WireGuard and OpenVPN. You can connect, disconnect or delete this kind of VPN here; to change its settings use nm-connection-editor.
+連上後所有流量走 VPN	Send all traffic through the VPN when connected
+關掉的話，只有 VPN 內部的網路經過 VPN，其他照舊走原本的網路。WireGuard 要設定檔的 AllowedIPs 有 0.0.0.0/0 才會把所有流量導進來。	When off, only the VPN's own network goes through the VPN and everything else uses your normal connection. For WireGuard, the AllowedIPs in the configuration must include 0.0.0.0/0 to route everything.
+關掉的話，只有 VPN 內部的網路經過 VPN，其他照舊走原本的網路（會忽略伺服器要求的 redirect-gateway）。	When off, only the VPN's own network goes through the VPN and everything else uses your normal connection (the server's redirect-gateway request is ignored).
+伺服器	Server
+帳號與密碼	Username and password
+密碼（已儲存，留空＝不變）	Password (saved; leave empty to keep)
+記住密碼	Remember password
+不記住的話，每次連線都要在這裡重新輸入密碼。	If not remembered, you must enter the password here every time you connect.
+儲存變更（改了路由或 DNS 會重新連線）	Save changes (reconnects if routing or DNS changed)
+刪除這個 VPN（儲存的設定與密碼都會刪掉）	Delete this VPN (saved settings and password are removed)
+詳細資訊與設定…	Details and Settings…
+・自動連線	 · Auto-connect
+還沒有 VPN	No VPN yet
+匯入設定檔就會出現在這裡	Import a configuration file and it will appear here
+匯入 WireGuard 設定檔（.conf）	Import WireGuard configuration (.conf)
+WireGuard	WireGuard
+這個核心沒有 WireGuard 模組（需要 Linux 5.6 以上）	This kernel has no WireGuard module (Linux 5.6 or later required)
+匯入 OpenVPN 設定檔（.ovpn）	Import OpenVPN configuration (.ovpn)
+OpenVPN 需要先安裝 %s	OpenVPN needs %s to be installed first
+也可以在終端機執行：%s	You can also run this in a terminal: %s
+WireGuard 和 OpenVPN 的設定檔匯入後可以在這裡開關、設定自動連線。	Imported WireGuard and OpenVPN configurations can be switched on and off here, with auto-connect.
+也可以把 .conf、.ovpn 檔案直接拖進這個視窗。	You can also drag a .conf or .ovpn file into this window.
+・企業網路	 · Enterprise network
+企業	Enterprise
+忘記這個網路	Forget This Network

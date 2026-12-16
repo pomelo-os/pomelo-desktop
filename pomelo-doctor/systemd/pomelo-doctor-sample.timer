@@ -1,0 +1,11 @@
+[Unit]
+Description=Pomelo Host Doctor: daily sample
+
+[Timer]
+# 每天一次；沒有常駐行程，時間到才由 systemd 叫起來，採樣完就結束。睡眠期間錯過的不補（Persistent=false）
+OnCalendar=daily
+RandomizedDelaySec=1h
+Persistent=false
+
+[Install]
+WantedBy=timers.target

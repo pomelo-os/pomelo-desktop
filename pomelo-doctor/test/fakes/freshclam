@@ -1,0 +1,4 @@
+#!/bin/sh
+# 假的 freshclam：等 3 秒後把測試用病毒碼檔案的時間改成現在（POMELO_CLAMAV_DB 指到測試資料夾，不碰系統的 /var/lib/clamav）
+sleep 3
+touch "$POMELO_CLAMAV_DB/daily.cld"

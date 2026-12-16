@@ -1,0 +1,8 @@
+#!/bin/sh
+echo "apt-get $*" >> "$FAKE_LOG"
+for last; do :; done
+case "$last" in
+unattended-upgrades) : > "$FAKE_ROOT/usr/bin/unattended-upgrade" ;;
+ufw) mkdir -p "$FAKE_ROOT/usr/sbin"; : > "$FAKE_ROOT/usr/sbin/ufw" ;;
+esac
+exit 0

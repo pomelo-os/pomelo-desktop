@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* libpomelo — 設定程式用的介面元件（立即模式，macOS 系統設定風格） */
 #define _GNU_SOURCE
+#define POMELO_NO_SURFACE_REDIRECT   /* 這個檔案自己處理鏡射時的圖片 */
 #include "internal.h"
 #include "pomelo-check.h"
 #include <locale.h>
@@ -11,6 +12,16 @@
 
 #define ROW 44
 #define PAD 16
+
+static int ui_rtl;               /* 由右到左的介面：整個視窗鏡射（frame 翻座標系、事件翻 x、文字與圖片翻回來） */
+/* 滑鼠 x（視窗座標）換成鏡射後的使用者座標 */
+#define MIRX(u, x) (ui_rtl ? (u)->w - (x) : (x))
+/* 在使用者座標 (x, y) 畫一張縮放 (sx, sy)、寬 w（使用者座標）的圖示：RTL 時圖示不翻轉，方向性圖示（name）除外；呼叫者先 save */
+static void icon_place(cairo_t *cr, double x, double y, double w, double sx, double sy, const char *name)
+{
+	if (ui_rtl && !pm_icon_mirrors(name)) { cairo_translate(cr, x + w, y); cairo_scale(cr, -sx, sy); }
+	else { cairo_translate(cr, x, y); cairo_scale(cr, sx, sy); }
+}
 
 static unsigned c_bg, c_card, c_line, c_text, c_dim, c_ctrl;
 static int need_redraw;
@@ -86,7 +97,8 @@ static void ui_colors(void)
 	}
 }
 
-void pm_ui_tick_ms(int ms) { ui_tick_override = ms > 0 ? ms : 0; }
+static int ui_tick_pull;             /* pm_ui_tick_ms 被呼叫過：事件迴圈把「下一次 tick」拉近到 ms 之後（只拉近、不拉遠） */
+void pm_ui_tick_ms(int ms) { ui_tick_override = ms > 0 ? ms : 0; ui_tick_pull = ms > 0 ? ms : 0; }
 
 void pm_ui_redraw(PmUI *u) { (void)u; need_redraw = 1; }
 
@@ -570,6 +582,9 @@ void pm_ui_graph(PmUI *u, const char *label, const char *const *legend, const do
 			for (int i = 0; i < n; i++) max = MAX(max, data[s][i]);
 		max = max > 0 ? max * 1.15 : 1;
 	}
+	/* 時間序列圖在 RTL 維持左到右（最舊在左）：繪圖區以自己的中心為軸翻回來；標籤與圖例仍依介面方向 */
+	int gf = ui_rtl;
+	if (gf) { cairo_save(cr); cairo_translate(cr, 2 * gx + gw, 0); cairo_scale(cr, -1, 1); }
 	pm_rrect(cr, gx, gy, gw, gh, 6, 6);
 	pm_rgb(cr, pm_dark ? 0x1c1c1e : 0xf5f5f7);
 	cairo_fill(cr);
@@ -604,6 +619,7 @@ void pm_ui_graph(PmUI *u, const char *label, const char *const *legend, const do
 		cairo_stroke(cr);
 	}
 	cairo_restore(cr);
+	if (gf) cairo_restore(cr);
 }
 
 void pm_ui_meter(PmUI *u, const char *label, const char *value, double frac, unsigned color)
@@ -650,6 +666,7 @@ void pm_ui_bars(PmUI *u, const char *label, const double *v, const char *const *
 	/* 編號只在放得下時顯示，太擠就每隔幾個顯示一次 */
 	int every = 1;
 	while (every < n && step * every < 22) every *= 2;
+	if (ui_rtl) { cairo_save(cr); cairo_translate(cr, 2 * gx + gw, 0); cairo_scale(cr, -1, 1); }   /* 柱狀圖（時間序列、各核心）維持左到右 */
 	for (int i = 0; i < n; i++) {
 		double x = gx + step * i + (step - bw) / 2, f = MIN(MAX(v[i], 0), 1);
 		pm_rrect(cr, x, top, bw, bh, 3, 3);
@@ -669,6 +686,7 @@ void pm_ui_bars(PmUI *u, const char *label, const double *v, const char *const *
 			pm_text(cr, x + bw / 2 - pm_textw(cr, t) / 2, top + bh + 11, t);
 		}
 	}
+	if (ui_rtl) cairo_restore(cr);
 }
 
 void pm_ui_image(PmUI *u, cairo_surface_t *img, int w, int h)
@@ -688,8 +706,8 @@ void pm_ui_image(PmUI *u, cairo_surface_t *img, int w, int h)
 	/* 等比例填滿（多出來的裁掉） */
 	double iw = cairo_image_surface_get_width(img), ih = cairo_image_surface_get_height(img);
 	double k = MAX(w / iw, h / ih);
-	cairo_translate(cr, x + (w - iw * k) / 2, y + PAD + (h - ih * k) / 2);
-	cairo_scale(cr, k, k);
+	if (ui_rtl) { cairo_translate(cr, x + (w - iw * k) / 2 + iw * k, y + PAD + (h - ih * k) / 2); cairo_scale(cr, -k, k); }   /* 圖片內容不鏡射 */
+	else { cairo_translate(cr, x + (w - iw * k) / 2, y + PAD + (h - ih * k) / 2); cairo_scale(cr, k, k); }
 	cairo_set_source_surface(cr, img, 0, 0);
 	cairo_paint(cr);
 	cairo_restore(cr);
@@ -761,8 +779,7 @@ int pm_ui_item(PmUI *u, const char *icon, const char *title, const char *sub, co
 		cairo_surface_t *s = item_icon(icon);
 		if (s) {
 			cairo_save(u->cr);
-			cairo_translate(u->cr, tx, y + (h - 28) / 2.0);
-			cairo_scale(u->cr, 0.5, 0.5);
+			icon_place(u->cr, tx, y + (h - 28) / 2.0, 28, 0.5, 0.5, icon);
 			cairo_set_source_surface(u->cr, s, 0, 0);
 			cairo_paint(u->cr);
 			cairo_restore(u->cr);
@@ -783,9 +800,10 @@ int pm_ui_item(PmUI *u, const char *icon, const char *title, const char *sub, co
 		pm_rgb(u->cr, T->sel);
 		cairo_set_line_width(u->cr, 2.2);
 		cairo_set_line_cap(u->cr, CAIRO_LINE_CAP_ROUND);
-		cairo_move_to(u->cr, cx - 6, cy);
-		cairo_line_to(u->cr, cx - 2, cy + 4);
-		cairo_line_to(u->cr, cx + 6, cy - 5);
+		double fl = ui_rtl ? -1 : 1;   /* 勾勾不鏡射 */
+		cairo_move_to(u->cr, cx - 6 * fl, cy);
+		cairo_line_to(u->cr, cx - 2 * fl, cy + 4);
+		cairo_line_to(u->cr, cx + 6 * fl, cy - 5);
 		cairo_stroke(u->cr);
 		rw += 22;
 	}
@@ -847,7 +865,7 @@ static void status_dot(cairo_t *cr, double cx, double cy, double r, int level)
 	pm_rgb(cr, 0xffffff);
 	cairo_set_line_width(cr, 2 * k);
 	cairo_set_line_cap(cr, CAIRO_LINE_CAP_ROUND);
-	if (level == PM_CHK_OK) { cairo_move_to(cr, cx - 4 * k, cy); cairo_line_to(cr, cx - 1 * k, cy + 3 * k); cairo_line_to(cr, cx + 4 * k, cy - 3 * k); }
+	if (level == PM_CHK_OK) { double fl = ui_rtl ? -1 : 1; cairo_move_to(cr, cx - 4 * k * fl, cy); cairo_line_to(cr, cx - 1 * k * fl, cy + 3 * k); cairo_line_to(cr, cx + 4 * k * fl, cy - 3 * k); }
 	else if (level == PM_CHK_INFO) { cairo_move_to(cr, cx, cy - 1 * k); cairo_line_to(cr, cx, cy + 4 * k); cairo_move_to(cr, cx, cy - 4.5 * k); cairo_line_to(cr, cx, cy - 4 * k); }
 	else if (level == PM_CHK_WARN) { cairo_move_to(cr, cx, cy - 5 * k); cairo_line_to(cr, cx, cy + 1 * k); cairo_move_to(cr, cx, cy + 4.5 * k); cairo_line_to(cr, cx, cy + 5 * k); }
 	else if (level == PM_CHK_BAD) { cairo_move_to(cr, cx - 3.5 * k, cy - 3.5 * k); cairo_line_to(cr, cx + 3.5 * k, cy + 3.5 * k); cairo_move_to(cr, cx + 3.5 * k, cy - 3.5 * k); cairo_line_to(cr, cx - 3.5 * k, cy + 3.5 * k); }
@@ -974,8 +992,7 @@ int pm_ui_tiles(PmUI *u, const char *const *icons, const char *const *titles, co
 		double tx = x + 16;
 		if (ic) {
 			cairo_save(cr);
-			cairo_translate(cr, x + 14, y + (TH - 40) / 2.0);
-			cairo_scale(cr, 40.0 / 56, 40.0 / 56);
+			icon_place(cr, x + 14, y + (TH - 40) / 2.0, 40, 40.0 / 56, 40.0 / 56, icons[i]);
 			cairo_set_source_surface(cr, ic, 0, 0);
 			cairo_paint(cr);
 			cairo_restore(cr);
@@ -1284,7 +1301,8 @@ int pm_ui_images(PmUI *u, cairo_surface_t **imgs, const char **names, int n, int
 		pm_rrect(u->cr, x, y, tw, th, 8, 8);
 		cairo_clip(u->cr);
 		if (imgs[i]) {
-			cairo_set_source_surface(u->cr, imgs[i], x, y);
+			if (ui_rtl) { cairo_translate(u->cr, x + tw, y); cairo_scale(u->cr, -1, 1); cairo_set_source_surface(u->cr, imgs[i], 0, 0); }
+			else cairo_set_source_surface(u->cr, imgs[i], x, y);
 			cairo_paint(u->cr);
 		} else {
 			pm_rgb(u->cr, c_ctrl);
@@ -1333,6 +1351,8 @@ static void frame(PmUI *u)
 		}
 		pm_rgb(u->cr, c_bg);
 		cairo_paint(u->cr);
+		ui_rtl = pm_is_rtl();
+		if (ui_rtl) { cairo_translate(u->cr, u->w, 0); cairo_scale(u->cr, -1, 1); }
 		u->id = 0;
 		u->claimed = 0;
 		u->cw = pop_mode ? u->w - 24 : MIN(u->w - 48, 640);
@@ -1446,7 +1466,7 @@ static int ui_run_wl(const char *title, const char *wmclass, int w, int h, PmBui
 	u->w = w; u->h = h; u->native = 1;
 	PmWl *parent = wl_modal ? wl_modal : cur_ui ? cur_ui->wl : NULL;   /* pm_ask：掛在叫它的視窗底下 */
 	PmWl *catcher = NULL;
-	int pop_oi = 0, pop_mt = 0, pop_mr = 0, hidden = 0;
+	int pop_oi = 0, pop_mt = 0, pop_mr = 0, pop_ml = 0, hidden = 0;
 	ui_hide_req = 0;
 	if (pop_mode) {
 		/* 彈出式（控制中心）：overlay 層、貼螢幕右上角，獨佔鍵盤。下面墊一張全螢幕透明的 overlay：
@@ -1457,10 +1477,13 @@ static int ui_run_wl(const char *title, const char *wmclass, int w, int h, PmBui
 		if (oi >= 0) pop_max_h = o.h - mt - 10;
 		catcher = pmwl_layer("pomelo-popover-outside", 3, oi, PMWL_ANCHOR_TOP | PMWL_ANCHOR_BOTTOM | PMWL_ANCHOR_LEFT | PMWL_ANCHOR_RIGHT,
 		                     0, 0, 0, 0, 0, 0, -1, 0);
-		u->wl = pmwl_layer("pomelo-popover", 3, oi, PMWL_ANCHOR_TOP | PMWL_ANCHOR_RIGHT, w, h, mt, mr, 0, 0, -1, 1);
+		/* RTL：選單列的狀態區在左邊，彈出視窗貼左邊（pop_right 仍是視窗右緣的全域座標） */
+		int ml = oi >= 0 ? MAX(0, pop_right - w - o.x) : 8;
+		u->wl = pmwl_layer("pomelo-popover", 3, oi, PMWL_ANCHOR_TOP | (pm_is_rtl() ? PMWL_ANCHOR_LEFT : PMWL_ANCHOR_RIGHT), w, h, mt,
+		                   pm_is_rtl() ? 0 : mr, 0, pm_is_rtl() ? ml : 0, -1, 1);
 		if (!u->wl) { pmwl_destroy(catcher); free(u); return -1; }
 		pmwl_clear(catcher);
-		pop_oi = oi; pop_mt = mt; pop_mr = mr;
+		pop_oi = oi; pop_mt = mt; pop_mr = mr; pop_ml = ml;
 	} else if (!(u->wl = pmwl_window(pm_tr(title), wmclass, w, h, MIN(420, w), MIN(300, h), parent))) { free(u); return -1; }
 	PmUI *prev_ui = cur_ui;
 	PmBuild prev_build = cur_build;
@@ -1474,6 +1497,7 @@ static int ui_run_wl(const char *title, const char *wmclass, int w, int h, PmBui
 	}
 	long next_tick = tick ? pm_now_ms() : 0;
 	while (!ui_quit) {
+		if (tick && ui_tick_pull) { long t = pm_now_ms() + ui_tick_pull; if (t < next_tick) next_tick = t; ui_tick_pull = 0; }
 		long wait = tick ? MAX(0, next_tick - pm_now_ms()) : -1;
 		PmwEvent ev;
 		if (pop_mode && ui_hide_req != hidden) {   /* 彈出式收起來／回來：視窗整個拆掉重開（layer 視窗沒有「藏起來」） */
@@ -1484,7 +1508,8 @@ static int ui_run_wl(const char *title, const char *wmclass, int w, int h, PmBui
 			} else {
 				catcher = pmwl_layer("pomelo-popover-outside", 3, pop_oi, PMWL_ANCHOR_TOP | PMWL_ANCHOR_BOTTOM | PMWL_ANCHOR_LEFT | PMWL_ANCHOR_RIGHT,
 				                     0, 0, 0, 0, 0, 0, -1, 0);
-				u->wl = pmwl_layer("pomelo-popover", 3, pop_oi, PMWL_ANCHOR_TOP | PMWL_ANCHOR_RIGHT, u->w, u->h, pop_mt, pop_mr, 0, 0, -1, 1);
+				u->wl = pmwl_layer("pomelo-popover", 3, pop_oi, PMWL_ANCHOR_TOP | (pm_is_rtl() ? PMWL_ANCHOR_LEFT : PMWL_ANCHOR_RIGHT), u->w, u->h, pop_mt,
+				                   pm_is_rtl() ? 0 : pop_mr, 0, pm_is_rtl() ? pop_ml : 0, -1, 1);
 				if (!u->wl) break;
 				pmwl_clear(catcher);
 			}
@@ -1514,10 +1539,10 @@ static int ui_run_wl(const char *title, const char *wmclass, int w, int h, PmBui
 				}
 				break;
 			case PMW_DOWN:
-				if (ev.button == 3) { rclick = 1; rclick_x = ev.x; rclick_y = ev.y; need_redraw = 1; break; }
+				if (ev.button == 3) { rclick = 1; rclick_x = MIRX(u, ev.x); rclick_y = ev.y; need_redraw = 1; break; }
 				if (ev.button != 1) break;
 				if (u->clicked) frame(u);   /* 上一下還沒畫（點很快）：先處理掉 */
-				u->mx = ev.x; u->my = ev.y;
+				u->mx = MIRX(u, ev.x); u->my = ev.y;
 				u->down = 1; u->clicked = 1;
 				u->dbl = (Time)ev.time - u->last_click < 400;
 				u->last_click = ev.time;
@@ -1527,7 +1552,7 @@ static int ui_run_wl(const char *title, const char *wmclass, int w, int h, PmBui
 				if (ev.button == 1) { u->down = 0; u->released = 1; need_redraw = 1; }
 				break;
 			case PMW_MOTION:
-				u->mx = ev.x; u->my = ev.y;
+				u->mx = MIRX(u, ev.x); u->my = ev.y;
 				if (u->active) need_redraw = 1;
 				break;
 			case PMW_SCROLL:
@@ -1688,9 +1713,9 @@ static int ui_run_impl(const char *title, const char *wmclass, int w, int h, PmB
 				                        ev.xbutton.x >= u.w || ev.xbutton.y >= u.h)) {
 					return 0;   /* 點到視窗外 */
 				} else if (ev.xbutton.button == Button3) {   /* 右鍵：給輸入框的選單 */
-					rclick = 1; rclick_x = ev.xbutton.x; rclick_y = ev.xbutton.y;
+					rclick = 1; rclick_x = MIRX(&u, ev.xbutton.x); rclick_y = ev.xbutton.y;
 				} else if (ev.xbutton.button == Button1) {
-					u.mx = ev.xbutton.x; u.my = ev.xbutton.y;
+					u.mx = MIRX(&u, ev.xbutton.x); u.my = ev.xbutton.y;
 					u.down = 1; u.clicked = 1;
 					u.dbl = ev.xbutton.time - u.last_click < 400;
 					u.last_click = ev.xbutton.time;
@@ -1701,7 +1726,7 @@ static int ui_run_impl(const char *title, const char *wmclass, int w, int h, PmB
 				if (ev.xbutton.button == Button1) { u.down = 0; u.released = 1; need_redraw = 1; }
 				break;
 			case MotionNotify:
-				u.mx = ev.xmotion.x; u.my = ev.xmotion.y;
+				u.mx = MIRX(&u, ev.xmotion.x); u.my = ev.xmotion.y;
 				if (u.active) need_redraw = 1;
 				break;
 			case KeyPress: {
@@ -1739,6 +1764,7 @@ static int ui_run_impl(const char *title, const char *wmclass, int w, int h, PmB
 			}
 		if (tick) {
 			long now = pm_now_ms();
+			if (ui_tick_pull) { long t = now + ui_tick_pull; if (t < next_tick) next_tick = t; ui_tick_pull = 0; }
 			if (now >= next_tick) { tick(&u); next_tick = now + (ui_tick_override > 0 ? ui_tick_override : tick_ms); if (need_redraw) frame(&u); }
 			long w2 = MAX(0, next_tick - pm_now_ms());
 			wait = wait < 0 ? w2 : MIN(wait, w2);

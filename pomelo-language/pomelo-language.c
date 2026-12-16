@@ -26,7 +26,12 @@ static const LangName lang_names[] = {
 	{ "zh_SG", "简体中文（新加坡）" }, { "en_US", "English (US)" }, { "en_GB", "English (UK)" },
 	{ "C", "English" }, { "ja_JP", "日本語" }, { "ko_KR", "한국어" }, { "fr_FR", "Français" },
 	{ "de_DE", "Deutsch" }, { "es_ES", "Español" }, { "it_IT", "Italiano" }, { "pt_BR", "Português (Brasil)" },
-	{ "ru_RU", "Русский" }, { "vi_VN", "Tiếng Việt" }, { "th_TH", "ไทย" }, { "id_ID", "Bahasa Indonesia" },
+	/* 0.43 新增：拉丁字母（葡萄牙、荷蘭、波蘭、土耳其）、西里爾（俄、烏克蘭）、東南亞與南亞、阿拉伯文、希伯來文；
+	 * 都用該語言自己的名稱。地區代碼的選擇見 docs/多語系.md */
+	{ "pt_PT", "Português (Portugal)" }, { "nl_NL", "Nederlands" }, { "pl_PL", "Polski" }, { "tr_TR", "Türkçe" },
+	{ "ru_RU", "Русский" }, { "uk_UA", "Українська" }, { "vi_VN", "Tiếng Việt" }, { "th_TH", "ไทย" }, { "id_ID", "Bahasa Indonesia" },
+	{ "ms_MY", "Bahasa Melayu" }, { "fil_PH", "Filipino" }, { "hi_IN", "हिन्दी" }, { "bn_BD", "বাংলা" },
+	{ "ar_SA", "العربية" }, { "he_IL", "עברית" },
 };
 
 typedef struct { char code[32]; const char *name; int installed; } Lang;
@@ -116,11 +121,30 @@ static void run_in_terminal(const char *cmd)
 /* 鍵盤配置                                                            */
 /* ------------------------------------------------------------------ */
 
-static const char *layouts[] = { "us", "gb", "jp", "kr", "de", "fr", "es", "it" };
+/* 值直接給 setxkbmap：含逗號的是多配置（拉丁字母鍵盤加該語言的鍵盤，Alt+Shift 切換；pomelo-session 同一套規則） */
+static const char *layouts[] = { "us", "gb", "jp", "kr", "de", "fr", "es", "it",
+	"pt", "br", "nl", "pl", "tr", "us,ru", "us,ua", "us,in", "us,bd", "us,ara", "us,il", "us,th" };
 static const char *layout_names[] = {
 	N_("美式英文"), N_("英式英文"), N_("日文"), N_("韓文"), N_("德文"), N_("法文"), N_("西班牙文"), N_("義大利文"),
+	N_("葡萄牙文"), N_("巴西葡萄牙文"), N_("荷蘭文"), N_("波蘭文"), N_("土耳其文"), N_("俄文（可切換美式英文）"),
+	N_("烏克蘭文（可切換美式英文）"), N_("印地文 InScript（可切換美式英文）"), N_("孟加拉文（可切換美式英文）"),
+	N_("阿拉伯文（可切換美式英文）"), N_("希伯來文（可切換美式英文）"), N_("泰文（可切換美式英文）"),
+};
+/* 各介面語言建議的鍵盤（換介面語言時，鍵盤還是預設的美式英文才會跟著換；沒列的語言用美式英文） */
+static const struct { const char *lang, *layout; } lang_layouts[] = {
+	{ "pt_PT", "pt" }, { "pt_BR", "br" }, { "tr", "tr" }, { "pl", "pl" }, { "ru", "us,ru" }, { "uk", "us,ua" },
+	{ "hi", "us,in" }, { "bn", "us,bd" }, { "ar", "us,ara" }, { "he", "us,il" }, { "th", "us,th" },
 };
 static int layout_sel;
+
+static void apply_layout(const char *lay)
+{
+	if (fork() != 0) return;
+	if (dpy) close(ConnectionNumber(dpy));
+	if (strchr(lay, ',')) execlp("setxkbmap", "setxkbmap", "-layout", lay, "-option", "grp:alt_shift_toggle", (char *)NULL);
+	else execlp("setxkbmap", "setxkbmap", lay, (char *)NULL);
+	_exit(127);
+}
 
 /* ------------------------------------------------------------------ */
 /* 輸入法                                                              */
@@ -574,7 +598,8 @@ static void write_fcitx_profile(void)
 	mkdir(dir, 0755);
 	FILE *f = fopen(path, "w");
 	if (f) {
-		const char *lay = layouts[layout_sel];
+		char lay[32];   /* fcitx 的設定檔只用第一個配置（含逗號的多配置取逗號前的拉丁字母鍵盤） */
+		snprintf(lay, sizeof lay, "%.*s", (int)strcspn(layouts[layout_sel], ","), layouts[layout_sel]);
 		int first = -1, n = 0;
 		for (int i = 0; i < nims; i++) if (ims[i].enabled && first < 0) first = i;
 		fprintf(f, "[Groups/0]\nName=%s\nDefault Layout=%s\nDefaultIM=%s\n\n", _("預設"), lay,
@@ -656,6 +681,21 @@ static void build(PmUI *u)
 			locale_value(l, buf, sizeof buf);
 			pm_conf_set("region.lang", buf);
 			need_relogin = 1;
+			if (layout_sel == 0) {   /* 鍵盤還是預設的美式英文：換成這個語言建議的鍵盤（使用者自己選過的不動） */
+				char base[32];
+				snprintf(base, sizeof base, "%.*s", (int)strcspn(l->code, "_"), l->code);
+				for (unsigned k = 0; k < LEN(lang_layouts); k++) {
+					if (strcmp(lang_layouts[k].lang, l->code) && strcmp(lang_layouts[k].lang, base)) continue;
+					for (unsigned m = 0; m < LEN(layouts); m++)
+						if (!strcmp(layouts[m], lang_layouts[k].layout)) {
+							layout_sel = (int)m;
+							pm_conf_set("input.layout", layouts[m]);
+							apply_layout(layouts[m]);
+							break;
+						}
+					break;
+				}
+			}
 		}
 	}
 	old = fmt_sel;
@@ -670,6 +710,10 @@ static void build(PmUI *u)
 			need_relogin = 1;
 		}
 	}
+	if (lang_sel >= 0 && lang_sel < nlangs && !strncmp(langs[lang_sel].code, "ar", 2)) {   /* 只有阿拉伯文介面才有：顯示時把 0–9 換成東阿拉伯數字 */
+		int ad = pm_conf_int("language.arabic_digits", 0);
+		if (pm_ui_switch(u, _("使用東阿拉伯數字"), &ad)) { pm_conf_set_int("language.arabic_digits", ad); need_relogin = 1; }
+	}
 	pm_ui_end(u);
 	if (need_relogin) {
 		pm_ui_group(u, NULL);
@@ -682,7 +726,7 @@ static void build(PmUI *u)
 	pm_ui_group(u, _("鍵盤"));
 	if (pm_ui_choice(u, _("鍵盤配置"), layout_names, LEN(layout_names), &layout_sel)) {
 		pm_conf_set("input.layout", layouts[layout_sel]);
-		if (fork() == 0) { execlp("setxkbmap", "setxkbmap", layouts[layout_sel], (char *)NULL); _exit(127); }
+		apply_layout(layouts[layout_sel]);
 		if (!strcmp(active_fw(), "fcitx5")) write_fcitx_profile();
 	}
 	pm_ui_end(u);

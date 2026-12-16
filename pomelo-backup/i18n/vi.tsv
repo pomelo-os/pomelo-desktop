@@ -1,0 +1,564 @@
+用法：pomelo-backup [選項]\n  （不加選項）          開啟備份視窗\n  --setup               開啟設定精靈\n  --status [--json]     有沒有備份、最近一次是什麼時候（給主機醫生讀取）\n  --list                列出備份計畫\n  --detect [--json]     偵測電腦上既有的備份跡象（唯讀）\n  --run 計畫            立刻備份（systemd 服務也是呼叫它）\n  --estimate 計畫       只預估這次要傳多少，不寫入\n  --run-all-due         補跑到期的計畫\n  --run-all             立刻跑全部（沒暫停、不需要密碼、備份位置有接上的計畫）\n  --pause 計畫 / --resume 計畫\n  --snapshots 計畫      列出快照\n  --restore 計畫 日期 路徑… [--to 資料夾] [--overwrite|--both] [--dry-run]\n                        還原；預設不覆蓋現有檔案。路徑可以是原本的完整路徑，或快照裡的「標籤/子路徑」\n  --verify 計畫 [日期] [--full]\n  --prune 計畫 [--dry-run]    依保留策略清掉舊快照\n  --delete-snapshot 計畫 日期 --yes\n  --new 計畫代號 --name 名稱 --src 資料夾… --dest 備份位置 [--freq daily|weekly|…] [--at HH:MM] …（建立計畫）\n  --delete-plan 計畫 [--yes]  只刪設定與排程，不刪既有備份\n  --install-timer 計畫 [--unit-dir 資料夾] [--no-systemctl]\n  --ack [天數] / --unack      標為正常（我用其他方式備份）\n  --notify-check        太久沒備份時通知（24 小時節流）\n  --json  --help\n結束碼：0 成功、1 警告、2 失敗、3 備份位置沒接上、4 另一個備份正在進行\n	Cách dùng: pomelo-backup [tùy chọn]\n  (không có tùy chọn)   mở cửa sổ sao lưu\n  --setup               mở trình hướng dẫn thiết lập\n  --status [--json]     có bản sao lưu hay không, lần gần nhất là khi nào (cho Bác sĩ máy tính đọc)\n  --list                liệt kê các kế hoạch sao lưu\n  --detect [--json]     dò dấu vết sao lưu sẵn có trên máy (chỉ đọc)\n  --run kế_hoạch        sao lưu ngay (dịch vụ systemd cũng gọi lệnh này)\n  --estimate kế_hoạch   chỉ ước tính lượng dữ liệu sẽ chép, không ghi\n  --run-all-due         chạy bù các kế hoạch đã đến hạn\n  --run-all             chạy tất cả ngay (không tạm dừng, không cần mật khẩu, nơi lưu đã kết nối)\n  --pause kế_hoạch / --resume kế_hoạch\n  --snapshots kế_hoạch  liệt kê các bản chụp\n  --restore kế_hoạch ngày đường_dẫn… [--to thư_mục] [--overwrite|--both] [--dry-run]\n                        khôi phục; mặc định không ghi đè tệp hiện có. Đường dẫn là đường dẫn đầy đủ ban đầu hoặc "nhãn/đường_dẫn_con" trong bản chụp\n  --verify kế_hoạch [ngày] [--full]\n  --prune kế_hoạch [--dry-run]    dọn bản chụp cũ theo chính sách lưu giữ\n  --delete-snapshot kế_hoạch ngày --yes\n  --new mã_kế_hoạch --name tên --src thư_mục… --dest nơi_lưu [--freq daily|weekly|…] [--at HH:MM] …（tạo kế hoạch）\n  --delete-plan kế_hoạch [--yes]  chỉ xóa cấu hình và lịch, không xóa bản sao lưu đã có\n  --install-timer kế_hoạch [--unit-dir thư_mục] [--no-systemctl]\n  --ack [số_ngày] / --unack      đánh dấu là bình thường (tôi sao lưu bằng cách khác)\n  --notify-check        thông báo khi lâu không sao lưu (tối đa 24 giờ một lần)\n  --json  --help\nMã thoát: 0 thành công, 1 cảnh báo, 2 thất bại, 3 nơi lưu chưa kết nối, 4 đang có một bản sao lưu khác chạy\n
+正常	Bình thường
+注意	Cần chú ý
+沒有備份	Chưa sao lưu
+無法判斷	Không xác định
+還沒有備份計畫。用 pomelo-backup --setup 建立。	Chưa có kế hoạch sao lưu. Hãy tạo bằng pomelo-backup --setup.
+沒有偵測到任何備份工具、排程或快照。	Không phát hiện công cụ sao lưu, lịch chạy hay bản chụp nào.
+預估：來源共 %s、%ld 個檔案，這次大約要寫入 %s\n	Ước tính: nguồn tổng cộng %s, %ld tệp, lần này sẽ ghi khoảng %s\n
+找不到這份快照	Không tìm thấy bản chụp này
+這個路徑不在這份快照的來源裡：%s\n	Đường dẫn này không nằm trong nguồn của bản chụp: %s\n
+請指定要還原的路徑	Hãy chỉ định đường dẫn cần khôi phục
+預估：%ld 個檔案（%llu 位元組），%ld 個同名衝突\n	Ước tính: %ld tệp (%llu byte), %ld tệp trùng tên\n
+還原完成：複製 %ld 個檔案（%llu 位元組），同名衝突 %ld 個，略過 %ld 個，失敗 %ld 個\n	Khôi phục xong: đã chép %ld tệp (%llu byte), trùng tên %ld, bỏ qua %ld, lỗi %ld\n
+被覆蓋的檔案已先移到：%s\n	Các tệp bị ghi đè đã được chuyển trước đến: %s\n
+已建立計畫 %s\n	Đã tạo kế hoạch %s\n
+無法列出這個資料夾	Không thể liệt kê thư mục này
+已暫停 %s\n	Đã tạm dừng %s\n
+已繼續 %s\n	Đã tiếp tục %s\n
+沒有可驗證的快照	Không có bản chụp nào để kiểm tra
+會刪除 %d 份快照：\n%s	Sẽ xóa %d bản chụp:\n%s
+已刪除 %d 份快照：\n%s	Đã xóa %d bản chụp:\n%s
+這會永久刪除那份快照；確定的話加上 --yes	Thao tác này xóa vĩnh viễn bản chụp đó; nếu chắc chắn, thêm --yes
+已刪除	Đã xóa
+這會刪除計畫的設定與排程（不會刪除已經做好的備份）；確定的話加上 --yes	Thao tác này xóa cấu hình và lịch của kế hoạch (không xóa các bản sao lưu đã làm); nếu chắc chắn, thêm --yes
+已刪除計畫（備份資料沒有動）	Đã xóa kế hoạch (dữ liệu sao lưu không bị động đến)
+已標為正常，%d 天後再提醒\n	Đã đánh dấu là bình thường, sẽ nhắc lại sau %d ngày\n
+SSH 備份位置目前還不支援	Nơi lưu qua SSH hiện chưa được hỗ trợ
+備份用的外接硬碟（%s）沒有接上	Ổ đĩa ngoài dùng để sao lưu (%s) chưa được cắm
+備份用的網路位置（%s）沒有連上	Vị trí mạng dùng để sao lưu (%s) chưa kết nối
+掛載點上接的不是原本設定的那顆硬碟	Điểm gắn kết đang là một ổ đĩa khác với ổ đã thiết lập
+備份資料夾不存在：%s	Thư mục sao lưu không tồn tại: %s
+備份位置（%s）在要備份的資料夾（%s）裡面，會一直備份自己；請換一個位置	Nơi lưu (%s) nằm trong thư mục cần sao lưu (%s), sẽ tự sao lưu chính nó mãi; hãy chọn nơi khác
+要備份的資料夾（%s）在備份位置裡面；請換一個位置	Thư mục cần sao lưu (%s) nằm trong nơi lưu; hãy chọn nơi khác
+在外接硬碟或網路位置上找到 restic 備份庫	Tìm thấy kho restic trên ổ đĩa ngoài hoặc vị trí mạng
+在外接硬碟或網路位置上找到 Borg 備份庫	Tìm thấy kho Borg trên ổ đĩa ngoài hoặc vị trí mạng
+在外接硬碟上找到 Timeshift 快照	Tìm thấy các bản chụp Timeshift trên ổ đĩa ngoài
+systemd 定時器裡有備份用的排程（只能確認有排程，不能確認備份內容）	Bộ hẹn giờ systemd có tác vụ sao lưu (chỉ xác nhận được là có lịch, không xác nhận được nội dung sao lưu)
+cron 排程裡有備份用的指令碼	Lịch cron có tập lệnh sao lưu
+ZFS 快照在同一個儲存池上；硬碟壞掉時快照也一起不見，不是異地備份	Các bản chụp ZFS nằm trong cùng một pool; ổ đĩa hỏng thì bản chụp mất theo, không phải bản sao lưu ở nơi khác
+LVM 快照在同一組硬碟上，不是異地備份	Các bản chụp LVM nằm trên cùng nhóm ổ đĩa, không phải bản sao lưu ở nơi khác
+Timeshift 只備份系統檔案（不含個人資料夾），而且通常和系統在同一顆硬碟上	Timeshift chỉ sao lưu tệp hệ thống (không gồm thư mục cá nhân) và thường nằm cùng ổ đĩa với hệ thống
+找到 Timeshift 的設定，但沒有快照	Tìm thấy cấu hình Timeshift nhưng không có bản chụp nào
+btrfs 快照在同一顆硬碟上，不是異地備份	Các bản chụp btrfs nằm trên cùng một ổ đĩa, không phải bản sao lưu ở nơi khác
+偵測到 restic 的設定，但找不到備份庫；請確認備份真的有在跑	Phát hiện cấu hình restic nhưng không tìm thấy kho; hãy kiểm tra xem việc sao lưu có thật sự đang chạy không
+偵測到 borgmatic 的設定；備份庫的最近時間要看 systemd 定時器或外接硬碟	Phát hiện cấu hình borgmatic; thời điểm gần nhất của kho phải xem ở bộ hẹn giờ systemd hoặc ổ đĩa ngoài
+找到 rsnapshot 的快照資料夾	Tìm thấy thư mục bản chụp của rsnapshot
+找到 rsnapshot 的設定，但快照資料夾是空的	Tìm thấy cấu hình rsnapshot nhưng thư mục bản chụp trống
+從快取資料夾推測最近一次執行時間；備份實際放在哪裡要看它的設定	Thời điểm chạy gần nhất được suy ra từ thư mục bộ nhớ đệm; bản sao lưu thực tế nằm ở đâu thì xem cấu hình của nó
+找到 Back In Time 的快照資料夾	Tìm thấy thư mục bản chụp của Back In Time
+找到 Back In Time 的設定，但沒有找到快照	Tìm thấy cấu hình Back In Time nhưng không thấy bản chụp nào
+這台電腦有備份伺服器的用戶端；最近一次備份要到伺服器上看，這裡無法判斷	Máy này có ứng dụng khách của máy chủ sao lưu; lần sao lưu gần nhất phải xem trên máy chủ, ở đây không xác định được
+只是設定了雲端帳號；有沒有排程在同步，看下面的 systemd 與 cron	Mới chỉ thiết lập tài khoản đám mây; có đồng bộ theo lịch hay không, hãy xem systemd và cron bên dưới
+這是「同步」不是「備份」：在一邊刪掉或被勒索軟體加密，另一邊也會跟著變	Đây là "đồng bộ" chứ không phải "sao lưu": xóa tệp ở một phía hoặc bị mã độc tống tiền mã hóa thì phía kia cũng bị đổi theo
+已暫停	Đã tạm dừng
+硬碟故障、誤刪、勒索軟體、被入侵時，備份是唯一能救回資料的方法。	Khi ổ đĩa hỏng, xóa nhầm, dính mã độc tống tiền hoặc bị xâm nhập, sao lưu là cách duy nhất để lấy lại dữ liệu.
+建議做法：設定自動備份，並遵守 3-2-1 原則——3 份資料、2 種儲存媒體、1 份放在異地（例如另一棟房子或雲端）。按「設定備份」用精靈建立。	Khuyến nghị: thiết lập sao lưu tự động và theo nguyên tắc 3-2-1 — 3 bản dữ liệu, 2 loại phương tiện lưu trữ, 1 bản để ở nơi khác (ví dụ nhà khác hoặc đám mây). Bấm "Thiết lập sao lưu" để dùng trình hướng dẫn.
+備份幾乎是空的	Bản sao lưu gần như trống
+%s（%s）最後一次備份是 %s，但裡面只有一點點資料。	%s (%s) sao lưu lần gần nhất vào %s, nhưng bên trong chỉ có rất ít dữ liệu.
+為什麼重要：備份是空的，等於沒有備份。請檢查備份的來源資料夾有沒有設對。	Vì sao quan trọng: sao lưu trống cũng như không có sao lưu. Hãy kiểm tra thư mục nguồn đã đặt đúng chưa.
+有備份，最後一次是 %s，存在 %s	Có sao lưu, lần gần nhất vào %s, lưu ở %s
+有備份，最後一次是 %s	Có sao lưu, lần gần nhất vào %s
+%s：%s，存在 %s。每次備份後會自動驗證。	%s: %s, lưu ở %s. Tự động kiểm tra sau mỗi lần sao lưu.
+%s：%s（%s）。偵測到備份工具或排程，不代表備份內容一定能還原；建議偶爾試著還原一個檔案。	%s: %s (%s). Phát hiện công cụ hoặc lịch sao lưu không có nghĩa là khôi phục chắc chắn được; nên thỉnh thoảng thử khôi phục một tệp.
+備份和原始資料在同一顆硬碟上，不是真正的備份	Bản sao lưu nằm cùng ổ đĩa với dữ liệu gốc, không phải sao lưu thật sự
+%s 最後一次是 %s，但放在同一顆硬碟上（%s）。硬碟壞掉時，資料和備份會一起不見。	%s lần gần nhất vào %s, nhưng lưu trên cùng một ổ đĩa (%s). Ổ đĩa hỏng thì cả dữ liệu lẫn bản sao lưu cùng mất.
+建議做法：把備份改存到外接硬碟、另一台電腦或網路位置。	Khuyến nghị: chuyển nơi lưu sang ổ đĩa ngoài, máy tính khác hoặc vị trí mạng.
+最近一次備份失敗了（%s）	Lần sao lưu gần nhất đã thất bại (%s)
+已經 %ld 天沒有備份了	Đã %ld ngày chưa sao lưu
+最後一次成功的備份是 %s（%s，%s）。	Lần sao lưu thành công gần nhất là %s (%s, %s).
+偵測到 %s，但無法判斷最近一次備份是什麼時候	Phát hiện %s nhưng không xác định được lần sao lưu gần nhất là khi nào
+請打開那個備份工具確認最近一次備份的時間；確定有在備份的話，可以按「標為正常」。	Hãy mở công cụ sao lưu đó để xem thời điểm sao lưu gần nhất; nếu chắc chắn đang sao lưu, bạn có thể bấm "Đánh dấu là bình thường".
+沒有偵測到任何備份	Không phát hiện bản sao lưu nào
+只找到雲端同步工具。同步不是備份：在一邊刪掉檔案、或被勒索軟體加密，另一邊也會跟著變。	Chỉ tìm thấy công cụ đồng bộ đám mây. Đồng bộ không phải sao lưu: xóa tệp ở một phía hoặc bị mã độc tống tiền mã hóa thì phía kia cũng bị đổi theo.
+沒有找到備份工具、備份排程、快照或外接硬碟上的備份。	Không tìm thấy công cụ sao lưu, lịch sao lưu, bản chụp hay bản sao lưu trên ổ đĩa ngoài.
+已標為正常（我用其他方式備份），%s 前不再提醒	Đã đánh dấu là bình thường (tôi sao lưu bằng cách khác), sẽ không nhắc cho đến %s
+備份	Sao lưu
+正在檢查有沒有備份…	Đang kiểm tra xem có sao lưu không…
+無法判斷有沒有備份（沒有安裝備份程式）	Không xác định được có sao lưu hay không (chưa cài chương trình sao lưu)
+開啟備份	Mở Sao lưu
+設定備份	Thiết lập sao lưu
+標為正常	Đánh dấu là bình thường
+無法判斷有沒有備份	Không xác định được có sao lưu hay không
+備份檢查沒有回應。	Việc kiểm tra sao lưu không phản hồi.
+沒有安裝「備份」程式，主機醫生沒辦法檢查備份。	Chưa cài chương trình "Sao lưu" nên Bác sĩ máy tính không thể kiểm tra sao lưu.
+硬碟故障、誤刪、勒索軟體、被入侵時，備份是唯一能救回資料的方法。安裝 Pomelo 備份就能自動備份，並由主機醫生追蹤。	Khi ổ đĩa hỏng, xóa nhầm, dính mã độc tống tiền hoặc bị xâm nhập, sao lưu là cách duy nhất để lấy lại dữ liệu. Cài Pomelo Backup để sao lưu tự động và để Bác sĩ máy tính theo dõi.
+找不到要備份的資料夾：%s（已略過）	Không tìm thấy thư mục cần sao lưu: %s (đã bỏ qua)
+已取消	Đã hủy
+無法預估備份大小（rsync 結束碼 %d）：%s	Không ước tính được dung lượng sao lưu (rsync mã thoát %d): %s
+沒有任何可以備份的資料夾	Không có thư mục nào để sao lưu
+備份位置的空間不夠：這次大約要 %s（外加安全餘量），只剩 %s。已停止，沒有動到原有的備份	Nơi lưu không đủ chỗ: lần này cần khoảng %s (cộng thêm dự phòng), chỉ còn %s. Đã dừng, các bản sao lưu cũ không bị động đến
+預估完成	Đã ước tính xong
+無法在備份位置建立資料夾	Không thể tạo thư mục ở nơi lưu
+備份被中斷，已清掉未完成的部分；原有的備份沒有動	Sao lưu bị gián đoạn, đã dọn phần chưa hoàn tất; các bản sao lưu cũ không bị động đến
+備份失敗（rsync 結束碼 %d）：%s	Sao lưu thất bại (rsync mã thoát %d): %s
+無法寫入快照標記檔	Không thể ghi tệp đánh dấu bản chụp
+無法完成快照（改名失敗）	Không thể hoàn tất bản chụp (đổi tên thất bại)
+找不到壓縮程式 %s，請先安裝	Không tìm thấy chương trình nén %s, hãy cài đặt trước
+找不到 tar，請先安裝	Không tìm thấy tar, hãy cài đặt trước
+加密備份需要 gpg 與你輸入的密碼	Sao lưu mã hóa cần gpg và mật khẩu do bạn nhập
+無法在備份位置建立檔案	Không thể tạo tệp ở nơi lưu
+封存失敗（tar %d、壓縮 %d、加密 %d）：%s	Đóng gói thất bại (tar %d, nén %d, mã hóa %d): %s
+封存檔是空的	Tệp lưu trữ trống
+無法完成封存檔（改名失敗）	Không thể hoàn tất tệp lưu trữ (đổi tên thất bại)
+無法寫入標記檔	Không thể ghi tệp đánh dấu
+不支援這種備份位置	Không hỗ trợ loại nơi lưu này
+名稱不是備份快照	Tên này không phải bản chụp sao lưu
+這個資料夾不是 Pomelo 備份建立的（沒有標記檔），不會刪除	Thư mục này không do Pomelo Backup tạo (không có tệp đánh dấu) nên sẽ không bị xóa
+無法刪除	Không thể xóa
+備份失敗：%s	Sao lưu thất bại: %s
+備份完成，但有些檔案沒有備份：%s	Sao lưu xong nhưng một số tệp chưa được sao lưu: %s
+略過了 %d 個檔案。	Đã bỏ qua %d tệp.
+備份完成：%s	Sao lưu xong: %s
+這個計畫已經有備份正在進行	Kế hoạch này đang có một bản sao lưu chạy
+現在用電池，依設定略過這次備份	Đang dùng pin, theo cài đặt nên bỏ qua lần sao lưu này
+SSH 備份位置目前還不支援，請先把遠端位置掛載（例如 SMB、NFS、sshfs）再選它	Nơi lưu qua SSH hiện chưa được hỗ trợ, hãy gắn kết vị trí từ xa trước (ví dụ SMB, NFS, sshfs) rồi chọn nó
+找不到 rsync，請先安裝（備份快照要用它）	Không tìm thấy rsync, hãy cài đặt trước (bản chụp cần dùng nó)
+無法建立備份資料夾	Không thể tạo thư mục sao lưu
+無法在備份位置建立資料夾（沒有寫入權限？）	Không thể tạo thư mục ở nơi lưu (không có quyền ghi?)
+備份位置裡已經有一個不是這個計畫建立的同名資料夾，為了不混在一起，已停止	Nơi lưu đã có một thư mục trùng tên không do kế hoạch này tạo; để tránh lẫn lộn nên đã dừng
+無法寫入備份位置（沒有寫入權限？）	Không thể ghi vào nơi lưu (không có quyền ghi?)
+備份位置不能寫入	Không thể ghi vào nơi lưu
+這個備份位置的檔案系統不支援硬連結（例如 FAT／exFAT），請改用「封存模式」	Hệ thống tệp của nơi lưu này (ví dụ FAT/exFAT) không hỗ trợ liên kết cứng; hãy dùng "chế độ lưu trữ"
+系統磁碟的剩餘空間太少（不到 64 MB），已停止備份	Ổ đĩa hệ thống còn quá ít dung lượng (dưới 64 MB), đã dừng sao lưu
+快速驗證發現 %d 個檔案與來源不同、%d 個遺失	Kiểm tra nhanh thấy %d tệp khác với nguồn, %d tệp bị thiếu
+備份完成：封存檔大小 %s	Sao lưu xong: kích thước tệp lưu trữ %s
+備份完成：%ld 個檔案，這次新增 %s	Sao lưu xong: %ld tệp, lần này thêm %s
+備份完成，但有 %d 個檔案沒有備份（沒有權限或備份時消失）	Sao lưu xong nhưng có %d tệp chưa được sao lưu (không có quyền hoặc đã biến mất khi đang sao lưu)
+；依保留策略清掉 %d 份舊快照	; đã dọn %d bản chụp cũ theo chính sách lưu giữ
+整個家目錄	Toàn bộ thư mục chính
+ 等 %d 個資料夾	 và %d thư mục khác
+每小時（第 %d 分）	Mỗi giờ (phút thứ %d)
+每天 %02d:%02d	Hằng ngày lúc %02d:%02d
+每週%s %02d:%02d	Hằng tuần, %s lúc %02d:%02d
+每月 %d 日 %02d:%02d	Hằng tháng, ngày %d lúc %02d:%02d
+外接硬碟插上時	Khi cắm ổ đĩa ngoài
+只在手動時備份	Chỉ khi tự sao lưu
+開始備份：%s	Bắt đầu sao lưu: %s
+輸入備份密碼	Nhập mật khẩu sao lưu
+這個計畫的備份是加密的。密碼不會存在這台電腦上；忘記就無法找回備份，請務必記好。	Bản sao lưu của kế hoạch này được mã hóa. Mật khẩu không được lưu trên máy này; quên là không thể lấy lại bản sao lưu, hãy nhớ kỹ.
+正在取消…	Đang hủy…
+無法儲存	Không thể lưu
+已暫停：%s	Đã tạm dừng: %s
+已繼續：%s	Đã tiếp tục: %s
+找不到備份資料夾（外接硬碟沒接上？）	Không tìm thấy thư mục sao lưu (ổ đĩa ngoài chưa cắm?)
+還沒有可以驗證的快照	Chưa có bản chụp nào để kiểm tra
+%s（複本）	%s (bản sao)
+無法複製	Không thể sao chép
+已複製為新計畫（已暫停）：%s	Đã sao chép thành kế hoạch mới (đang tạm dừng): %s
+刪除這個備份計畫？	Xóa kế hoạch sao lưu này?
+只會刪除計畫的設定與排程，之後不再自動備份。已經做好的備份資料夾預設不會動，你仍然可以用檔案管理員取回檔案。	Chỉ xóa cấu hình và lịch của kế hoạch, sau đó sẽ không tự sao lưu nữa. Các thư mục sao lưu đã làm mặc định không bị động đến, bạn vẫn có thể lấy lại tệp bằng Trình quản lý tệp.
+同時刪除這個計畫所有的備份資料（無法復原）	Đồng thời xóa toàn bộ dữ liệu sao lưu của kế hoạch này (không thể hoàn tác)
+會刪除所有由 Pomelo 備份建立的快照。刪除之前請確定你不再需要它們。其他不是這個工具建立的檔案不會被刪除。	Sẽ xóa tất cả bản chụp do Pomelo Backup tạo. Hãy chắc chắn bạn không còn cần chúng trước khi xóa. Các tệp khác không do công cụ này tạo sẽ không bị xóa.
+刪除計畫	Xóa kế hoạch
+取消	Hủy
+取消備份	Hủy sao lưu
+立即備份	Sao lưu ngay
+繼續	Tiếp tục
+暫停	Tạm dừng
+編輯…	Sửa…
+還原…	Khôi phục…
+複製為新計畫	Sao chép thành kế hoạch mới
+開啟備份資料夾	Mở thư mục sao lưu
+驗證最新的快照	Kiểm tra bản chụp mới nhất
+檢視紀錄	Xem nhật ký
+刪除計畫…	Xóa kế hoạch…
+已標為正常，90 天後再提醒	Đã đánh dấu là bình thường, sẽ nhắc lại sau 90 ngày
+標為正常？	Đánh dấu là bình thường?
+如果你已經用別的方式備份（例如另一個備份程式、雲端備份服務、公司的備份系統），可以標為正常。90 天後會再問你一次。\n\n要記得：同步（Dropbox、Nextcloud 之類）不是備份。	Nếu bạn đã sao lưu bằng cách khác (ví dụ chương trình sao lưu khác, dịch vụ sao lưu đám mây, hệ thống sao lưu của công ty), có thể đánh dấu là bình thường. Sau 90 ngày sẽ hỏi lại.\n\nLưu ý: đồng bộ (Dropbox, Nextcloud, v.v.) không phải sao lưu.
+立即備份全部	Sao lưu tất cả ngay
+開始備份	Bắt đầu sao lưu
+＋ 新增計畫	＋ Thêm kế hoạch
+正在檢查電腦上的備份…	Đang kiểm tra các bản sao lưu trên máy…
+沒有設定備份	Chưa thiết lập sao lưu
+電腦壞掉、誤刪檔案或中了勒索軟體時，沒有備份就救不回來。設定只要三步，之後會自動執行。	Khi máy hỏng, xóa nhầm tệp hoặc dính mã độc tống tiền, không có sao lưu thì không lấy lại được. Thiết lập chỉ có ba bước, sau đó sẽ tự chạy.
+正在備份…	Đang sao lưu…
+備份在背景進行，可以關掉這個視窗；進度會在下面顯示。	Sao lưu chạy ngầm, bạn có thể đóng cửa sổ này; tiến độ hiển thị bên dưới.
+還沒有成功備份過	Chưa sao lưu thành công lần nào
+計畫已經設定好了。按計畫上的「立即備份」做第一次備份。	Kế hoạch đã thiết lập xong. Bấm "Sao lưu ngay" trên kế hoạch để sao lưu lần đầu.
+備份正常：最近一次 %s成功	Sao lưu bình thường: lần gần nhất %s, thành công
+為什麼重要，怎麼做	Vì sao quan trọng, cần làm gì
+標為正常（我用其他方式備份）	Đánh dấu là bình thường (tôi sao lưu bằng cách khác)
+已標為正常，%s 前不再提醒	Đã đánh dấu là bình thường, sẽ không nhắc cho đến %s
+取消標記	Bỏ đánh dấu
+為什麼要備份？	Vì sao cần sao lưu?
+硬碟壞掉：硬碟遲早會壞，壞了裡面的照片與文件就拿不回來。	Ổ đĩa hỏng: sớm muộn ổ đĩa cũng hỏng, khi đó ảnh và tài liệu bên trong sẽ không lấy lại được.
+誤刪或改壞：備份可以回到昨天、上個月的樣子。	Xóa nhầm hoặc sửa hỏng: sao lưu cho phép quay về trạng thái của hôm qua, tháng trước.
+勒索軟體、被入侵：檔案被加密時，沒被碰到的備份是唯一的出路。	Mã độc tống tiền, bị xâm nhập: khi tệp bị mã hóa, bản sao lưu chưa bị đụng đến là lối thoát duy nhất.
+三步設定：選要備份什麼 → 選存到哪裡 → 選多久備份一次。之後由系統排程自動執行，不用一直開著。	Thiết lập ba bước: chọn sao lưu gì → chọn lưu ở đâu → chọn bao lâu sao lưu một lần. Sau đó hệ thống tự chạy theo lịch, không cần mở chương trình liên tục.
+最近備份	Sao lưu gần đây
+還沒有成功的備份	Chưa có bản sao lưu thành công
+下次排程	Lần chạy theo lịch tiếp theo
+沒有自動排程	Không có lịch tự động
+備份資料量	Dung lượng sao lưu
+最新一份快照	Bản chụp mới nhất
+快照數	Số bản chụp
+每份都是完整的資料夾	Mỗi bản là một thư mục đầy đủ
+備份位置沒接上	Nơi lưu chưa kết nối
+備份位置剩餘空間	Dung lượng trống của nơi lưu
+近 30 天 %d 次成功、%d 次失敗	30 ngày qua: %d lần thành công, %d lần thất bại
+成功率	Tỷ lệ thành công
+還沒有紀錄	Chưa có nhật ký
+備份計畫	Kế hoạch sao lưu
+%s　→　%s	%s　→　%s
+%s　下次：%s	%s　Lần tới: %s
+備份中	Đang sao lưu
+還沒有執行過	Chưa từng chạy
+最近：%s　%s	Gần nhất: %s　%s
+成功	Thành công
+成功（有警告）	Thành công (có cảnh báo)
+失敗	Thất bại
+%s：已處理 %ld／%ld 個檔案　%s　速度 %s/秒　剩下約 %s	%s: đã xử lý %ld/%ld tệp　%s　tốc độ %s/giây　còn khoảng %s
+計算中	Đang tính
+驗證	Kiểm tra
+整理	Dọn dẹp
+編輯	Sửa
+還原	Khôi phục
+紀錄	Nhật ký
+電腦上其他的備份跡象	Dấu vết sao lưu khác trên máy
+偵測到備份工具的設定，不等於備份有效；只有「最後一次」的時間可信。	Phát hiện cấu hình công cụ sao lưu không có nghĩa là bản sao lưu dùng được; chỉ thời điểm "lần gần nhất" là đáng tin.
+同步，不算備份	Đồng bộ, không tính là sao lưu
+最後一次：%s	Lần gần nhất: %s
+最後一次：未知	Lần gần nhất: không rõ
+和系統在同一顆硬碟上：硬碟壞掉就一起不見	Cùng ổ đĩa với hệ thống: ổ đĩa hỏng thì mất cả hai
+好	Tốt
+選擇資料夾	Chọn thư mục
+↑ 上一層	↑ Lên một cấp
+家目錄	Thư mục chính
+（這裡沒有其他資料夾）	(không có thư mục nào khác ở đây)
+顯示隱藏的資料夾	Hiện các thư mục ẩn
+選擇這個資料夾	Chọn thư mục này
+輸入密碼	Nhập mật khẩu
+確定	OK
+還原：複製 %ld 個檔案，略過 %ld 個，失敗 %ld 個%s%s	Khôi phục: đã chép %ld tệp, bỏ qua %ld, lỗi %ld%s%s
+已刪除 %d 份快照	Đã xóa %d bản chụp
+無法開始	Không thể bắt đầu
+無法建立背景工作。	Không thể tạo tác vụ nền.
+正在驗證…	Đang kiểm tra…
+正在計算要還原的內容…	Đang tính nội dung cần khôi phục…
+正在還原…	Đang khôi phục…
+正在刪除…	Đang xóa…
+可以取消；已經還原的檔案不會被刪除	Có thể hủy; các tệp đã khôi phục sẽ không bị xóa
+一次最多選 48 項；可以改選上一層的資料夾	Mỗi lần chọn tối đa 48 mục; có thể chọn thư mục cấp trên
+已刪除這份快照	Đã xóa bản chụp này
+刪除這份快照？	Xóa bản chụp này?
+只會刪除這一份由 Pomelo 備份建立的快照；其他日期的快照不受影響（共用的檔案仍然保留在其他快照裡）。\n\n刪除後無法復原。	Chỉ xóa bản chụp này do Pomelo Backup tạo; các bản chụp ngày khác không bị ảnh hưởng (tệp dùng chung vẫn còn trong các bản chụp khác).\n\nXóa xong không thể hoàn tác.
+刪除快照	Xóa bản chụp
+還原整份快照…	Khôi phục toàn bộ bản chụp…
+在檔案管理員開啟	Mở trong Trình quản lý tệp
+驗證（快速）	Kiểm tra (nhanh)
+完整驗證（比對每個檔案）	Kiểm tra đầy đủ (so từng tệp)
+刪除此快照…	Xóa bản chụp này…
+載入中…	Đang tải…
+還沒有備份計畫	Chưa có kế hoạch sao lưu
+設定備份並做過一次之後，就能在這裡挑日期、挑檔案還原。	Sau khi thiết lập sao lưu và chạy một lần, bạn có thể chọn ngày và tệp để khôi phục tại đây.
+這個計畫還沒有備份	Kế hoạch này chưa có bản sao lưu
+到備份頁按「立即備份」做第一次備份，或檢查備份位置有沒有接上。	Vào trang sao lưu bấm "Sao lưu ngay" để sao lưu lần đầu, hoặc kiểm tra nơi lưu đã kết nối chưa.
+這個檔案在以下的備份裡有舊版本。挑一個還原，現在的檔案不會被蓋掉（會另存成帶時間的副本）。	Tệp này có các phiên bản cũ trong những bản sao lưu dưới đây. Chọn một bản để khôi phục; tệp hiện tại sẽ không bị ghi đè (bản khôi phục được lưu thành bản sao có gắn thời gian).
+備份裡找不到這個檔案的舊版本。	Không tìm thấy phiên bản cũ của tệp này trong bản sao lưu.
+大小 %s　修改時間 %s	Kích thước %s　Sửa lúc %s
+還原這個版本	Khôi phục phiên bản này
+瀏覽整份備份…	Duyệt toàn bộ bản sao lưu…
+選一個日期	Chọn một ngày
+%s　%s　%ld 個檔案　%s	%s　%s　%ld tệp　%s
+有警告	Có cảnh báo
+這份是「封存檔」（tar 壓縮檔）：不能逐一瀏覽，但可以還原整份，或在終端機用 pomelo-backup --restore 指定路徑。\n還原整份時會依照上面的衝突規則處理，不會蓋掉現有的檔案。	Đây là "tệp lưu trữ" (tar nén): không duyệt từng tệp được, nhưng có thể khôi phục toàn bộ, hoặc dùng pomelo-backup --restore trong terminal kèm đường dẫn.\nKhi khôi phục toàn bộ sẽ áp dụng quy tắc xử lý trùng tên ở trên, không ghi đè tệp hiện có.
+‹ 上一層	‹ Lên một cấp
+備份內容	Nội dung sao lưu
+搜尋這個資料夾的檔名	Tìm tên tệp trong thư mục này
+沒有符合的檔名	Không có tên tệp khớp
+這個資料夾是空的	Thư mục này trống
+%d 項　（載入 %ld 毫秒）	%d mục　(tải %ld mili giây)
+還原到	Khôi phục đến
+原位置（不會蓋掉現有檔案）	Vị trí gốc (không ghi đè tệp hiện có)
+另一個資料夾	Thư mục khác
+變更…	Đổi…
+同名的檔案預設保留現有的；預覽時可以改成「用備份覆蓋」（現有的先移到「還原前備份」）或「兩者都保留」。	Tệp trùng tên mặc định giữ bản hiện có; khi xem trước có thể đổi sang "Ghi đè bằng bản sao lưu" (bản hiện có được chuyển vào "Sao lưu trước khi khôi phục") hoặc "Giữ cả hai".
+還原所選的 %d 項…	Khôi phục %d mục đã chọn…
+在清單勾選要還原的檔案或資料夾	Tích chọn tệp hoặc thư mục cần khôi phục trong danh sách
+開啟資料夾	Mở thư mục
+略過	Bỏ qua
+全部	Tất cả
+%ld 個檔案　%s　耗時 %ld 秒	%ld tệp　%s　mất %ld giây
+快照：%s　結束碼 %d	Bản chụp: %s　mã thoát %d
+略過 %d 個檔案	Bỏ qua %d tệp
+還沒有紀錄。備份、驗證與還原做過之後會記在這裡（只記時間、數量與訊息，不含檔案內容）。	Chưa có nhật ký. Sau khi sao lưu, kiểm tra và khôi phục, sẽ ghi lại ở đây (chỉ ghi thời gian, số lượng và thông báo, không gồm nội dung tệp).
+設定	Cài đặt
+提醒	Nhắc nhở
+超過幾天沒有備份就提醒	Nhắc khi quá bao nhiêu ngày chưa sao lưu
+%d 天	%d ngày
+提醒會用桌面通知（同一件事 24 小時只通知一次），點通知會開啟這個程式。	Nhắc nhở dùng thông báo trên màn hình nền (cùng một việc chỉ báo một lần trong 24 giờ); bấm vào thông báo sẽ mở chương trình này.
+已標為正常（我用其他方式備份），%s 之前不再提醒。	Đã đánh dấu là bình thường (tôi sao lưu bằng cách khác), sẽ không nhắc trước %s.
+沒有標記。如果你用別的程式或服務備份，可以在備份頁的建議下方按「標為正常」，90 天後會再問。	Chưa đánh dấu. Nếu bạn sao lưu bằng chương trình hoặc dịch vụ khác, có thể bấm "Đánh dấu là bình thường" dưới phần khuyến nghị ở trang sao lưu; sau 90 ngày sẽ hỏi lại.
+排程與需要的程式	Lịch chạy và chương trình cần thiết
+排程：systemd 使用者定時器（時間到才執行，跑完就結束；關機時錯過的，開機後補跑）	Lịch chạy: bộ hẹn giờ người dùng của systemd (đến giờ mới chạy, xong là thoát; lần bỏ lỡ lúc tắt máy sẽ chạy bù sau khi mở máy)
+排程：這個工作階段沒有 systemd 使用者服務，請用 crontab 或登入時執行 pomelo-backup --run-all-due	Lịch chạy: phiên làm việc này không có dịch vụ người dùng systemd, hãy dùng crontab hoặc chạy pomelo-backup --run-all-due khi đăng nhập
+快照備份必須	Bắt buộc cho bản chụp
+封存檔必須	Bắt buộc cho tệp lưu trữ
+封存檔壓縮（建議）	Nén tệp lưu trữ (khuyến nghị)
+封存檔壓縮的備用	Phương án dự phòng để nén tệp lưu trữ
+加密封存檔（選用）	Mã hóa tệp lưu trữ (tùy chọn)
+找不到：請用軟體中心安裝	Không tìm thấy: hãy cài bằng Trung tâm phần mềm
+資料放在哪裡	Dữ liệu nằm ở đâu
+設定：%s	Cấu hình: %s
+紀錄：%s	Nhật ký: %s
+開啟設定資料夾	Mở thư mục cấu hình
+主機醫生	Bác sĩ máy tính
+主機醫生會檢查「有沒有備份」，並在總覽顯示備份卡片。	Bác sĩ máy tính sẽ kiểm tra "có sao lưu hay không" và hiển thị thẻ sao lưu ở trang tổng quan.
+開啟主機醫生	Mở Bác sĩ máy tính
+完整驗證結果	Kết quả kiểm tra đầy đủ
+驗證結果	Kết quả kiểm tra
+無法還原	Không thể khôi phục
+找不到要還原的項目	Không tìm thấy mục cần khôi phục
+複製了 %ld 個檔案（%s）。\n同名衝突 %ld 個，其中略過 %ld 個。%s%s	Đã chép %ld tệp (%s).\n%ld tệp trùng tên, trong đó bỏ qua %ld.%s%s
+\n有檔案失敗：	\nCác tệp bị lỗi:
+\n\n被覆蓋的檔案已先移到：\n%s	\n\nCác tệp bị ghi đè đã được chuyển trước đến:\n%s
+還原已取消	Đã hủy khôi phục
+還原完成，但有問題	Khôi phục xong nhưng có vấn đề
+還原完成	Khôi phục xong
+還原整份快照？	Khôi phục toàn bộ bản chụp?
+還原預覽	Xem trước khôi phục
+會還原 %ld 個檔案、%ld 個資料夾（%s）到：%s	Sẽ khôi phục %ld tệp, %ld thư mục (%s) đến: %s
+原來的位置	Vị trí gốc
+其中 %ld 個檔案已經存在。要怎麼處理？	Trong đó %ld tệp đã tồn tại. Xử lý thế nào?
+保留現有的	Giữ bản hiện có
+用備份覆蓋	Ghi đè bằng bản sao lưu
+兩者都保留	Giữ cả hai
+同名的檔案不動，只還原現在沒有的。（最安全，預設）	Không động đến tệp trùng tên, chỉ khôi phục những tệp hiện chưa có. (An toàn nhất, mặc định)
+現有的同名檔案會先被移到「還原前備份」資料夾，再放回備份的版本；不會直接蓋掉。	Tệp trùng tên hiện có sẽ được chuyển vào thư mục "Sao lưu trước khi khôi phục" rồi mới đặt bản sao lưu lại; không bị ghi đè trực tiếp.
+現有的檔案不動，備份的版本另存成帶時間後綴的副本。	Không động đến tệp hiện có, bản sao lưu được lưu thành bản sao có hậu tố thời gian.
+沒有同名的檔案，不會覆蓋任何東西。	Không có tệp trùng tên, sẽ không ghi đè gì cả.
+這是整份還原：資料量可能很大，會寫入很多檔案。建議先還原到「另一個資料夾」確認內容，再自己搬。	Đây là khôi phục toàn bộ: dữ liệu có thể rất lớn và sẽ ghi nhiều tệp. Nên khôi phục sang "thư mục khác" để kiểm tra nội dung trước, rồi tự di chuyển.
+我了解，繼續	Tôi hiểu, tiếp tục
+不限	Không giới hạn
+略過大於 100 MB	Bỏ qua tệp lớn hơn 100 MB
+略過大於 1 GB	Bỏ qua tệp lớn hơn 1 GB
+略過大於 5 GB	Bỏ qua tệp lớn hơn 5 GB
+文件	Tài liệu
+文件、試算表、簡報	Tài liệu, bảng tính, bài thuyết trình
+圖片	Hình ảnh
+照片與圖片	Ảnh chụp và hình ảnh
+影片	Video
+影片檔案（通常很大）	Tệp video (thường rất lớn)
+音樂	Nhạc
+音樂檔案	Tệp nhạc
+桌面	Màn hình nền
+放在桌面上的檔案	Các tệp để trên màn hình nền
+下載	Tải về
+下載資料夾（常常只是暫時的）	Thư mục tải về (thường chỉ là tệp tạm)
+瀏覽器與郵件資料	Dữ liệu trình duyệt và thư
+書籤、密碼庫、郵件（快取會自動排除）	Dấu trang, kho mật khẩu, thư (bộ nhớ đệm tự động bị loại trừ)
+Pomelo 設定	Cài đặt Pomelo
+桌面設定、行事曆等（~/.config/pomelo、~/.local/share/pomelo）	Cài đặt màn hình nền, lịch, v.v. (~/.config/pomelo, ~/.local/share/pomelo)
+系統設定（選用，需要管理員權限）	Cài đặt hệ thống (tùy chọn, cần quyền quản trị)
+/etc、已安裝套件清單、crontab、系統單元、使用者清單	/etc, danh sách gói đã cài, crontab, các đơn vị hệ thống, danh sách người dùng
+家目錄裡的全部（自動排除快取與垃圾桶）	Mọi thứ trong thư mục chính (tự động loại trừ bộ nhớ đệm và thùng rác)
+本機的「Backups」資料夾	Thư mục "Backups" trên máy
+無法開啟計畫	Không thể mở kế hoạch
+不能用這個資料夾	Không dùng được thư mục này
+自訂資料夾最多 8 個	Tối đa 8 thư mục tùy chọn
+不能用這個位置	Không dùng được vị trí này
+備份什麼	Sao lưu gì
+備份到哪裡	Sao lưu đến đâu
+多久備份一次	Bao lâu sao lưu một lần
+確認	Xác nhận
+不能寫入：請檢查權限，或選別的位置	Không ghi được: hãy kiểm tra quyền hoặc chọn nơi khác
+空間可能不夠：預估要 %s（含餘量），只剩 %s	Có thể không đủ chỗ: ước tính cần %s (gồm dự phòng), chỉ còn %s
+備份在同一顆硬碟上，硬碟壞掉就一起不見——最好選外接硬碟或另一台電腦	Bản sao lưu nằm cùng ổ đĩa, ổ đĩa hỏng thì mất cả hai — tốt nhất nên chọn ổ đĩa ngoài hoặc máy tính khác
+和要備份的資料在同一顆硬碟上，硬碟壞掉就一起不見	Cùng ổ đĩa với dữ liệu cần sao lưu, ổ đĩa hỏng thì mất cả hai
+這個檔案系統（例如 FAT／exFAT）不支援硬連結與權限：會改用「封存模式」（壓縮成 tar 檔）	Hệ thống tệp này (ví dụ FAT/exFAT) không hỗ trợ liên kết cứng và quyền tệp: sẽ chuyển sang "chế độ lưu trữ" (nén thành tệp tar)
+可以寫入，空間夠	Ghi được, đủ chỗ
+外接硬碟	Ổ đĩa ngoài
+磁碟	Ổ đĩa
+網路位置	Vị trí mạng
+本機	Trên máy
+找不到 pomelo-backup-admin：系統設定的備份需要安裝它	Không tìm thấy pomelo-backup-admin: sao lưu cài đặt hệ thống cần cài nó
+計畫已儲存，但無法建立排程：%s\n\n沒有 systemd 使用者服務時，可以把這一行加進 crontab（crontab -e）：\n%s\n\n登入時執行 pomelo-backup --run-all-due 也能補跑錯過的備份。	Đã lưu kế hoạch nhưng không tạo được lịch: %s\n\nKhi không có dịch vụ người dùng systemd, có thể thêm dòng này vào crontab (crontab -e):\n%s\n\nChạy pomelo-backup --run-all-due khi đăng nhập cũng giúp chạy bù các lần sao lưu bị lỡ.
+排程需要手動設定	Cần thiết lập lịch thủ công
+這個登入工作階段沒有 systemd 使用者服務，所以沒有自動建立排程。\n\n請把這一行加進 crontab（crontab -e）：\n%s\n\n也可以讓登入時執行 pomelo-backup --run-all-due，補跑錯過的備份。	Phiên đăng nhập này không có dịch vụ người dùng systemd nên lịch không được tạo tự động.\n\nHãy thêm dòng này vào crontab (crontab -e):\n%s\n\nCũng có thể chạy pomelo-backup --run-all-due khi đăng nhập để chạy bù các lần sao lưu bị lỡ.
+已儲存，開始第一次備份：%s	Đã lưu, bắt đầu sao lưu lần đầu: %s
+已儲存：%s	Đã lưu: %s
+我的備份	Bản sao lưu của tôi
+要備份什麼？	Sao lưu gì?
+勾選要保護的東西。右邊的大小是估計值，在背景計算，不會卡住畫面。	Tích chọn những thứ cần bảo vệ. Kích thước bên phải chỉ là ước tính, tính ở chế độ nền và không làm treo màn hình.
+已包含在「整個家目錄」裡	Đã nằm trong "Toàn bộ thư mục chính"
+找不到這個資料夾	Không tìm thấy thư mục này
+需要管理員同意	Cần quản trị viên đồng ý
+估計中…	Đang ước tính…
+自訂資料夾	Thư mục tùy chọn
+＋ 新增資料夾…	＋ Thêm thư mục…
+移除	Gỡ bỏ
+可以加入任何資料夾；沒有加也沒關係。	Có thể thêm thư mục bất kỳ; không thêm cũng không sao.
+不備份這些	Không sao lưu những thứ này
+快取、垃圾桶、虛擬機與容器的大型映像檔預設不備份（那些請在各自的程式裡備份）	Bộ nhớ đệm, thùng rác, ảnh đĩa lớn của máy ảo và container mặc định không được sao lưu (hãy sao lưu trong chương trình riêng của chúng)
+新增排除規則，例如 *.iso 或 node_modules（萬用字元 * ?，不是正規表示式）	Thêm quy tắc loại trừ, ví dụ *.iso hoặc node_modules (ký tự đại diện * ?, không phải biểu thức chính quy)
+新增	Thêm
+這個規則不合法（不能以空白或 + - ! # ; : 開頭）	Quy tắc này không hợp lệ (không được bắt đầu bằng dấu cách hoặc + - ! # ; :)
+還原預設	Khôi phục mặc định
+大檔案：	Tệp lớn:
+要備份到哪裡？	Sao lưu đến đâu?
+最好是另一顆硬碟（例如外接硬碟）；和資料在同一顆硬碟上，硬碟壞掉時就一起不見。	Tốt nhất là ổ đĩa khác (ví dụ ổ đĩa ngoài); cùng ổ đĩa với dữ liệu thì ổ đĩa hỏng sẽ mất cả hai.
+%s　可用 %s／共 %s　%s	%s　trống %s/%s　%s
+沒有偵測到外接硬碟。插上硬碟之後按「重新偵測」，或選下面的自訂位置。	Không phát hiện ổ đĩa ngoài. Hãy cắm ổ đĩa rồi bấm "Dò lại", hoặc chọn vị trí tùy chọn bên dưới.
+重新偵測	Dò lại
+選擇其他資料夾…	Chọn thư mục khác…
+網路位置請先掛載（SMB、NFS、sshfs）再選它；SSH 目的地目前還不支援。	Vị trí mạng cần được gắn kết (SMB, NFS, sshfs) trước rồi mới chọn; đích SSH hiện chưa được hỗ trợ.
+備份格式	Định dạng sao lưu
+快照（建議）	Bản chụp (khuyến nghị)
+封存檔（tar＋壓縮）	Tệp lưu trữ (tar + nén)
+每次備份是一個完整的資料夾，用檔案管理員就能瀏覽；沒有變的檔案共用硬連結，不佔額外空間。	Mỗi lần sao lưu là một thư mục đầy đủ, duyệt được bằng Trình quản lý tệp; tệp không đổi dùng chung liên kết cứng nên không tốn thêm dung lượng.
+每次備份壓縮成一個 .tar 檔，可以選擇加密；不需要檔案系統支援硬連結，但每次都是完整備份，比較佔空間。	Mỗi lần sao lưu được nén thành một tệp .tar, có thể mã hóa; không cần hệ thống tệp hỗ trợ liên kết cứng, nhưng lần nào cũng là sao lưu đầy đủ nên tốn dung lượng hơn.
+多久備份一次，保留多久？	Bao lâu sao lưu một lần, giữ bao lâu?
+時間到會由系統排程自動備份；電腦關機時錯過的，開機後會補跑。	Đến giờ hệ thống sẽ tự sao lưu theo lịch; lần bỏ lỡ lúc tắt máy sẽ chạy bù sau khi mở máy.
+頻率	Tần suất
+每小時	Mỗi giờ
+每天	Hằng ngày
+每週	Hằng tuần
+每月	Hằng tháng
+手動	Thủ công
+週一	T2
+週二	T3
+週三	T4
+週四	T5
+週五	T6
+週六	T7
+週日	CN
+星期	Thứ
+%d 日	Ngày %d
+每小時的第	Mỗi giờ, vào phút thứ
+%d 分	%d phút
+時間	Giờ
+預設凌晨 2 點，電腦通常沒人用	Mặc định 2 giờ sáng, lúc này máy thường không ai dùng
+備份用的外接硬碟插上之後，每 30 分鐘內會偵測到並備份一次（目的地沒接上時會立刻結束，不耗電）。一次插上只備份一次。	Sau khi cắm ổ đĩa ngoài dùng để sao lưu, trong vòng 30 phút hệ thống sẽ phát hiện và sao lưu một lần (nếu chưa kết nối nơi lưu thì thoát ngay, không tốn điện). Mỗi lần cắm chỉ sao lưu một lần.
+不自動備份，需要時按「立即備份」。很容易忘記，建議選一個頻率。	Không tự động sao lưu, khi cần thì bấm "Sao lưu ngay". Rất dễ quên, nên chọn một tần suất.
+保留多久	Giữ bao lâu
+每天一份，保留最近	Mỗi ngày một bản, giữ
+每週一份，保留	Mỗi tuần một bản, giữ
+%d 週	%d tuần
+每月一份，保留	Mỗi tháng một bản, giữ
+%d 月	%d tháng
+封存模式每份都是完整的壓縮檔，保留 %d 份大約會佔用 %s（沒壓縮前的資料量乘以份數）。	Ở chế độ lưu trữ, mỗi bản là một tệp nén đầy đủ; giữ %d bản sẽ chiếm khoảng %s (dung lượng dữ liệu trước khi nén nhân với số bản).
+大約會佔用 %s ～ %s：第一份是全部資料，之後只多出有變動的檔案（沒變的共用硬連結）。照每天約 5%% 的檔案有變動估計。	Sẽ chiếm khoảng %s ～ %s: bản đầu tiên là toàn bộ dữ liệu, sau đó chỉ thêm các tệp có thay đổi (tệp không đổi dùng chung liên kết cứng). Ước tính theo mức khoảng 5%% tệp thay đổi mỗi ngày.
+空間不足時，自動刪掉最舊的快照（預設關閉）	Khi thiếu chỗ, tự động xóa bản chụp cũ nhất (mặc định tắt)
+關閉時，空間不夠就停止備份並通知你，不會動既有的備份。	Khi tắt, nếu thiếu chỗ sẽ dừng sao lưu và thông báo cho bạn, không động đến các bản sao lưu hiện có.
+其他選項	Tùy chọn khác
+只在插電時備份	Chỉ sao lưu khi cắm điện
+低優先權（不拖慢你正在做的事）	Ưu tiên thấp (không làm chậm việc bạn đang làm)
+備份後快速驗證（比對檔案數與抽樣內容）	Kiểm tra nhanh sau khi sao lưu (so số tệp và lấy mẫu nội dung)
+通知	Thông báo
+只在失敗時	Chỉ khi thất bại
+每次都通知	Mỗi lần
+不通知	Không thông báo
+用密碼加密（gpg）	Mã hóa bằng mật khẩu (gpg)
+加密只能用在「封存檔」格式（上一步可以選）；也可以把備份放在已加密的硬碟上。	Mã hóa chỉ dùng được với định dạng "tệp lưu trữ" (chọn ở bước trước); cũng có thể đặt bản sao lưu trên ổ đĩa đã mã hóa.
+密碼不會存在這台電腦上，每次備份與還原都要你輸入；忘記就無法找回。加密的備份只能手動執行。	Mật khẩu không được lưu trên máy này, mỗi lần sao lưu và khôi phục đều phải nhập; quên là không lấy lại được. Bản sao lưu mã hóa chỉ chạy thủ công.
+計畫名稱	Tên kế hoạch
+例如：文件 → 外接硬碟	Ví dụ: Tài liệu → ổ đĩa ngoài
+看一下摘要，沒問題就儲存。之後隨時可以在備份頁修改。	Xem lại tóm tắt, không vấn đề gì thì lưu. Sau này có thể sửa bất cứ lúc nào ở trang sao lưu.
+%s　（%s%s）	%s　(%s%s)
+備份到	Sao lưu đến
+格式	Định dạng
+快照（可用檔案管理員瀏覽）	Bản chụp (duyệt được bằng Trình quản lý tệp)
+封存檔，加密	Tệp lưu trữ, mã hóa
+多久一次	Bao lâu một lần
+保留	Lưu giữ
+最近 %d 天每天一份、%d 週每週一份、%d 個月每月一份	Mỗi ngày một bản trong %d ngày gần nhất, mỗi tuần một bản trong %d tuần, mỗi tháng một bản trong %d tháng
+第一次備份	Lần sao lưu đầu tiên
+約 %s（依硬碟速度而定；之後只傳有變動的檔案，通常很快）	Khoảng %s (tùy tốc độ ổ đĩa; sau đó chỉ chép tệp có thay đổi, thường rất nhanh)
+1 分鐘內	Dưới 1 phút
+不備份	Không sao lưu
+%d 項排除規則%s	%d quy tắc loại trừ%s
+，並略過大檔案	, và bỏ qua tệp lớn
+你勾選了「系統設定」：按儲存後會跳出管理員密碼視窗，由 pomelo-backup-admin 安裝每天一次的匯出（只讀 /etc 與套件清單）。不同意的話，這一項就不會有內容，其他備份照常進行。	Bạn đã chọn "Cài đặt hệ thống": sau khi bấm lưu sẽ hiện cửa sổ nhập mật khẩu quản trị, để pomelo-backup-admin cài việc xuất dữ liệu mỗi ngày một lần (chỉ đọc /etc và danh sách gói). Nếu không đồng ý, mục này sẽ không có nội dung, các mục khác vẫn sao lưu bình thường.
+加密的備份只能手動執行（按「立即備份」會問你密碼）。記好密碼：忘記就無法找回。	Bản sao lưu mã hóa chỉ chạy thủ công (bấm "Sao lưu ngay" sẽ hỏi mật khẩu). Hãy nhớ kỹ mật khẩu: quên là không lấy lại được.
+編輯備份計畫	Sửa kế hoạch sao lưu
+上一步	Quay lại
+下一步	Tiếp theo
+請至少選一項要備份的東西	Hãy chọn ít nhất một thứ cần sao lưu
+請選一個可以用的備份位置	Hãy chọn một nơi lưu dùng được
+只儲存	Chỉ lưu
+儲存並現在備份第一次	Lưu và sao lưu lần đầu ngay
+今天	Hôm nay
+明天	Ngày mai
+昨天	Hôm qua
+%ld 秒	%ld giây
+%ld 分鐘	%ld phút
+%ld 小時	%ld giờ
+自動備份與還原	Sao lưu và khôi phục tự động
+排程：systemd	Lịch chạy: systemd
+排程：手動／cron	Lịch chạy: thủ công/cron
+不常駐：到時間才執行	Không chạy thường trực: đến giờ mới chạy
+計畫代號只能用小寫英文、數字與連字號（最長 32 字）	Mã kế hoạch chỉ dùng chữ cái Latinh thường, chữ số và dấu gạch ngang (tối đa 32 ký tự)
+計畫名稱不能是空的，也不能含換行	Tên kế hoạch không được để trống và không được chứa xuống dòng
+請至少選一個要備份的資料夾	Hãy chọn ít nhất một thư mục cần sao lưu
+要備份的資料夾太多	Có quá nhiều thư mục cần sao lưu
+排除規則不合法：%s	Quy tắc loại trừ không hợp lệ: %s
+檔案大小上限不合理	Giới hạn kích thước tệp không hợp lý
+網路位置要寫成 使用者@主機:/路徑	Vị trí mạng phải viết dạng người_dùng@máy_chủ:/đường_dẫn
+備份位置：%s	Nơi lưu: %s
+掛載點：%s	Điểm gắn kết: %s
+備份位置必須在掛載點之內	Nơi lưu phải nằm trong điểm gắn kết
+不認得的備份位置種類	Không nhận ra loại nơi lưu
+不認得的備份格式	Không nhận ra định dạng sao lưu
+加密只能用在封存模式	Mã hóa chỉ dùng được ở chế độ lưu trữ
+不認得的備份頻率	Không nhận ra tần suất sao lưu
+時間不合理	Thời gian không hợp lý
+星期或日期不合理（每月只能選 1～28 日）	Thứ hoặc ngày không hợp lý (hằng tháng chỉ chọn được ngày 1～28)
+保留數量不合理	Số lượng lưu giữ không hợp lý
+頻寬限制不合理	Giới hạn băng thông không hợp lý
+加密的備份需要你輸入密碼，所以只能手動執行（密碼不會存在電腦上）	Bản sao lưu mã hóa cần bạn nhập mật khẩu nên chỉ chạy thủ công (mật khẩu không được lưu trên máy)
+無法建立設定資料夾	Không thể tạo thư mục cấu hình
+無法寫入設定檔	Không thể ghi tệp cấu hình
+計畫代號不合法	Mã kế hoạch không hợp lệ
+找不到這個備份計畫	Không tìm thấy kế hoạch sao lưu này
+這個設定檔是比較新的版本，請更新 Pomelo	Tệp cấu hình này thuộc phiên bản mới hơn, hãy cập nhật Pomelo
+設定檔損壞：代號與檔名不符	Tệp cấu hình bị hỏng: mã không khớp với tên tệp
+設定檔損壞或內容不合法：%s	Tệp cấu hình bị hỏng hoặc nội dung không hợp lệ: %s
+加密的封存檔需要密碼才能檢查內容（只確認檔案存在）	Tệp lưu trữ mã hóa cần mật khẩu mới kiểm tra được nội dung (chỉ xác nhận tệp có tồn tại)
+封存檔損壞，無法解壓縮	Tệp lưu trữ bị hỏng, không giải nén được
+封存檔完整	Tệp lưu trữ nguyên vẹn
+驗證發現問題：%d 個抽樣檔案與來源不同、少了 %d 個檔案	Kiểm tra phát hiện vấn đề: %d tệp lấy mẫu khác với nguồn, thiếu %d tệp
+快速驗證通過：檔案數相符，抽樣 %d 個檔案內容一致	Kiểm tra nhanh đạt: số tệp khớp, nội dung %d tệp lấy mẫu giống nhau
+完整驗證：%d 個檔案內容與來源不同、%d 個來源檔案不在快照裡（可能是備份之後來源改過，也可能是快照損壞，請看清單）	Kiểm tra đầy đủ: %d tệp có nội dung khác nguồn, %d tệp nguồn không có trong bản chụp (có thể nguồn đã đổi sau khi sao lưu, hoặc bản chụp bị hỏng, hãy xem danh sách)
+完整驗證通過：快照與目前的來源完全一致	Kiểm tra đầy đủ đạt: bản chụp hoàn toàn khớp với nguồn hiện tại
+無法讀取備份	Không thể đọc bản sao lưu
+無法寫入	Không thể ghi
+寫入失敗	Ghi thất bại
+無法完成	Không thể hoàn tất
+無法建立「還原前備份」資料夾	Không thể tạo thư mục "Sao lưu trước khi khôi phục"
+無法把現有的檔案移到還原前備份	Không thể chuyển tệp hiện có vào thư mục sao lưu trước khi khôi phục
+無法建立資料夾	Không thể tạo thư mục
+無法建立符號連結	Không thể tạo liên kết tượng trưng
+路徑不合法：%s	Đường dẫn không hợp lệ: %s
+快照裡沒有這個項目：%s	Bản chụp không có mục này: %s
+路徑跑出快照之外：%s	Đường dẫn vượt ra ngoài bản chụp: %s
+無法建立暫存資料夾	Không thể tạo thư mục tạm
+這個封存檔有加密，需要密碼	Tệp lưu trữ này được mã hóa, cần mật khẩu
+找不到封存檔	Không tìm thấy tệp lưu trữ
+無法解開封存檔（密碼錯誤或檔案損壞）	Không giải nén được tệp lưu trữ (sai mật khẩu hoặc tệp hỏng)
+無法解開封存檔	Không giải nén được tệp lưu trữ
+找不到備份資料夾	Không tìm thấy thư mục sao lưu
+快照不是資料夾（或是符號連結），不會刪除	Bản chụp không phải thư mục (hoặc là liên kết tượng trưng), sẽ không xóa
+路徑不合法	Đường dẫn không hợp lệ
+快照路徑跑出備份資料夾之外，不會刪除	Đường dẫn bản chụp vượt ra ngoài thư mục sao lưu, sẽ không xóa
+這份快照沒有 Pomelo 備份的標記檔，不會刪除	Bản chụp này không có tệp đánh dấu của Pomelo Backup, sẽ không xóa
+無法刪除這份快照	Không thể xóa bản chụp này
+刪除快照時發生錯誤	Đã xảy ra lỗi khi xóa bản chụp
+無法建立 systemd 使用者單元資料夾	Không thể tạo thư mục đơn vị người dùng systemd
+無法寫入單元檔	Không thể ghi tệp đơn vị
+無法寫入排程	Không thể ghi lịch chạy
+systemctl 無法啟用定時器（這個登入工作階段可能沒有 systemd 使用者服務）	systemctl không bật được bộ hẹn giờ (phiên đăng nhập này có thể không có dịch vụ người dùng systemd)
+備份用的硬碟已經 %ld 天沒有接上	Ổ đĩa dùng để sao lưu đã %ld ngày chưa được cắm
+「%s」要接上備份位置才會備份。	"%s" cần kết nối nơi lưu mới sao lưu được.
+「%s」超過 %d 天沒有成功備份。	"%s" đã quá %d ngày chưa sao lưu thành công.
+剛剛	Vừa xong
+%ld 分鐘前	%ld phút trước
+%ld 小時前	%ld giờ trước
+%ld 天前	%ld ngày trước
+路徑是空的	Đường dẫn trống
+必須是完整路徑（以 / 開頭）	Phải là đường dẫn đầy đủ (bắt đầu bằng /)
+路徑太長	Đường dẫn quá dài
+不能使用根目錄	Không được dùng thư mục gốc
+路徑含有換行或控制字元	Đường dẫn chứa xuống dòng hoặc ký tự điều khiển
+路徑不能包含「..」	Đường dẫn không được chứa ".."
+從備份還原此檔案的舊版本…	Khôi phục phiên bản cũ của tệp này từ bản sao lưu…

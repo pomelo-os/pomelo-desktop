@@ -1,0 +1,25 @@
+[Desktop Entry]
+Name=Calculator
+Name[zh_TW]=計算機
+Name[zh_CN]=计算器
+Name[ja]=計算機
+Name[ko]=계산기
+Name[fr]=Calculette
+Name[de]=Rechner
+Name[es]=Calculadora
+Name[it]=Calcolatrice
+Name[pt_BR]=Calculadora
+Name[ru]=Калькулятор
+Name[vi]=Máy tính
+Name[th]=เครื่องคิดเลข
+Name[id]=Kalkulator
+GenericName=Calculator
+GenericName[zh_TW]=計算機
+Comment=四則運算與工程計算
+Comment[en]=Basic and scientific calculator
+Keywords=calculator;calc;math;scientific;計算機;計算器;算數;數學;工程;
+Exec=pomelo-calc
+Icon=pomelo-calc
+Type=Application
+Categories=Utility;Calculator;
+StartupWMClass=pomelo-calc

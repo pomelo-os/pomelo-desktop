@@ -1,0 +1,564 @@
+用法：pomelo-backup [選項]\n  （不加選項）          開啟備份視窗\n  --setup               開啟設定精靈\n  --status [--json]     有沒有備份、最近一次是什麼時候（給主機醫生讀取）\n  --list                列出備份計畫\n  --detect [--json]     偵測電腦上既有的備份跡象（唯讀）\n  --run 計畫            立刻備份（systemd 服務也是呼叫它）\n  --estimate 計畫       只預估這次要傳多少，不寫入\n  --run-all-due         補跑到期的計畫\n  --run-all             立刻跑全部（沒暫停、不需要密碼、備份位置有接上的計畫）\n  --pause 計畫 / --resume 計畫\n  --snapshots 計畫      列出快照\n  --restore 計畫 日期 路徑… [--to 資料夾] [--overwrite|--both] [--dry-run]\n                        還原；預設不覆蓋現有檔案。路徑可以是原本的完整路徑，或快照裡的「標籤/子路徑」\n  --verify 計畫 [日期] [--full]\n  --prune 計畫 [--dry-run]    依保留策略清掉舊快照\n  --delete-snapshot 計畫 日期 --yes\n  --new 計畫代號 --name 名稱 --src 資料夾… --dest 備份位置 [--freq daily|weekly|…] [--at HH:MM] …（建立計畫）\n  --delete-plan 計畫 [--yes]  只刪設定與排程，不刪既有備份\n  --install-timer 計畫 [--unit-dir 資料夾] [--no-systemctl]\n  --ack [天數] / --unack      標為正常（我用其他方式備份）\n  --notify-check        太久沒備份時通知（24 小時節流）\n  --json  --help\n結束碼：0 成功、1 警告、2 失敗、3 備份位置沒接上、4 另一個備份正在進行\n	Penggunaan: pomelo-backup [opsi]\n  (tanpa opsi)          buka jendela pencadangan\n  --setup               buka wizard pengaturan\n  --status [--json]     ada tidaknya cadangan dan kapan yang terakhir (dibaca oleh Dokter Komputer)\n  --list                tampilkan rencana cadangan\n  --detect [--json]     deteksi jejak pencadangan yang sudah ada di komputer (hanya baca)\n  --run rencana         cadangkan sekarang (layanan systemd juga memanggil ini)\n  --estimate rencana    hanya perkirakan jumlah data yang dikirim, tanpa menulis\n  --run-all-due         jalankan rencana yang sudah jatuh tempo\n  --run-all             jalankan semua sekarang (tidak dijeda, tanpa kata sandi, lokasi cadangan terhubung)\n  --pause rencana / --resume rencana\n  --snapshots rencana   tampilkan snapshot\n  --restore rencana tanggal path… [--to folder] [--overwrite|--both] [--dry-run]\n                        pulihkan; secara bawaan tidak menimpa file yang ada. Path berupa path lengkap asli atau "label/subpath" di dalam snapshot\n  --verify rencana [tanggal] [--full]\n  --prune rencana [--dry-run]    hapus snapshot lama sesuai kebijakan retensi\n  --delete-snapshot rencana tanggal --yes\n  --new kode_rencana --name nama --src folder… --dest lokasi [--freq daily|weekly|…] [--at HH:MM] …（buat rencana）\n  --delete-plan rencana [--yes]  hanya hapus pengaturan dan jadwal, cadangan yang ada tidak dihapus\n  --install-timer rencana [--unit-dir folder] [--no-systemctl]\n  --ack [hari] / --unack      tandai sebagai normal (saya mencadangkan dengan cara lain)\n  --notify-check        beri tahu bila sudah lama tidak mencadangkan (dibatasi sekali per 24 jam)\n  --json  --help\nKode keluar: 0 berhasil, 1 peringatan, 2 gagal, 3 lokasi cadangan tidak terhubung, 4 ada pencadangan lain yang sedang berjalan\n
+正常	Normal
+注意	Perhatian
+沒有備份	Tidak ada cadangan
+無法判斷	Tidak dapat dipastikan
+還沒有備份計畫。用 pomelo-backup --setup 建立。	Belum ada rencana cadangan. Buat dengan pomelo-backup --setup.
+沒有偵測到任何備份工具、排程或快照。	Tidak terdeteksi alat cadangan, jadwal, atau snapshot apa pun.
+預估：來源共 %s、%ld 個檔案，這次大約要寫入 %s\n	Perkiraan: sumber total %s, %ld file, kali ini sekitar %s akan ditulis\n
+找不到這份快照	Snapshot ini tidak ditemukan
+這個路徑不在這份快照的來源裡：%s\n	Path ini tidak ada di sumber snapshot: %s\n
+請指定要還原的路徑	Tentukan path yang akan dipulihkan
+預估：%ld 個檔案（%llu 位元組），%ld 個同名衝突\n	Perkiraan: %ld file (%llu byte), %ld nama bentrok\n
+還原完成：複製 %ld 個檔案（%llu 位元組），同名衝突 %ld 個，略過 %ld 個，失敗 %ld 個\n	Pemulihan selesai: %ld file disalin (%llu byte), nama bentrok %ld, dilewati %ld, gagal %ld\n
+被覆蓋的檔案已先移到：%s\n	File yang tertimpa sudah dipindahkan lebih dulu ke: %s\n
+已建立計畫 %s\n	Rencana %s telah dibuat\n
+無法列出這個資料夾	Tidak dapat menampilkan isi folder ini
+已暫停 %s\n	%s dijeda\n
+已繼續 %s\n	%s dilanjutkan\n
+沒有可驗證的快照	Tidak ada snapshot yang dapat diverifikasi
+會刪除 %d 份快照：\n%s	Akan menghapus %d snapshot:\n%s
+已刪除 %d 份快照：\n%s	%d snapshot dihapus:\n%s
+這會永久刪除那份快照；確定的話加上 --yes	Ini akan menghapus snapshot itu secara permanen; jika yakin, tambahkan --yes
+已刪除	Terhapus
+這會刪除計畫的設定與排程（不會刪除已經做好的備份）；確定的話加上 --yes	Ini akan menghapus pengaturan dan jadwal rencana (cadangan yang sudah dibuat tidak dihapus); jika yakin, tambahkan --yes
+已刪除計畫（備份資料沒有動）	Rencana dihapus (data cadangan tidak disentuh)
+已標為正常，%d 天後再提醒\n	Ditandai normal, akan diingatkan lagi dalam %d hari\n
+SSH 備份位置目前還不支援	Lokasi cadangan lewat SSH belum didukung
+備份用的外接硬碟（%s）沒有接上	Hard disk eksternal untuk cadangan (%s) tidak terpasang
+備份用的網路位置（%s）沒有連上	Lokasi jaringan untuk cadangan (%s) tidak terhubung
+掛載點上接的不是原本設定的那顆硬碟	Yang terpasang di titik mount bukan disk yang diatur semula
+備份資料夾不存在：%s	Folder cadangan tidak ada: %s
+備份位置（%s）在要備份的資料夾（%s）裡面，會一直備份自己；請換一個位置	Lokasi cadangan (%s) berada di dalam folder yang dicadangkan (%s), sehingga akan terus mencadangkan dirinya sendiri; pilih lokasi lain
+要備份的資料夾（%s）在備份位置裡面；請換一個位置	Folder yang dicadangkan (%s) berada di dalam lokasi cadangan; pilih lokasi lain
+在外接硬碟或網路位置上找到 restic 備份庫	Ditemukan repositori restic di hard disk eksternal atau lokasi jaringan
+在外接硬碟或網路位置上找到 Borg 備份庫	Ditemukan repositori Borg di hard disk eksternal atau lokasi jaringan
+在外接硬碟上找到 Timeshift 快照	Ditemukan snapshot Timeshift di hard disk eksternal
+systemd 定時器裡有備份用的排程（只能確認有排程，不能確認備份內容）	Timer systemd berisi jadwal untuk pencadangan (hanya bisa dipastikan ada jadwal, bukan isi cadangannya)
+cron 排程裡有備份用的指令碼	Jadwal cron berisi skrip untuk pencadangan
+ZFS 快照在同一個儲存池上；硬碟壞掉時快照也一起不見，不是異地備份	Snapshot ZFS berada di pool yang sama; jika disk rusak, snapshot ikut hilang, jadi bukan cadangan di lokasi lain
+LVM 快照在同一組硬碟上，不是異地備份	Snapshot LVM berada di grup disk yang sama, bukan cadangan di lokasi lain
+Timeshift 只備份系統檔案（不含個人資料夾），而且通常和系統在同一顆硬碟上	Timeshift hanya mencadangkan file sistem (tanpa folder pribadi) dan biasanya berada di disk yang sama dengan sistem
+找到 Timeshift 的設定，但沒有快照	Ditemukan pengaturan Timeshift, tetapi tidak ada snapshot
+btrfs 快照在同一顆硬碟上，不是異地備份	Snapshot btrfs berada di disk yang sama, bukan cadangan di lokasi lain
+偵測到 restic 的設定，但找不到備份庫；請確認備份真的有在跑	Terdeteksi pengaturan restic, tetapi repositori tidak ditemukan; pastikan pencadangan benar-benar berjalan
+偵測到 borgmatic 的設定；備份庫的最近時間要看 systemd 定時器或外接硬碟	Terdeteksi pengaturan borgmatic; waktu terakhir repositori perlu dilihat dari timer systemd atau hard disk eksternal
+找到 rsnapshot 的快照資料夾	Ditemukan folder snapshot rsnapshot
+找到 rsnapshot 的設定，但快照資料夾是空的	Ditemukan pengaturan rsnapshot, tetapi folder snapshot kosong
+從快取資料夾推測最近一次執行時間；備份實際放在哪裡要看它的設定	Waktu eksekusi terakhir diperkirakan dari folder cache; lokasi cadangan sebenarnya perlu dilihat dari pengaturannya
+找到 Back In Time 的快照資料夾	Ditemukan folder snapshot Back In Time
+找到 Back In Time 的設定，但沒有找到快照	Ditemukan pengaturan Back In Time, tetapi tidak ada snapshot
+這台電腦有備份伺服器的用戶端；最近一次備份要到伺服器上看，這裡無法判斷	Komputer ini memiliki klien server cadangan; cadangan terakhir harus dilihat di server, di sini tidak dapat dipastikan
+只是設定了雲端帳號；有沒有排程在同步，看下面的 systemd 與 cron	Baru sebatas mengatur akun cloud; apakah ada jadwal sinkronisasi, lihat systemd dan cron di bawah
+這是「同步」不是「備份」：在一邊刪掉或被勒索軟體加密，另一邊也會跟著變	Ini adalah "sinkronisasi", bukan "cadangan": jika file dihapus di satu sisi atau dienkripsi ransomware, sisi lain ikut berubah
+已暫停	Dijeda
+硬碟故障、誤刪、勒索軟體、被入侵時，備份是唯一能救回資料的方法。	Saat hard disk rusak, file terhapus tidak sengaja, terkena ransomware, atau diretas, cadangan adalah satu-satunya cara memulihkan data.
+建議做法：設定自動備份，並遵守 3-2-1 原則——3 份資料、2 種儲存媒體、1 份放在異地（例如另一棟房子或雲端）。按「設定備份」用精靈建立。	Saran: atur pencadangan otomatis dan ikuti aturan 3-2-1 — 3 salinan data, 2 jenis media penyimpanan, 1 salinan di lokasi lain (misalnya rumah lain atau cloud). Klik "Atur pencadangan" untuk memakai wizard.
+備份幾乎是空的	Cadangan hampir kosong
+%s（%s）最後一次備份是 %s，但裡面只有一點點資料。	Cadangan terakhir %s (%s) dibuat pada %s, tetapi isinya hanya sedikit data.
+為什麼重要：備份是空的，等於沒有備份。請檢查備份的來源資料夾有沒有設對。	Mengapa penting: cadangan yang kosong sama dengan tidak ada cadangan. Periksa apakah folder sumber sudah diatur dengan benar.
+有備份，最後一次是 %s，存在 %s	Ada cadangan, yang terakhir pada %s, disimpan di %s
+有備份，最後一次是 %s	Ada cadangan, yang terakhir pada %s
+%s：%s，存在 %s。每次備份後會自動驗證。	%s: %s, disimpan di %s. Diverifikasi otomatis setelah setiap pencadangan.
+%s：%s（%s）。偵測到備份工具或排程，不代表備份內容一定能還原；建議偶爾試著還原一個檔案。	%s: %s (%s). Terdeteksinya alat atau jadwal cadangan tidak berarti cadangan pasti bisa dipulihkan; sesekali coba pulihkan satu file.
+備份和原始資料在同一顆硬碟上，不是真正的備份	Cadangan berada di disk yang sama dengan data asli, bukan cadangan sungguhan
+%s 最後一次是 %s，但放在同一顆硬碟上（%s）。硬碟壞掉時，資料和備份會一起不見。	%s terakhir pada %s, tetapi disimpan di disk yang sama (%s). Jika disk rusak, data dan cadangan hilang bersamaan.
+建議做法：把備份改存到外接硬碟、另一台電腦或網路位置。	Saran: pindahkan cadangan ke hard disk eksternal, komputer lain, atau lokasi jaringan.
+最近一次備份失敗了（%s）	Pencadangan terakhir gagal (%s)
+已經 %ld 天沒有備份了	Sudah %ld hari tidak mencadangkan
+最後一次成功的備份是 %s（%s，%s）。	Cadangan terakhir yang berhasil adalah %s (%s, %s).
+偵測到 %s，但無法判斷最近一次備份是什麼時候	Terdeteksi %s, tetapi tidak dapat dipastikan kapan pencadangan terakhir
+請打開那個備份工具確認最近一次備份的時間；確定有在備份的話，可以按「標為正常」。	Buka alat cadangan itu untuk memastikan waktu pencadangan terakhir; jika yakin sedang mencadangkan, Anda dapat mengeklik "Tandai normal".
+沒有偵測到任何備份	Tidak terdeteksi cadangan apa pun
+只找到雲端同步工具。同步不是備份：在一邊刪掉檔案、或被勒索軟體加密，另一邊也會跟著變。	Hanya ditemukan alat sinkronisasi cloud. Sinkronisasi bukan cadangan: jika file dihapus di satu sisi atau dienkripsi ransomware, sisi lain ikut berubah.
+沒有找到備份工具、備份排程、快照或外接硬碟上的備份。	Tidak ditemukan alat cadangan, jadwal cadangan, snapshot, atau cadangan di hard disk eksternal.
+已標為正常（我用其他方式備份），%s 前不再提醒	Ditandai normal (saya mencadangkan dengan cara lain), tidak diingatkan sampai %s
+備份	Cadangan
+正在檢查有沒有備份…	Memeriksa ada tidaknya cadangan…
+無法判斷有沒有備份（沒有安裝備份程式）	Tidak dapat dipastikan ada tidaknya cadangan (program cadangan belum dipasang)
+開啟備份	Buka Cadangan
+設定備份	Atur pencadangan
+標為正常	Tandai normal
+無法判斷有沒有備份	Tidak dapat dipastikan ada tidaknya cadangan
+備份檢查沒有回應。	Pemeriksaan cadangan tidak merespons.
+沒有安裝「備份」程式，主機醫生沒辦法檢查備份。	Program "Cadangan" belum dipasang, sehingga Dokter Komputer tidak dapat memeriksa cadangan.
+硬碟故障、誤刪、勒索軟體、被入侵時，備份是唯一能救回資料的方法。安裝 Pomelo 備份就能自動備份，並由主機醫生追蹤。	Saat hard disk rusak, file terhapus tidak sengaja, terkena ransomware, atau diretas, cadangan adalah satu-satunya cara memulihkan data. Pasang Pomelo Backup agar pencadangan berjalan otomatis dan dipantau Dokter Komputer.
+找不到要備份的資料夾：%s（已略過）	Folder yang akan dicadangkan tidak ditemukan: %s (dilewati)
+已取消	Dibatalkan
+無法預估備份大小（rsync 結束碼 %d）：%s	Tidak dapat memperkirakan ukuran cadangan (rsync kode keluar %d): %s
+沒有任何可以備份的資料夾	Tidak ada folder yang dapat dicadangkan
+備份位置的空間不夠：這次大約要 %s（外加安全餘量），只剩 %s。已停止，沒有動到原有的備份	Ruang di lokasi cadangan tidak cukup: kali ini butuh sekitar %s (ditambah cadangan ruang), tersisa %s. Dihentikan, cadangan yang ada tidak disentuh
+預估完成	Perkiraan selesai
+無法在備份位置建立資料夾	Tidak dapat membuat folder di lokasi cadangan
+備份被中斷，已清掉未完成的部分；原有的備份沒有動	Pencadangan terhenti, bagian yang belum selesai sudah dibersihkan; cadangan yang ada tidak disentuh
+備份失敗（rsync 結束碼 %d）：%s	Pencadangan gagal (rsync kode keluar %d): %s
+無法寫入快照標記檔	Tidak dapat menulis file penanda snapshot
+無法完成快照（改名失敗）	Tidak dapat menyelesaikan snapshot (gagal mengganti nama)
+找不到壓縮程式 %s，請先安裝	Program kompresi %s tidak ditemukan, pasang terlebih dahulu
+找不到 tar，請先安裝	tar tidak ditemukan, pasang terlebih dahulu
+加密備份需要 gpg 與你輸入的密碼	Cadangan terenkripsi memerlukan gpg dan kata sandi yang Anda masukkan
+無法在備份位置建立檔案	Tidak dapat membuat file di lokasi cadangan
+封存失敗（tar %d、壓縮 %d、加密 %d）：%s	Pengarsipan gagal (tar %d, kompresi %d, enkripsi %d): %s
+封存檔是空的	Arsip kosong
+無法完成封存檔（改名失敗）	Tidak dapat menyelesaikan arsip (gagal mengganti nama)
+無法寫入標記檔	Tidak dapat menulis file penanda
+不支援這種備份位置	Jenis lokasi cadangan ini tidak didukung
+名稱不是備份快照	Nama ini bukan snapshot cadangan
+這個資料夾不是 Pomelo 備份建立的（沒有標記檔），不會刪除	Folder ini tidak dibuat oleh Pomelo Backup (tidak ada file penanda), sehingga tidak dihapus
+無法刪除	Tidak dapat menghapus
+備份失敗：%s	Pencadangan gagal: %s
+備份完成，但有些檔案沒有備份：%s	Pencadangan selesai, tetapi sebagian file tidak tercadangkan: %s
+略過了 %d 個檔案。	%d file dilewati.
+備份完成：%s	Pencadangan selesai: %s
+這個計畫已經有備份正在進行	Rencana ini sudah memiliki pencadangan yang sedang berjalan
+現在用電池，依設定略過這次備份	Sedang memakai baterai, sesuai pengaturan pencadangan kali ini dilewati
+SSH 備份位置目前還不支援，請先把遠端位置掛載（例如 SMB、NFS、sshfs）再選它	Lokasi cadangan lewat SSH belum didukung; mount dulu lokasi jarak jauh (misalnya SMB, NFS, sshfs) lalu pilih lokasi itu
+找不到 rsync，請先安裝（備份快照要用它）	rsync tidak ditemukan, pasang terlebih dahulu (diperlukan untuk snapshot)
+無法建立備份資料夾	Tidak dapat membuat folder cadangan
+無法在備份位置建立資料夾（沒有寫入權限？）	Tidak dapat membuat folder di lokasi cadangan (tidak punya izin tulis?)
+備份位置裡已經有一個不是這個計畫建立的同名資料夾，為了不混在一起，已停止	Lokasi cadangan sudah punya folder bernama sama yang tidak dibuat oleh rencana ini; dihentikan agar tidak tercampur
+無法寫入備份位置（沒有寫入權限？）	Tidak dapat menulis ke lokasi cadangan (tidak punya izin tulis?)
+備份位置不能寫入	Lokasi cadangan tidak dapat ditulisi
+這個備份位置的檔案系統不支援硬連結（例如 FAT／exFAT），請改用「封存模式」	Sistem file lokasi cadangan ini (misalnya FAT/exFAT) tidak mendukung hard link; gunakan "mode arsip"
+系統磁碟的剩餘空間太少（不到 64 MB），已停止備份	Sisa ruang disk sistem terlalu sedikit (kurang dari 64 MB), pencadangan dihentikan
+快速驗證發現 %d 個檔案與來源不同、%d 個遺失	Verifikasi cepat menemukan %d file berbeda dari sumber dan %d file hilang
+備份完成：封存檔大小 %s	Pencadangan selesai: ukuran arsip %s
+備份完成：%ld 個檔案，這次新增 %s	Pencadangan selesai: %ld file, kali ini bertambah %s
+備份完成，但有 %d 個檔案沒有備份（沒有權限或備份時消失）	Pencadangan selesai, tetapi %d file tidak tercadangkan (tanpa izin atau hilang saat pencadangan)
+；依保留策略清掉 %d 份舊快照	; %d snapshot lama dibersihkan sesuai kebijakan retensi
+整個家目錄	Seluruh folder home
+ 等 %d 個資料夾	 dan %d folder lainnya
+每小時（第 %d 分）	Setiap jam (menit ke-%d)
+每天 %02d:%02d	Setiap hari pukul %02d:%02d
+每週%s %02d:%02d	Setiap minggu, %s pukul %02d:%02d
+每月 %d 日 %02d:%02d	Setiap bulan, tanggal %d pukul %02d:%02d
+外接硬碟插上時	Saat hard disk eksternal dicolokkan
+只在手動時備份	Hanya manual
+開始備份：%s	Mulai mencadangkan: %s
+輸入備份密碼	Masukkan kata sandi cadangan
+這個計畫的備份是加密的。密碼不會存在這台電腦上；忘記就無法找回備份，請務必記好。	Cadangan rencana ini terenkripsi. Kata sandi tidak disimpan di komputer ini; jika lupa, cadangan tidak dapat diambil kembali, jadi ingat baik-baik.
+正在取消…	Membatalkan…
+無法儲存	Tidak dapat menyimpan
+已暫停：%s	Dijeda: %s
+已繼續：%s	Dilanjutkan: %s
+找不到備份資料夾（外接硬碟沒接上？）	Folder cadangan tidak ditemukan (hard disk eksternal belum terpasang?)
+還沒有可以驗證的快照	Belum ada snapshot yang dapat diverifikasi
+%s（複本）	%s (salinan)
+無法複製	Tidak dapat menyalin
+已複製為新計畫（已暫停）：%s	Disalin sebagai rencana baru (dijeda): %s
+刪除這個備份計畫？	Hapus rencana cadangan ini?
+只會刪除計畫的設定與排程，之後不再自動備份。已經做好的備份資料夾預設不會動，你仍然可以用檔案管理員取回檔案。	Hanya pengaturan dan jadwal rencana yang dihapus, setelah itu tidak ada pencadangan otomatis. Folder cadangan yang sudah dibuat secara bawaan tidak disentuh, Anda tetap dapat mengambil file lewat Manajer File.
+同時刪除這個計畫所有的備份資料（無法復原）	Hapus juga semua data cadangan rencana ini (tidak dapat dibatalkan)
+會刪除所有由 Pomelo 備份建立的快照。刪除之前請確定你不再需要它們。其他不是這個工具建立的檔案不會被刪除。	Semua snapshot yang dibuat Pomelo Backup akan dihapus. Pastikan Anda tidak lagi membutuhkannya sebelum menghapus. File lain yang tidak dibuat alat ini tidak akan dihapus.
+刪除計畫	Hapus rencana
+取消	Batal
+取消備份	Batalkan pencadangan
+立即備份	Cadangkan sekarang
+繼續	Lanjutkan
+暫停	Jeda
+編輯…	Edit…
+還原…	Pulihkan…
+複製為新計畫	Salin sebagai rencana baru
+開啟備份資料夾	Buka folder cadangan
+驗證最新的快照	Verifikasi snapshot terbaru
+檢視紀錄	Lihat log
+刪除計畫…	Hapus rencana…
+已標為正常，90 天後再提醒	Ditandai normal, diingatkan lagi dalam 90 hari
+標為正常？	Tandai normal?
+如果你已經用別的方式備份（例如另一個備份程式、雲端備份服務、公司的備份系統），可以標為正常。90 天後會再問你一次。\n\n要記得：同步（Dropbox、Nextcloud 之類）不是備份。	Jika Anda sudah mencadangkan dengan cara lain (misalnya program cadangan lain, layanan cadangan cloud, sistem cadangan kantor), Anda dapat menandainya normal. Setelah 90 hari akan ditanya lagi.\n\nIngat: sinkronisasi (Dropbox, Nextcloud, dan sejenisnya) bukan cadangan.
+立即備份全部	Cadangkan semua sekarang
+開始備份	Mulai mencadangkan
+＋ 新增計畫	＋ Tambah rencana
+正在檢查電腦上的備份…	Memeriksa cadangan di komputer…
+沒有設定備份	Pencadangan belum diatur
+電腦壞掉、誤刪檔案或中了勒索軟體時，沒有備份就救不回來。設定只要三步，之後會自動執行。	Saat komputer rusak, file terhapus tidak sengaja, atau terkena ransomware, tanpa cadangan data tidak dapat dipulihkan. Pengaturannya hanya tiga langkah, setelah itu berjalan otomatis.
+正在備份…	Mencadangkan…
+備份在背景進行，可以關掉這個視窗；進度會在下面顯示。	Pencadangan berjalan di latar belakang, jendela ini boleh ditutup; progres ditampilkan di bawah.
+還沒有成功備份過	Belum pernah berhasil mencadangkan
+計畫已經設定好了。按計畫上的「立即備份」做第一次備份。	Rencana sudah diatur. Klik "Cadangkan sekarang" pada rencana untuk pencadangan pertama.
+備份正常：最近一次 %s成功	Cadangan normal: yang terakhir %s berhasil
+為什麼重要，怎麼做	Mengapa penting dan apa yang harus dilakukan
+標為正常（我用其他方式備份）	Tandai normal (saya mencadangkan dengan cara lain)
+已標為正常，%s 前不再提醒	Ditandai normal, tidak diingatkan sampai %s
+取消標記	Batalkan tanda
+為什麼要備份？	Mengapa perlu mencadangkan?
+硬碟壞掉：硬碟遲早會壞，壞了裡面的照片與文件就拿不回來。	Hard disk rusak: cepat atau lambat hard disk akan rusak, dan foto serta dokumen di dalamnya tidak dapat diambil kembali.
+誤刪或改壞：備份可以回到昨天、上個月的樣子。	Terhapus atau rusak tak sengaja: cadangan memungkinkan kembali ke kondisi kemarin atau bulan lalu.
+勒索軟體、被入侵：檔案被加密時，沒被碰到的備份是唯一的出路。	Ransomware, diretas: saat file terenkripsi, cadangan yang tidak tersentuh adalah satu-satunya jalan keluar.
+三步設定：選要備份什麼 → 選存到哪裡 → 選多久備份一次。之後由系統排程自動執行，不用一直開著。	Atur dalam tiga langkah: pilih apa yang dicadangkan → pilih disimpan di mana → pilih seberapa sering. Setelah itu sistem menjalankannya sesuai jadwal, program tidak perlu terus dibuka.
+最近備份	Cadangan terbaru
+還沒有成功的備份	Belum ada cadangan yang berhasil
+下次排程	Jadwal berikutnya
+沒有自動排程	Tidak ada jadwal otomatis
+備份資料量	Jumlah data cadangan
+最新一份快照	Snapshot terbaru
+快照數	Jumlah snapshot
+每份都是完整的資料夾	Setiap snapshot adalah folder lengkap
+備份位置沒接上	Lokasi cadangan tidak terhubung
+備份位置剩餘空間	Sisa ruang lokasi cadangan
+近 30 天 %d 次成功、%d 次失敗	30 hari terakhir: %d berhasil, %d gagal
+成功率	Tingkat keberhasilan
+還沒有紀錄	Belum ada log
+備份計畫	Rencana cadangan
+%s　→　%s	%s　→　%s
+%s　下次：%s	%s　Berikutnya: %s
+備份中	Sedang mencadangkan
+還沒有執行過	Belum pernah dijalankan
+最近：%s　%s	Terakhir: %s　%s
+成功	Berhasil
+成功（有警告）	Berhasil (ada peringatan)
+失敗	Gagal
+%s：已處理 %ld／%ld 個檔案　%s　速度 %s/秒　剩下約 %s	%s: %ld/%ld file diproses　%s　kecepatan %s/detik　sisa sekitar %s
+計算中	Menghitung
+驗證	Verifikasi
+整理	Pembersihan
+編輯	Edit
+還原	Pulihkan
+紀錄	Log
+電腦上其他的備份跡象	Jejak cadangan lain di komputer
+偵測到備份工具的設定，不等於備份有效；只有「最後一次」的時間可信。	Terdeteksinya pengaturan alat cadangan tidak berarti cadangannya valid; hanya waktu "terakhir" yang dapat dipercaya.
+同步，不算備份	Sinkronisasi, bukan cadangan
+最後一次：%s	Terakhir: %s
+最後一次：未知	Terakhir: tidak diketahui
+和系統在同一顆硬碟上：硬碟壞掉就一起不見	Di disk yang sama dengan sistem: jika disk rusak, ikut hilang
+好	Baik
+選擇資料夾	Pilih folder
+↑ 上一層	↑ Naik satu tingkat
+家目錄	Beranda
+（這裡沒有其他資料夾）	(tidak ada folder lain di sini)
+顯示隱藏的資料夾	Tampilkan folder tersembunyi
+選擇這個資料夾	Pilih folder ini
+輸入密碼	Masukkan kata sandi
+確定	OK
+還原：複製 %ld 個檔案，略過 %ld 個，失敗 %ld 個%s%s	Pemulihan: %ld file disalin, %ld dilewati, %ld gagal%s%s
+已刪除 %d 份快照	%d snapshot dihapus
+無法開始	Tidak dapat memulai
+無法建立背景工作。	Tidak dapat membuat tugas latar belakang.
+正在驗證…	Memverifikasi…
+正在計算要還原的內容…	Menghitung isi yang akan dipulihkan…
+正在還原…	Memulihkan…
+正在刪除…	Menghapus…
+可以取消；已經還原的檔案不會被刪除	Dapat dibatalkan; file yang sudah dipulihkan tidak dihapus
+一次最多選 48 項；可以改選上一層的資料夾	Maksimal 48 item sekali pilih; Anda dapat memilih folder di tingkat atas
+已刪除這份快照	Snapshot ini dihapus
+刪除這份快照？	Hapus snapshot ini?
+只會刪除這一份由 Pomelo 備份建立的快照；其他日期的快照不受影響（共用的檔案仍然保留在其他快照裡）。\n\n刪除後無法復原。	Hanya snapshot ini yang dibuat Pomelo Backup yang dihapus; snapshot tanggal lain tidak terpengaruh (file yang dipakai bersama tetap ada di snapshot lain).\n\nSetelah dihapus tidak dapat dibatalkan.
+刪除快照	Hapus snapshot
+還原整份快照…	Pulihkan seluruh snapshot…
+在檔案管理員開啟	Buka di Manajer File
+驗證（快速）	Verifikasi (cepat)
+完整驗證（比對每個檔案）	Verifikasi penuh (bandingkan setiap file)
+刪除此快照…	Hapus snapshot ini…
+載入中…	Memuat…
+還沒有備份計畫	Belum ada rencana cadangan
+設定備份並做過一次之後，就能在這裡挑日期、挑檔案還原。	Setelah pencadangan diatur dan dijalankan sekali, Anda dapat memilih tanggal dan file untuk dipulihkan di sini.
+這個計畫還沒有備份	Rencana ini belum memiliki cadangan
+到備份頁按「立即備份」做第一次備份，或檢查備份位置有沒有接上。	Buka halaman cadangan lalu klik "Cadangkan sekarang" untuk pencadangan pertama, atau periksa apakah lokasi cadangan sudah terhubung.
+這個檔案在以下的備份裡有舊版本。挑一個還原，現在的檔案不會被蓋掉（會另存成帶時間的副本）。	File ini memiliki versi lama di cadangan berikut. Pilih satu untuk dipulihkan; file saat ini tidak akan tertimpa (disimpan sebagai salinan bertanda waktu).
+備份裡找不到這個檔案的舊版本。	Versi lama file ini tidak ditemukan di cadangan.
+大小 %s　修改時間 %s	Ukuran %s　Diubah %s
+還原這個版本	Pulihkan versi ini
+瀏覽整份備份…	Jelajahi seluruh cadangan…
+選一個日期	Pilih tanggal
+%s　%s　%ld 個檔案　%s	%s　%s　%ld file　%s
+有警告	Ada peringatan
+這份是「封存檔」（tar 壓縮檔）：不能逐一瀏覽，但可以還原整份，或在終端機用 pomelo-backup --restore 指定路徑。\n還原整份時會依照上面的衝突規則處理，不會蓋掉現有的檔案。	Ini adalah "arsip" (tar terkompresi): tidak dapat dijelajahi per file, tetapi seluruhnya dapat dipulihkan, atau gunakan pomelo-backup --restore di terminal dengan menentukan path.\nPemulihan seluruhnya mengikuti aturan nama bentrok di atas, file yang ada tidak ditimpa.
+‹ 上一層	‹ Naik satu tingkat
+備份內容	Isi cadangan
+搜尋這個資料夾的檔名	Cari nama file di folder ini
+沒有符合的檔名	Tidak ada nama file yang cocok
+這個資料夾是空的	Folder ini kosong
+%d 項　（載入 %ld 毫秒）	%d item　(dimuat %ld milidetik)
+還原到	Pulihkan ke
+原位置（不會蓋掉現有檔案）	Lokasi asal (file yang ada tidak ditimpa)
+另一個資料夾	Folder lain
+變更…	Ubah…
+同名的檔案預設保留現有的；預覽時可以改成「用備份覆蓋」（現有的先移到「還原前備份」）或「兩者都保留」。	File bernama sama secara bawaan dibiarkan seperti yang ada; saat pratinjau dapat diubah menjadi "Timpa dengan cadangan" (yang ada dipindahkan ke "Cadangan sebelum pemulihan") atau "Simpan keduanya".
+還原所選的 %d 項…	Pulihkan %d item terpilih…
+在清單勾選要還原的檔案或資料夾	Centang file atau folder yang akan dipulihkan di daftar
+開啟資料夾	Buka folder
+略過	Lewati
+全部	Semua
+%ld 個檔案　%s　耗時 %ld 秒	%ld file　%s　memakan %ld detik
+快照：%s　結束碼 %d	Snapshot: %s　kode keluar %d
+略過 %d 個檔案	%d file dilewati
+還沒有紀錄。備份、驗證與還原做過之後會記在這裡（只記時間、數量與訊息，不含檔案內容）。	Belum ada log. Setelah pencadangan, verifikasi, dan pemulihan dilakukan, akan dicatat di sini (hanya waktu, jumlah, dan pesan, tanpa isi file).
+設定	Pengaturan
+提醒	Pengingat
+超過幾天沒有備份就提醒	Ingatkan jika tidak mencadangkan lebih dari berapa hari
+%d 天	%d hari
+提醒會用桌面通知（同一件事 24 小時只通知一次），點通知會開啟這個程式。	Pengingat memakai notifikasi desktop (hal yang sama hanya diberitahukan sekali per 24 jam); klik notifikasi untuk membuka program ini.
+已標為正常（我用其他方式備份），%s 之前不再提醒。	Ditandai normal (saya mencadangkan dengan cara lain), tidak diingatkan sebelum %s.
+沒有標記。如果你用別的程式或服務備份，可以在備份頁的建議下方按「標為正常」，90 天後會再問。	Tidak ada tanda. Jika Anda mencadangkan dengan program atau layanan lain, klik "Tandai normal" di bawah saran pada halaman cadangan; setelah 90 hari akan ditanya lagi.
+排程與需要的程式	Jadwal dan program yang diperlukan
+排程：systemd 使用者定時器（時間到才執行，跑完就結束；關機時錯過的，開機後補跑）	Jadwal: timer pengguna systemd (berjalan saat waktunya tiba lalu selesai; yang terlewat saat komputer mati dijalankan setelah komputer menyala)
+排程：這個工作階段沒有 systemd 使用者服務，請用 crontab 或登入時執行 pomelo-backup --run-all-due	Jadwal: sesi ini tidak punya layanan pengguna systemd, gunakan crontab atau jalankan pomelo-backup --run-all-due saat login
+快照備份必須	Wajib untuk snapshot
+封存檔必須	Wajib untuk arsip
+封存檔壓縮（建議）	Kompresi arsip (disarankan)
+封存檔壓縮的備用	Cadangan kompresi arsip
+加密封存檔（選用）	Enkripsi arsip (opsional)
+找不到：請用軟體中心安裝	Tidak ditemukan: pasang lewat Pusat Perangkat Lunak
+資料放在哪裡	Lokasi data
+設定：%s	Pengaturan: %s
+紀錄：%s	Log: %s
+開啟設定資料夾	Buka folder pengaturan
+主機醫生	Dokter Komputer
+主機醫生會檢查「有沒有備份」，並在總覽顯示備份卡片。	Dokter Komputer memeriksa "ada tidaknya cadangan" dan menampilkan kartu cadangan di ringkasan.
+開啟主機醫生	Buka Dokter Komputer
+完整驗證結果	Hasil verifikasi penuh
+驗證結果	Hasil verifikasi
+無法還原	Tidak dapat memulihkan
+找不到要還原的項目	Item yang akan dipulihkan tidak ditemukan
+複製了 %ld 個檔案（%s）。\n同名衝突 %ld 個，其中略過 %ld 個。%s%s	%ld file disalin (%s).\n%ld nama bentrok, %ld di antaranya dilewati.%s%s
+\n有檔案失敗：	\nFile yang gagal:
+\n\n被覆蓋的檔案已先移到：\n%s	\n\nFile yang tertimpa sudah dipindahkan lebih dulu ke:\n%s
+還原已取消	Pemulihan dibatalkan
+還原完成，但有問題	Pemulihan selesai, tetapi ada masalah
+還原完成	Pemulihan selesai
+還原整份快照？	Pulihkan seluruh snapshot?
+還原預覽	Pratinjau pemulihan
+會還原 %ld 個檔案、%ld 個資料夾（%s）到：%s	Akan memulihkan %ld file, %ld folder (%s) ke: %s
+原來的位置	Lokasi asal
+其中 %ld 個檔案已經存在。要怎麼處理？	%ld file di antaranya sudah ada. Bagaimana menanganinya?
+保留現有的	Pertahankan yang ada
+用備份覆蓋	Timpa dengan cadangan
+兩者都保留	Simpan keduanya
+同名的檔案不動，只還原現在沒有的。（最安全，預設）	File bernama sama tidak disentuh, hanya yang saat ini belum ada yang dipulihkan. (Paling aman, bawaan)
+現有的同名檔案會先被移到「還原前備份」資料夾，再放回備份的版本；不會直接蓋掉。	File bernama sama yang ada dipindahkan dulu ke folder "Cadangan sebelum pemulihan", lalu versi cadangan diletakkan kembali; tidak langsung tertimpa.
+現有的檔案不動，備份的版本另存成帶時間後綴的副本。	File yang ada tidak disentuh, versi cadangan disimpan sebagai salinan dengan akhiran waktu.
+沒有同名的檔案，不會覆蓋任何東西。	Tidak ada file bernama sama, tidak ada yang akan ditimpa.
+這是整份還原：資料量可能很大，會寫入很多檔案。建議先還原到「另一個資料夾」確認內容，再自己搬。	Ini pemulihan menyeluruh: datanya bisa sangat besar dan banyak file akan ditulis. Sebaiknya pulihkan dulu ke "folder lain" untuk memeriksa isinya, lalu pindahkan sendiri.
+我了解，繼續	Saya mengerti, lanjutkan
+不限	Tanpa batas
+略過大於 100 MB	Lewati file lebih dari 100 MB
+略過大於 1 GB	Lewati file lebih dari 1 GB
+略過大於 5 GB	Lewati file lebih dari 5 GB
+文件	Dokumen
+文件、試算表、簡報	Dokumen, spreadsheet, presentasi
+圖片	Gambar
+照片與圖片	Foto dan gambar
+影片	Video
+影片檔案（通常很大）	File video (biasanya sangat besar)
+音樂	Musik
+音樂檔案	File musik
+桌面	Desktop
+放在桌面上的檔案	File yang ada di desktop
+下載	Unduhan
+下載資料夾（常常只是暫時的）	Folder unduhan (sering hanya sementara)
+瀏覽器與郵件資料	Data browser dan email
+書籤、密碼庫、郵件（快取會自動排除）	Bookmark, penyimpanan kata sandi, email (cache otomatis dikecualikan)
+Pomelo 設定	Pengaturan Pomelo
+桌面設定、行事曆等（~/.config/pomelo、~/.local/share/pomelo）	Pengaturan desktop, kalender, dll. (~/.config/pomelo, ~/.local/share/pomelo)
+系統設定（選用，需要管理員權限）	Pengaturan sistem (opsional, perlu hak administrator)
+/etc、已安裝套件清單、crontab、系統單元、使用者清單	/etc, daftar paket terpasang, crontab, unit sistem, daftar pengguna
+家目錄裡的全部（自動排除快取與垃圾桶）	Semua isi folder home (cache dan sampah otomatis dikecualikan)
+本機的「Backups」資料夾	Folder "Backups" lokal
+無法開啟計畫	Tidak dapat membuka rencana
+不能用這個資料夾	Folder ini tidak dapat digunakan
+自訂資料夾最多 8 個	Folder kustom maksimal 8
+不能用這個位置	Lokasi ini tidak dapat digunakan
+備份什麼	Apa yang dicadangkan
+備份到哪裡	Dicadangkan ke mana
+多久備份一次	Seberapa sering
+確認	Konfirmasi
+不能寫入：請檢查權限，或選別的位置	Tidak dapat ditulisi: periksa izin, atau pilih lokasi lain
+空間可能不夠：預估要 %s（含餘量），只剩 %s	Ruang mungkin tidak cukup: perkiraan butuh %s (termasuk cadangan ruang), tersisa %s
+備份在同一顆硬碟上，硬碟壞掉就一起不見——最好選外接硬碟或另一台電腦	Cadangan di disk yang sama, jika disk rusak ikut hilang — sebaiknya pilih hard disk eksternal atau komputer lain
+和要備份的資料在同一顆硬碟上，硬碟壞掉就一起不見	Di disk yang sama dengan data yang dicadangkan, jika disk rusak ikut hilang
+這個檔案系統（例如 FAT／exFAT）不支援硬連結與權限：會改用「封存模式」（壓縮成 tar 檔）	Sistem file ini (misalnya FAT/exFAT) tidak mendukung hard link dan izin file: akan beralih ke "mode arsip" (dikompresi menjadi file tar)
+可以寫入，空間夠	Dapat ditulisi, ruang cukup
+外接硬碟	Hard disk eksternal
+磁碟	Disk
+網路位置	Lokasi jaringan
+本機	Lokal
+找不到 pomelo-backup-admin：系統設定的備份需要安裝它	pomelo-backup-admin tidak ditemukan: pencadangan pengaturan sistem memerlukannya
+計畫已儲存，但無法建立排程：%s\n\n沒有 systemd 使用者服務時，可以把這一行加進 crontab（crontab -e）：\n%s\n\n登入時執行 pomelo-backup --run-all-due 也能補跑錯過的備份。	Rencana disimpan, tetapi jadwal tidak dapat dibuat: %s\n\nJika tidak ada layanan pengguna systemd, tambahkan baris ini ke crontab (crontab -e):\n%s\n\nMenjalankan pomelo-backup --run-all-due saat login juga dapat menyusul pencadangan yang terlewat.
+排程需要手動設定	Jadwal perlu diatur manual
+這個登入工作階段沒有 systemd 使用者服務，所以沒有自動建立排程。\n\n請把這一行加進 crontab（crontab -e）：\n%s\n\n也可以讓登入時執行 pomelo-backup --run-all-due，補跑錯過的備份。	Sesi login ini tidak punya layanan pengguna systemd, sehingga jadwal tidak dibuat otomatis.\n\nTambahkan baris ini ke crontab (crontab -e):\n%s\n\nAnda juga dapat menjalankan pomelo-backup --run-all-due saat login untuk menyusul pencadangan yang terlewat.
+已儲存，開始第一次備份：%s	Disimpan, memulai pencadangan pertama: %s
+已儲存：%s	Disimpan: %s
+我的備份	Cadangan saya
+要備份什麼？	Apa yang dicadangkan?
+勾選要保護的東西。右邊的大小是估計值，在背景計算，不會卡住畫面。	Centang apa yang ingin dilindungi. Ukuran di kanan hanya perkiraan, dihitung di latar belakang dan tidak membuat layar macet.
+已包含在「整個家目錄」裡	Sudah termasuk dalam "Seluruh folder home"
+找不到這個資料夾	Folder ini tidak ditemukan
+需要管理員同意	Perlu persetujuan administrator
+估計中…	Memperkirakan…
+自訂資料夾	Folder kustom
+＋ 新增資料夾…	＋ Tambah folder…
+移除	Hapus
+可以加入任何資料夾；沒有加也沒關係。	Anda dapat menambahkan folder apa pun; tidak menambah juga tidak apa-apa.
+不備份這些	Jangan cadangkan ini
+快取、垃圾桶、虛擬機與容器的大型映像檔預設不備份（那些請在各自的程式裡備份）	Cache, sampah, image besar mesin virtual dan kontainer secara bawaan tidak dicadangkan (cadangkan di program masing-masing)
+新增排除規則，例如 *.iso 或 node_modules（萬用字元 * ?，不是正規表示式）	Tambah aturan pengecualian, misalnya *.iso atau node_modules (wildcard * ?, bukan regular expression)
+新增	Tambah
+這個規則不合法（不能以空白或 + - ! # ; : 開頭）	Aturan ini tidak valid (tidak boleh diawali spasi atau + - ! # ; :)
+還原預設	Pulihkan bawaan
+大檔案：	File besar:
+要備份到哪裡？	Dicadangkan ke mana?
+最好是另一顆硬碟（例如外接硬碟）；和資料在同一顆硬碟上，硬碟壞掉時就一起不見。	Sebaiknya disk lain (misalnya hard disk eksternal); di disk yang sama dengan data, jika disk rusak ikut hilang.
+%s　可用 %s／共 %s　%s	%s　tersedia %s dari %s　%s
+沒有偵測到外接硬碟。插上硬碟之後按「重新偵測」，或選下面的自訂位置。	Hard disk eksternal tidak terdeteksi. Colokkan lalu klik "Deteksi ulang", atau pilih lokasi kustom di bawah.
+重新偵測	Deteksi ulang
+選擇其他資料夾…	Pilih folder lain…
+網路位置請先掛載（SMB、NFS、sshfs）再選它；SSH 目的地目前還不支援。	Lokasi jaringan harus di-mount dulu (SMB, NFS, sshfs) baru dipilih; tujuan SSH belum didukung.
+備份格式	Format cadangan
+快照（建議）	Snapshot (disarankan)
+封存檔（tar＋壓縮）	Arsip (tar + kompresi)
+每次備份是一個完整的資料夾，用檔案管理員就能瀏覽；沒有變的檔案共用硬連結，不佔額外空間。	Setiap pencadangan adalah satu folder lengkap yang dapat dijelajahi dengan Manajer File; file yang tidak berubah berbagi hard link sehingga tidak memakan ruang tambahan.
+每次備份壓縮成一個 .tar 檔，可以選擇加密；不需要檔案系統支援硬連結，但每次都是完整備份，比較佔空間。	Setiap pencadangan dikompresi menjadi satu file .tar, dapat dienkripsi; tidak butuh sistem file yang mendukung hard link, tetapi setiap kali berupa cadangan penuh sehingga lebih boros ruang.
+多久備份一次，保留多久？	Seberapa sering mencadangkan, disimpan berapa lama?
+時間到會由系統排程自動備份；電腦關機時錯過的，開機後會補跑。	Saat waktunya tiba, sistem mencadangkan otomatis sesuai jadwal; yang terlewat saat komputer mati dijalankan setelah komputer menyala.
+頻率	Frekuensi
+每小時	Setiap jam
+每天	Setiap hari
+每週	Setiap minggu
+每月	Setiap bulan
+手動	Manual
+週一	Sen
+週二	Sel
+週三	Rab
+週四	Kam
+週五	Jum
+週六	Sab
+週日	Min
+星期	Hari
+%d 日	Tanggal %d
+每小時的第	Setiap jam, pada menit ke-
+%d 分	%d menit
+時間	Waktu
+預設凌晨 2 點，電腦通常沒人用	Bawaan pukul 2 dini hari, saat komputer biasanya tidak dipakai
+備份用的外接硬碟插上之後，每 30 分鐘內會偵測到並備份一次（目的地沒接上時會立刻結束，不耗電）。一次插上只備份一次。	Setelah hard disk eksternal untuk cadangan dicolokkan, dalam 30 menit akan terdeteksi dan dicadangkan sekali (jika tujuan tidak terhubung langsung berhenti, tidak boros daya). Sekali colok hanya sekali cadangan.
+不自動備份，需要時按「立即備份」。很容易忘記，建議選一個頻率。	Tidak mencadangkan otomatis, klik "Cadangkan sekarang" bila perlu. Mudah lupa, sebaiknya pilih satu frekuensi.
+保留多久	Disimpan berapa lama
+每天一份，保留最近	Sehari satu salinan, simpan yang terbaru
+每週一份，保留	Seminggu satu salinan, simpan
+%d 週	%d minggu
+每月一份，保留	Sebulan satu salinan, simpan
+%d 月	%d bulan
+封存模式每份都是完整的壓縮檔，保留 %d 份大約會佔用 %s（沒壓縮前的資料量乘以份數）。	Pada mode arsip setiap salinan adalah file terkompresi penuh; menyimpan %d salinan memakan sekitar %s (ukuran data sebelum kompresi dikali jumlah salinan).
+大約會佔用 %s ～ %s：第一份是全部資料，之後只多出有變動的檔案（沒變的共用硬連結）。照每天約 5%% 的檔案有變動估計。	Akan memakan sekitar %s ～ %s: salinan pertama berisi semua data, selanjutnya hanya menambah file yang berubah (file yang tidak berubah berbagi hard link). Dihitung dengan perkiraan sekitar 5%% file berubah per hari.
+空間不足時，自動刪掉最舊的快照（預設關閉）	Saat ruang tidak cukup, hapus otomatis snapshot terlama (bawaan: mati)
+關閉時，空間不夠就停止備份並通知你，不會動既有的備份。	Saat dimatikan, jika ruang tidak cukup pencadangan dihentikan dan Anda diberi tahu, cadangan yang ada tidak disentuh.
+其他選項	Opsi lain
+只在插電時備份	Cadangkan hanya saat tersambung listrik
+低優先權（不拖慢你正在做的事）	Prioritas rendah (tidak memperlambat pekerjaan Anda)
+備份後快速驗證（比對檔案數與抽樣內容）	Verifikasi cepat setelah pencadangan (bandingkan jumlah file dan sampel isi)
+通知	Notifikasi
+只在失敗時	Hanya saat gagal
+每次都通知	Setiap kali
+不通知	Tanpa notifikasi
+用密碼加密（gpg）	Enkripsi dengan kata sandi (gpg)
+加密只能用在「封存檔」格式（上一步可以選）；也可以把備份放在已加密的硬碟上。	Enkripsi hanya dapat dipakai pada format "arsip" (dapat dipilih di langkah sebelumnya); Anda juga dapat menaruh cadangan di disk yang sudah terenkripsi.
+密碼不會存在這台電腦上，每次備份與還原都要你輸入；忘記就無法找回。加密的備份只能手動執行。	Kata sandi tidak disimpan di komputer ini, harus dimasukkan setiap pencadangan dan pemulihan; jika lupa tidak dapat diambil kembali. Cadangan terenkripsi hanya dapat dijalankan manual.
+計畫名稱	Nama rencana
+例如：文件 → 外接硬碟	Contoh: Dokumen → hard disk eksternal
+看一下摘要，沒問題就儲存。之後隨時可以在備份頁修改。	Lihat ringkasan, jika tidak ada masalah simpan. Kapan pun dapat diubah di halaman cadangan.
+%s　（%s%s）	%s　(%s%s)
+備份到	Dicadangkan ke
+格式	Format
+快照（可用檔案管理員瀏覽）	Snapshot (dapat dijelajahi dengan Manajer File)
+封存檔，加密	Arsip, terenkripsi
+多久一次	Seberapa sering
+保留	Retensi
+最近 %d 天每天一份、%d 週每週一份、%d 個月每月一份	%d hari terakhir sehari satu salinan, %d minggu seminggu satu salinan, %d bulan sebulan satu salinan
+第一次備份	Pencadangan pertama
+約 %s（依硬碟速度而定；之後只傳有變動的檔案，通常很快）	Sekitar %s (tergantung kecepatan disk; selanjutnya hanya file yang berubah yang dikirim, biasanya cepat)
+1 分鐘內	Kurang dari 1 menit
+不備份	Tidak dicadangkan
+%d 項排除規則%s	%d aturan pengecualian%s
+，並略過大檔案	, dan melewati file besar
+你勾選了「系統設定」：按儲存後會跳出管理員密碼視窗，由 pomelo-backup-admin 安裝每天一次的匯出（只讀 /etc 與套件清單）。不同意的話，這一項就不會有內容，其他備份照常進行。	Anda mencentang "Pengaturan sistem": setelah menyimpan akan muncul jendela kata sandi administrator, agar pomelo-backup-admin memasang ekspor sekali sehari (hanya membaca /etc dan daftar paket). Jika tidak setuju, bagian ini tidak akan berisi apa pun, pencadangan lainnya tetap berjalan seperti biasa.
+加密的備份只能手動執行（按「立即備份」會問你密碼）。記好密碼：忘記就無法找回。	Cadangan terenkripsi hanya dapat dijalankan manual (klik "Cadangkan sekarang" akan menanyakan kata sandi). Ingat baik-baik kata sandinya: jika lupa tidak dapat diambil kembali.
+編輯備份計畫	Edit rencana cadangan
+上一步	Kembali
+下一步	Berikutnya
+請至少選一項要備份的東西	Pilih setidaknya satu hal yang akan dicadangkan
+請選一個可以用的備份位置	Pilih lokasi cadangan yang dapat dipakai
+只儲存	Simpan saja
+儲存並現在備份第一次	Simpan dan cadangkan pertama kali sekarang
+今天	Hari ini
+明天	Besok
+昨天	Kemarin
+%ld 秒	%ld detik
+%ld 分鐘	%ld menit
+%ld 小時	%ld jam
+自動備份與還原	Pencadangan dan pemulihan otomatis
+排程：systemd	Jadwal: systemd
+排程：手動／cron	Jadwal: manual/cron
+不常駐：到時間才執行	Tidak berjalan terus: hanya saat waktunya tiba
+計畫代號只能用小寫英文、數字與連字號（最長 32 字）	Kode rencana hanya boleh huruf kecil Latin, angka, dan tanda hubung (maksimal 32 karakter)
+計畫名稱不能是空的，也不能含換行	Nama rencana tidak boleh kosong dan tidak boleh mengandung baris baru
+請至少選一個要備份的資料夾	Pilih setidaknya satu folder yang akan dicadangkan
+要備份的資料夾太多	Terlalu banyak folder yang akan dicadangkan
+排除規則不合法：%s	Aturan pengecualian tidak valid: %s
+檔案大小上限不合理	Batas ukuran file tidak wajar
+網路位置要寫成 使用者@主機:/路徑	Lokasi jaringan harus ditulis dalam bentuk pengguna@host:/path
+備份位置：%s	Lokasi cadangan: %s
+掛載點：%s	Titik mount: %s
+備份位置必須在掛載點之內	Lokasi cadangan harus berada di dalam titik mount
+不認得的備份位置種類	Jenis lokasi cadangan tidak dikenali
+不認得的備份格式	Format cadangan tidak dikenali
+加密只能用在封存模式	Enkripsi hanya dapat dipakai pada mode arsip
+不認得的備份頻率	Frekuensi pencadangan tidak dikenali
+時間不合理	Waktu tidak wajar
+星期或日期不合理（每月只能選 1～28 日）	Hari atau tanggal tidak wajar (bulanan hanya dapat memilih tanggal 1～28)
+保留數量不合理	Jumlah retensi tidak wajar
+頻寬限制不合理	Batas bandwidth tidak wajar
+加密的備份需要你輸入密碼，所以只能手動執行（密碼不會存在電腦上）	Cadangan terenkripsi memerlukan kata sandi dari Anda, sehingga hanya dapat dijalankan manual (kata sandi tidak disimpan di komputer)
+無法建立設定資料夾	Tidak dapat membuat folder pengaturan
+無法寫入設定檔	Tidak dapat menulis file pengaturan
+計畫代號不合法	Kode rencana tidak valid
+找不到這個備份計畫	Rencana cadangan ini tidak ditemukan
+這個設定檔是比較新的版本，請更新 Pomelo	File pengaturan ini berasal dari versi yang lebih baru, perbarui Pomelo
+設定檔損壞：代號與檔名不符	File pengaturan rusak: kode tidak cocok dengan nama file
+設定檔損壞或內容不合法：%s	File pengaturan rusak atau isinya tidak valid: %s
+加密的封存檔需要密碼才能檢查內容（只確認檔案存在）	Arsip terenkripsi memerlukan kata sandi untuk memeriksa isinya (hanya memastikan file ada)
+封存檔損壞，無法解壓縮	Arsip rusak, tidak dapat diekstrak
+封存檔完整	Arsip utuh
+驗證發現問題：%d 個抽樣檔案與來源不同、少了 %d 個檔案	Verifikasi menemukan masalah: %d file sampel berbeda dari sumber, %d file hilang
+快速驗證通過：檔案數相符，抽樣 %d 個檔案內容一致	Verifikasi cepat lolos: jumlah file cocok, isi %d file sampel sama
+完整驗證：%d 個檔案內容與來源不同、%d 個來源檔案不在快照裡（可能是備份之後來源改過，也可能是快照損壞，請看清單）	Verifikasi penuh: %d file isinya berbeda dari sumber, %d file sumber tidak ada di snapshot (mungkin sumber diubah setelah pencadangan, atau snapshot rusak; lihat daftar)
+完整驗證通過：快照與目前的來源完全一致	Verifikasi penuh lolos: snapshot sama persis dengan sumber saat ini
+無法讀取備份	Tidak dapat membaca cadangan
+無法寫入	Tidak dapat menulis
+寫入失敗	Gagal menulis
+無法完成	Tidak dapat menyelesaikan
+無法建立「還原前備份」資料夾	Tidak dapat membuat folder "Cadangan sebelum pemulihan"
+無法把現有的檔案移到還原前備份	Tidak dapat memindahkan file yang ada ke cadangan sebelum pemulihan
+無法建立資料夾	Tidak dapat membuat folder
+無法建立符號連結	Tidak dapat membuat symlink
+路徑不合法：%s	Path tidak valid: %s
+快照裡沒有這個項目：%s	Item ini tidak ada di snapshot: %s
+路徑跑出快照之外：%s	Path keluar dari snapshot: %s
+無法建立暫存資料夾	Tidak dapat membuat folder sementara
+這個封存檔有加密，需要密碼	Arsip ini terenkripsi, perlu kata sandi
+找不到封存檔	Arsip tidak ditemukan
+無法解開封存檔（密碼錯誤或檔案損壞）	Tidak dapat mengekstrak arsip (kata sandi salah atau file rusak)
+無法解開封存檔	Tidak dapat mengekstrak arsip
+找不到備份資料夾	Folder cadangan tidak ditemukan
+快照不是資料夾（或是符號連結），不會刪除	Snapshot bukan folder (atau berupa symlink), tidak dihapus
+路徑不合法	Path tidak valid
+快照路徑跑出備份資料夾之外，不會刪除	Path snapshot keluar dari folder cadangan, tidak dihapus
+這份快照沒有 Pomelo 備份的標記檔，不會刪除	Snapshot ini tidak memiliki file penanda Pomelo Backup, tidak dihapus
+無法刪除這份快照	Tidak dapat menghapus snapshot ini
+刪除快照時發生錯誤	Terjadi kesalahan saat menghapus snapshot
+無法建立 systemd 使用者單元資料夾	Tidak dapat membuat folder unit pengguna systemd
+無法寫入單元檔	Tidak dapat menulis file unit
+無法寫入排程	Tidak dapat menulis jadwal
+systemctl 無法啟用定時器（這個登入工作階段可能沒有 systemd 使用者服務）	systemctl tidak dapat mengaktifkan timer (sesi login ini mungkin tidak punya layanan pengguna systemd)
+備份用的硬碟已經 %ld 天沒有接上	Disk untuk cadangan sudah %ld hari tidak terpasang
+「%s」要接上備份位置才會備份。	"%s" baru dicadangkan setelah lokasi cadangan terhubung.
+「%s」超過 %d 天沒有成功備份。	"%s" sudah lebih dari %d hari tidak berhasil dicadangkan.
+剛剛	Baru saja
+%ld 分鐘前	%ld menit lalu
+%ld 小時前	%ld jam lalu
+%ld 天前	%ld hari lalu
+路徑是空的	Path kosong
+必須是完整路徑（以 / 開頭）	Harus path lengkap (diawali /)
+路徑太長	Path terlalu panjang
+不能使用根目錄	Folder root tidak boleh dipakai
+路徑含有換行或控制字元	Path mengandung baris baru atau karakter kontrol
+路徑不能包含「..」	Path tidak boleh mengandung ".."
+從備份還原此檔案的舊版本…	Pulihkan versi lama file ini dari cadangan…

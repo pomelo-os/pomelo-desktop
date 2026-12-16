@@ -1,0 +1,1189 @@
+# pomelo-netscan German (Deutsch) translation (original	translation)
+設備與服務	Geräte & Dienste
+加密與憑證	Verschlüsselung & Zertifikate
+無線網路	WLAN
+網路設計與分段	Aufbau & Segmentierung
+管理介面與預設設定	Verwaltung & Standardeinstellungen
+衝突與異常	Konflikte & Auffälligkeiten
+封包行為	Paketverhalten
+評分方法：\n1. 每個發現項目依嚴重度有基本扣分：注意 3、警告 8、問題 18、嚴重 30（資訊 0），再乘以可信度（例如可信度 60% 就只扣 60%）。\n2. 每一類從 100 分開始，各項以連乘方式扣分（分數 = 100 × Π(1 − 扣分/100)），所以多個問題不會扣成負數。\n3. 防止「很多小事壓過一件大事」：每一類中，注意級合計最多扣 10 分、警告級合計最多扣 25 分；問題與嚴重級不設上限。\n4. 總分 = 各類分數依權重平均（設備與服務 20、加密與憑證 15、無線 10、設計與分段 15、管理與預設 15、衝突與異常 15、封包行為 10）；沒有資料的類別（例如沒有無線網卡、沒有監聽封包）不計入並重新分配權重。\n5. 上限：有任何「嚴重」項目，總分最高 59（F）；有任何「問題」項目，最高 79（B 以下）；有 3 個以上「警告」項目，最高 89（A 以下）。\n6. 等級：A ≥ 90、B ≥ 80、C ≥ 70、D ≥ 60、F < 60。被忽略（寫了理由）的項目不計分，但報告會列出。\n7. 這是被動與標準握手式的盤點，不等於滲透測試或合規稽核。	So funktioniert die Bewertung:\n1. Jeder Befund hat einen Grundabzug nach Schweregrad: Hinweis 3, Warnung 8, Problem 18, kritisch 30 (Info 0), multipliziert mit seiner Zuverlässigkeit (bei 60 Prozent Zuverlässigkeit werden nur 60 Prozent abgezogen).\n2. Jede Kategorie beginnt bei 100; Abzüge werden multipliziert (Wert = 100 × Π(1 − Abzug/100)), sodass viele Probleme nie unter null fallen.\n3. Damit „viele Kleinigkeiten“ nicht schwerer wiegen als ein großes Problem: In jeder Kategorie ziehen Hinweise insgesamt höchstens 10 Punkte ab und Warnungen höchstens 25; Probleme und kritische Punkte sind nicht begrenzt.\n4. Gesamtwert = gewichteter Durchschnitt der Kategorien (Geräte & Dienste 20, Verschlüsselung & Zertifikate 15, WLAN 10, Aufbau & Segmentierung 15, Verwaltung & Standardeinstellungen 15, Konflikte & Auffälligkeiten 15, Paketverhalten 10); Kategorien ohne Daten (z. B. keine WLAN-Karte, keine Paketbeobachtung) entfallen, die Gewichte werden neu verteilt.\n5. Obergrenzen: Ein kritischer Punkt begrenzt den Gesamtwert auf 59 (F); ein Problem auf 79 (unter A–B); drei oder mehr Warnungen auf 89 (unter A).\n6. Noten: A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, F < 60. Ignorierte Punkte (mit Begründung) werden nicht gewertet, aber im Bericht aufgeführt.\n7. Dies ist eine passive Bestandsaufnahme mit Standard-Handshakes, kein Penetrationstest und keine Compliance-Prüfung.
+整體 %c（%d 分）：有 %d 個嚴重問題需要立刻處理	Gesamt %c (%d): %d kritische(s) Problem(e) erfordern sofortiges Handeln
+整體 %c（%d 分）：有 %d 個高風險項目需要處理	Gesamt %c (%d): %d Punkt(e) mit hohem Risiko erfordern Handeln
+整體 %c（%d 分）：有 %d 件需要注意	Gesamt %c (%d): %d Punkt(e) erfordern Aufmerksamkeit
+整體 %c（%d 分）：沒有發現需要處理的問題	Gesamt %c (%d): Kein Handlungsbedarf
+非常舊（2000 年代）	Sehr alt (2000er)
+已終止支援，有已知漏洞	Support beendet, bekannte Schwachstellen
+已終止支援	Support beendet
+已終止支援（Ubuntu 16.04 有套件修補，仍建議升級）	Support beendet (Ubuntu 16.04 patcht das Paket, ein Upgrade wird dennoch empfohlen)
+SSHv1 有根本性弱點，請停用	SSHv1 ist grundlegend unsicher; deaktivieren
+可能過舊	Möglicherweise veraltet
+2020-01 終止支援	Support-Ende 01/2020
+2014 終止支援	Support-Ende 2014
+2015 終止支援	Support-Ende 2015
+Windows 8 於 2016、Server 2012 於 2023-10 終止支援	Windows 8 endete 2016, Server 2012 endete 10/2023
+2023 年起終止支援	Support seit 2023 beendet
+2017 終止服務	Wartung 2017 beendet
+Windows 10 1607 已終止；Server 2016 延伸支援至 2027	Windows 10 1607 ist beendet; Server 2016 erweiterter Support bis 2027
+Windows Server 2003，已終止支援	Windows Server 2003, Support beendet
+Windows Server 2008／R2，已終止支援	Windows Server 2008 / R2, Support beendet
+Windows Server 2012／R2，已終止支援	Windows Server 2012 / R2, Support beendet
+早已終止支援	Schon lange nicht mehr unterstützt
+2017 終止支援	Support-Ende 2017
+非常舊	Sehr alt
+2018 終止支援	Support-Ende 2018
+2019 終止支援	Support-Ende 2019
+2020 終止支援	Support-Ende 2020
+2021 終止支援	Support-Ende 2021
+早已無人維護（攝影機韌體常見）	Seit Jahren nicht gewartet (häufig in Kamera-Firmware)
+舊版有嚴重漏洞，嵌入式韌體常見，請確認韌體是否更新	Alte Versionen haben schwerwiegende Schwachstellen, häufig in Embedded-Firmware; prüfen, ob die Firmware aktualisiert ist
+明文 FTP；可能是舊版 Windows	FTP im Klartext; möglicherweise ein altes Windows
+終止支援	Support beendet
+已終止支援（部分廠商韌體仍用）	Support beendet (manche Hersteller-Firmware nutzt es noch)
+可能已終止支援	Möglicherweise Support beendet
+%s 可能使用過舊或已終止支援的軟體：%s	%s läuft möglicherweise mit veralteter oder nicht mehr unterstützter Software: %s
+從服務回報的版本字串看，這台設備有 %d 項軟體可能過舊：\n%s\n這是依 banner／標頭推斷的「可能過舊」，不代表一定有漏洞，也可能是廠商已回補安全修補但沒改版本號。	Nach den Versionsangaben der Dienste hat dieses Gerät %d möglicherweise veraltete Software:\n%s\nDie Einstufung „möglicherweise veraltet“ wird aus Bannern und Headern abgeleitet. Sie bedeutet nicht, dass sicher eine Schwachstelle besteht; der Hersteller kann Korrekturen zurückportiert haben, ohne die Versionsnummer zu ändern.
+確認實際版本並規劃升級；無法升級的設備請隔離到獨立網段並限制連線。	Echte Versionen prüfen und ein Upgrade planen; nicht aktualisierbare Geräte in einem eigenen Netzsegment mit eingeschränktem Zugriff isolieren.
+banner 版本	Banner-Version
+；有發行版標記，修補可能已回移	; Distributionskennzeichen vorhanden, der Fix wurde möglicherweise zurückportiert
+；條件：	; Bedingung:
+%s：依 banner 版本推斷，可能受影響於 %d 項已公開弱點（未驗證）	%s: möglicherweise von %d veröffentlichten Schwachstellen betroffen, abgeleitet aus der Banner-Version (nicht bestätigt)
+可能受影響（依 banner 版本推斷，未驗證）：%s。\n這是用服務 banner 裡的版本字串，對照一份手工整理的公開 CVE 表推斷出來的，沒有送任何攻擊封包、也沒有驗證漏洞真的存在。Ubuntu、Debian、RHEL 等發行版常把修補回移到舊版號（版本字串不變但已修補），所以可能是誤判；信心 %d%%。	Möglicherweise betroffen (aus der Banner-Version abgeleitet, nicht bestätigt): %s.\nDas Ergebnis stammt aus dem Vergleich der Versionsangabe im Dienst-Banner mit einer von Hand gepflegten Tabelle öffentlicher CVEs. Es wurden keine Angriffspakete gesendet und das Vorhandensein der Schwachstelle wurde nicht geprüft. Distributionen wie Ubuntu, Debian und RHEL portieren Korrekturen oft auf ältere Versionsnummern zurück (die Versionsangabe bleibt gleich, der Fix ist aber enthalten); daher kann es ein Fehlalarm sein; Zuverlässigkeit %d%%.
+先到設備或發行版的安全公告查這個 CVE 在你的實際版本是否已修補（例如 apt changelog、rpm -q --changelog、廠商公告）；確認受影響再升級，不需要的服務請關閉。確認沒問題可按「不再提示」。	Prüfen Sie zuerst die Sicherheitshinweise des Geräts oder der Distribution, ob diese CVE in Ihrer tatsächlichen Version bereits behoben ist (z. B. mit apt changelog, rpm -q --changelog oder dem Herstellerhinweis). Aktualisieren Sie erst, wenn Sie betroffen sind, und schalten Sie nicht benötigte Dienste ab. Ist alles in Ordnung, wählen Sie „Nicht mehr anzeigen“.
+%d 台設備的管理網頁只有明文 HTTP（沒有 HTTPS）	%d Gerät(e) haben eine Verwaltungsseite nur mit HTTP (ohne HTTPS)
+這些網路設備或 IoT 的管理頁面沒有加密，在同一網段的人可以看到登入時送出的密碼。	Die Verwaltungsseiten dieser Netzwerk- oder IoT-Geräte sind unverschlüsselt; jeder im selben Netzsegment kann das bei der Anmeldung gesendete Passwort mitlesen.
+在設備設定中啟用 HTTPS 並關閉 HTTP；舊設備若不支援，請限制只有管理員電腦能連到它。	HTTPS in den Geräteeinstellungen aktivieren und HTTP abschalten; kann ein altes Gerät das nicht, nur dem Administratorrechner den Zugriff erlauben.
+%d 台設備開放 Telnet（明文遠端登入）	Bei %d Gerät(en) ist Telnet offen (Fernanmeldung im Klartext)
+Telnet 以明文傳送帳號密碼，任何人在網路上都看得到；攝影機與路由器的 Telnet 常是入侵入口。	Telnet sendet Benutzernamen und Passwörter im Klartext, sodass jeder im Netzwerk sie sehen kann; Telnet auf Kameras und Routern ist ein häufiger Einstiegspunkt.
+關閉 Telnet，改用 SSH；不能關的設備請隔離。	Telnet abschalten und SSH verwenden; nicht umstellbare Geräte isolieren.
+%d 台設備開放 FTP（明文）	Bei %d Gerät(en) ist FTP offen (Klartext)
+FTP 明文傳送帳號與檔案內容。	FTP sendet Konten und Dateiinhalte im Klartext.
+改用 SFTP／FTPS，或關閉。	SFTP/FTPS verwenden oder FTP abschalten.
+%d 台設備的信箱服務可能沒有加密（POP3／IMAP）	%d Gerät(e) bieten möglicherweise unverschlüsselte E-Mail an (POP3/IMAP)
+有開 110／143 卻沒開對應的加密埠 995／993。	Die Ports 110/143 sind offen, ohne dass die verschlüsselten Gegenstücke 995/993 offen sind.
+啟用 TLS 並關閉明文埠。	TLS aktivieren und die unverschlüsselten Ports schließen.
+%d 台設備回應 SNMP v1/v2c（明文團體字串）	%d Gerät(e) antworten auf SNMP v1/v2c (Community-String im Klartext)
+SNMP v1/v2c 的團體字串以明文傳送。本工具只用你輸入的字串讀取，不會嘗試預設字串，所以無法判斷是否為預設值。	SNMP-v1/v2c-Community-Strings werden im Klartext übertragen. Dieses Werkzeug liest nur mit dem eingegebenen String und probiert nie Standardwerte, kann also nicht erkennen, ob es ein Standardwert ist.
+改用 SNMP v3；必須用 v2c 時請把團體字串改成難猜的值，並限制只有管理主機能查詢。	SNMP v3 verwenden; ist v2c nötig, den Community-String in etwas Schwerzuerratendes ändern und nur dem Verwaltungsrechner Abfragen erlauben.
+%d 台設備的 TLS 憑證已過期	%d Gerät(e) haben ein abgelaufenes TLS-Zertifikat
+憑證過期會讓瀏覽器警告，使用者養成忽略警告的習慣，就看不出真正的攔截。	Abgelaufene Zertifikate führen zu Browserwarnungen, und wer lernt, Warnungen zu ignorieren, übersieht ein echtes Abfangen des Datenverkehrs.
+更新憑證（或用自己的內部 CA 簽發）。	Das Zertifikat erneuern (oder eines von der eigenen internen CA ausstellen).
+%d 台設備的 TLS 憑證 30 天內到期	%d Gerät(e) haben ein TLS-Zertifikat, das innerhalb von 30 Tagen abläuft
+在到期前更新憑證。	Das Zertifikat vor dem Ablauf erneuern.
+快到期的憑證常被忘記。	Bald ablaufende Zertifikate werden oft vergessen.
+%d 台設備使用自簽憑證（提示）	%d Gerät(e) verwenden ein selbstsigniertes Zertifikat (Hinweis)
+自簽憑證在 IoT、攝影機、路由器很常見，不一定是問題；但使用者無法確認自己連到的是真的設備。	Selbstsignierte Zertifikate sind bei IoT, Kameras und Routern üblich und nicht zwingend ein Problem; Benutzer können aber nicht sicher sein, mit dem echten Gerät zu sprechen.
+重要設備可改用內部 CA 簽發的憑證。	Bei wichtigen Geräten ein von einer internen CA ausgestelltes Zertifikat verwenden.
+%d 台設備的憑證金鑰太短（RSA < 2048 位元）	%d Gerät(e) haben einen zu kurzen Zertifikatsschlüssel (RSA < 2048 Bit)
+RSA 1024 位元以下已被認為不安全。	RSA-Schlüssel mit 1024 Bit oder weniger gelten als unsicher.
+重新產生 2048 位元以上的金鑰與憑證。	Einen neuen Schlüssel und ein neues Zertifikat mit mindestens 2048 Bit erzeugen.
+%d 台設備的憑證使用 SHA-1／MD5 簽章	%d Gerät(e) haben ein mit SHA-1/MD5 signiertes Zertifikat
+SHA-1 簽章已不被瀏覽器信任。	SHA-1-Signaturen werden von Browsern nicht mehr akzeptiert.
+重新簽發使用 SHA-256 的憑證。	Das Zertifikat mit SHA-256 neu ausstellen.
+%d 台設備仍接受 TLS 1.0／1.1	%d Gerät(e) akzeptieren noch TLS 1.0/1.1
+這是進階探測（只送一個 ClientHello）得到的結果：舊版 TLS 有已知弱點。	Das Ergebnis stammt aus einer erweiterten Sonde (ein einzelnes ClientHello): Alte TLS-Versionen haben bekannte Schwächen.
+在設備設定中把最低 TLS 版本設為 1.2。	In den Geräteeinstellungen TLS 1.2 als Mindestversion festlegen.
+%d 台閘道公開 UPnP（IGD）描述	%d Gateway(s) zeigen eine UPnP-(IGD-)Beschreibung
+UPnP 讓區網內的程式可以自己在路由器上開放連入埠，惡意軟體也能用。這裡只讀取描述，沒有測試是否真的開放給外部。	UPnP erlaubt Programmen im LAN, selbst eingehende Ports am Router zu öffnen, und Schadsoftware kann das ebenso. Es wird nur die Beschreibung gelesen; ob Ports wirklich nach außen offen sind, wurde nicht geprüft.
+不需要時在路由器關閉 UPnP。	UPnP am Router abschalten, wenn es nicht gebraucht wird.
+%d 台設備的管理頁像是預設或登入頁	%d Gerät(e) haben eine Verwaltungsseite, die wie eine Standard- oder Anmeldeseite aussieht
+只讀網頁標題，不嘗試登入。預設或通用的登入頁常表示設備還在用出廠設定。	Nur der Seitentitel wird gelesen; es wird keine Anmeldung versucht. Standard- oder allgemeine Anmeldeseiten bedeuten oft, dass das Gerät noch Werkseinstellungen nutzt.
+確認管理密碼已更改，並限制管理介面只能從管理網段連。	Sicherstellen, dass das Verwaltungspasswort geändert wurde, und Verwaltung nur aus dem Verwaltungsnetz erlauben.
+IoT／攝影機／印表機與伺服器、電腦在同一個網段（建議分段）	IoT / Kameras / Drucker teilen sich ein Segment mit Servern und Computern (Segmentierung empfohlen)
+網段 %s/24 同時有 %d 台伺服器／NAS、%d 台電腦與 %d 台 IoT／攝影機／印表機。IoT 設備通常更新少、較易被入侵，被攻陷後可以直接連到伺服器與電腦。這是從設備類別分布推論的。	Im Netz %s/24 gibt es %d Server/NAS, %d Computer und %d IoT-/Kamera-/Druckergeräte. IoT-Geräte werden meist seltener aktualisiert und sind leichter zu kompromittieren; sind sie kompromittiert, erreichen sie Server und Computer direkt. Dies wird aus der Mischung der Gerätetypen abgeleitet.
+把 IoT／攝影機放到獨立 VLAN，並用防火牆只允許它們連到需要的伺服器。	IoT und Kameras in ein eigenes VLAN legen und per Firewall nur den Zugriff auf die nötigen Server erlauben.
+有線網路上出現消費級路由器／分享器（可能是未管理的設備）	Ein Consumer-Router / eine Freigabebox ist im kabelgebundenen Netz aufgetaucht (möglicherweise ein nicht verwaltetes Gerät)
+消費級分享器常被員工自己接進網路，可能開出第二個 DHCP 或無線網路，繞過公司的管理與防火牆。這是由 MAC 廠商與設備類型推論的。	Consumer-Router werden oft von Mitarbeitern selbst angeschlossen; sie können ein zweites DHCP- oder WLAN-Netz starten und die Firmenverwaltung und Firewalls umgehen. Dies wird aus MAC-Hersteller und Gerätetyp abgeleitet.
+確認它是誰接的、有沒有開 DHCP／無線；沒有核准就移除，或改成 AP 模式。	Herausfinden, wer es angeschlossen hat und ob DHCP/WLAN aktiv ist; wenn nicht genehmigt, entfernen oder in den AP-Modus schalten.
+網段只有一台 DHCP 伺服器，而且不是預設閘道	Das Segment hat nur einen DHCP-Server, und der ist nicht das Standard-Gateway
+唯一回應 Offer 的 DHCP 是 %s，不是閘道 %s。若這是你預期的獨立 DHCP 伺服器就沒問題；若它是不明設備，單點故障或被替換都會影響全網段。	Der einzige antwortende DHCP-Server ist %s, nicht das Gateway %s. Ist das der erwartete separate DHCP-Server, ist alles gut; ist es ein unbekanntes Gerät, würden ein Ausfall oder Austausch das ganze Segment betreffen.
+確認這台 DHCP 的身分，重要網段建議有備援。	Klären, wer dieser DHCP-Server ist; wichtige Segmente sollten einen Ersatz haben.
+開放的無線網路（沒有加密）：%s	Offenes WLAN (keine Verschlüsselung): %s
+（隱藏）	(versteckt)
+附近的基地台 %s（%s）沒有任何加密，連上它的設備流量可被旁人讀取。這是本機無線網卡被動看到的廣播，訊號 %d%%。若是訪客網路，請確認它與內部網路隔離。	Der nahe Access Point %s (%s) hat überhaupt keine Verschlüsselung; der Datenverkehr verbundener Geräte kann von anderen mitgelesen werden. Dies ist ein Broadcast, den die WLAN-Karte dieses Computers passiv gesehen hat, Signal %d%%. Ist es ein Gastnetz, sicherstellen, dass es vom internen Netz getrennt ist.
+啟用 WPA2／WPA3；訪客網路用 captive portal 並隔離。	WPA2/WPA3 aktivieren; für Gastnetze ein Captive Portal und Isolierung verwenden.
+使用 WEP 的無線網路：%s	WLAN mit WEP: %s
+WEP 幾分鐘內就能被破解，等於沒有加密。	WEP lässt sich in Minuten knacken; es ist so gut wie keine Verschlüsselung.
+改用 WPA2／WPA3。	WPA2/WPA3 verwenden.
+僅 WPA（TKIP）的無線網路：%s	WLAN nur mit WPA (TKIP): %s
+WPA1／TKIP 已被淘汰，有已知弱點。	WPA1/TKIP ist veraltet und hat bekannte Schwächen.
+改用 WPA2-AES 或 WPA3。	WPA2-AES oder WPA3 verwenden.
+同名無線網路「%s」使用不同的加密方式（可能的偽造基地台）	WLAN „%s“ verwendet unterschiedliche Verschlüsselungseinstellungen (möglicherweise ein Rogue-Access-Point)
+看到同一個 SSID 有 %s（%s）與 %s（%s）兩種加密設定。可能是同一個網路的不同基地台設定不一致，也可能是有人架設同名的偽造基地台（evil twin）。	Dieselbe SSID wurde mit %s (%s) und %s (%s) gesehen, also mit zwei verschiedenen Verschlüsselungseinstellungen. Verschiedene Access Points eines Netzes können einfach uneinheitlich konfiguriert sein, oder jemand hat einen Access Point mit demselben Namen aufgestellt (Evil Twin).
+對照你自己的基地台清單，確認每個 BSSID 都是你的；不認得的請找出它的位置。	Mit der eigenen Access-Point-Liste vergleichen und sicherstellen, dass jede BSSID Ihnen gehört; den Standort unbekannter finden.
+網路設備在這個網段廣播 LLDP／CDP（設備資訊可被同網段看到）	Netzwerkgeräte senden in diesem Segment LLDP/CDP (Geräteinformationen sind im Segment sichtbar)
+LLDP／CDP 會公布交換器的型號、軟體版本與埠名稱，對攻擊者很有用。	LLDP/CDP geben Modell, Softwareversion und Portnamen des Switches bekannt, was für Angreifer nützlich ist.
+在連接使用者的埠上關閉 LLDP／CDP。	LLDP/CDP an Ports zu Benutzern abschalten.
+DHCP snooping／動態 ARP 檢測：無法從網路上直接判斷	DHCP-Snooping / Dynamic ARP Inspection: aus dem Netzwerk nicht feststellbar
+這些是交換器上的防護，從一般電腦看不到。本工具無法判斷是否啟用。	Dies sind Schutzfunktionen des Switches und von einem normalen Computer aus nicht sichtbar. Dieses Werkzeug kann nicht erkennen, ob sie aktiviert sind.
+登入交換器查看：show ip dhcp snooping、show ip arp inspection（Cisco 類指令，其他廠牌請查對應設定）。	Am Switch anmelden und prüfen: show ip dhcp snooping, show ip arp inspection (Befehle im Cisco-Stil; für andere Marken die Entsprechung nachschlagen).
+本機的 DNS 直接指向外部伺服器（沒有經過內部 DNS／閘道）	Der DNS dieses Computers zeigt direkt auf einen externen Server (nicht über internes DNS / das Gateway)
+本機從 DHCP 或手動設定拿到公共 DNS。若網路有內部 DNS 或過濾服務，這會繞過它們；若是被導向不明 DNS，可能是 DHCP 被竄改。	Dieser Computer hat per DHCP oder manueller Einstellung einen öffentlichen DNS erhalten. Gibt es ein internes DNS oder einen Filter, wird dieser umgangen; wurde auf einen unbekannten DNS umgeleitet, könnte DHCP manipuliert worden sein.
+確認這個 DNS 是你預期的。	Bestätigen, dass dieser DNS Ihren Erwartungen entspricht.
+已併入埠政策違規（不重複計分）	In die Portrichtlinien-Verletzung zusammengeführt (nicht doppelt gezählt)
+%s/24：已用 %d、靜態或範圍外 %d、DHCP 範圍內 %d、空閒 %d	%s/24: %d belegt, %d statisch oder außerhalb des Bereichs, %d im DHCP-Bereich, %d frei
+（DHCP 範圍 %s）	(DHCP-Bereich %s)
+沒有資料（請先掃描）	Keine Daten (zuerst scannen)
+位址檢查	Adressprüfung
+只能檢查私有網段內的位址	Nur Adressen in privaten Netzen können geprüft werden
+同網段檢查	Prüfung auf gleiches Segment
+這個 IP 和本機在同一個網段，可以直接用 ARP 找到	Diese IP liegt im selben Segment wie dieser Computer und lässt sich daher direkt per ARP finden
+這個 IP 不在本機任何網卡的網段內：要經過閘道，請確認閘道設定；若設備本身的遮罩或網段設錯（例如 192.168.0.x 接到 192.168.1.x 網路）也會這樣	Diese IP liegt in keinem Segment der Schnittstellen dieses Computers: Sie läuft über das Gateway, prüfen Sie also die Gateway-Einstellungen; das passiert auch, wenn Maske oder Segment des Geräts falsch sind (z. B. ein 192.168.0.x-Gerät in einem 192.168.1.x-Netz)
+閘道可達	Gateway erreichbar
+預設閘道 %s 有回應	Das Standard-Gateway %s hat geantwortet
+預設閘道 %s 沒有回應（可能擋 ping，或閘道本身有問題）	Das Standard-Gateway %s hat nicht geantwortet (es blockiert evtl. Ping, oder das Gateway selbst hat ein Problem)
+本機沒有預設閘道	Dieser Computer hat kein Standard-Gateway
+ARP（二層）	ARP (Schicht 2)
+找到 MAC 位址，設備在網路上而且回應 ARP	MAC-Adresse gefunden; das Gerät ist im Netz und antwortet auf ARP
+沒有 ARP 回應：設備可能關機、拔線、接錯網路孔、被交換器埠安全封鎖，或 IP 設錯	Keine ARP-Antwort: Das Gerät ist evtl. aus, nicht angeschlossen, am falschen Netzwerkport, durch Port Security des Switches blockiert oder hat die falsche IP
+ICMP ping	ICMP-Ping
+ping 有回應	Ping beantwortet
+ARP 有但 ping 沒回應：設備或防火牆擋掉 ping（正常的防護，不代表壞了）	ARP wurde beantwortet, Ping nicht: Das Gerät oder eine Firewall blockiert Ping (ein normaler Schutz, kein Zeichen für einen Defekt)
+ping 沒回應	Keine Ping-Antwort
+TCP 埠	TCP-Ports
+有開放的埠，服務正常	Es gibt offene Ports; der Dienst funktioniert
+有埠回應「拒絕」：設備活著，只是那些服務沒開	Einige Ports antworteten mit „abgewiesen“: Das Gerät lebt, diese Dienste laufen nur nicht
+全部逾時、沒有拒絕：防火牆丟棄封包的跡象（過濾而非關閉）	Alles ohne Ablehnung abgelaufen: ein Zeichen, dass eine Firewall Pakete verwirft (gefiltert statt geschlossen)
+沒有任何回應	Überhaupt keine Antwort
+IP 衝突	IP-Konflikt
+這個 IP 有衝突紀錄（兩個 MAC 搶用），請看衝突頁	Für diese IP gibt es einen Konfliktdatensatz (zwei MACs streiten um sie); siehe Konfliktseite
+最近一次掃描沒有發現衝突	Der letzte Scan fand keinen Konflikt
+找不到使用中的網路連線（沒有 NetworkManager？）	Keine aktive Netzwerkverbindung gefunden (ist NetworkManager installiert?)
+將會執行：\n  nmcli device reapply %s\n（重新套用連線設定，等於重新向 DHCP 要一個 IP；只改變本機，不碰其他設備）	Es wird ausgeführt:\n  nmcli device reapply %s\n(Wendet die Verbindungseinstellungen erneut an, als würde man bei DHCP erneut eine IP anfordern; nur dieser Computer wird geändert, andere Geräte bleiben unberührt)
+要改成的 IP 不合法或不是私有位址	Die neue IP ist ungültig oder keine private Adresse
+將會先用 ARP／ping 確認 %s 沒有人在用，然後執行：\n  nmcli connection modify "%s" ipv4.method manual ipv4.addresses %s/24\n  nmcli connection up "%s"\n（只改變本機的連線設定；網路會短暫中斷）	Zuerst wird per ARP/Ping bestätigt, dass niemand %s nutzt, dann wird ausgeführt:\n  nmcli connection modify "%s" ipv4.method manual ipv4.addresses %s/24\n  nmcli connection up "%s"\n(Ändert nur die Verbindungseinstellungen dieses Computers; das Netzwerk bricht kurz ab)
+修改本機網路的功能預設關閉（設定 POMELO_NETSCAN_FIX_WRITE=1 才會啟用）；目前只顯示建議。	Das Ändern des lokalen Netzwerks ist standardmäßig deaktiviert (zum Aktivieren POMELO_NETSCAN_FIX_WRITE=1 setzen); vorerst werden nur Vorschläge angezeigt.
+找不到使用中的網路連線	Keine aktive Netzwerkverbindung gefunden
+IP 不合法	Ungültige IP
+%s 已經有人在用，不套用	%s wird bereits verwendet; nicht angewendet
+還沒有衝突紀錄	Noch keine Konfliktdatensätze
+已解除	Gelöst
+進行中	Läuft
+至今	bis jetzt
+使用須知\n\n這是給網路管理者在「自己有權管理的網路」上做資產盤點與診斷的工具。它會對你選定的私有網段送出探測封包（ARP、ping、TCP 連線、mDNS／SSDP 詢問等），並讀取設備自己公開的資訊。\n\n它不會：猜密碼、嘗試預設帳密、利用漏洞、癱瘓設備、欺騙 ARP、竄改任何設備的設定，也不會掃描公網位址。\n\n請確認這是你有權限掃描的網路。結果只存放在你的電腦上，不會上傳。	Hinweis\n\nDies ist ein Werkzeug für Netzwerkadministratoren, um Netze, die sie verwalten dürfen, zu inventarisieren und zu diagnostizieren. Es sendet Sonden (ARP, Ping, TCP-Verbindungen, mDNS-/SSDP-Abfragen usw.) in den von Ihnen gewählten privaten Netzbereich und liest die Informationen, die Geräte über sich selbst veröffentlichen.\n\nEs wird nicht: Passwörter erraten, Standardzugangsdaten ausprobieren, Schwachstellen ausnutzen, Geräte lahmlegen, ARP fälschen oder Einstellungen eines Geräts ändern; öffentliche Adressen werden ebenfalls nie gescannt.\n\nStellen Sie sicher, dass Sie dieses Netz scannen dürfen. Ergebnisse werden nur auf Ihrem Computer gespeichert und nie hochgeladen.
+同意並繼續？[y/N]	Zustimmen und fortfahren? [y/N]
+第一次使用請先閱讀使用須知並加上 --accept-notice 表示同意（pomelo-netscan --help）。	Lesen Sie bei der ersten Verwendung den Hinweis und stimmen Sie mit --accept-notice zu (pomelo-netscan --help).
+嚴重	Kritisch
+問題	Probleme
+警告	Warnung
+注意	Hinweis
+原因：	Grund: 
+怎麼找到它：	So finden Sie es:
+建議：	Empfehlung: 
+證據：	Belege:
+可信度：	Zuverlässigkeit:
+沒有發現。	Nichts gefunden.
+--show-device 需要一個 IP 或 MAC	--show-device erwartet eine IP-Adresse oder eine MAC
+無效的設備：請給 IP 位址或 MAC（aa:bb:cc:dd:ee:ff）	Ungültiges Gerät: IP-Adresse oder MAC angeben (aa:bb:cc:dd:ee:ff)
+--show-findings 需要類別：conflicts、anomalies、packets、policy、assess	--show-findings erwartet eine Kategorie: conflicts, anomalies, packets, policy, assess
+無效的類別：只接受 conflicts、anomalies、packets、policy、assess	Ungültige Kategorie: nur conflicts, anomalies, packets, policy und assess sind erlaubt
+範本名稱：office printer camera strict loose	Vorlagennamen: office printer camera strict loose
+讀不到檔案	Datei kann nicht gelesen werden
+拒絕匯入	Import abgelehnt
+已匯入 %d 條規則：%s\n	%d Regel(n) importiert: %s\n\n
+目前沒有政策	Derzeit gibt es keine Richtlinie
+找不到網卡	Keine Netzwerkschnittstelle gefunden
+封包監聽需要輔助程式權限	Die Paketbeobachtung benötigt Hilfsberechtigung
+被動監聽中（只看標頭與統計，不儲存封包內容）。在交換式網路上預設只看得到進出本機的流量與廣播／多播；要看整個網段需要鏡像埠（SPAN）或混雜模式搭配。	Passive Beobachtung (nur Header und Statistik; Paketinhalte werden nicht gespeichert). In einem geswitchten Netz sieht man normalerweise nur den Verkehr von und zu diesem Computer sowie Broadcast/Multicast; das ganze Segment zu sehen erfordert einen Spiegelport (SPAN) oder den Promiscuous-Modus.
+結束：共 %llu 個封包，%d 個異常%s\n	Fertig: %llu Pakete, %d Auffälligkeiten%s\n\n
+（流量很大，抽樣分析中）	(hoher Datenverkehr, Analyse per Stichprobe)
+沒有封包異常紀錄。	Keine Datensätze zu Paketauffälligkeiten.
+--traffic-top 尚未實作（輔助程式目前只輸出異常事件與總量統計）。	--traffic-top ist noch nicht implementiert (der Helfer gibt nur Auffälligkeitsereignisse und Gesamtstatistik aus).
+本機沒有私有網段的網路介面	Dieser Computer hat keine Netzwerkschnittstelle in einem privaten Netz
+讀不到 SNMP 檔案	SNMP-Datei kann nicht gelesen werden
+SNMPv3 請用 --snmp-v3-file 提供帳密（不接受命令列密碼）	Für SNMPv3 die Zugangsdaten mit --snmp-v3-file angeben (Passwörter auf der Kommandozeile werden nicht akzeptiert)
+讀不到 SNMPv3 帳密檔	SNMPv3-Zugangsdatei kann nicht gelesen werden
+SNMPv3 帳密檔的 auth／priv 值不合法（priv 不支援 DES）	Ungültiger auth-/priv-Wert in der SNMPv3-Zugangsdatei (DES wird für priv nicht unterstützt)
+SNMPv3 帳密檔缺少 user	Die SNMPv3-Zugangsdatei enthält keinen Benutzer
+警告：HMAC-MD5 已不安全，只為相容舊設備；請改用 SHA 系列。	Warnung: HMAC-MD5 ist nicht mehr sicher und wird nur für alte Geräte beibehalten; bitte die SHA-Familie verwenden.
+請先提供 SNMP 團體字串或 --snmp-v3-file	Zuerst einen SNMP-Community-String oder --snmp-v3-file angeben
+失敗	Fehlgeschlagen
+失敗：這台沒有回應 SNMP	Fehlgeschlagen: Dieses Gerät hat nicht auf SNMP geantwortet
+這個廠商不支援讀取無線用戶端清單（目前只支援 MikroTik）	Dieser Hersteller wird für das Lesen der WLAN-Clientliste nicht unterstützt (vorerst nur MikroTik)
+範圍格式不對	Das Bereichsformat ist falsch
+拒絕：這不是私有網段。本工具不掃描公網位址。	Abgelehnt: Das ist kein privates Netz. Dieses Werkzeug scannt keine öffentlichen Adressen.
+拒絕：範圍太大（最大 /22）。	Abgelehnt: Der Bereich ist zu groß (maximal /22).
+這個範圍超過 /24（最多 /22）。請確認這是你有權限掃描的網路，並加上 --confirm-range。	Dieser Bereich ist größer als /24 (bis /22). Stellen Sie sicher, dass Sie dieses Netz scannen dürfen, und fügen Sie --confirm-range hinzu.
+注意：以降級模式掃描。	Hinweis: Der Scan läuft im eingeschränkten Modus.
+還沒有掃描結果：請先執行一次掃描。	Noch keine Scanergebnisse: zuerst einen Scan ausführen.
+已把目前的 %d 台設備設為已知基準。\n	Die aktuellen %d Gerät(e) wurden als bekannte Basislinie festgelegt.\n\n
+找不到這台設備（可能沒有回應）。	Dieses Gerät wurde nicht gefunden (es hat evtl. nicht geantwortet).
+埠	Port
+服務	Dienste
+用途	Zweck
+政策	Richtlinie
+資訊	Informationen
+匯出失敗	Export fehlgeschlagen
+無法寫入輸出檔	Ausgabedatei kann nicht geschrieben werden
+網路安全評估	Netzwerk-Sicherheitsbewertung
+政策檔案讀不到或格式不對	Richtliniendatei kann nicht gelesen werden oder hat ein falsches Format
+沒有政策可檢查：先用 --policy-template 取得範本並 --policy-import 匯入。	Keine Richtlinie zu prüfen: Eine Vorlage mit --policy-template holen und mit --policy-import importieren.
+  （已用 ARP／ping 確認沒人使用）	  (per ARP/Ping als unbenutzt bestätigt)
+找不到空的 IP	Keine freie IP gefunden
+名稱	Name
+類別	Kategorie
+OS（可信度）	OS (Konfidenz)
+開放埠	Offene Ports
+位置（你標註）：%s	Standort (von Ihnen gekennzeichnet): %s
+大概位置（推論，%d%%）：%s	Ungefährer Standort (abgeleitet, %d%%): %s
+設備自述位置：%s	Vom Gerät gemeldeter Standort: %s
+上游	Uplink
+位置未知（沒有交換器或標註資訊）	Standort unbekannt (keine Switch- oder Kennzeichnungsinformation)
+IP 衝突：%s 同時被兩個 MAC 使用	IP-Konflikt: %s wird gleichzeitig von zwei MACs verwendet
+兩台設備（MAC %s 與 %s）都在回應 IP %s 的 ARP 詢問。網路只能擇一送達，所以兩台都會時好時壞、連線被中斷、或把資料送到錯的設備。%s	Zwei Geräte (MAC %s und %s) beantworten beide ARP-Anfragen für die IP %s. Das Netz kann nur an eines zustellen, daher werden beide unzuverlässig, Verbindungen brechen ab oder Daten gehen an das falsche Gerät. %s
+而且這個 IP 是預設閘道，影響整個網段（也可能是 ARP 欺騙，請優先處理）。	Und diese IP ist das Standard-Gateway, was das ganze Segment betrifft (es kann auch ARP-Spoofing sein; zuerst behandeln).
+常見原因：有人手動設了固定 IP，剛好和 DHCP 發出去的重複。	Häufige Ursache: Jemand hat von Hand eine feste IP vergeben, die zufällig einer per DHCP vergebenen entspricht.
+1. 到交換器查 MAC 位址表找出兩個 MAC 各在哪個埠；2. 把其中一台改成 DHCP，或換一個沒人用的固定 IP（可用「找空 IP」）；3. 在路由器為重要設備做 DHCP 保留；4. 確認不是惡意的 ARP 欺騙（若閘道的 MAC 變了要更小心）。	1. In der MAC-Adresstabelle des Switches prüfen, an welchem Port jede MAC hängt; 2. eines der Geräte auf DHCP oder eine ungenutzte feste IP umstellen („Freie IP finden“ verwenden); 3. für wichtige Geräte DHCP-Reservierungen am Router anlegen; 4. sicherstellen, dass es kein böswilliges ARP-Spoofing ist (besonders aufmerksam sein, wenn sich die MAC des Gateways geändert hat).
+可能的 IP 衝突：%s 的 ARP 位址與 NetBIOS 回報不同	Möglicher IP-Konflikt: ARP-Adresse und NetBIOS-Meldung von %s weichen ab
+ARP 回應的 MAC 是 %s，但同一個 IP 的 NetBIOS 回應說自己是 %s。可能是兩台設備搶同一個 IP，也可能是這台設備有多張網卡或經過代理 ARP（誤判可能）。	Die ARP-Antwort nennt die MAC %s, die NetBIOS-Antwort derselben IP aber %s. Zwei Geräte streiten sich möglicherweise um die IP, oder dieses Gerät hat mehrere Netzwerkkarten oder steht hinter Proxy-ARP (ein Fehlalarm ist möglich).
+在兩個 MAC 各自找到設備（交換器 MAC 位址表），確認是否真的用同一個 IP；若是多網卡就沒問題。	Das Gerät hinter jeder MAC finden (MAC-Tabelle des Switches) und prüfen, ob beide wirklich dieselbe IP nutzen; bei mehreren Schnittstellen ist alles in Ordnung.
+同一個 MAC 使用了 %d 個 IP：%s	Dieselbe MAC verwendet %d IPs: %s
+MAC %s 同時對應到 %s。常見原因：一台設備設了多個 IP（多網卡、虛擬機橋接、DHCP 租約更換還沒過期）；也可能是 MAC 被複製或偽造。	MAC %s wird gleichzeitig auf %s abgebildet. Häufige Ursachen: ein Gerät mit mehreren IPs (mehrere Karten, VM-Bridging, noch nicht abgelaufene alte DHCP-Lease); die MAC kann auch kopiert oder gefälscht sein.
+確認這台設備是否有設多個 IP；若是 DHCP 換租約，等舊租約過期即可。若 MAC 屬於一般電腦卻有很多 IP，可能是橋接器、NAT 分享器或偽造，請查它所在的交換器埠。	Prüfen, ob das Gerät mehrere IPs hat; bei einem DHCP-Lease-Wechsel das Ablaufen der alten Lease abwarten. Hat ein gewöhnlicher Computer viele IPs für eine MAC, kann es eine Bridge, eine NAT-Box oder eine Fälschung sein; den Switchport ansehen.
+主機名稱重複：%s	Doppelter Hostname: %s
+%s 與 %s 使用同一個主機名稱「%s」。名稱解析（mDNS、NetBIOS、DNS）會不穩定，用名稱連線時可能連到錯的那台。	%s und %s verwenden denselben Hostnamen „%s“. Die Namensauflösung (mDNS, NetBIOS, DNS) wird unzuverlässig, und das Verbinden über den Namen kann den falschen Rechner erreichen.
+把其中一台改名（作業系統的主機名稱設定）；DHCP／DNS 若自動登錄，等舊紀錄過期。	Einen von beiden umbenennen (Hostname-Einstellung des Betriebssystems); registrieren DHCP/DNS Namen automatisch, den Ablauf des alten Eintrags abwarten.
+有 %d 台 DHCP 伺服器同時回應	%d DHCP-Server haben gleichzeitig geantwortet
+網路上不只一台 DHCP 伺服器在發放 IP。用戶端會隨機拿到其中一台給的設定（可能是錯的網段、錯的閘道或 DNS），造成部分電腦連不上網。常見原因：有人把有 DHCP 功能的分享器接錯口（用 LAN 口接到公司網路）。	Mehr als ein DHCP-Server vergibt IPs. Clients erhalten ihre Einstellungen zufällig von einem davon (möglicherweise falsches Netz, Gateway oder DNS), und manche Computer kommen nicht online. Häufige Ursache: Jemand hat einen Router mit DHCP (über dessen LAN-Port) ins Firmennetz gesteckt.
+1. 比對上面每台 Offer 的伺服器 IP，找出哪一台不是你預期的；2. 到交換器查它的 MAC 在哪個埠，把該設備拔掉或關閉它的 DHCP；3. 在交換器啟用 DHCP snooping，只信任連到正牌 DHCP 的埠。	1. Die Server-IP jedes obigen Angebots vergleichen und das unerwartete finden; 2. dessen MAC am Switch finden, das Gerät abziehen oder dessen DHCP abschalten; 3. DHCP-Snooping am Switch aktivieren und nur dem Port des echten DHCP-Servers vertrauen.
+DHCP %s 配發的網段與本網段不一致	Das von DHCP %s vergebene Netz passt nicht zu diesem Segment
+這台 DHCP 想配發 %s（遮罩 %s），但本機在 %s。拿到它的設備會被放到另一個網段，連不到本網段的設備。	Dieser DHCP will %s (Maske %s) vergeben, dieser Computer ist aber in %s. Geräte, die das erhalten, landen in einem anderen Netz und erreichen die Geräte in diesem nicht.
+找出這台 DHCP 伺服器並修正它的網段設定，或把它移出本網段。	Diesen DHCP-Server finden und seine Netzwerkeinstellungen korrigieren oder aus diesem Segment entfernen.
+預設閘道 %s 的 MAC 改變了	Die MAC des Standard-Gateways %s hat sich geändert
+閘道 %s 上次是 %s，這次是 %s。可能是換了路由器、主備切換（VRRP），也可能是有人在做 ARP 欺騙想攔截流量。	Das Gateway %s war beim letzten Mal %s und ist jetzt %s. Der Router wurde evtl. ausgetauscht, es gab einen Wechsel zwischen Primär/Reserve (VRRP), oder jemand betreibt ARP-Spoofing, um Datenverkehr abzufangen.
+確認是否換過路由器；若沒有，立刻查新 MAC 在交換器的哪個埠，並在交換器啟用動態 ARP 檢測。	Prüfen, ob der Router ausgetauscht wurde; wenn nicht, sofort den Switchport der neuen MAC finden und Dynamic ARP Inspection am Switch aktivieren.
+同網段有兩個以上的網際網路閘道（分享器）	Zwei oder mehr Internet-Gateways (Router) im selben Segment
+有 2 台以上的設備自稱是網際網路閘道。其中一台可能是被誤接的分享器（NAT 後面又一層網路），會造成設備拿到不同網段、互相連不到。	Zwei oder mehr Geräte geben sich als Internet-Gateway aus. Eines könnte ein falsch angeschlossener Router sein (eine weitere NAT-Ebene dahinter), was Geräten unterschiedliche Netze gibt, sodass sie sich nicht erreichen.
+確認哪一台是正牌閘道；其餘的若是無線分享器，請改成 AP 模式（關閉 DHCP／NAT，用 LAN 口接）。	Klären, welches das echte Gateway ist; sind die anderen WLAN-Router, in den AP-Modus schalten (DHCP/NAT abschalten und über einen LAN-Port anschließen).
+鄰居宣告的 VLAN %d 與預期的 VLAN %d 不同	Das vom Nachbarn gemeldete VLAN %d weicht vom erwarteten VLAN %d ab
+LLDP／CDP 顯示接在這個埠的設備認為自己在別的 VLAN，可能是接入埠設錯 VLAN 或 trunk 混接。	LLDP/CDP zeigt, dass das Gerät an diesem Port in einem anderen VLAN zu sein glaubt; am Access-Port ist evtl. das falsche VLAN eingestellt oder ein Trunk ist beigemischt.
+檢查交換器該埠的 access VLAN 設定與鄰居的 VLAN 設定是否一致。	Prüfen, dass das Access-VLAN des Switchports zur VLAN-Einstellung des Nachbarn passt.
+%s 可能是靜態 IP，卻落在 DHCP 範圍 %s 內	%s ist möglicherweise eine statische IP im DHCP-Bereich %s
+這個 IP 在 DHCP 發放範圍內，卻沒有租約紀錄，可能是手動設的固定 IP。DHCP 之後可能把同一個 IP 發給別台，造成未來的 IP 衝突。	Diese IP liegt im DHCP-Pool, hat aber keinen Lease-Eintrag, ist also möglicherweise eine von Hand gesetzte feste IP. DHCP könnte dieselbe IP später einem anderen Gerät geben und so einen künftigen IP-Konflikt verursachen.
+把它改成範圍外的固定 IP，或在路由器為它做 DHCP 保留。	Auf eine feste IP außerhalb des Bereichs ändern oder am Router eine DHCP-Reservierung dafür anlegen.
+新出現且不在已知清單／基準內	Neu und nicht in der Liste bekannter Geräte / Basislinie
+確認是誰的設備；是自己人的就按「加入已知」，不認得就查它在交換器的哪個埠。	Herausfinden, wem das Gerät gehört; wenn es Ihnen gehört, „Zu bekannten hinzufügen“ drücken; wenn Sie es nicht kennen, seinen Port am Switch finden.
+新出現、不在已知清單內，而且使用隨機 MAC 卻開了服務	Neu, nicht in der Liste bekannter Geräte, verwendet eine zufällige MAC, bietet aber Dienste an
+確認是誰的設備；訪客手機不會開服務，開服務的請查它在交換器的哪個埠。	Herausfinden, wem das Gerät gehört; Gast-Handys bieten keine Dienste an, also den Switchport solcher Geräte nachschlagen.
+使用隨機 MAC 卻開了服務（手機通常不開服務）	Verwendet eine zufällige MAC, bietet aber Dienste an (Handys tun das normalerweise nicht)
+隨機 MAC 常見於手機，但開服務的設備一般用固定 MAC。查它是什麼設備。	Zufällige MACs sind bei Handys üblich, aber Geräte, die Dienste anbieten, haben normalerweise eine feste MAC. Herausfinden, was es ist.
+MAC 廠商是 Apple，但 SSH 是 Ubuntu（可能偽造 MAC）	MAC-Hersteller ist Apple, aber SSH meldet Ubuntu (möglicherweise gefälschte MAC)
+MAC 與軟體特徵不一致，可能是仿冒；查它的實際位置。	MAC und Software passen nicht zusammen; es könnte ein Betrüger sein. Den tatsächlichen Standort finden.
+MAC 廠商是 Apple，但 SMB 回報是 Windows（可能偽造 MAC）	MAC-Hersteller ist Apple, aber SMB meldet Windows (möglicherweise gefälschte MAC)
+MAC 與軟體特徵不一致，可能是仿冒。	MAC und Software passen nicht zusammen; es könnte ein Betrüger sein.
+MAC 廠商是 Cisco，但跑的是 Ubuntu（可能偽造 MAC）	MAC-Hersteller ist Cisco, aber es läuft Ubuntu (möglicherweise gefälschte MAC)
+MAC 與軟體特徵不一致。	MAC und Software passen nicht zusammen.
+IoT 晶片廠商的 MAC 卻開了 SSH（不尋常）	MAC eines IoT-Chip-Herstellers mit offenem SSH (ungewöhnlich)
+ESP 系列通常不跑 SSH，確認是不是被改造或偽造。	ESP-Chips betreiben normalerweise kein SSH; prüfen, ob es verändert oder gefälscht wurde.
+樹莓派 MAC 出現在印表機／攝影機類別	Eine Raspberry-Pi-MAC in der Kategorie Drucker/Kamera
+確認是不是有人在印表機網段放了小電腦。	Prüfen, ob jemand einen Kleincomputer ins Druckernetz gestellt hat.
+虛擬機 MAC 卻自稱是實體網路設備	Eine MAC einer virtuellen Maschine, die sich als physisches Netzwerkgerät ausgibt
+可能是仿冒。	Es könnte ein Betrüger sein.
+SMB 說是 Windows，但 TTL 是 64（Windows 通常 128）	SMB meldet Windows, aber die TTL ist 64 (bei Windows normalerweise 128)
+可能經過 NAT／代理，或 OS 特徵被偽造，確認設備身分。	Es läuft evtl. über NAT/Proxy, oder der Betriebssystem-Fingerabdruck ist gefälscht; die Identität des Geräts bestätigen.
+Apple 的 MAC 卻有 Windows 的 TTL	Eine Apple-MAC mit Windows-TTL
+MAC 與 TTL 不一致，可能偽造。	MAC und TTL passen nicht zusammen; möglicherweise gefälscht.
+開放 Telnet（明文登入）	Telnet offen (Anmeldung im Klartext)
+關閉 Telnet，改用 SSH。	Telnet abschalten und SSH verwenden.
+開放 FTP（明文）	FTP offen (Klartext)
+改用 SFTP 或關閉。	SFTP verwenden oder abschalten.
+非伺服器卻開放資料庫埠	Ein Datenbankport auf einem Nicht-Server offen
+資料庫不該在一般設備上對全網段開放；確認用途並綁定到本機或加防火牆。	Datenbanken sollten auf gewöhnlichen Geräten nicht für das ganze Segment offen sein; Zweck bestätigen und an localhost binden oder eine Firewall hinzufügen.
+Docker API 未加密開放（等同 root 權限）	Docker-API unverschlüsselt offen (entspricht Root-Zugriff)
+立即關閉或改用 TLS 加驗證。	Sofort schließen oder TLS mit Authentifizierung verwenden.
+Android 偵錯橋（ADB）對網路開放	Android Debug Bridge (ADB) im Netzwerk offen
+關閉 ADB 網路偵錯。	ADB über das Netzwerk abschalten.
+遠端桌面／VNC 出現在不該有的設備	Remotedesktop / VNC auf einem Gerät, das es nicht haben sollte
+確認是否被人裝了遠端控制。	Prüfen, ob jemand Fernwartungssoftware installiert hat.
+攝影機／印表機開了 Telnet／FTP	Telnet/FTP auf einer Kamera/einem Drucker offen
+IoT 設備的明文管理埠常是入侵入口，請關閉。	Verwaltungsports im Klartext auf IoT-Geräten sind ein häufiger Einstieg; schließen.
+非預期的路由器／分享器（不是預設閘道）	Ein unerwarteter Router / eine Freigabebox (nicht das Standard-Gateway)
+確認它是不是被誤接的分享器，可能造成雙重 NAT 或流氓 DHCP。	Prüfen, ob es ein falsch angeschlossener Router ist; er kann doppeltes NAT oder ein Rogue-DHCP verursachen.
+有 SNMP 管理介面但不在已知設備內（未管理設備）	Hat eine SNMP-Verwaltungsschnittstelle, ist aber kein bekanntes Gerät (nicht verwaltetes Gerät)
+確認是否納入管理並改掉預設團體字串。	Entscheiden, ob es verwaltet werden soll, und den Standard-Community-String ändern.
+網頁標題像預設安裝頁	Der Titel der Webseite sieht nach einer Standard-Installationsseite aus
+設備可能使用預設設定。	Das Gerät nutzt evtl. Standardeinstellungen.
+消費級路由器的管理頁面	Verwaltungsseite eines Consumer-Routers
+確認管理密碼不是預設，並關閉對一般網段的管理。	Sicherstellen, dass das Verwaltungspasswort nicht das Standardpasswort ist, und die Verwaltung aus dem allgemeinen Netz abschalten.
+MAC 沒變但 IP 換了（未核准的設備）	Die MAC blieb gleich, die IP hat sich aber geändert (nicht genehmigtes Gerät)
+確認是否 DHCP 變動。	Prüfen, ob es nur ein DHCP-Wechsel ist.
+沒有基準時只能用規則偵測；按「把目前網路設為已知基準」可以偵測更多異常（新設備、行為變化）。	Ohne Basislinie sind nur regelbasierte Erkennungen möglich; „Aktuelles Netz als bekannte Basislinie festlegen“ drücken, um mehr Auffälligkeiten zu erkennen (neue Geräte, Verhaltensänderungen).
+新開了埠 %d（%s）	Neuer offener Port %d (%s)
+確認是不是有人安裝了新服務。	Prüfen, ob jemand einen neuen Dienst installiert hat.
+換了交換器埠：%s → %s（位置變動）	Switchport gewechselt: %s → %s (Standortwechsel)
+確認設備是否被搬動。	Prüfen, ob das Gerät umgezogen wurde.
+原本使用固定 MAC，現在改用隨機 MAC	Verwendete früher eine feste MAC, jetzt eine zufällige MAC
+固定設備不會突然改用隨機 MAC，可能是別台設備佔用同一個 IP。	Ein festes Gerät wechselt nicht plötzlich zu einer zufälligen MAC; ein anderes Gerät nutzt evtl. dieselbe IP.
+設備類型由「%s」變成「%s」（可能被替換或偽造）	Gerätetyp von „%s“ zu „%s“ geändert (möglicherweise ersetzt oder gefälscht)
+確認是否換了設備。	Prüfen, ob das Gerät ersetzt wurde.
+可疑設備：%s（異常分數 %d）	Verdächtiges Gerät: %s (Auffälligkeitswert %d)
+這是「可疑」不是「確定」：請查證後可按「標為正常」，系統會記住。	Das heißt „verdächtig“, nicht „sicher“: Nach der Prüfung können Sie „Als normal markieren“ drücken, dann merkt sich das System das.
+埠政策違規：%s 開了 %d 個不允許的埠（%s）	Portrichtlinien-Verletzung: Bei %s sind %d nicht erlaubte(r) Port(s) offen (%s)
+關閉該服務、改用加密版本、在防火牆封鎖；確屬必要就新增例外並寫明理由與到期日。	Den Dienst abschalten, eine verschlüsselte Variante nutzen oder ihn in der Firewall blockieren; wird er wirklich gebraucht, eine Ausnahme mit Begründung und Ablaufdatum hinzufügen.
+ 【新增違規】	 [neue Verletzung]
+%s 開了常見高風險埠（建議建立埠政策）	Bei %s sind häufig riskante Ports offen (eine Portrichtlinie wird empfohlen)
+到「埠政策」套用建議範本，定義哪些埠允許；確認這些服務是否必要。	Zu „Portrichtlinie“ gehen, eine vorgeschlagene Vorlage anwenden und festlegen, welche Ports erlaubt sind; prüfen, ob diese Dienste gebraucht werden.
+（流量很大，目前是抽樣分析）	(hoher Datenverkehr, wird derzeit per Stichprobe analysiert)
+有嚴重問題需要處理	Es gibt ein kritisches Problem zu beheben
+有問題需要處理	Es gibt Probleme zu beheben
+有事情需要注意	Es gibt Punkte zum Ansehen
+一切正常	Alles in Ordnung
+設備 %d 台｜新出現 %d｜消失 %d｜換 IP %d｜衝突 %d｜不明設備 %d｜危險埠 %d｜DHCP 伺服器 %d｜埠政策違規 %d｜封包異常 %d\n	%d Gerät(e) | %d neu | %d weg | %d IP geändert | %d Konflikte | %d unbekannt | %d riskante Ports | %d DHCP-Server | %d Richtlinienverletzungen | %d Paketauffälligkeiten\n\n
+分類：	Kategorien:
+位置：	Standort:
+沒有待處理項目	Nichts zu beheben
+網路狀態與安全評估報告	Bericht zu Netzwerkstatus und Sicherheitsbewertung
+　（已去識別化）	　(anonymisiert)
+設備	Geräte
+新出現	Neu
+消失	Weg
+衝突	Konflikt
+不明設備	Unbekannt
+危險埠	Riskante Ports
+DHCP 伺服器	DHCP-Server
+埠政策違規	Portrichtlinien-Verletzungen
+封包異常	Paketauffälligkeiten
+換 IP	IP geändert
+分類分數	Kategoriewerte
+無資料	Keine Daten
+待處理項目	Zu behebende Punkte
+嚴重度	Schweregrad
+項目	Objekte
+建議	Hinweis
+被忽略的項目（不計分）	Ignorierte Punkte (nicht gewertet)
+設備清單	Geräteliste
+廠商	Hersteller
+類別／型號	Typ / Modell
+附錄：評分方法與免責聲明	Anhang: Bewertungsmethode und Haftungsausschluss
+本報告由 pomelo-netscan 產生：被動與標準握手式的網路盤點，不等於滲透測試或合規稽核；結果只存在本機。	Dieser Bericht wurde von pomelo-netscan erstellt: eine passive Bestandsaufnahme mit Standard-Handshakes; kein Penetrationstest und keine Compliance-Prüfung; die Ergebnisse bleiben auf diesem Computer.
+設備 %d｜新出現 %d｜消失 %d｜衝突 %d｜不明設備 %d｜危險埠 %d｜DHCP %d｜政策違規 %d｜封包異常 %d%s	Geräte %d | Neu %d | Weg %d | Konflikte %d | Unbekannt %d | Riskante Ports %d | DHCP %d | Richtlinie %d | Paketauffälligkeiten %d%s
+｜已去識別化	| anonymisiert
+pomelo-netscan：被動與標準握手式盤點，不等於滲透測試或合規稽核。	pomelo-netscan: passive Bestandsaufnahme mit Standard-Handshakes; kein Penetrationstest und keine Compliance-Prüfung.
+異常設備	Verdächtiges Gerät
+埠政策	Portrichtlinie
+安全評估	Bewertung
+請先到「設定」同意使用須知	Bitte stimmen Sie zuerst dem Hinweis unter „Einstellungen“ zu
+拒絕：這不是私有網段，本工具不掃描公網位址	Abgelehnt: Das ist kein privates Netz; dieses Werkzeug scannt keine öffentlichen Adressen
+拒絕：範圍太大（最大 /22）	Abgelehnt: Der Bereich ist zu groß (maximal /22)
+取消	Abbrechen
+我有權限，開始掃描	Ich habe die Erlaubnis, Scan starten
+確認掃描範圍	Scanbereich bestätigen
+這個範圍超過 /24。請確認這是你有權限掃描的網路。	Dieser Bereich ist größer als /24. Stellen Sie sicher, dass Sie dieses Netz scannen dürfen.
+無法開始掃描	Scan kann nicht gestartet werden
+已重新掃描這台設備	Dieses Gerät erneut gescannt
+掃描完成：%d 台設備，%d 個待處理項目	Scan beendet: %d Gerät(e), %d zu behebende(r) Punkt(e)
+這是一台 %s（%s）	Das ist ein %s (%s)
+這是一台%s	Das ist ein %s
+有 %d 項問題需要處理	%d Problem(e) erfordern Aufmerksamkeit
+沒有發現問題	Keine Probleme gefunden
+%s，%s。作業系統 %s（可信度 %d%%）%s%s，%s。	%s, %s. Betriebssystem %s (Zuverlässigkeit %d%%)%s%s, %s.
+，開放 	, offen: 
+網路總覽	Übersicht
+拓樸圖	Topologie
+待處理	Zu beheben
+網路工具	Netzwerkwerkzeuge
+掃描	Durchsuchen
+設定	Einstellen
+網路探索	Netzwerkerkennung
+盤點 · 診斷 · 安全	Inventar · Diagnose · Schutz
+圖例	Legende
+上次掃描 %d/%d %02d:%02d	Letzter Scan %d/%d %02d:%02d
+掃描中…	Scan läuft …
+還沒有掃描過這個網路	Dieses Netz wurde noch nicht gescannt
+按下「開始掃描」，會盤點你目前網段的設備、開放的埠、作業系統與型號，並檢查衝突與安全問題。只做唯讀探測，結果只存在這台電腦。	Mit „Scan starten“ erfassen Sie die Geräte in Ihrem Netz, ihre offenen Ports, Betriebssysteme und Modelle und prüfen auf Konflikte und Sicherheitsprobleme. Nur lesende Sonden; die Ergebnisse bleiben auf diesem Computer.
+開始掃描	Suche starten
+有 %d 個問題需要處理	%d Problem(e) erfordern Aufmerksamkeit
+有 %d 件需要注意	%d Punkt(e) zum Ansehen
+沒有發現衝突、異常設備或需要處理的安全問題。	Es wurden keine Konflikte, verdächtigen Geräte oder Sicherheitsprobleme gefunden, die behoben werden müssten.
+/ 100	/ 100
+比上次：多 %d 台、少 %d 台、%d 台換了 IP	Seit dem letzten Scan: +%d, -%d, %d IP geändert
+這是第一次掃描：下次掃描會顯示與這次的差異。建立基準可以偵測更多異常。	Dies ist der erste Scan: Der nächste Scan zeigt die Unterschiede dazu. Mit einer Basislinie lassen sich mehr Auffälligkeiten erkennen.
+尚未建立埠政策	Noch keine Portrichtlinie
+問題節點與它們的上游（點待處理項目會標出路徑）	Problemknoten und ihr Uplink (auf einen Eintrag klicken, um den Pfad hervorzuheben)
+開啟拓樸圖	Topologie öffnen
+待處理清單	Aufgabenliste
+查看全部	Alle anzeigen
+這台設備沒有 MAC，無法標註	Dieses Gerät hat keine MAC und kann nicht gekennzeichnet werden
+1 樓大廳	Erdgeschoss-Foyer
+2 樓辦公室	Büro 2. OG
+3 樓機房	Serverraum 3. OG
+櫃台	Empfang
+清除標註	Label löschen
+標註位置	Standort kennzeichnen
+這台設備放在哪裡？（標註只存在這台電腦；同一個交換器埠或同一個 AP 下的設備會被推論在附近）	Wo steht dieses Gerät? (Die Kennzeichnung wird nur auf diesem Computer gespeichert; Geräte am selben Switchport oder demselben AP werden als in der Nähe befindlich angenommen)
+已清除標註	Kennzeichnung gelöscht
+已標註位置	Standort gekennzeichnet
+已加入已知設備	Zu bekannten Geräten hinzugefügt
+已移除已知設備	Aus bekannten Geräten entfernt
+已隱藏（設定頁可顯示隱藏的設備）	Ausgeblendet (in den Einstellungen können ausgeblendete Geräte angezeigt werden)
+已標為正常並加入已知設備	Als normal markiert und zu bekannten Geräten hinzugefügt
+已複製 IP	IP kopiert
+已複製 MAC	MAC kopiert
+已匯出：%s	Exportiert: %s
+已刪除這台的紀錄	Datensatz dieses Geräts gelöscht
+這會開啟封包分析器，需要你自己確認後才開始擷取	Dadurch öffnet sich der Paketanalysator; die Aufzeichnung beginnt erst, wenn Sie dort selbst bestätigen
+已開啟封包分析器（%s）：請在該視窗內確認使用須知，才會開始擷取	Paketanalysator geöffnet (%s): Bestätigen Sie in diesem Fenster den Nutzungshinweis, bevor die Aufzeichnung beginnt
+無法開啟封包分析器（找不到對應的網卡或程式）	Paketanalysator kann nicht geöffnet werden (keine passende Netzwerkschnittstelle oder kein passendes Programm)
+複製 IP	IP kopieren
+複製 MAC	MAC kopieren
+重新掃描這台	Dieses erneut scannen
+標註位置…	Standort kennzeichnen …
+從已知設備移除	Aus bekannten Geräten entfernen
+加入已知設備	Zu bekannten Geräten hinzufügen
+標為正常（學習）	Als normal markieren (lernen)
+開啟網頁介面	Weboberfläche öffnen
+在終端機 ping／traceroute	ping / traceroute im Terminal
+擷取這台的封包…	Pakete dieses Geräts aufzeichnen …
+匯出這台	Dieses exportieren
+隱藏	Ausblenden
+刪除紀錄	Datensatz löschen
+重新掃描全部	Alle neu scannen
+匯出設備清單（CSV）	Geräteliste exportieren (CSV)
+匯出報告（HTML）	Bericht exportieren (HTML)
+匯出報告（HTML，去識別化）	Bericht exportieren (HTML, anonymisiert)
+顯示隱藏的設備	Ausgeblendete Geräte anzeigen
+尚未掃描到這台設備	Dieses Gerät wurde noch nicht gescannt
+掃描歷史裡沒有 %s。你可以現在掃描這一台（只對它做唯讀探測），或回到設備清單。	%s ist nicht im Scanverlauf. Sie können jetzt nur dieses Gerät scannen (nur lesende Sonden) oder zur Geräteliste zurückkehren.
+現在掃描這台	Dieses Gerät jetzt scannen
+只能掃描私有網段的 IP；MAC 位址請先掃描整個網段。	Nur IPs in privaten Bereichen können gescannt werden; bei einer MAC-Adresse zuerst das ganze Netz scannen.
+還沒有資料：到「掃描」頁掃描一次。	Noch keine Daten: Führen Sie auf der Scan-Seite einen Scan aus.
+全部	Alle
+違規埠	Richtlinienverletzungen
+搜尋 IP／名稱／廠商／類別	IP / Name / Hersteller / Typ suchen
+全部類別	Alle Typen
+路由器	Router
+交換器	Switches
+基地台	Access Points
+印表機	Drucker
+攝影機	Kamera
+NAS	NAS
+電腦	Computer
+‹ 返回	‹ Zurück
+加入已知	Als bekannt
+標為正常	Als normal markieren
+匯出	Exportieren
+基本資料與證據來源	Details und Belegquellen
+IP／MAC	IP / MAC
+型號	Modell
+作業系統	Betriebssystem
+位置	Orte
+TTL／跳數	TTL / Hops
+未知	Unbekannt
+TTL／埠／banner	TTL / Ports / Banner
+證據（來源／欄位）	Beleg (Quelle / Feld)
+開放的埠與政策判定	Offene Ports und Richtlinie
+埠／協定	Port / Protokoll
+風險	Risiko
+高	Höhe
+中	Mittel
+低	Niedrig
+不允許	Nicht erlauben
+允許	Erlauben
+未規範	Nicht angegeben
+沒有偵測到開放的 TCP 埠（可能是防火牆擋住，或這台沒有提供服務）	Keine offenen TCP-Ports erkannt (eine Firewall blockiert sie evtl., oder dieses Gerät bietet keine Dienste an)
+OS	Betriebssystem
+位置推斷	Standort
+已為 %d 台標註位置	Standort für %d Geräte gesetzt
+已清除 %d 台的位置標註	Standortkennzeichnung für %d Geräte gelöscht
+已把 %d 台加入已知設備	%d Geräte zu bekannten Geräten hinzugefügt
+已把 %d 台移出已知設備	%d Geräte aus bekannten Geräten entfernt
+已隱藏 %d 台（設定頁可顯示隱藏的設備）	%d Geräte ausgeblendet (in den Einstellungen können ausgeblendete Geräte angezeigt werden)
+已匯出選取的 %d 個節點：%s	Die %d ausgewählten Knoten exportiert: %s
+已重新排列（自訂位置已清除）	Layout zurückgesetzt (eigene Positionen gelöscht)
+已取消這個節點的自訂位置	Eigene Position dieses Knotens entfernt
+聚焦這台的上游路徑	Uplink-Pfad dieses Geräts hervorheben
+標為已知設備（切換）	Als bekanntes Gerät markieren (umschalten)
+從多選移除	Aus der Auswahl entfernen
+加入多選	Zur Auswahl hinzufügen
+取消自訂位置（回到自動排列）	Eigene Position entfernen (zurück zum automatischen Layout)
+批次：標註位置…	Stapel: Standort setzen …
+批次：標為已知設備	Stapel: als bekannt markieren
+批次：隱藏	Stapel: ausblenden
+批次：匯出選取的節點	Stapel: ausgewählte Knoten exportieren
+適應視窗	An Fenster anpassen
+重新排列（清除自訂位置）	Layout zurücksetzen (eigene Positionen löschen)
+顯示／隱藏圖例	Legende ein-/ausblenden
+網路階層視圖	Netzwerkansicht
+位置視圖	Standortansicht
+切換成平移模式	Zum Verschiebemodus wechseln
+切換成框選模式	Zum Rahmenauswahlmodus wechseln
+全選設備	Alle Geräte auswählen
+取消選取	Auswahl aufheben
+搜尋（/）	Suchen (/)
+匯出 PNG	PNG exportieren
+匯出 SVG	SVG exportieren
+匯出 PDF（A3）	PDF exportieren (A3)
+匯出 PNG（去識別化）	PNG exportieren (anonymisiert)
+網路階層	Netzwerk
+有問題	Problem
+新設備	Neu
+平移	Verschieben
+框選	Auswählen
+適應	Anpassen
+重新排列	Layout zurücksetzen
+與上一份掃描比較	Mit vorherigem Scan vergleichen
+%s（第 %d 份／共 %d 份，唯讀）	%s (Momentaufnahme %d von %d, schreibgeschützt)
+%s（最近一次）	%s (neueste)
+未知位置	Unbekannter Standort
+已記住 %d 個節點的位置（右鍵「重新排列」可還原）	Positionen von %d Knoten gemerkt (Rechtsklick auf „Layout zurücksetzen“ macht es rückgängig)
+已記住位置（右鍵「重新排列」可還原）	Position gemerkt (Rechtsklick auf „Layout zurücksetzen“ macht es rückgängig)
+已選取 %d 個設備	%d Geräte ausgewählt
+（拖曳其中一個可整批移動）	(eines davon ziehen, um die ganze Gruppe zu verschieben)
+清除選取	Auswahl aufheben
+位置，例如 3 樓機房	Standort, z. B. Serverraum 3. OG
+套用位置	Standort anwenden
+標為已知	Als bekannt markieren
+匯出選取	Auswahl exportieren
+可疑原因	Warum verdächtig
+開啟設備詳情	Gerätedetails öffnen
+這是推論出來的節點：交換器的這個埠下學到多個 MAC，表示後面接了集線器或無線基地台。純集線器沒有 MAC 與 IP，無法直接掃描。	Dies ist ein abgeleiteter Knoten: Hinter diesem Switchport wurden mehrere MACs gelernt, was bedeutet, dass dahinter ein Hub oder ein WLAN-Access-Point angeschlossen ist. Ein einfacher Hub hat weder MAC noch IP und kann nicht direkt gescannt werden.
+沒有 SNMP／LLDP 資訊，不知道這些設備接在哪個交換器。	Es gibt keine SNMP-/LLDP-Informationen, daher ist nicht bekannt, mit welchem Switch diese Geräte verbunden sind.
+使用者忽略 30 天	Vom Benutzer für 30 Tage ignoriert
+已忽略 30 天（不計分，報告仍會列出）	Für 30 Tage ignoriert (nicht gewertet; der Bericht führt es weiterhin auf)
+使用者選擇不再提示	Benutzer möchte nicht mehr erinnert werden
+已設為不再提示（不計分，報告仍會列出）	Auf „Nicht mehr erinnern“ gesetzt (nicht gewertet; Berichte führen es weiterhin auf)
+還沒有資料。	Noch keine Daten.
+共 %d 項待處理（紅 %d、橘 %d）；已忽略 %d 項，報告仍會列出	%d zu behebende(r) Punkt(e) (rot %d, orange %d); %d ignoriert, der Bericht führt sie weiterhin auf
+ · 已忽略	 · ignoriert
+這一類沒有項目。	Nichts in dieser Kategorie.
+可信度	Zuverlässigkeit
+為什麼會這樣	Warum das passiert
+怎麼找到它	So finden Sie es
+建議的處理步驟	Empfohlene Schritte
+證據	Beleg
+進階探測的結果	Ergebnis einer erweiterten Sonde
+忽略 30 天	30 Tage ignorieren
+不再提示	Nicht mehr anzeigen
+看設備	Gerät anzeigen
+在封包分析器中查看	Im Paketanalysator ansehen
+本機：重新取得 IP	Dieser PC: IP erneuern
+點左邊的項目，看原因、怎麼找到它與建議步驟。	Links einen Eintrag anklicken, um zu sehen, warum, wie man ihn findet und was zu tun ist.
+整個網路的安全狀態（本機的主機安全請看主機醫生）	Sicherheit des gesamten Netzes (für diesen Computer siehe Host Doctor)
+%d 分	%d Punkte
+嚴重 %d · 問題 %d · 警告 %d · 注意 %d　（分數公式在下方，每項扣分都看得到）	Kritisch %d · Problem %d · Warnung %d · Hinweis %d  (die Bewertungsformel steht unten; jeder Abzug ist sichtbar)
+分數走勢	Wertungsverlauf
+分類分數與最重要的一件事	Kategoriewerte und das größte Problem
+沒有資料（例如沒有無線網卡、沒有監聽封包）	Keine Daten (z. B. keine WLAN-Karte, keine Paketbeobachtung)
+前五大風險	Top 5 Risiken
+沒有待處理的風險。	Keine Risiken zu beheben.
+匯出 HTML	Als HTML exportieren
+匯出 PDF	Als PDF exportieren
+去識別化 PDF	PDF anonymisiert
+已套用範本：%s	Vorlage angewendet: %s
+定義哪些埠「允許」、哪些「不允許」。範本只是建議，不是預設強制；沒有政策時只提示常見高風險埠。評估規則：範圍越具體越優先（設備 > 標籤 > 類別 > 網段 > 全部），同層「禁止」贏過「允許」；較具體範圍的允許清單可蓋掉較不具體範圍的禁止。	Legen Sie fest, welche Ports „erlaubt“ und welche „nicht erlaubt“ sind. Vorlagen sind nur Vorschläge und werden standardmäßig nicht erzwungen; ohne Richtlinie werden nur häufig riskante Ports aufgezeigt. Auswertung: Je spezifischer der Geltungsbereich, desto höher die Priorität (Gerät > Kennzeichnung > Kategorie > Netz > alle); auf gleicher Ebene schlägt „Verbieten“ „Erlauben“; eine Erlaubnisliste in einem spezifischeren Bereich kann ein Verbot in einem weniger spezifischen aufheben.
+建議範本	Vorgeschlagene Vorlagen
+編輯政策檔	Richtliniendatei bearbeiten
+依規則	Nach Regel
+依埠看違規	Nach Port
+依設備看違規	Nach Gerät
+目前沒有政策。套用上面的範本開始，或用命令列 --policy-import。	Es gibt noch keine Richtlinie. Wenden Sie oben eine Vorlage an oder nutzen Sie --policy-import auf der Kommandozeile.
+政策：%s（%d 條規則）	Richtlinie: %s (%d Regel(n))
+只允許	Nur erlauben
+禁止	Verbieten
+沒有設備違反政策。	Kein Gerät verletzt die Richtlinie.
+還沒有政策。	Es gibt noch keine Richtlinie.
+%d 埠（%s）：%d 台設備開放	Port %d (%s): bei %d Gerät(en) offen
+%s（%s）：%d 個不允許的埠%s	%s (%s): %d nicht erlaubte(r) Port(s)%s
+，其中有新增違規	, darunter eine neue Verletzung
+無法開始	Start nicht möglich
+都是唯讀：不會改動任何設備	Hier ist alles schreibgeschützt: Kein Gerät wird je verändert
+還沒有資料：先到「掃描」頁掃描一次。	Noch keine Daten: Führen Sie zuerst auf der Seite „Scan“ einen Scan aus.
+找一個沒人用的 IP	Unbenutzte IP finden
+避開已知設備與 DHCP 範圍（設定 netscan.dhcp_range），再用 ping、TCP 與 ARP 確認沒人回應。	Meidet bekannte Geräte und den DHCP-Bereich (netscan.dhcp_range setzen) und bestätigt dann per Ping, TCP und ARP, dass niemand antwortet.
+找找看…	Suche …
+找 3 個	3 finden
+找不到（這個範圍已經很滿，或探測被擋）	Keine gefunden (dieser Bereich ist sehr voll, oder die Sondierung wird blockiert)
+已確認沒人使用	Als unbenutzt bestätigt
+未確認	Nicht bestätigt
+複製	Kopieren
+已複製	Kopiert
+IP 規劃表	IP-Plan
+匯出 CSV	Als CSV exportieren
+為什麼連不上這台？	Warum erreiche ich dieses Gerät nicht?
+檢查中…	Wird geprüft…
+檢查	Prüfen
+衝突歷史	Konfliktverlauf
+沒有進階權限：以降級模式掃描	Keine erweiterte Berechtigung: Scan im eingeschränkten Modus
+受限：沒有精確的 ARP 探測（看不到 IP 衝突的兩個 MAC）、沒有 LLDP／CDP 聆聽、沒有 DHCP 伺服器探測與封包監聽。提升：勾選下方「使用 pkexec 取得權限」，或請管理員 setcap cap_net_raw+ep。	Eingeschränkt: kein präzises ARP-Probing (die beiden MACs eines IP-Konflikts sind nicht sichtbar), kein LLDP/CDP-Mithören, keine DHCP-Server-Sondierung und keine Paketbeobachtung. Abhilfe: unten „pkexec für Berechtigung verwenden“ aktivieren oder den Administrator bitten, setcap cap_net_raw+ep auszuführen.
+範圍	Seiten
+只掃描私有網段；最大 /22，超過 /24 會要你確認	Es werden nur private Netze gescannt; maximal /22, und alles über /24 muss bestätigt werden
+速度	Geschwindigkeit
+溫和	Schonend
+標準	Standard
+快速	Schnell
+每秒最多 40 個探測，同時 2 條連線／台	Höchstens 40 Sonden pro Sekunde, 2 Verbindungen pro Gerät gleichzeitig
+每秒最多 150 個探測	Höchstens 150 Sonden pro Sekunde
+每秒最多 400 個探測（仍有上限，不是洪水）	Höchstens 400 Sonden pro Sekunde (weiterhin begrenzt, keine Flut)
+埠清單	Ports
+common（約 100 個）、top1000，或 1-1024,8080；政策提到的埠會一併探測	common (etwa 100), top1000 oder 1-1024,8080; in der Richtlinie genannte Ports werden ebenfalls sondiert
+SNMP	SNMP
+使用者名稱	Benutzername
+唯讀帳號；不會猜帳密	Konto mit Nur-Lese-Rechten; Zugangsdaten werden nie erraten
+無	Keine
+MD5（不安全）	MD5 (unsicher)
+驗證	Authentifizieren
+驗證密碼（至少 8 字元）	Auth-Passwort (mindestens 8 Zeichen)
+不加密	Keine Verschlüsselung
+加密	Verschlüsselt
+加密密碼（至少 8 字元）	Privacy-Passwort (mindestens 8 Zeichen)
+MD5 已不安全，只為相容舊設備	MD5 ist unsicher; nur für alte Geräte beibehalten
+你的團體字串（v2c）	Ihr Community-String (v2c)
+只在你輸入時才送；不會嘗試預設字串	Wird nur gesendet, wenn Sie ihn eingeben; Standardwerte werden nie ausprobiert
+進階	Erweitert
+使用 pkexec 取得進階權限	pkexec für erweiterte Berechtigung verwenden
+測試 TLS 1.0／1.1（進階探測，會多送握手）	TLS 1.0/1.1 testen (erweiterte Sonde, sendet zusätzliche Handshakes)
+因為埠政策，這次會額外探測 %d 個埠	Wegen der Portrichtlinie werden diesmal %d zusätzliche(r) Port(s) sondiert
+停止	Stopp
+已發現 %d 台，已掃 %d／%d，經過 %ld 秒%s	%d Gerät(e) gefunden, %d/%d gescannt, %ld s vergangen%s
+預估剩餘約 %ld 秒	Noch etwa %ld s
+上次掃描：%s，%d 台設備；%s	Letzter Scan: %s, %d Gerät(e); %s
+使用了進階權限（ARP 探測、LLDP）	erweiterte Berechtigung genutzt (ARP-Probing, LLDP)
+降級模式	eingeschränkter Modus
+探測方法：ARP 探測／鄰居表、ICMP、TCP 連線、mDNS、SSDP、NetBIOS、IPP、SNMP（你提供團體字串時）、被動 LLDP／CDP。UDP 只對少數知名服務做，沒有回應不代表關閉。	Sondierungsmethoden: ARP-Probe / Nachbartabelle, ICMP, TCP-Verbindungen, mDNS, SSDP, NetBIOS, IPP, SNMP (wenn Sie einen Community-String angeben), passives LLDP/CDP. UDP wird nur für einige bekannte Dienste verwendet; keine Antwort bedeutet nicht, dass der Port geschlossen ist.
+還沒有掃描過。	Noch kein Scan.
+附近的無線基地台（本機無線網卡）	WLAN-Access-Points in der Nähe (WLAN-Karte dieses Computers)
+距離是依訊號強度的粗估（牆壁、天線都會影響），只估本機到基地台	Die Entfernung ist eine grobe Schätzung aus der Signalstärke (Wände und Antennen spielen eine Rolle); sie schätzt nur den Abstand dieses Computers zum Access Point
+沒有加密	Keine Verschlüsselung
+約 %.0f 公尺（粗估）	Etwa %.0f m (grobe Schätzung)
+設定與使用須知	Einstellungen und Hinweis
+使用須知	Hinweis
+你已同意使用須知	Sie haben dem Hinweis zugestimmt
+同意使用須知，才能掃描	Dem Hinweis zustimmen, um scannen zu können
+掃描完成後自動顯示總覽（拓樸圖）	Nach einem Scan automatisch die Übersicht (Topologie) anzeigen
+新的問題用通知提醒（節流：同一件事 24 小時一次）	Bei neuen Problemen per Benachrichtigung erinnern (gedrosselt: für dasselbe Problem einmal in 24 Stunden)
+每週自動做一次低速的安全評估（預設關閉）	Jede Woche automatisch eine langsame Sicherheitsbewertung durchführen (standardmäßig aus)
+已開啟每週評估	Wöchentliche Bewertung eingeschaltet
+已關閉每週評估	Wöchentliche Bewertung ausgeschaltet
+開啟後每週一次、溫和速度，對你目前的網段做 ARP（需要輔助程式權限，沒有就略過）、ping、約 100 個常見埠的 TCP 連線、mDNS 與 SSDP 詢問，不使用 SNMP、不做進階探測；有 C 以下的結果會發通知。只有你同意使用須知才會執行。	Wenn eingeschaltet, wird einmal pro Woche in schonender Geschwindigkeit in Ihrem aktuellen Netz Folgendes ausgeführt: ARP (benötigt Hilfsberechtigung, ohne sie übersprungen), Ping, TCP-Verbindungen zu etwa 100 häufigen Ports, mDNS- und SSDP-Abfragen; kein SNMP und keine erweiterten Sonden; bei Ergebnissen von C oder schlechter wird eine Benachrichtigung gesendet. Es läuft nur, wenn Sie dem Hinweis zugestimmt haben.
+廠商資料（OUI）	Herstellerdaten (OUI)
+封包監聽的觀察範圍	Was die Paketbeobachtung sehen kann
+在交換式網路上，預設只看得到進出本機的流量與廣播／多播；要看整個網段需要鏡像埠（SPAN）或混雜模式搭配。只分析標頭與統計，不儲存封包內容；命令列 pomelo-netscan --watch 啟動，需要輔助程式權限。	In einem geswitchten Netz sieht man normalerweise nur den Verkehr von und zu diesem Computer sowie Broadcast/Multicast; das ganze Segment zu sehen erfordert einen Spiegelport (SPAN) oder den Promiscuous-Modus. Es werden nur Header und Statistik analysiert, Paketinhalte werden nicht gespeichert; Start mit pomelo-netscan --watch auf der Kommandozeile, das benötigt Hilfsberechtigung.
+資料位置	Speicherort der Daten
+所有結果只存在本機；沒有任何上傳。	Alle Ergebnisse bleiben auf diesem Computer; nichts wird hochgeladen.
+同意並繼續	Zustimmen und fortfahren
+先看看	Nur ansehen
+本機側處理：確認	Dieser Computer: bestätigen
+修改本機網路的功能預設關閉（POMELO_NETSCAN_FIX_WRITE=1 才會啟用），目前只顯示建議。	Das Ändern des lokalen Netzwerks ist standardmäßig deaktiviert (mit POMELO_NETSCAN_FIX_WRITE=1 aktivierbar); vorerst werden nur Vorschläge angezeigt.
+確認套用	Anwenden
+載入中…	Lädt…
+我有權限，開始	Ich habe die Erlaubnis, starten
+將掃描你目前的網段	Ihr aktuelles Netzsegment wird gescannt
+請確認這是你有權限掃描的網路。只做唯讀探測：ARP、ping、TCP 連線、mDNS／SSDP 詢問，不會改動任何設備。	Stellen Sie sicher, dass Sie dieses Netz scannen dürfen. Nur lesende Sondierung: ARP, Ping, TCP-Verbindungen, mDNS-/SSDP-Abfragen; kein Gerät wird verändert.
+小柚想掃描網路	Pomelo möchte das Netzwerk scannen
+系統的 IEEE 登記表 %s（%d 筆），找不到時用內附的精簡表（%d 筆）	System-IEEE-Register %s (%d Einträge), mit der eingebauten Kurztabelle als Rückfall (%d Einträge)
+系統沒有 IEEE 登記表（ieee-data），使用內附的精簡常見廠商表（%d 筆，來源：IEEE MA-L 公開登記表）	Kein System-IEEE-Register (ieee-data); es wird die eingebaute Kurztabelle häufiger Hersteller verwendet (%d Einträge, Quelle: öffentliches IEEE-MA-L-Register)
+第 %d 條規則（範圍：%s）只允許 %s，這個埠不在清單內。%s	Regel %d (Bereich: %s) erlaubt nur %s, und dieser Port steht nicht in der Liste. %s
+第 %d 條規則（範圍：%s）禁止 %s。%s	Regel %d (Bereich: %s) verbietet %s. %s
+第 %d 條規則（範圍：%s）允許這個埠。	Regel %d (Bereich: %s) erlaubt diesen Port.
+處理：關閉該服務、改用加密版本、在防火牆封鎖；確屬必要就新增例外並寫明理由與到期日。	Was zu tun ist: den Dienst abschalten, eine verschlüsselte Variante nutzen, ihn in der Firewall blockieren; wird er wirklich gebraucht, eine Ausnahme mit Begründung und Ablaufdatum hinzufügen.
+Telnet：明文傳送帳號密碼	Telnet: sendet Passwörter im Klartext
+FTP：明文傳送帳號密碼	FTP: sendet Passwörter im Klartext
+TFTP：沒有驗證	TFTP: keine Authentifizierung
+rexec：明文遠端執行	rexec: Remote-Ausführung im Klartext
+rlogin：明文遠端登入	rlogin: Fernanmeldung im Klartext
+rsh：明文遠端執行	rsh: Remote-Ausführung im Klartext
+Windows RPC：不該對一般網段開放	Windows-RPC: sollte in normalen Netzen nicht offen sein
+NetBIOS：舊式檔案分享	NetBIOS: veraltete Dateifreigabe
+SMB：檔案分享，常是勒索軟體橫向移動的路徑	SMB: Dateifreigabe, ein häufiger Verbreitungsweg für Ransomware
+遠端桌面：常被暴力破解	Remotedesktop: wird oft per Brute Force angegriffen
+VNC：弱驗證的遠端桌面	VNC: Remotedesktop mit schwacher Authentifizierung
+MySQL 資料庫埠	MySQL-Datenbankport
+PostgreSQL 資料庫埠	PostgreSQL-Datenbankport
+SQL Server 資料庫埠	SQL-Server-Datenbankport
+Oracle 資料庫埠	Oracle-Datenbankport
+MongoDB（舊版預設無驗證）	MongoDB (alte Versionen hatten standardmäßig keine Authentifizierung)
+Redis（預設無驗證）	Redis (standardmäßig keine Authentifizierung)
+Elasticsearch（預設無驗證）	Elasticsearch (standardmäßig keine Authentifizierung)
+Memcached（無驗證，可被放大攻擊）	Memcached (keine Authentifizierung, für Verstärkungsangriffe missbrauchbar)
+Docker API 未加密：等同 root	Docker-API ohne Verschlüsselung: entspricht Root
+Android 偵錯橋：可被直接控制	Android Debug Bridge: direkt steuerbar
+SNMP：v1/v2c 為明文團體字串	SNMP: v1/v2c-Community-Strings im Klartext
+RPC portmapper	RPC-Portmapper
+NFS 檔案分享	NFS-Dateifreigabe
+WinRM 遠端管理	WinRM-Fernverwaltung
+MQTT 未加密	MQTT ohne Verschlüsselung
+HTTP：網頁未加密（管理介面請改用 HTTPS）	HTTP: unverschlüsseltes Web (für Verwaltungsseiten HTTPS verwenden)
+HTTP 替代埠	Alternativer HTTP-Port
+SSH：加密遠端登入	SSH: verschlüsselte Fernanmeldung
+TR-069：ISP 遠端管理	TR-069: Fernverwaltung durch den Provider
+MikroTik Winbox 管理	MikroTik-Winbox-Verwaltung
+UPnP：不該對外	UPnP: sollte nicht erreichbar sein
+檔案太大（上限 64 KB）	Datei zu groß (Limit 64 KB)
+第 %d 行太長	Zeile %d ist zu lang
+第 %d 行不認得	Zeile %d wird nicht erkannt
+規則太多（上限 128 條）	Zu viele Regeln (Limit 128)
+第 %d 行：網段不合法	Zeile %d: ungültiges Netz
+第 %d 行：未知的設備類別	Zeile %d: unbekannte Gerätekategorie
+第 %d 行：MAC 不合法	Zeile %d: ungültige MAC
+第 %d 行：標籤是空的	Zeile %d: Die Kennzeichnung ist leer
+第 %d 行：不認得的範圍	Zeile %d: unbekannter Bereich
+第 %d 行：埠規格不合法	Zeile %d: ungültige Portangabe
+第 %d 行：例外格式是 MAC;理由;到期日	Zeile %d: Das Ausnahmeformat ist MAC;Grund;Ablaufdatum
+第 %d 行：例外的 MAC 不合法	Zeile %d: ungültige MAC in der Ausnahme
+第 %d 行：到期日格式是 YYYY-MM-DD	Zeile %d: Das Ablaufdatum hat das Format JJJJ-MM-TT
+第 %d 行：不認得的欄位 %.20s	Zeile %d: unbekanntes Feld %.20s
+第 %d 行：缺少 scope 或 deny／allow	Zeile %d: Bereich oder Verbieten/Erlauben fehlt
+一般辦公網路	Büronetz
+攝影機／IoT	Kameras / IoT
+嚴格	Streng
+寬鬆	Locker
+網域主瀏覽器	Domain-Master-Browser
+網域控制站	Domänencontroller
+檔案伺服器	Dateiserver
+檔案傳輸	Dateiübertragung
+遠端登入（加密）	Fernanmeldung (verschlüsselt)
+遠端登入（明文，不建議）	Fernanmeldung (Klartext, nicht empfohlen)
+寄信	E-Mail-Versand
+網域名稱	Domainnamen
+簡易檔案傳輸	Einfache Dateiübertragung
+網頁	Web
+網頁（替代埠）	Web (alternativer Port)
+Kerberos 驗證	Kerberos-Authentifizierung
+收信	E-Mail-Empfang
+遠端程序呼叫（NFS 用）	Remote Procedure Call (von NFS verwendet)
+校時	Zeitabgleich
+Windows 遠端程序呼叫	Windows Remote Procedure Call
+NetBIOS 名稱	NetBIOS-Namen
+NetBIOS 工作階段	NetBIOS-Sitzungen
+收信（IMAP）	E-Mail-Empfang (IMAP)
+網路管理（SNMP）	Netzwerkverwaltung (SNMP)
+BGP 路由	BGP-Routing
+目錄服務	Verzeichnisdienst
+服務定位	Dienstsuche
+網頁（加密）	Web (verschlüsselt)
+檔案分享（SMB）	Dateifreigabe (SMB)
+寄信（加密）	E-Mail-Versand (verschlüsselt)
+VPN（IKE）	VPN (IKE)
+工業控制（Modbus）	Industriesteuerung (Modbus)
+系統日誌／rsh	Systemprotokoll / rsh
+列印（LPD）	Drucken (LPD)
+檔案分享（AFP）	Dateifreigabe (AFP)
+串流（攝影機）	Streaming (Kameras)
+寄信（提交）	E-Mail-Versand (Submission)
+網路列印（IPP／CUPS）	Netzwerkdruck (IPP/CUPS)
+目錄服務（加密）	Verzeichnisdienst (verschlüsselt)
+MPLS	MPLS
+檔案同步	Dateiabgleich
+VMware 管理	VMware-Verwaltung
+FTPS 資料	FTPS-Daten
+FTPS	FTPS
+收信（IMAP 加密）	E-Mail-Empfang (IMAP, verschlüsselt)
+收信（POP3 加密）	E-Mail-Empfang (POP3, verschlüsselt)
+SOCKS 代理	SOCKS-Proxy
+OpenVPN	OpenVPN
+Microsoft SQL Server	Microsoft SQL Server
+Oracle 資料庫	Oracle-Datenbank
+L2TP	L2TP
+PPTP VPN	PPTP-VPN
+MQTT（物聯網）	MQTT (IoT)
+UPnP 裝置探索	UPnP-Geräteerkennung
+cPanel	cPanel
+Docker API（未加密）	Docker-API (unverschlüsselt)
+Docker API（加密）	Docker-API (verschlüsselt)
+開發用網頁	Entwicklungs-Webserver
+網頁代理	Web-Proxy
+iSCSI 儲存	iSCSI-Speicher
+MySQL／MariaDB	MySQL / MariaDB
+Windows 遠端桌面	Windows-Remotedesktop
+STUN／語音	STUN / Sprache
+iTunes 分享	iTunes-Freigabe
+WS-Discovery	WS-Discovery
+網頁（加密，替代埠）	Web (verschlüsselt, alternativer Port)
+IPsec NAT-T	IPsec NAT-T
+網頁／NAS／UPnP	Web / NAS / UPnP
+NAS 管理（加密）	NAS-Verwaltung (verschlüsselt)
+網路電話（SIP）	Internettelefonie (SIP)
+網路電話（加密）	Internettelefonie (verschlüsselt)
+即時通訊	Instant Messaging
+mDNS 名稱探索	mDNS-Namenserkennung
+Windows 網路裝置探索	Windows-Netzwerkgeräteerkennung
+PostgreSQL	PostgreSQL
+Android 偵錯橋（不建議對外）	Android Debug Bridge (nicht zur Freigabe empfohlen)
+Kibana	Kibana
+RabbitMQ	RabbitMQ
+VNC 遠端桌面	VNC-Remotedesktop
+Windows 遠端管理	Windows-Fernverwaltung
+Windows 遠端管理（加密）	Windows-Fernverwaltung (verschlüsselt)
+Redis	Redis
+Kubernetes API	Kubernetes-API
+路由器遠端管理（TR-069）	Router-Fernverwaltung (TR-069)
+Chromecast／網頁	Chromecast / Web
+Google Cast	Google Cast
+InfluxDB	InfluxDB
+Home Assistant	Home Assistant
+DLNA 媒體伺服器	DLNA-Medienserver
+MikroTik Winbox	MikroTik Winbox
+VXLAN	VXLAN
+MikroTik API	MikroTik-API
+MQTT（加密）	MQTT (verschlüsselt)
+網頁／管理（替代埠）	Web / Verwaltung (alternativer Port)
+印表機直接列印（JetDirect）	Direktdruck (JetDirect)
+Elasticsearch	Elasticsearch
+Webmin	Webmin
+Ubiquiti 探索	Ubiquiti-Erkennung
+Memcached	Memcached
+Dropbox 區網同步	Dropbox-LAN-Sync
+MongoDB	MongoDB
+Plex 媒體伺服器	Plex-Medienserver
+攝影機（XMEye 類）	Kameras (Typ XMEye)
+攝影機／錄影機（Dahua）	Kameras / Rekorder (Dahua)
+UPnP 裝置描述	UPnP-Gerätebeschreibung
+DB2／網頁管理	DB2 / Web-Verwaltung
+RTP 串流	RTP-Streaming
+IRC	IRC
+AirPlay	AirPlay
+串流伺服器	Streaming-Server
+TTL 初始值 128（Windows 常見）	Anfangs-TTL 128 (bei Windows üblich)
+TTL 初始值 64（Linux、Android、macOS、多數嵌入式）	Anfangs-TTL 64 (Linux, Android, macOS, die meisten Embedded-Geräte)
+TTL 初始值 64	Anfangs-TTL 64
+TTL 初始值 255（交換器、路由器、印表機等網路設備常見）	Anfangs-TTL 255 (bei Switches, Routern, Druckern und anderen Netzwerkgeräten üblich)
+TTL 初始值 255	Anfangs-TTL 255
+同時開放 135 與 445（Windows RPC＋SMB）	Ports 135 und 445 beide offen (Windows-RPC + SMB)
+開放 3389（遠端桌面）	Port 3389 offen (Remotedesktop)
+開放 5985（WinRM）	Port 5985 offen (WinRM)
+有 SMB 但沒有 135（較像 Samba）	SMB ohne 135 (sieht eher nach Samba aus)
+開放 135（Windows RPC）	Port 135 offen (Windows-RPC)
+同時開放 22 與 631（Linux＋CUPS）	Ports 22 und 631 beide offen (Linux + CUPS)
+開放 548（AFP，常見於 Mac／舊 NAS）	Port 548 offen (AFP, bei Macs / alten NAS üblich)
+開放 62078（iOS 裝置同步服務）	Port 62078 offen (Synchronisierungsdienst für iOS-Geräte)
+開放 5555（Android 偵錯橋）	Port 5555 offen (Android Debug Bridge)
+開放 8291（Winbox）	Port 8291 offen (Winbox)
+開放 8728（RouterOS API）	Port 8728 offen (RouterOS-API)
+SSH banner 含 Ubuntu	SSH-Banner enthält Ubuntu
+SSH banner 含 Debian	SSH-Banner enthält Debian
+SSH banner 含 Raspbian	SSH-Banner enthält Raspbian
+SSH banner 含 FreeBSD	SSH-Banner enthält FreeBSD
+SSH banner 含 OpenBSD	SSH-Banner enthält OpenBSD
+SSH banner 含 for_Windows	SSH-Banner enthält for_Windows
+SSH 是 Dropbear（路由器、嵌入式 Linux 常見）	SSH ist Dropbear (häufig bei Routern und Embedded-Linux)
+SSH 是 OpenSSH	SSH ist OpenSSH
+SSH banner 含 Cisco	SSH-Banner enthält Cisco
+SSH banner 是 ROSSSH	SSH-Banner ist ROSSSH
+HTTP Server 標頭是 IIS	HTTP-Server-Header ist IIS
+HTTP Server 標頭是 Microsoft-HTTPAPI	HTTP-Server-Header ist Microsoft-HTTPAPI
+HTTP Server 標頭含 Ubuntu	HTTP-Server-Header enthält Ubuntu
+HTTP Server 標頭含 Debian	HTTP-Server-Header enthält Debian
+HTTP Server 標頭含 CentOS	HTTP-Server-Header enthält CentOS
+HTTP Server 標頭含 Fedora	HTTP-Server-Header enthält Fedora
+HTTP Server 標頭含 Rocky	HTTP-Server-Header enthält Rocky
+HTTP Server 標頭含 Win	HTTP-Server-Header enthält Win
+HTTP 是 lighttpd（嵌入式常見）	HTTP ist lighttpd (häufig bei Embedded-Geräten)
+HTTP 是 GoAhead（嵌入式韌體）	HTTP ist GoAhead (Embedded-Firmware)
+HTTP 是 mini_httpd（嵌入式韌體）	HTTP ist mini_httpd (Embedded-Firmware)
+HTTP Server 標頭含 RouterOS	HTTP-Server-Header enthält RouterOS
+HTTP 是 CUPS（Linux／macOS 的列印服務）	HTTP ist CUPS (der Druckdienst von Linux/macOS)
+UPnP Server 字串含 Windows	UPnP-Server-String enthält Windows
+UPnP Server 字串含 Linux（路由器、電視、NAS 常見）	UPnP-Server-String enthält Linux (häufig bei Routern, Fernsehern, NAS)
+UPnP Server 字串含 Darwin	UPnP-Server-String enthält Darwin
+UPnP Server 字串含 Android	UPnP-Server-String enthält Android
+SMB／NTLM 回報的作業系統版本是 Windows	Die von SMB/NTLM gemeldete Betriebssystemversion ist Windows
+SMB 回報是 Samba	SMB meldet Samba
+SMB 方言 3.1.1（Windows 10／Server 2016 以後；Samba 4.x 也支援）	SMB-Dialekt 3.1.1 (Windows 10 / Server 2016 und neuer; Samba 4.x unterstützt ihn ebenfalls)
+NetBIOS 有檔案伺服器名稱（Windows 或 Samba）	NetBIOS hat einen Dateiservernamen (Windows oder Samba)
+DHCP 廠商類別 MSFT	DHCP-Vendor-Class MSFT
+DHCP 廠商類別 android-dhcp	DHCP-Vendor-Class android-dhcp
+廣播 AirPlay 服務	Meldet einen AirPlay-Dienst
+廣播 companion-link（Apple 裝置）	Meldet companion-link (Apple-Gerät)
+廣播 apple-mobdev（Apple 裝置）	Meldet apple-mobdev (Apple-Gerät)
+廣播 Google Cast	Meldet Google Cast
+廣播 _workstation（Avahi，Linux 桌面）	Meldet _workstation (Avahi, Linux-Desktop)
+Telnet banner 含 Cisco	Telnet-Banner enthält Cisco
+Telnet banner 含 Linux	Telnet-Banner enthält Linux
+Telnet banner 含 BusyBox	Telnet-Banner enthält BusyBox
+FTP banner 是 Microsoft FTP Service	FTP-Banner ist Microsoft FTP Service
+FTP 是 vsftpd（Linux）	FTP ist vsftpd (Linux)
+SMTP 是 Postfix	SMTP ist Postfix
+SMTP 是 Microsoft ESMTP	SMTP ist Microsoft ESMTP
+SNMP sysDescr 含 Linux	SNMP-sysDescr enthält Linux
+SNMP sysDescr 含 Windows	SNMP-sysDescr enthält Windows
+SNMP sysDescr 含 Darwin	SNMP-sysDescr enthält Darwin
+SNMP sysDescr 含 Cisco IOS	SNMP-sysDescr enthält Cisco IOS
+SNMP sysDescr 含 RouterOS	SNMP-sysDescr enthält RouterOS
+SNMP sysDescr 含 FreeBSD	SNMP-sysDescr enthält FreeBSD
+LLDP 系統描述含 Linux	LLDP-Systembeschreibung enthält Linux
+LLDP 系統描述含 Cisco IOS	LLDP-Systembeschreibung enthält Cisco IOS
+CDP 軟體版本含 Cisco IOS	CDP-Softwareversion enthält Cisco IOS
+網頁標題含 Synology（DSM 是 Linux）	Web-Titel enthält Synology (DSM basiert auf Linux)
+網頁標題含 QNAP	Web-Titel enthält QNAP
+網頁標題含 OpenWrt	Web-Titel enthält OpenWrt
+網頁標題含 LuCI（OpenWrt）	Web-Titel enthält LuCI (OpenWrt)
+TCP 視窗縮放 8（Windows 常見）	TCP-Window-Scale 8 (bei Windows üblich)
+TCP 視窗縮放 7（Linux 常見）	TCP-Window-Scale 7 (bei Linux üblich)
+TCP 視窗縮放 6 加時間戳（Apple 常見）	TCP-Window-Scale 6 mit Zeitstempeln (bei Apple üblich)
+MAC 廠商是 Apple 且 TTL 64	MAC-Hersteller ist Apple und TTL ist 64
+MAC 廠商是 Microsoft	MAC-Hersteller ist Microsoft
+MAC 廠商是 Raspberry Pi	MAC-Hersteller ist Raspberry Pi
+MAC 廠商是 Espressif（ESP 系列 IoT 晶片）	MAC-Hersteller ist Espressif (ESP-IoT-Chips)
+三星 MAC 且使用隨機 MAC（手機常見）	Samsung-MAC mit zufälliger MAC (bei Handys üblich)
+隨機 MAC、TTL 64 且沒有開放服務（手機常見）	Zufällige MAC, TTL 64 und keine offenen Dienste (bei Handys üblich)
+無法判斷	Nicht erkennbar
+開放 9100（JetDirect 列印）	Port 9100 offen (JetDirect-Druck)
+開放 515（LPD 列印）	Port 515 offen (LPD-Druck)
+同時有 631 與 9100	631 und 9100 beide vorhanden
+IPP 回報印表機型號	IPP meldet ein Druckermodell
+廣播 _printer 服務	Meldet einen _printer-Dienst
+廣播 _ipp 服務	Meldet einen _ipp-Dienst
+廣播 _pdl-datastream 服務	Meldet einen _pdl-datastream-Dienst
+UPnP 裝置類型是 Printer	UPnP-Gerätetyp ist Drucker
+SNMP 裝置描述含 Printer	SNMP-Gerätebeschreibung enthält Printer
+網頁標題含 LaserJet	Web-Titel enthält LaserJet
+網頁標題含 printer	Web-Titel enthält printer
+HTTP 伺服器是 HP 印表機內嵌網頁	HTTP-Server ist der eingebettete Webserver eines HP-Druckers
+HTTP 伺服器是 EmWeb（印表機常見）	HTTP-Server ist EmWeb (bei Druckern üblich)
+廠商是 Epson（印表機大廠）	Hersteller ist Epson (ein großer Druckerhersteller)
+廠商是 Brother	Hersteller ist Brother
+廠商是 Canon 且沒有電腦常見服務	Hersteller ist Canon und keine auf Computern üblichen Dienste
+廠商是 Ricoh	Hersteller ist Ricoh
+廠商是 Kyocera	Hersteller ist Kyocera
+廠商是 Lexmark	Hersteller ist Lexmark
+廠商是 Xerox	Hersteller ist Xerox
+廠商是 Konica Minolta	Hersteller ist Konica Minolta
+開放 554（RTSP 串流）	Port 554 offen (RTSP-Streaming)
+開放 37777（Dahua 攝影機）	Port 37777 offen (Dahua-Kamera)
+開放 34567（XMEye 類攝影機）	Port 34567 offen (Kamera vom Typ XMEye)
+RTSP 伺服器有回應	Der RTSP-Server hat geantwortet
+廠商是 Hikvision	Hersteller ist Hikvision
+廠商是 Dahua	Hersteller ist Dahua
+廠商是 Axis	Hersteller ist Axis
+廠商是 Vivotek	Hersteller ist Vivotek
+廠商是 Reolink	Hersteller ist Reolink
+網頁標題含 Network Camera	Web-Titel enthält Network Camera
+網頁標題含 NVR	Web-Titel enthält NVR
+HTTP 伺服器是 App-webs（攝影機韌體常見）	HTTP-Server ist App-webs (in Kamera-Firmware üblich)
+HTTP 伺服器含 Hikvision	HTTP-Server enthält Hikvision
+HTTP 伺服器是 DNVRS-Webs（Dahua 類錄影機）	HTTP-Server ist DNVRS-Webs (Rekorder vom Typ Dahua)
+UPnP 裝置類型是網路攝影機	UPnP-Gerätetyp ist eine Netzwerkkamera
+廠商是 Synology	Hersteller ist Synology
+廠商是 QNAP	Hersteller ist QNAP
+廠商是 WD 且有網頁	Hersteller ist WD und hat eine Webseite
+網頁標題含 Synology	Web-Titel enthält Synology
+網頁標題含 NAS	Web-Titel enthält NAS
+廣播 AFP 服務	Meldet einen AFP-Dienst
+廣播 Time Machine 磁碟服務	Meldet einen Time-Machine-Laufwerksdienst
+UPnP 媒體伺服器	UPnP-Medienserver
+5000／5001 加 445（NAS 管理介面常見組合）	5000/5001 plus 445 (übliche Kombination bei der NAS-Verwaltung)
+NFS 加 SMB（檔案伺服器）	NFS plus SMB (Dateiserver)
+UPnP 裝置類型是網際網路閘道	UPnP-Gerätetyp ist ein Internet-Gateway
+是這個網段的預設閘道	Ist das Standard-Gateway dieses Segments
+網頁標題含 Router	Web-Titel enthält Router
+網頁標題含 Gateway	Web-Titel enthält Gateway
+SNMP sysDescr 含 router	SNMP-sysDescr enthält router
+開放 7547（TR-069，ISP 路由器）	Port 7547 offen (TR-069, Provider-Router)
+DNS＋網頁（路由器常見）	DNS plus Web (bei Routern üblich)
+HTTP 伺服器含 RouterOS	HTTP-Server enthält RouterOS
+開放 8291（MikroTik Winbox）	Port 8291 offen (MikroTik Winbox)
+廠商是 MikroTik	Hersteller ist MikroTik
+廠商是 DrayTek	Hersteller ist DrayTek
+廠商是 Fortinet（防火牆）	Hersteller ist Fortinet (Firewalls)
+廠商是 SonicWall（防火牆）	Hersteller ist SonicWall (Firewalls)
+廠商是 ARRIS（數據機）	Hersteller ist ARRIS (Modems)
+廠商是 Sagemcom（閘道器）	Hersteller ist Sagemcom (Gateways)
+廠商是 AVM（Fritz!Box）	Hersteller ist AVM (Fritz!Box)
+LLDP 能力宣告含路由器	LLDP-Fähigkeiten enthalten Router
+CDP 能力宣告含路由器	CDP-Fähigkeiten enthalten Router
+LLDP 能力宣告是無線基地台	LLDP-Fähigkeiten nennen WLAN-Access-Point
+LLDP 能力宣告含交換器（橋接）	LLDP-Fähigkeiten enthalten Switch (Bridge)
+CDP 能力宣告含交換器	CDP-Fähigkeiten enthalten Switch
+LLDP 能力宣告含中繼器（集線器）	LLDP-Fähigkeiten enthalten Repeater (Hub)
+SNMP sysDescr 含 switch	SNMP-sysDescr enthält switch
+SNMP sysDescr 含 Switch	SNMP-sysDescr enthält Switch
+SNMP 讀得到 LLDP 鄰居表（管理型交換器或路由器）	SNMP kann eine LLDP-Nachbartabelle lesen (verwalteter Switch oder Router)
+SNMP 有多個乙太網路埠	SNMP zeigt mehrere Ethernet-Ports
+網頁標題含 Switch	Web-Titel enthält Switch
+網頁標題含 Smart Managed Switch	Web-Titel enthält Smart Managed Switch
+HTTP 驗證領域含 Switch	HTTP-Authentifizierungsrealm enthält Switch
+Cisco 網路設備（SSH、TTL 255）	Cisco-Netzwerkgerät (SSH, TTL 255)
+廠商是 Accton（交換器代工）	Hersteller ist Accton (Switch-Hersteller)
+廠商是 Allied Telesis	Hersteller ist Allied Telesis
+廠商是 Planet	Hersteller ist Planet
+廠商是 Moxa（工業交換器）	Hersteller ist Moxa (Industrie-Switches)
+網頁標題含 Access Point	Web-Titel enthält Access Point
+網頁標題含 Wireless	Web-Titel enthält Wireless
+網頁標題含 UniFi	Web-Titel enthält UniFi
+網頁標題含 AP	Web-Titel enthält AP
+UPnP 裝置類型是 WLANAccessPoint	UPnP-Gerätetyp ist WLANAccessPoint
+這個 MAC 是本機看得到的 Wi-Fi 基地台（BSSID 相符）	Diese MAC ist ein WLAN-Access-Point, den dieser Computer sehen kann (BSSID stimmt überein)
+SNMP sysDescr 含 Access Point	SNMP-sysDescr enthält Access Point
+廠商是 Ubiquiti（交換器、基地台、路由器都有）	Hersteller ist Ubiquiti (stellt Switches, Access Points und Router her)
+廠商是 Ruckus	Hersteller ist Ruckus
+廠商是 Aruba	Hersteller ist Aruba
+廠商是 Meraki	Hersteller ist Meraki
+廠商是 TP-Link（路由器、基地台、攝影機、燈泡都有）	Hersteller ist TP-Link (Router, Access Points, Kameras und Lampen)
+MAC 前綴屬於 VMware	MAC-Präfix gehört zu VMware
+MAC 前綴屬於 QEMU／KVM	MAC-Präfix gehört zu QEMU/KVM
+MAC 前綴屬於 Parallels	MAC-Präfix gehört zu Parallels
+MAC 前綴屬於 Xen	MAC-Präfix gehört zu Xen
+Hyper-V 虛擬網卡	Virtuelle Hyper-V-Netzwerkkarte
+VirtualBox 虛擬網卡	Virtuelle VirtualBox-Netzwerkkarte
+SMB 回報作業系統是 Windows	SMB meldet als Betriebssystem Windows
+135＋445（Windows）	135 + 445 (Windows)
+TTL 128	TTL 128
+有 NetBIOS 名稱	Hat einen NetBIOS-Namen
+只有 SSH、TTL 64（Linux 主機）	Nur SSH, TTL 64 (Linux-Host)
+廠商是 Raspberry Pi	Hersteller ist Raspberry Pi
+Apple 同伴連線服務（手機、平板、電腦、電視盒）	Apple-Companion-Link-Dienst (Handy, Tablet, Computer, TV-Box)
+Apple 廠商加 _workstation	Apple-Hersteller plus _workstation
+Apple 廠商加 AFP	Apple-Hersteller plus AFP
+Apple 廠商加 SSH	Apple-Hersteller plus SSH
+Apple 廠商加螢幕分享	Apple-Hersteller plus Bildschirmfreigabe
+Apple 廠商加 AirPlay（Apple TV／HomePod／Mac）	Apple-Hersteller plus AirPlay (Apple TV / HomePod / Mac)
+開放 62078（iPhone／iPad）	Port 62078 offen (iPhone / iPad)
+隨機 MAC 且沒有開放服務（手機常見）	Zufällige MAC und keine offenen Dienste (bei Handys üblich)
+三星裝置（手機、電視、家電都有）	Samsung-Gerät (Handys, Fernseher und Haushaltsgeräte kommen vor)
+廠商是 Xiaomi	Hersteller ist Xiaomi
+廠商是 OnePlus	Hersteller ist OnePlus
+廠商是 OPPO	Hersteller ist OPPO
+廠商是 vivo	Hersteller ist vivo
+廣播 Google Cast（Chromecast、電視、喇叭）	Meldet Google Cast (Chromecast, Fernseher, Lautsprecher)
+開放 8008／8009（Chromecast）	Ports 8008/8009 offen (Chromecast)
+UPnP MediaRenderer（電視、喇叭）	UPnP-MediaRenderer (Fernseher, Lautsprecher)
+廠商是 Roku	Hersteller ist Roku
+廠商是 Sonos（喇叭）	Hersteller ist Sonos (Lautsprecher)
+Sony 的 MediaRenderer	MediaRenderer von Sony
+LG 的 MediaRenderer	MediaRenderer von LG
+廠商是 Amazon（Echo、Fire TV、Kindle）	Hersteller ist Amazon (Echo, Fire TV, Kindle)
+廠商是 Nintendo（遊戲機）	Hersteller ist Nintendo (Spielkonsolen)
+廠商是 Sony PlayStation	Hersteller ist Sony PlayStation
+廠商是 Espressif（IoT 晶片）	Hersteller ist Espressif (IoT-Chips)
+廠商是 Tuya（智慧家電）	Hersteller ist Tuya (Smart Home)
+廠商是 Philips／Signify	Hersteller ist Philips/Signify
+廠商是 Nest	Hersteller ist Nest
+廠商是 ecobee	Hersteller ist ecobee
+廠商是 Wyze	Hersteller ist Wyze
+廠商是 Honeywell	Hersteller ist Honeywell
+廠商是 Siemens	Hersteller ist Siemens
+開放 1883（MQTT）	Port 1883 offen (MQTT)
+開放 8883（MQTT 加密）	Port 8883 offen (MQTT verschlüsselt)
+開放 502（Modbus 工業控制）	Port 502 offen (Modbus-Industriesteuerung)
+開放 8123（Home Assistant）	Port 8123 offen (Home Assistant)
+廣播 HomeKit 附件服務	Meldet einen HomeKit-Zubehördienst
+廣播 Matter 服務	Meldet einen Matter-Dienst
+廣播 HomeKit	Meldet HomeKit
+開放資料庫埠 3306	Datenbankport 3306 offen
+開放資料庫埠 5432	Datenbankport 5432 offen
+開放 Redis	Redis offen
+開放 MongoDB	MongoDB offen
+開放 SQL Server	SQL Server offen
+開放 Elasticsearch	Elasticsearch offen
+開放 Docker API	Docker-API offen
+開放 Kubernetes API	Kubernetes-API offen
+開放 SMTP	SMTP offen
+開放 LDAP	LDAP offen
+Kerberos＋LDAP（網域控制站）	Kerberos + LDAP (Domänencontroller)
+nginx＋SSH（網頁伺服器）	nginx + SSH (Webserver)
+Apache＋SSH（網頁伺服器）	Apache + SSH (Webserver)
+IIS 網頁伺服器	IIS-Webserver
+開放 902（VMware 主機管理）	Port 902 offen (VMware-Hostverwaltung)
+開放 8006（Proxmox）	Port 8006 offen (Proxmox)
+隨機（本地管理）MAC，手機常用的隱私位址，查不到廠商	Zufällige (lokal verwaltete) MAC, eine Datenschutzadresse, wie Handys sie oft nutzen; der Hersteller lässt sich nicht nachschlagen
+找不到輔助程式 pomelo-netscan-helper	Hilfsprogramm pomelo-netscan-helper nicht gefunden
+輔助程式沒有 CAP_NET_RAW 權限（可用 pkexec 取得，或由管理員 setcap cap_net_raw+ep）	Dem Hilfsprogramm fehlt die Berechtigung CAP_NET_RAW (über pkexec erhalten oder den Administrator bitten, setcap cap_net_raw+ep auszuführen)
+拒絕：這不是私有網段。本工具只掃描私有網段（10／172.16／192.168／100.64／169.254），公網位址完全不支援。	Abgelehnt: Das ist kein privates Netz. Dieses Werkzeug scannt nur private Netze (10 / 172.16 / 192.168 / 100.64 / 169.254); öffentliche Adressen werden überhaupt nicht unterstützt.
+拒絕：範圍太大（最大 /22，約 1000 台）。	Abgelehnt: Der Bereich ist zu groß (maximal /22, etwa 1000 Geräte).
+探索設備	Geräte werden erkannt
+ARP 探測…	ARP-Probing …
+沒有 raw socket 權限，已降級：改用 TCP 連線觸發 ARP 與 ping 探索，並讀 /proc/net/arp。精確的 ARP 探測、IP 衝突直接證據（兩個 MAC 同時回應）、LLDP／CDP 被動聆聽、DHCP 伺服器探測、封包監聽都不可用。要提升請用「取得進階權限」（pkexec）或請管理員執行 setcap cap_net_raw+ep 在輔助程式上。	Keine Raw-Socket-Berechtigung, daher eingeschränkt: Die ARP- und Ping-Erkennung wird über TCP-Verbindungen ausgelöst und /proc/net/arp gelesen. Präzises ARP-Probing, direkte Belege für IP-Konflikte (zwei MACs antworten gleichzeitig), passives LLDP/CDP-Mithören, DHCP-Server-Sondierung und Paketbeobachtung sind nicht verfügbar. Zur Verbesserung „Erweiterte Berechtigung holen“ (pkexec) nutzen oder den Administrator bitten, setcap cap_net_raw+ep für das Hilfsprogramm auszuführen.
+\n另外：偵測到本機啟用了 firewalld，它可能擋掉部分探測的回應（例如 ICMP 或 mDNS）；本工具只讀取、不會修改防火牆規則。	\nAußerdem: firewalld ist auf diesem Computer aktiv und blockiert möglicherweise einige Sondenantworten (z. B. ICMP oder mDNS); dieses Werkzeug liest nur und ändert nie Firewallregeln.
+協定探索（mDNS／SSDP／LLDP）	Protokollerkennung (mDNS / SSDP / LLDP)
+DHCP 伺服器探測	DHCP-Server-Sondierung
+掃描埠與辨識服務	Ports werden gescannt und Dienste erkannt
+分析	Analyse
+這是執行掃描的本機	Dies ist der Computer, auf dem der Scan läuft
+agent 不支援這個安全等級（請檢查驗證與加密設定）	Der Agent unterstützt diese Sicherheitsstufe nicht (Authentifizierungs- und Privacy-Einstellungen prüfen)
+agent 不認得這個使用者名稱	Der Agent erkennt diesen Benutzernamen nicht
+agent 的引擎編號不符	Die Engine-ID des Agents stimmt nicht überein
+驗證失敗：密碼或驗證演算法不符	Authentifizierung fehlgeschlagen: falsches Passwort oder falscher Authentifizierungsalgorithmus
+解密失敗：加密密碼或演算法不符	Entschlüsselung fehlgeschlagen: falsches Privacy-Passwort oder falscher Algorithmus
+agent 回了未知的報告	Der Agent hat einen unbekannten Report gesendet
+SNMPv3 需要使用者名稱	SNMPv3 benötigt einen Benutzernamen
+SNMPv3 設定值不合法	Ungültige SNMPv3-Einstellungen
+SNMPv3 不允許只加密不驗證	SNMPv3 erlaubt kein Privacy ohne Authentifizierung
+SNMPv3 缺少驗證密碼	Das SNMPv3-Authentifizierungspasswort fehlt
+SNMPv3 缺少加密密碼	Das SNMPv3-Privacy-Passwort fehlt
+SNMPv3 密碼至少 8 個字元（RFC 3414）	SNMPv3-Passwörter müssen mindestens 8 Zeichen lang sein (RFC 3414)
+這個驗證演算法產生的金鑰不夠長，無法搭配此 AES 長度（請改用 SHA 系列或 AES-128）	Der Schlüssel dieses Authentifizierungsalgorithmus ist für diese AES-Länge zu kurz (SHA-Familie oder AES-128 verwenden)
+agent 沒有回報引擎編號	Der Agent hat keine Engine-ID gemeldet
+回應的驗證欄位不符	Das Authentifizierungsfeld der Antwort stimmt nicht überein
+回應的驗證碼不符（可能被竄改或密碼錯誤）	Der Authentifizierungscode der Antwort stimmt nicht überein (manipuliert oder falsches Passwort)
+回應的加密欄位不符	Das Privacy-Feld der Antwort stimmt nicht überein
+解密後內容無法解析：加密密碼或演算法不符	Der entschlüsselte Inhalt kann nicht gelesen werden: falsches Privacy-Passwort oder falscher Algorithmus
+回應格式錯誤	Fehlerhafte Antwort
+回應與請求不符	Die Antwort passt nicht zur Anfrage
+正常	Normal
+離線／消失	Offline
+台（沒有二層資訊，推論連到上游）	Gerät(e) (keine Layer-2-Information, Verbindung nach oben abgeleitet)
+台有問題	  mit Problemen
+台要注意	  zu beobachten
+新增	Neu
+連線變更（換了上游或 AP）	Verbindung geändert (neuer Uplink oder AP)
+已確認連線	Bestätigte Verbindung
+推論	Abgeleitet
+網路拓樸圖	Netzwerktopologie
+  ·  已去識別化（MAC 後半與主機名稱遮蔽）	  ·  anonymisiert (zweite Hälfte von MAC und Hostnamen maskiert)
+主機名稱含樓層線索「%.*s」	Der Hostname enthält einen Etagenhinweis „%.*s“
+主機名稱含房間線索	Der Hostname enthält einen Raumhinweis
+依據：和已標註設備在同一群組（%s），其中 %d／%d 台標了「%s」。這是推論，不是 GPS。	Grundlage: in derselben Gruppe (%s) wie gekennzeichnete Geräte, davon %d/%d mit der Kennzeichnung „%s“. Dies ist eine Schlussfolgerung, kein GPS.
+網際網路／上游	Internet / Uplink
+ 台（含推論）	 Gerät(e) (einschließlich abgeleiteter)
+ 台	 Gerät(e)
+閘道（沒有掃描到）	Gateway (nicht gescannt)
+未知上游	Unbekannter Uplink
+推斷有集線器或 AP（埠下 %d 台）	Abgeleiteter Hub oder AP (%d Gerät(e) hinter dem Port)
+其餘 %d 台正常	%d weitere Gerät(e) sind in Ordnung
+（完整的圖在拓樸圖頁）	(die vollständige Karte ist auf der Seite Topologie)
+路由器／閘道	Router / Gateway
+交換器／集線器	Switch / Hub
+無線基地台	Access Point
+印表機／複合機	Drucker / MFP
+攝影機／NVR	Kamera / NVR
+電腦（Windows）	Computer (Windows)
+電腦（Linux）	Computer (Linux)
+電腦（Mac）	Computer (Mac)
+手機／平板	Handy / Tablet
+電視／串流盒	TV / Streamer
+IoT／智慧家電	IoT / Smart Home
+伺服器	Server
+虛擬機	Virtuelle Maschine
+ARP 欺騙／中毒跡象	Anzeichen für ARP-Spoofing/-Poisoning
+同一個 IP 出現了不同的 MAC。先確認是不是設備換網卡或換了網路孔；不是的話，找出新 MAC 在交換器的哪個埠，隔離該設備，並在交換器開啟動態 ARP 檢測（DAI）與 DHCP snooping。	Dieselbe IP trat mit einer anderen MAC auf. Prüfen Sie zuerst, ob ein Gerät die Netzwerkkarte oder den Switch-Port gewechselt hat; falls nicht, ermitteln Sie den Switch-Port der neuen MAC, isolieren Sie das Gerät und aktivieren Sie auf dem Switch Dynamic ARP Inspection (DAI) und DHCP snooping.
+免費 ARP 洪水	Gratuitous-ARP-Flut
+有設備不停宣告自己的位址。檢查是否有設備軟體異常、雙網卡綁定錯誤，或有人在干擾 ARP 表；必要時在交換器啟用埠安全。	Ein Gerät kündigt dauernd seine eigene Adresse an. Prüfen Sie, ob die Gerätesoftware fehlerhaft ist, ein NIC-Bonding falsch eingerichtet wurde oder jemand die ARP-Tabellen manipuliert; aktivieren Sie bei Bedarf port security auf dem Switch.
+ARP 請求風暴	ARP-Anfragesturm
+有設備短時間送出大量 ARP 請求，可能在掃描網段、網路迴圈或軟體異常。找出該 MAC 所在的埠。	Ein Gerät hat in kurzer Zeit sehr viele ARP-Anfragen gesendet; möglich sind ein Netzwerkscan, eine Netzwerkschleife oder fehlerhafte Software. Ermitteln Sie den Port, an dem diese MAC hängt.
+網段掃描行為（水平掃描）	Netzwerk-Sweep (horizontaler Scan)
+有設備在短時間內對大量不同主機送連線請求。若不是你的資產管理或監控系統，請找出這台設備並檢查是否中毒。可把已知的掃描器加入忽略清單。	Ein Gerät hat in kurzer Zeit Verbindungsanfragen an sehr viele verschiedene Hosts gesendet. Sofern es nicht Ihr Asset-Management oder Monitoring ist, suchen Sie das Gerät und prüfen Sie auf Infektion. Bekannte Scanner können zur Ignorierliste hinzugefügt werden.
+埠掃描行為（垂直掃描）	Portscan (vertikaler Scan)
+有設備在短時間內對同一台主機嘗試大量不同埠。請找出來源設備；若是自己的弱點掃描器，加入忽略清單。	Ein Gerät hat in kurzer Zeit viele verschiedene Ports auf demselben Host probiert. Ermitteln Sie das Quellgerät; ist es Ihr eigener Schwachstellenscanner, fügen Sie es zur Ignorierliste hinzu.
+ICMP 掃頻	ICMP-Sweep
+有設備對大量位址送 ping。可能是掃描器或監控系統輪詢。	Ein Gerät hat viele Adressen per ping angesprochen. Möglicherweise ein Scanner oder eine Abfrage durch ein Monitoring-System.
+廣播風暴	Broadcast-Sturm
+廣播封包量異常高，通常是網路迴圈（兩個交換器接成圈）或故障網卡。檢查交換器是否啟用 STP，並找出流量最大的埠。	Das Broadcast-Aufkommen ist ungewöhnlich hoch, meist wegen einer Netzwerkschleife (zwei Switches im Ring) oder einer defekten Netzwerkkarte. Prüfen Sie, ob STP auf den Switches aktiv ist, und suchen Sie den Port mit dem meisten Verkehr.
+多播風暴	Multicast-Sturm
+多播封包量異常高。檢查 IPTV、串流設備或迴圈；交換器可啟用 IGMP snooping。	Das Multicast-Aufkommen ist ungewöhnlich hoch. Prüfen Sie IPTV, Streaming-Geräte oder Schleifen; auf dem Switch kann IGMP snooping aktiviert werden.
+SYN 洪水跡象	Anzeichen für SYN-Flood
+單一目標收到大量連線請求。確認目標是否在被攻擊或有設備重試失控；必要時在防火牆限制單一來源的連線速率。	Ein einzelnes Ziel erhielt sehr viele Verbindungsanfragen. Prüfen Sie, ob es angegriffen wird oder ein Gerät unkontrolliert Wiederholungen sendet; begrenzen Sie bei Bedarf auf der Firewall die Verbindungsrate pro Quelle.
+ICMP 洪水跡象	Anzeichen für ICMP-Flood
+單一目標收到大量 ping。找出來源並檢查。	Ein einzelnes Ziel erhielt sehr viele ping-Anfragen. Ermitteln und prüfen Sie die Quelle.
+UDP 洪水跡象	Anzeichen für UDP-Flood
+單一目標收到大量 UDP 封包。確認是否是串流、備份或攻擊；找出來源。	Ein einzelnes Ziel erhielt sehr viele UDP-Pakete. Prüfen Sie, ob es sich um Streaming, ein Backup oder einen Angriff handelt; ermitteln Sie die Quelle.
+DHCP 耗盡跡象	Anzeichen für DHCP-Erschöpfung
+短時間出現許多不同 MAC 的 DHCP 請求，可能想把位址池用光。在交換器啟用埠安全（限制每埠 MAC 數）與 DHCP snooping。	In kurzer Zeit traten viele DHCP-Anfragen mit verschiedenen MACs auf, möglicherweise um den Adresspool aufzubrauchen. Aktivieren Sie auf dem Switch port security (MACs pro Port begrenzen) und DHCP snooping.
+畸形封包	Fehlerhafte Pakete
+封包標頭不合規範（常見於掃描工具、故障網卡或惡意流量）。找出來源設備並檢查。	Die Paket-Header verstoßen gegen die Spezifikation (typisch bei Scan-Tools, defekten Netzwerkkarten oder bösartigem Verkehr). Ermitteln und prüfen Sie das Quellgerät.
+非預期的 IPv6 路由器公告	Unerwartete IPv6-Router-Advertisement
+出現第二個發送路由器公告（RA）的設備，可能是誤設定的電腦分享網路，或有人想攔截 IPv6 流量。在交換器啟用 RA Guard。	Ein zweites Gerät sendet Router Advertisements (RA); möglich sind ein falsch konfigurierter Rechner mit Verbindungsfreigabe oder ein Versuch, IPv6-Verkehr abzufangen. Aktivieren Sie RA Guard auf dem Switch.
+非預期的 STP BPDU	Unerwartete STP-BPDU
+一般電腦不該送 STP。可能是接了未管理的交換器造成迴圈，或有人想當根橋。啟用 BPDU Guard。	Ein gewöhnlicher Rechner sollte kein STP senden. Möglich sind ein unmanaged Switch, der eine Schleife verursacht, oder ein Versuch, Root Bridge zu werden. Aktivieren Sie BPDU Guard.
+雙重 VLAN 標籤（VLAN 跳躍特徵）	Doppeltes VLAN-Tag (Hinweis auf VLAN Hopping)
+封包帶兩層 VLAN 標籤。檢查接入埠是否設成 trunk、原生 VLAN 是否被使用。	Das Paket trägt zwei VLAN-Tags. Prüfen Sie, ob der Access-Port als trunk konfiguriert ist und ob das native VLAN verwendet wird.
+有人在用明文協定	Jemand nutzt ein Klartext-Protokoll
+此設備使用不加密的協定（Telnet、FTP、POP3、IMAP、SNMP v1/v2c）。盡量改用加密版本。本工具只看埠號，不讀內容。	Dieses Gerät verwendet ein unverschlüsseltes Protokoll (Telnet, FTP, POP3, IMAP, SNMP v1/v2c). Wechseln Sie nach Möglichkeit zu verschlüsselten Varianten. Dieses Werkzeug betrachtet nur Portnummern und liest keine Inhalte.
+大量失敗連線	Viele fehlgeschlagene Verbindungen
+某設備大量連線被拒絕，常見於掃描、設定錯誤或蠕蟲。	Viele Verbindungen eines Geräts wurden abgewiesen, typisch bei Scans, Fehlkonfiguration oder Würmern.
+週期性信標（可疑）	Periodisches Beacon (verdächtig)
+設備以非常固定的間隔連到同一個外部位址，可能是正常的心跳（IoT、更新檢查），也可能是被控制的跡象。確認這台設備該不該連那個位址。	Ein Gerät verbindet sich in sehr gleichmäßigen Abständen mit derselben externen Adresse. Das kann ein normaler Heartbeat sein (IoT, Update-Prüfung) oder ein Zeichen für Fremdsteuerung. Prüfen Sie, ob dieses Gerät diese Adresse kontaktieren darf.
+流量突然暴增	Plötzlicher Verkehrsanstieg
+該設備流量遠高於它自己的平常水準。確認是否在備份、更新或異常上傳。	Der Verkehr dieses Geräts liegt weit über seinem eigenen Normalniveau. Prüfen Sie, ob ein Backup, ein Update oder ein ungewöhnlicher Upload läuft.
+大量對外上傳	Großer ausgehender Upload
+該設備往私有網段外送出大量資料（只統計量，不看內容）。確認是否為備份或雲端同步。	Dieses Gerät hat große Datenmengen aus dem privaten Netz hinaus gesendet (nur Volumen wird erfasst, Inhalte werden nie geprüft). Prüfen Sie, ob es ein Backup oder eine Cloud-Synchronisierung ist.
+來源位址偽造或 IP 衝突	Gefälschte Quelladresse oder IP-Konflikt
+有封包使用本機的 IP 位址，但來源 MAC 不是本機。可能是 IP 衝突或偽造。	Einige Pakete verwenden die IP-Adresse dieses Rechners, doch die Quell-MAC gehört nicht zu ihm. Möglich sind ein IP-Konflikt oder Spoofing.

@@ -1,0 +1,36 @@
+[Desktop Entry]
+Name=Backup
+Name[zh_TW]=備份
+Name[zh_CN]=备份
+Name[ja]=バックアップ
+Name[ko]=백업
+Name[fr]=Sauvegarde
+Name[de]=Datensicherung
+Name[es]=Copias de seguridad
+Name[it]=Backup
+Name[pt_BR]=Backup
+Name[ru]=Резервное копирование
+Name[vi]=Sao lưu
+Name[th]=สำรองข้อมูล
+Name[id]=Pencadangan
+GenericName=Automatic backups with restore
+GenericName[zh_TW]=自動備份與還原
+Comment=Set up scheduled backups of your files, browse earlier versions and restore them
+Comment[zh_TW]=設定自動備份、瀏覽以前的版本、還原誤刪的檔案
+Keywords=backup;restore;snapshot;rsync;schedule;備份;還原;快照;排程;
+Exec=pomelo-backup
+Icon=pomelo-backup
+Type=Application
+Categories=System;Utility;X-Pomelo-Tools;
+StartupWMClass=pomelo-backup
+Actions=setup;restore;
+
+[Desktop Action setup]
+Name=Set up a backup
+Name[zh_TW]=設定備份
+Exec=pomelo-backup --setup
+
+[Desktop Action restore]
+Name=Restore files
+Name[zh_TW]=還原檔案
+Exec=pomelo-backup --page restore

@@ -1,0 +1,26 @@
+[Desktop Entry]
+Name=PDF Reader
+Name[zh_TW]=PDF 閱讀器
+Name[zh_CN]=PDF 阅读器
+Name[ja]=PDF リーダー
+Name[ko]=PDF 리더
+Name[fr]=Lecteur PDF
+Name[de]=PDF-Leser
+Name[es]=Lector de PDF
+Name[it]=Lettore PDF
+Name[pt_BR]=Leitor de PDF
+Name[ru]=Просмотр PDF
+Name[vi]=Trình đọc PDF
+Name[th]=โปรแกรมอ่าน PDF
+Name[id]=Pembaca PDF
+GenericName=PDF Reader
+GenericName[zh_TW]=PDF 閱讀器
+Comment=閱讀 PDF：縮圖、書籤、搜尋、選取與拷貝文字、列印
+Comment[en]=Read PDF documents: thumbnails, bookmarks, search, copy text, print
+Keywords=pdf;document;reader;viewer;acrobat;print;閱讀;文件;電子書;公文;
+Exec=pomelo-pdf %F
+Icon=pomelo-pdf
+Type=Application
+Categories=Office;Viewer;
+MimeType=application/pdf;application/x-pdf;
+StartupWMClass=pomelo-pdf

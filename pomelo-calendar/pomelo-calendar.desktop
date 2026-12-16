@@ -1,0 +1,32 @@
+[Desktop Entry]
+Name=Calendar
+Name[zh_TW]=行事曆
+Name[zh_CN]=日历
+Name[ja]=カレンダー
+Name[ko]=캘린더
+Name[fr]=Agenda
+Name[de]=Kalender
+Name[es]=Calendario
+Name[it]=Calendario
+Name[pt_BR]=Calendário
+Name[ru]=Календарь
+Name[vi]=Lịch
+Name[th]=ปฏิทิน
+Name[id]=Kalender
+GenericName=Calendar
+GenericName[zh_TW]=行事曆
+Comment=Month, week, day and agenda views with reminders and iCalendar files
+Comment[zh_TW]=月、週、日與議程檢視，行程提醒，支援 .ics 與 CalDAV
+Keywords=calendar;agenda;schedule;event;reminder;ics;caldav;行事曆;日曆;行程;提醒;農曆;假日;
+Exec=pomelo-calendar %f
+Icon=pomelo-calendar
+Type=Application
+Categories=Office;Calendar;X-Pomelo-Office;
+MimeType=text/calendar;application/ics;
+StartupWMClass=pomelo-calendar
+Actions=daemon;
+
+[Desktop Action daemon]
+Name=Start reminders
+Name[zh_TW]=啟動提醒
+Exec=pomelo-calendar --daemon

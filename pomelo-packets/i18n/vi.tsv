@@ -1,0 +1,469 @@
+# pomelo-packets 翻譯
+TCP 重傳	TCP truyền lại
+TCP 快速重傳	TCP truyền lại nhanh
+TCP 重複 ACK	TCP ACK trùng lặp
+TCP 零視窗	TCP cửa sổ bằng 0
+TCP 視窗已滿	TCP cửa sổ đã đầy
+TCP 亂序	TCP sai thứ tự
+TCP 重設（RST）	TCP đặt lại (RST)
+TCP 連線建立失敗（SYN 無回應）	TCP thiết lập kết nối thất bại (SYN không có phản hồi)
+DNS 錯誤回應	DNS phản hồi lỗi
+HTTP 錯誤回應	HTTP phản hồi lỗi
+ICMP 錯誤	ICMP lỗi
+RTP 封包遺失	RTP mất gói
+SIP 錯誤回應	SIP phản hồi lỗi
+ARP 位址可能重複	ARP địa chỉ có thể bị trùng
+TLS 警告	TLS cảnh báo
+成功	Thành công
+忙線	Máy bận
+拒絕	Từ chối
+取消	Hủy
+無應答	Không trả lời
+進行中	Đang diễn ra
+失敗	Thất bại
+SRTP：加密，只做統計	SRTP: đã mã hóa, chỉ thống kê
+需要驗證（401／407）	Cần xác thực (401/407)
+伺服器要求帳號密碼，若重送後仍失敗，通話會被拒絕。	Máy chủ yêu cầu tài khoản và mật khẩu; nếu gửi lại vẫn thất bại, cuộc gọi sẽ bị từ chối.
+檢查電話或 PBX 上設定的帳號、密碼與驗證領域（realm）是否正確。	Kiểm tra tài khoản, mật khẩu và vùng xác thực (realm) đã cấu hình trên điện thoại hoặc PBX.
+被禁止（403）	Bị cấm (403)
+伺服器認得你，但不允許這次呼叫（權限、來源 IP 限制或撥號規則）。	Máy chủ nhận ra bạn nhưng không cho phép cuộc gọi này (quyền hạn, giới hạn IP nguồn hoặc quy tắc quay số).
+檢查 PBX 的撥號權限與來源 IP 白名單。	Kiểm tra quyền quay số và danh sách IP nguồn được phép trên PBX.
+找不到對方（404）	Không tìm thấy đối tác (404)
+撥的號碼或帳號在伺服器上不存在。	Số hoặc tài khoản được gọi không tồn tại trên máy chủ.
+確認撥號規則與分機號碼，注意前置碼與國碼。	Kiểm tra quy tắc quay số và số máy nhánh, chú ý tiền tố và mã quốc gia.
+請求逾時（408）	Yêu cầu hết thời gian (408)
+對方或中間設備沒有回應，通常是網路不通或被防火牆擋住。	Đầu bên kia hoặc thiết bị trung gian không phản hồi, thường do mạng không thông hoặc bị tường lửa chặn.
+檢查 SIP 的埠（5060／5061）是否被防火牆阻擋，以及路由是否正確。	Kiểm tra xem tường lửa có chặn cổng SIP (5060/5061) không và định tuyến có đúng không.
+暫時無法接通（480）	Tạm thời không liên lạc được (480)
+對方電話沒有註冊或不在線上。	Điện thoại đối tác chưa đăng ký hoặc không trực tuyến.
+確認對方分機已註冊，網路與電源正常。	Xác nhận máy nhánh của đối tác đã đăng ký, mạng và nguồn điện bình thường.
+對方忙線（486／600）	Đối tác bận (486/600)
+對方正在通話或設定了勿擾。	Đối tác đang đàm thoại hoặc bật chế độ không làm phiền.
+這通常不是網路問題；確認是否需要啟用多線或語音信箱。	Thường không phải lỗi mạng; kiểm tra xem có cần bật nhiều đường gọi hoặc hộp thư thoại không.
+編碼不相容（488／606）	Codec không tương thích (488/606)
+兩端沒有共同支援的編碼，通話無法建立。	Hai đầu không có codec chung được hỗ trợ nên không thể thiết lập cuộc gọi.
+在兩端電話或中繼設定共同的編碼（例如 G.711 PCMU／PCMA）。	Đặt codec chung trên điện thoại hoặc trunk ở cả hai đầu (ví dụ G.711 PCMU/PCMA).
+服務暫時不可用（503）	Dịch vụ tạm thời không khả dụng (503)
+伺服器過載或維護中，或中繼線路故障。	Máy chủ quá tải hoặc đang bảo trì, hoặc đường trunk bị lỗi.
+查看 PBX 與電信業者中繼的狀態，稍後再試。	Xem trạng thái của PBX và trunk nhà mạng, rồi thử lại sau.
+伺服器錯誤（5xx）	Lỗi máy chủ (5xx)
+全域失敗（6xx）	Lỗi toàn cục (6xx)
+呼叫被拒絕（4xx）	Cuộc gọi bị từ chối (4xx)
+伺服器回應了錯誤碼，呼叫沒有建立。	Máy chủ trả về mã lỗi nên cuộc gọi không được thiết lập.
+查看伺服器日誌，並對照回應碼的意義處理。	Xem nhật ký máy chủ và đối chiếu ý nghĩa của mã phản hồi để xử lý.
+沒有看到 RTP 語音封包	Không thấy gói thoại RTP
+通話已接通但擷取不到語音：可能媒體走了別的路徑、被防火牆擋住，或擷取點看不到媒體流量。	Cuộc gọi đã thông nhưng không bắt được tiếng: luồng media có thể đi đường khác, bị tường lửa chặn, hoặc điểm bắt không thấy lưu lượng media.
+確認擷取點在語音經過的位置（鏡像埠），並檢查防火牆與 NAT 是否允許 RTP 的 UDP 埠範圍。	Xác nhận điểm bắt nằm trên đường đi của tiếng (cổng mirror) và tường lửa, NAT cho phép dải cổng UDP của RTP.
+單向語音（只有一個方向有 RTP）	Thoại một chiều (RTP chỉ có một hướng)
+通話雙方有一方聽不到聲音，常見原因是 NAT 或防火牆只放行了一個方向。	Một bên không nghe được tiếng, nguyên nhân thường gặp là NAT hoặc tường lửa chỉ cho một hướng đi qua.
+檢查 NAT 的 SIP ALG 與 RTP 埠轉送，或在電話上啟用 NAT 穿透（STUN／rport）；也確認擷取點能看到兩個方向。	Kiểm tra SIP ALG và chuyển tiếp cổng RTP của NAT, hoặc bật NAT traversal trên điện thoại (STUN/rport); đồng thời xác nhận điểm bắt thấy được cả hai hướng.
+可能的 NAT 問題	Có thể có vấn đề NAT
+SDP 裡宣告的是私有位址，但實際的 RTP 來自另一個位址，對方可能把語音送到了錯的地方。	SDP khai báo địa chỉ riêng nhưng RTP thực tế đến từ địa chỉ khác, đối tác có thể gửi tiếng nhầm chỗ.
+在邊界設備啟用 SIP／RTP 的 NAT 轉換（如 SBC），或讓電話使用 STUN 取得對外位址。	Bật chuyển đổi NAT cho SIP/RTP ở thiết bị biên (như SBC), hoặc cho điện thoại dùng STUN để lấy địa chỉ bên ngoài.
+編碼不匹配	Codec không khớp
+RTP 使用的負載類型不在 SDP 協商的清單內，對方可能無法正確解碼。	Kiểu tải RTP dùng không có trong danh sách đã thỏa thuận qua SDP, đối tác có thể không giải mã đúng.
+檢查兩端的編碼清單與優先順序，讓雙方協商出相同編碼。	Kiểm tra danh sách và thứ tự ưu tiên codec ở hai đầu để hai bên thỏa thuận được cùng một codec.
+封包遺失偏高	Mất gói cao
+遺失超過 3% 會明顯聽到斷續或雜音。	Mất gói vượt quá 3%, sẽ nghe rõ tiếng đứt quãng hoặc nhiễu.
+檢查路徑上的壅塞、Wi-Fi 訊號與介面錯誤；語音流量建議設定 QoS（DSCP EF）。	Kiểm tra tắc nghẽn trên đường truyền, tín hiệu Wi-Fi và lỗi giao diện; nên đặt QoS (DSCP EF) cho lưu lượng thoại.
+抖動偏高	Jitter cao
+抖動超過 30 ms 會讓抖動緩衝撐大，增加延遲或造成斷音。	Jitter vượt quá 30 ms làm bộ đệm jitter phình ra, tăng độ trễ hoặc gây đứt tiếng.
+檢查是否有大量下載擠占頻寬，並為語音啟用 QoS。	Kiểm tra xem có tải xuống lớn chiếm băng thông không và bật QoS cho thoại.
+使用 SRTP 加密	Dùng mã hóa SRTP
+語音已加密，本工具只統計品質，不嘗試解密。	Tiếng đã được mã hóa; công cụ này chỉ thống kê chất lượng, không cố giải mã.
+如需分析內容請在端點上診斷，或暫時使用測試用的未加密設定。	Nếu cần phân tích nội dung, hãy chẩn đoán trên thiết bị đầu cuối hoặc tạm dùng cấu hình thử nghiệm không mã hóa.
+過濾運算式太複雜	Biểu thức lọc quá phức tạp
+「%s」不是 IP 位址（只支援位址，不做名稱解析）	"%s" không phải địa chỉ IP (chỉ hỗ trợ địa chỉ, không phân giải tên)
+遮罩長度不合法：%s	Độ dài mặt nạ không hợp lệ: %s
+埠號必須在 0～65535 之間：%s	Số cổng phải nằm trong khoảng 0 đến 65535: %s
+運算式不完整	Biểu thức chưa hoàn chỉnh
+少了右括號	Thiếu dấu ngoặc đóng
+VLAN ID 必須在 0～4095	VLAN ID phải nằm trong khoảng 0 đến 4095
+less／greater 後面要接長度	Sau less/greater phải có độ dài
+host 後面要接位址	Sau host phải có địa chỉ
+net 後面要接網段	Sau net phải có dải mạng
+port 後面要接埠號	Sau port phải có số cổng
+portrange 要寫成 起-迄	portrange phải viết dạng đầu-cuối
+看不懂「%s」	Không hiểu "%s"
+編譯後的程式太長	Chương trình sau biên dịch quá dài
+過濾運算式太長（上限 500 字元）	Biểu thức lọc quá dài (tối đa 500 ký tự)
+含有不合法的控制字元	Chứa ký tự điều khiển không hợp lệ
+過濾運算式的詞太多	Biểu thức lọc có quá nhiều token
+多出來的「%s」	Thừa "%s"
+過濾運算式太長，無法編譯	Biểu thức lọc quá dài, không thể biên dịch
+網卡名稱不合法	Tên giao diện mạng không hợp lệ
+擷取過濾有誤：%s	Bộ lọc bắt gói có lỗi: %s
+沒有擷取權限：需要 pkexec 與輔助程式，或由管理員執行 setcap cap_net_raw+ep；仍可開啟已有的 pcap 檔做分析	Không có quyền bắt gói: cần pkexec và chương trình hỗ trợ, hoặc quản trị viên chạy setcap cap_net_raw+ep; vẫn có thể mở tệp pcap có sẵn để phân tích
+pomelo-packets — 封包分析器（pcap／pcapng 分析、擷取、RTP 與 VoIP 品質）	pomelo-packets — Trình phân tích gói tin (phân tích pcap/pcapng, bắt gói, chất lượng RTP và VoIP)
+用法：	Cách dùng:
+  pomelo-packets [檔案]                              開啟視窗（可帶 pcap／pcapng／.gz 檔）	  pomelo-packets [file]                              mở cửa sổ (có thể kèm tệp pcap/pcapng/.gz)
+  pomelo-packets 檔案 --summary [--filter 表達式]     摘要（封包數、時間、協定、對話、專家資訊、RTP 品質）	  pomelo-packets file --summary [--filter expr]      tóm tắt (số gói, thời gian, giao thức, hội thoại, thông tin chuyên gia, chất lượng RTP)
+  pomelo-packets 檔案 --conversations | --endpoints   對話表／端點表	  pomelo-packets file --conversations | --endpoints  bảng hội thoại / điểm cuối
+  pomelo-packets 檔案 --rtp-streams [--json]          RTP 串流清單（遺失、抖動、MOS 估計）	  pomelo-packets file --rtp-streams [--json]         danh sách luồng RTP (mất gói, jitter, ước tính MOS)
+  pomelo-packets 檔案 --voip-calls [--json]           VoIP 呼叫清單	  pomelo-packets file --voip-calls [--json]          danh sách cuộc gọi VoIP
+  pomelo-packets 檔案 --follow tcp:N [--hex]          追蹤 TCP（或 udp:N）串流	  pomelo-packets file --follow tcp:N [--hex]         theo dõi luồng TCP (hoặc udp:N)
+  pomelo-packets 檔案 --export-rtp 串流ID --out 檔 --i-have-authorization [--format wav|payload|h264|ivf] [--mix stereo|both|a|b]	  pomelo-packets file --export-rtp stream-id --out file --i-have-authorization [--format wav|payload|h264|ivf] [--mix stereo|both|a|b]
+  pomelo-packets --capture 網卡 [-f BPF] [-c 數量] [-w 輸出.pcap] [-s 快照長度] [--promisc] [--seconds N]	  pomelo-packets --capture iface [-f BPF] [-c count] [-w out.pcap] [-s snaplen] [--promisc] [--seconds N]
+  pomelo-packets --prepare [--iface 網卡] [--capture-filter BPF] [--display-filter 表達式] [--since 時間] [--until 時間] [--file 檔案] [--note 文字]	  pomelo-packets --prepare [--iface iface] [--capture-filter BPF] [--display-filter expr] [--since time] [--until time] [--file file] [--note text]
+選項：--json 以 JSON 輸出；--anonymize 輸出時遮蔽 IP 末段、MAC 後半、SIP 帳號與號碼、主機名稱；--help 本說明	Tùy chọn: --json xuất dạng JSON; --anonymize che đoạn cuối IP, nửa sau MAC, tài khoản và số SIP, tên máy khi xuất; --help hiển thị trợ giúp này
+結束碼：0 成功、1 用法錯誤、2 檔案或擷取錯誤、3 沒有授權或權限、4 擷取失敗、5 參數不合法	Mã thoát: 0 thành công, 1 sai cách dùng, 2 lỗi tệp hoặc bắt gói, 3 không có ủy quyền hoặc quyền, 4 bắt gói thất bại, 5 tham số không hợp lệ
+還原成可聽音訊或影像等於還原通話內容：必須帶 --i-have-authorization，表示你已取得授權；操作會寫入本機稽核紀錄。	Khôi phục thành âm thanh nghe được hoặc hình ảnh đồng nghĩa với khôi phục nội dung cuộc gọi: phải kèm --i-have-authorization để xác nhận bạn đã được ủy quyền; thao tác sẽ được ghi vào nhật ký kiểm tra trên máy.
+良好	Tốt
+注意	Chú ý
+不佳	Kém
+網卡名稱不合法（只允許英數字與 . _ - @，最長 15 字元）	Tên giao diện mạng không hợp lệ (chỉ cho phép chữ và số tiếng Anh cùng . _ - @, tối đa 15 ký tự)
+擷取過濾含有不合法字元或太長	Bộ lọc bắt gói chứa ký tự không hợp lệ hoặc quá dài
+擷取過濾語法錯誤：%s	Lỗi cú pháp bộ lọc bắt gói: %s
+顯示過濾含有不合法字元或太長	Bộ lọc hiển thị chứa ký tự không hợp lệ hoặc quá dài
+顯示過濾語法錯誤：%s	Lỗi cú pháp bộ lọc hiển thị: %s
+--since 時間格式不合法（例如 2026-11-14T09:30:00 或 2026-11-14T09:30:00+08:00）	Định dạng thời gian của --since không hợp lệ (ví dụ 2026-11-14T09:30:00 hoặc 2026-11-14T09:30:00+08:00)
+--until 時間格式不合法	Định dạng thời gian của --until không hợp lệ
+--until 早於 --since	--until sớm hơn --since
+檔案路徑不合法	Đường dẫn tệp không hợp lệ
+無法讀取檔案：%s	Không đọc được tệp: %s
+註解含有不合法字元或太長（上限 300 字元，不可換行）	Ghi chú chứa ký tự không hợp lệ hoặc quá dài (tối đa 300 ký tự, không xuống dòng)
+檔案路徑太長	Đường dẫn tệp quá dài
+註解太長	Ghi chú quá dài
+擷取並分析他人的通訊可能違法。請先在視窗中閱讀並同意使用須知（pomelo-packets），或在命令列設定環境變數 POMELO_PACKETS_ACCEPT_NOTICE=1，表示你只在自己有權管理或已取得授權的網路上使用。	Bắt và phân tích liên lạc của người khác có thể là vi phạm pháp luật. Trước hết hãy đọc và đồng ý lưu ý sử dụng trong cửa sổ (pomelo-packets), hoặc đặt biến môi trường POMELO_PACKETS_ACCEPT_NOTICE=1 trên dòng lệnh, nghĩa là bạn chỉ dùng trên mạng mà bạn có quyền quản lý hoặc đã được ủy quyền.
+擷取 %zu 個封包，核心回報丟棄 %llu 個\n	Đã bắt %zu gói, nhân hệ thống báo đã bỏ %llu gói\n
+已儲存到 %s（權限 0600）\n	Đã lưu vào %s (quyền 0600)\n
+拒絕：把 RTP 還原成可聽音訊或影像等於還原通話內容，可能涉及他人通訊。\n只有在你已取得授權（自己的通話，或書面授權的測試與障礙排除）時，才可加上 --i-have-authorization 重新執行。	Từ chối: khôi phục RTP thành âm thanh nghe được hoặc hình ảnh đồng nghĩa với khôi phục nội dung cuộc gọi và có thể liên quan đến liên lạc của người khác.\nChỉ khi bạn đã được ủy quyền (cuộc gọi của chính mình, hoặc thử nghiệm và khắc phục sự cố có ủy quyền bằng văn bản) mới thêm --i-have-authorization rồi chạy lại.
+無法解碼	Không giải mã được
+已匯出 %s（%zu 個樣本，%d Hz%s）；DTMF：%s\n	Đã xuất %s (%zu mẫu, %d Hz%s); DTMF: %s\n
+已匯出原始負載到 %s\n	Đã xuất tải thô vào %s\n
+已匯出影像到 %s（%s）\n	Đã xuất video vào %s (%s)\n
+符合 %zu／%zu 個封包\n	Khớp %zu/%zu gói\n
+檔案：%s%s\n	Tệp: %s%s\n
+（檔案有損毀或超過上限，只載入一部分）	(tệp bị hỏng hoặc vượt giới hạn, chỉ tải một phần)
+封包：%zu（符合過濾 %zu）　位元組：%llu　時間：%s\n	Gói: %zu (khớp bộ lọc %zu)  Byte: %llu  Thời gian: %s\n
+起訖：%s ～ %s\n	Khoảng: %s đến %s\n
+協定分布：	Phân bố giao thức:
+主要對話（依流量）：\n	Hội thoại chính (theo lưu lượng):\n
+專家資訊：%d 項	Thông tin chuyên gia: %d mục
+RTP 串流：%d 條（品質不佳或需注意 %d 條）；VoIP 呼叫：%d 通\n	Luồng RTP: %d (chất lượng kém hoặc cần chú ý %d); cuộc gọi VoIP: %d\n
+協定	Giao thức
+對話	Hội thoại
+封包	Gói
+位元組	Byte
+時間(s)	Thời gian(s)
+位址	Địa chỉ
+送出封包	Gói gửi
+收到封包	Gói nhận
+送出位元組	Byte gửi
+收到位元組	Byte nhận
+來源	Nguồn
+目的	Đích
+編碼	Codec
+遺失	Mất gói
+亂序	Sai thứ tự
+重複	Trùng
+抖動max	Jitter max
+品質	Chất lượng
+（啟發式辨識）	(nhận diện theo kinh nghiệm)
+* MOS 是依 E-model 簡化版的估計值（不是實際聆聽測試）；擷取點在接收端時最接近使用者感受。	* MOS là giá trị ước tính theo E-model rút gọn (không phải thử nghe thực tế); sát cảm nhận người dùng nhất khi điểm bắt ở phía nhận.
+沒有找到 SIP 呼叫	Không tìm thấy cuộc gọi SIP
+資料	Dữ liệu
+資料（%zu 位元組）	Dữ liệu (%zu byte)
+酬載（%zu 位元組）%s	Tải (%zu byte)%s
+（SRTP：已加密，只統計）	(SRTP: đã mã hóa, chỉ thống kê)
+Frame：%u 位元組（%u 位元），擷取 %u 位元組，時間 %s	Frame: %u byte (%u bit), đã bắt %u byte, thời gian %s
+運算式太複雜（節點超過 200）	Biểu thức quá phức tạp (vượt 200 nút)
+字串常值太長（上限 200）	Chuỗi hằng quá dài (tối đa 200)
+字串少了結尾的雙引號	Chuỗi thiếu dấu nháy kép đóng
+欄位 %s 不是文字，不能和字串比較	Trường %s không phải văn bản nên không so sánh với chuỗi được
+這裡需要一個值	Ở đây cần một giá trị
+「%s」不是數字	"%s" không phải số
+遮罩長度不合法	Độ dài mặt nạ không hợp lệ
+IPv6 位址格式錯誤	Định dạng địa chỉ IPv6 sai
+「%s」不是 IP 位址	"%s" không phải địa chỉ IP
+集合太大	Tập hợp quá lớn
+「%s」不是 MAC 位址	"%s" không phải địa chỉ MAC
+欄位 %s 是文字，要用雙引號	Trường %s là văn bản, phải dùng dấu nháy kép
+括號巢狀太深	Dấu ngoặc lồng quá sâu
+少了右括號 )	Thiếu dấu ngoặc đóng )
+這裡不能出現「%c」	Ở đây không được có "%c"
+不認得的欄位或協定「%s」	Không nhận ra trường hoặc giao thức "%s"
+相等要用 ==（兩個等號）	So sánh bằng phải dùng == (hai dấu bằng)
+協定 %s 不能做比較，只能單獨寫來表示「有這個協定」	Giao thức %s không thể so sánh, chỉ viết riêng để biểu thị "có giao thức này"
+contains 與 matches 只能用在文字欄位	contains và matches chỉ dùng cho trường văn bản
+大於、小於只能用在數字欄位	Lớn hơn, nhỏ hơn chỉ dùng cho trường số
+in 後面要接 { 值 值 … }	Sau in phải có { giá trị giá trị … }
+少了右大括號 }	Thiếu dấu ngoặc nhọn đóng }
+集合太大（最多 15 個值）	Tập hợp quá lớn (tối đa 15 giá trị)
+集合是空的	Tập hợp rỗng
+運算式太長（上限 1000 個字元）	Biểu thức quá dài (tối đa 1000 ký tự)
+這裡多出了「%s」（缺少 and／or？）	Thừa "%s" (thiếu and/or?)
+摘要	Tóm tắt
+擷取	Bắt gói
+統計	Thống kê
+專家資訊	Chuyên gia
+設定	Cài đặt
+錯誤與重傳	Lỗi & truyền lại
+請先閱讀並同意使用須知	Hãy đọc và đồng ý lưu ý sử dụng trước
+找不到網卡	Không tìm thấy giao diện mạng
+儲存封包	Lưu gói tin
+已儲存 %zu 個封包到 %s（權限 0600）	Đã lưu %zu gói vào %s (quyền 0600)
+開啟封包檔	Mở tệp gói tin
+已複製	Đã sao chép
+已將 UDP 埠 %u 解碼為 %s	Đã giải mã cổng UDP %u thành %s
+套用為過濾：選取	Áp dụng làm bộ lọc: đã chọn
+套用為過濾：不是選取	Áp dụng làm bộ lọc: không phải đã chọn
+套用為過濾：且選取	Áp dụng làm bộ lọc: và đã chọn
+套用為過濾：或選取	Áp dụng làm bộ lọc: hoặc đã chọn
+追蹤 TCP 串流	Theo dõi luồng TCP
+追蹤 UDP 串流	Theo dõi luồng UDP
+複製：摘要	Sao chép: tóm tắt
+複製：十六進位	Sao chép: thập lục phân
+複製：欄位文字	Sao chép: văn bản trường
+複製：JSON	Sao chép: JSON
+移除書籤	Xóa đánh dấu trang
+加書籤	Thêm đánh dấu trang
+取消標記	Bỏ đánh dấu
+標記封包	Đánh dấu gói
+取消時間參考點	Bỏ mốc thời gian tham chiếu
+設為時間參考點	Đặt làm mốc thời gian tham chiếu
+加註解…	Thêm ghi chú…
+解碼為…RTP	Giải mã thành… RTP
+解碼為…SIP	Giải mã thành… SIP
+解碼為…DNS	Giải mã thành… DNS
+匯出目前顯示的封包…	Xuất các gói đang hiển thị…
+在網路探索中查看這台設備（來源）	Xem thiết bị này trong Khám phá mạng (nguồn)
+在網路探索中查看這台設備（目的）	Xem thiết bị này trong Khám phá mạng (đích)
+在網路探索中查看衝突	Xem xung đột trong Khám phá mạng
+封包分析器	Trình phân tích gói tin
+擷取 · 分析 · VoIP 品質	Bắt gói · Phân tích · Chất lượng VoIP
+開啟	Mở
+儲存	Lưu
+■ 停止擷取	■ Dừng bắt gói
+● 開始擷取	● Bắt đầu bắt gói
+顯示過濾，例如：ip.addr == 10.0.0.1 and tcp.port == 80	Bộ lọc hiển thị, ví dụ: ip.addr == 10.0.0.1 and tcp.port == 80
+套用	Áp dụng
+去識別化	Ẩn danh
+書籤	Đánh dấu trang
+載入與分析中… %d%%	Đang tải và phân tích… %d%%
+過濾中… %d%%	Đang lọc… %d%%
+擷取中　已收 %zu 個封包　已丟棄 %llu 個　顯示 %zu	Đang bắt gói, đã nhận %zu gói, đã bỏ %llu gói, hiển thị %zu
+%zu 個封包（顯示 %zu）%s%s　%s	%zu gói (hiển thị %zu)%s%s  %s
+　核心丟棄 	; nhân hệ thống đã bỏ 
+未儲存的擷取	Bản bắt gói chưa lưu
+　（檔案有損毀或超過上限，只載入一部分）	; tệp bị hỏng hoặc vượt giới hạn, chỉ tải một phần
+尚未開啟檔案或擷取	Chưa mở tệp hoặc bắt gói
+去識別化：開	Ẩn danh: bật
+已丟棄 %llu 個封包	Đã bỏ %llu gói
+由網路探索帶入：%s%s%s%s%s	Lấy từ Khám phá mạng: %s%s%s%s%s
+　時間 	; thời gian 
+已預填過濾條件。不會自動開始擷取：請先同意使用須知，再自己按「開始擷取」，或開啟已有的 pcap 檔。	Đã điền sẵn bộ lọc. Sẽ không tự bắt đầu bắt gói: hãy đồng ý lưu ý sử dụng trước, rồi tự bấm "Bắt đầu bắt gói", hoặc mở tệp pcap có sẵn.
+開啟封包檔，或開始擷取	Mở tệp gói tin hoặc bắt đầu bắt gói
+分析 pcap／pcapng 檔，或在你有權管理的網路上擷取封包。預設只做品質與統計分析（RTP 的抖動、遺失、MOS 估計、SIP 呼叫流程）；不會把通話還原成可聽的聲音。	Phân tích tệp pcap/pcapng, hoặc bắt gói trên mạng mà bạn có quyền quản lý. Mặc định chỉ phân tích chất lượng và thống kê (jitter, mất gói, ước tính MOS của RTP, diễn tiến cuộc gọi SIP); không khôi phục cuộc gọi thành âm thanh nghe được.
+開啟檔案…	Mở tệp…
+開始擷取	Bắt đầu bắt gói
+擷取權限：可用（輔助程式已有權限）	Quyền bắt gói: sẵn sàng (chương trình hỗ trợ đã có quyền)
+擷取權限：按「開始擷取」時會向系統要求管理員權限（pkexec）	Quyền bắt gói: khi bấm "Bắt đầu bắt gói", hệ thống sẽ yêu cầu quyền quản trị (pkexec)
+沒有擷取權限：無法擷取，但仍可開啟已有的 pcap 檔做分析。管理員可執行 setcap cap_net_raw+ep 授權輔助程式。	Không có quyền bắt gói: không thể bắt gói, nhưng vẫn mở được tệp pcap có sẵn để phân tích. Quản trị viên có thể chạy setcap cap_net_raw+ep để cấp quyền cho chương trình hỗ trợ.
+這份擷取看起來正常	Bản bắt gói này trông bình thường
+沒有專家警告，也沒有品質不佳的 RTP 串流。	Không có cảnh báo chuyên gia và không có luồng RTP chất lượng kém.
+有 %d 條 RTP 串流品質不佳	Có %d luồng RTP chất lượng kém
+另有 %d 項專家警告。到 VoIP 頁看遺失、抖動與建議。	Còn %d cảnh báo chuyên gia. Xem tab VoIP để biết mất gói, jitter và khuyến nghị.
+有 %d 項專家警告、%d 條 RTP 串流需要注意	Có %d cảnh báo chuyên gia, %d luồng RTP cần chú ý
+到專家資訊頁看哪些封包有問題。	Xem tab Chuyên gia để biết gói nào có vấn đề.
+封包數	Số gói
+資料量	Dung lượng
+持續時間	Thời lượng
+對話數	Số hội thoại
+VoIP 呼叫	Cuộc gọi VoIP
+時間範圍：%s ～ %s	Khoảng thời gian: %s đến %s
+協定分布	Phân bố giao thức
+主要對話	Hội thoại chính
+在網路探索中查看	Xem trong Khám phá mạng
+專家警告	Cảnh báo chuyên gia
+沒有專家警告	Không có cảnh báo chuyên gia
+RTP 串流品質	Chất lượng luồng RTP
+沒有 RTP 串流	Không có luồng RTP
+選一張網卡；擷取需要管理員權限，只讀取封包，不會送出任何封包。	Chọn một giao diện mạng; bắt gói cần quyền quản trị, chỉ đọc gói và không gửi bất kỳ gói nào.
+擷取過濾（BPF，可留空）	Bộ lọc bắt gói (BPF, có thể để trống)
+例如：host 10.0.0.5 and port 5060	Ví dụ: host 10.0.0.5 and port 5060
+混雜模式（接收不是給本機的封包；預設關）	Chế độ promiscuous (nhận cả gói không gửi cho máy này; mặc định tắt)
+環形緩衝（只保留最後這麼多資料）	Bộ đệm vòng (chỉ giữ lượng dữ liệu mới nhất theo dung lượng này)
+擷取範圍：在交換式網路上，預設只看得到進出本機的流量與廣播／多播；要看整段網路需要交換器的鏡像埠或混雜模式。擷取他人的通訊可能違法，請只在你有權管理或已取得授權的網路上使用。	Phạm vi bắt gói: trên mạng chuyển mạch, mặc định chỉ thấy lưu lượng vào/ra máy này cùng broadcast/multicast; muốn thấy toàn mạng cần cổng mirror của switch hoặc chế độ promiscuous. Bắt liên lạc của người khác có thể là vi phạm pháp luật, chỉ dùng trên mạng mà bạn có quyền quản lý hoặc đã được ủy quyền.
+重新整理網卡	Làm mới giao diện mạng
+沒有擷取權限：無法擷取。仍可「開啟」已有的 pcap 檔做分析。管理員可執行 setcap cap_net_raw+ep 授權輔助程式，或安裝 pkexec。	Không có quyền bắt gói: không thể bắt gói. Vẫn có thể "Mở" tệp pcap có sẵn để phân tích. Quản trị viên có thể chạy setcap cap_net_raw+ep để cấp quyền cho chương trình hỗ trợ, hoặc cài pkexec.
+編號	STT
+時間	Thời gian
+長度	Độ dài
+資訊	Thông tin
+沒有符合過濾的封包	Không có gói nào khớp bộ lọc
+等待封包…	Đang chờ gói…
+選一個封包，這裡會逐層展開	Chọn một gói, các lớp sẽ được mở ra ở đây
+複製：值	Sao chép: giá trị
+十六進位與 ASCII 視圖	Chế độ xem thập lục phân và ASCII
+載入與分析中…	Đang tải và phân tích…
+過濾中…	Đang lọc…
+套用為過濾	Áp dụng làm bộ lọc
+在網路探索中查看這台設備	Xem thiết bị này trong Khám phá mạng
+端點	Điểm cuối
+協定階層	Phân cấp giao thức
+封包長度	Độ dài gói
+I/O 圖	Biểu đồ I/O
+先開啟檔案或開始擷取	Hãy mở tệp hoặc bắt đầu bắt gói trước
+位址 A	Địa chỉ A
+位址 B	Địa chỉ B
+占封包比例	Tỷ lệ gói
+全部（Frame）	Tất cả (Frame)
+封包長度分佈（位元組）	Phân bố độ dài gói (byte)
+封包/秒	Gói/giây
+位元/秒	Bit/giây
+位元組/秒	Byte/giây
+這張圖的過濾（可留空）	Bộ lọc của biểu đồ này (có thể để trống)
+滾輪縮放時間範圍	Lăn chuột để thu phóng khoảng thời gian
+重設縮放	Đặt lại thu phóng
+%d 項	%d mục
+沒有專家資訊：沒有發現重傳、重設或其他異常	Không có thông tin chuyên gia: không phát hiện truyền lại, đặt lại hay bất thường nào khác
+遺失封包數	Số gói bị mất
+序號與時間的連續性（斷點＝遺失，向下折＝亂序）	Tính liên tục của số thứ tự và thời gian (đứt đoạn = mất gói, gập xuống = sai thứ tự)
+匯出 WAV（含通話內容）	Xuất WAV (có nội dung cuộc gọi)
+匯出原始負載	Xuất tải thô
+匯出影像	Xuất video
+這條串流不是 H.264 或 VP8	Luồng này không phải H.264 hoặc VP8
+已匯出到 %s（內容含通話，請妥善保管）	Đã xuất vào %s (có nội dung cuộc gọi, hãy bảo quản cẩn thận)
+播放器與波形（A＝本串流方向，B＝反方向）	Trình phát và dạng sóng (A = hướng của luồng này, B = hướng ngược lại)
+暫停	Tạm dừng
+繼續	Tiếp tục
+播放	Phát
+停止	Dừng
+混音	Trộn
+只聽 A	Chỉ nghe A
+只聽 B	Chỉ nghe B
+%.1f／%.1f 秒　補洞 %zu 樣本　遲到丟棄 %zu	%.1f/%.1f giây  bù %zu mẫu  bỏ do đến muộn %zu
+狀態	Trạng thái
+起始時間	Thời điểm bắt đầu
+來電者	Người gọi
+被叫者	Người nhận
+持續	Thời lượng
+沒有找到 SIP 呼叫（這份擷取沒有訊令，RTP 串流在「RTP 串流」頁）	Không tìm thấy cuộc gọi SIP (bản bắt gói này không có tín hiệu; luồng RTP nằm ở tab "Luồng RTP")
+準備過濾（這通呼叫的 SIP）	Chuẩn bị bộ lọc (SIP của cuộc gọi này)
+在網路探索中查看這台設備（來電者）	Xem thiết bị này trong Khám phá mạng (người gọi)
+在網路探索中查看這台設備（被叫者）	Xem thiết bị này trong Khám phá mạng (người nhận)
+選一通呼叫，看 SIP 流程圖、雙向 RTP 品質與建議	Chọn một cuộc gọi để xem sơ đồ SIP, chất lượng RTP hai chiều và khuyến nghị
+RTP 語音（雙向）	Tiếng RTP (hai chiều)
+%d 則 SIP 訊息　%d 條 RTP 串流	%d thông điệp SIP  %d luồng RTP
+為什麼重要	Vì sao quan trọng
+建議做法	Nên làm gì
+SIP 訊息內容	Nội dung thông điệp SIP
+關閉	Đóng
+亂序／重複	Sai thứ tự/trùng
+抖動 max/平均	Jitter max/TB
+啟發式	Theo kinh nghiệm
+準備過濾（這條串流的 RTP）	Chuẩn bị bộ lọc (RTP của luồng này)
+* MOS 是依 E-model 簡化版的估計值，不是實際聆聽測試。選一條串流看分析圖。	* MOS là giá trị ước tính theo E-model rút gọn, không phải thử nghe thực tế. Chọn một luồng để xem biểu đồ phân tích.
+抖動（每 100 ms 的最大值）	Jitter (giá trị lớn nhất mỗi 100 ms)
+封包間隔 delta	Khoảng cách giữa các gói delta
+遺失（問題時段以紅色標示）	Mất gói (giai đoạn có vấn đề tô màu đỏ)
+RTCP 回報：遺失 %.1f%%、抖動 %.1f ms（%d 份報告）→ 與上面統計%s	Báo cáo RTCP: mất gói %.1f%%, jitter %.1f ms (%d báo cáo) → so với thống kê ở trên: %s
+相符	khớp
+有差異	có chênh lệch
+沒有 RTCP 報告可對照	Không có báo cáo RTCP để đối chiếu
+擷取點視角：在接收端看到的遺失與抖動最接近使用者感受；在發送端只能看到送出的樣子；在中間點只代表那一段。MOS* 是估計值。	Góc nhìn của điểm bắt: mất gói và jitter thấy ở phía nhận sát cảm nhận người dùng nhất; ở phía gửi chỉ thấy những gì đã gửi ra; ở điểm trung gian chỉ đại diện cho đoạn đó. MOS* là giá trị ước tính.
+問題時段	Giai đoạn có vấn đề
+遺失爆發：約 %.1f 秒處，%u 個封包	Cụm mất gói: khoảng giây %.1f, %u gói
+抖動尖峰：約 %.1f 秒處，%.0f ms	Jitter tăng vọt: khoảng giây %.1f, %.0f ms
+沒有明顯的遺失爆發或抖動尖峰	Không có cụm mất gói hay jitter tăng vọt rõ rệt
+播放…（需授權）	Phát… (cần ủy quyền)
+匯出 WAV…	Xuất WAV…
+匯出原始負載…	Xuất tải thô…
+匯出影像…	Xuất video…
+準備過濾	Chuẩn bị bộ lọc
+SRTP 已加密：只統計，不解密	SRTP đã mã hóa: chỉ thống kê, không giải mã
+不支援解碼（編碼：%s）；可匯出原始負載	Không hỗ trợ giải mã (codec: %s); có thể xuất tải thô
+返回分析	Quay lại phân tích
+呼叫	Cuộc gọi
+RTP 串流	Luồng RTP
+%d 通呼叫　%d 條 RTP 串流	%d cuộc gọi  %d luồng RTP
+本工作階段已授權還原音訊（已記入稽核紀錄）	Phiên này đã được ủy quyền khôi phục âm thanh (đã ghi vào nhật ký kiểm tra)
+預設只統計；還原成可聽音訊需要授權	Mặc định chỉ thống kê; khôi phục thành âm thanh nghe được cần ủy quyền
+使用須知	Lưu ý sử dụng
+已同意（改版時會再問一次）	Đã đồng ý (sẽ hỏi lại khi đổi phiên bản)
+尚未同意：不能開始擷取	Chưa đồng ý: không thể bắt đầu bắt gói
+重新閱讀	Đọc lại
+預設網卡	Giao diện mạng mặc định
+下一張	Tiếp theo
+混雜模式	Chế độ promiscuous
+環形緩衝大小	Kích thước bộ đệm vòng
+完整	Đầy đủ
+快照長度（snaplen）	Độ dài cắt gói (snaplen)
+VoIP 品質與還原	Chất lượng VoIP và khôi phục
+自適應	Thích ứng
+抖動緩衝（還原時的模擬）	Bộ đệm jitter (mô phỏng khi khôi phục)
+MOS 門檻：高於此值＝綠燈	Ngưỡng MOS: cao hơn mức này = xanh
+MOS 門檻：低於此值＝紅燈	Ngưỡng MOS: thấp hơn mức này = đỏ
+MOS 是依 E-model 簡化版算出的估計值。還原成可聽音訊永遠需要在該工作階段另外勾選「我已取得授權」。	MOS là giá trị ước tính theo E-model rút gọn. Khôi phục thành âm thanh nghe được luôn cần tick riêng "Tôi đã được ủy quyền" trong mỗi phiên.
+封包列表顏色規則	Quy tắc màu của danh sách gói
+隱私與稽核紀錄	Quyền riêng tư và nhật ký kiểm tra
+去識別化（預設開啟與否）	Ẩn danh (có bật mặc định hay không)
+開啟後，畫面、複製與匯出會遮蔽 IP 末段、MAC 後半、SIP 帳號與電話號碼中間數字、主機名稱。	Khi bật, màn hình, sao chép và xuất sẽ che đoạn cuối IP, nửa sau MAC, tài khoản SIP, các chữ số giữa của số điện thoại và tên máy.
+查看稽核紀錄	Xem nhật ký kiểm tra
+清除稽核紀錄	Xóa nhật ký kiểm tra
+已清除稽核紀錄	Đã xóa nhật ký kiểm tra
+清除目前擷取資料	Xóa dữ liệu bắt gói hiện tại
+已清除記憶體中的封包資料	Đã xóa dữ liệu gói trong bộ nhớ
+稽核紀錄	Nhật ký kiểm tra
+只記錄時間、動作與串流，不含封包或通話內容；只存在本機（權限 0600）。	Chỉ ghi thời gian, thao tác và luồng, không có nội dung gói hay cuộc gọi; chỉ lưu trên máy này (quyền 0600).
+沒有紀錄	Không có bản ghi
+使用須知（請先閱讀）	Lưu ý sử dụng (vui lòng đọc trước)
+擷取並重組網路通訊，等於監聽通訊。各國與地區對於擷取他人通訊有嚴格規範，未經授權可能違法。	Bắt và ghép lại liên lạc trên mạng tương đương với nghe lén liên lạc. Nhiều quốc gia và khu vực có quy định nghiêm ngặt về việc bắt liên lạc của người khác; nếu không được ủy quyền có thể là vi phạm pháp luật.
+請只在你自己有權管理、或已取得授權的網路與設備上使用。建議在公司或組織內先取得書面授權。	Chỉ dùng trên mạng và thiết bị mà bạn có quyền quản lý hoặc đã được ủy quyền. Nên xin ủy quyền bằng văn bản trong công ty hoặc tổ chức trước.
+預設只做品質與統計分析（RTP 的抖動、遺失、MOS 估計、SIP 呼叫流程）；不會把通話還原成可聽的聲音或影像。	Mặc định chỉ phân tích chất lượng và thống kê (jitter, mất gói, ước tính MOS của RTP, diễn tiến cuộc gọi SIP); không khôi phục cuộc gọi thành âm thanh hay hình ảnh nghe/xem được.
+要還原成可聽音訊或影像檔，每個工作階段都要另外勾選「我已取得授權」並確認；播放與匯出都會寫入本機的稽核紀錄（時間、串流、動作，不含內容）。	Muốn khôi phục thành âm thanh nghe được hoặc tệp video, mỗi phiên đều phải tick riêng "Tôi đã được ủy quyền" và xác nhận; phát và xuất đều được ghi vào nhật ký kiểm tra trên máy (thời gian, luồng, thao tác, không có nội dung).
+不會自動儲存或上傳任何封包；擷取需要你明確按下開始，結束時會詢問是否儲存。加密的流量（TLS、SRTP）不會被破解，只做統計。	Không tự động lưu hay tải lên bất kỳ gói nào; bắt gói cần bạn chủ động bấm bắt đầu, và khi kết thúc sẽ hỏi có lưu không. Lưu lượng mã hóa (TLS, SRTP) không bị bẻ khóa, chỉ thống kê.
+擷取範圍：在交換式網路上，預設只看得到進出本機的流量與廣播／多播；整段網路需要交換器的鏡像埠或混雜模式。沒有權限時不能擷取，但仍可開啟已有的 pcap 檔做分析。	Phạm vi bắt gói: trên mạng chuyển mạch, mặc định chỉ thấy lưu lượng vào/ra máy này cùng broadcast/multicast; muốn thấy toàn mạng cần cổng mirror của switch hoặc chế độ promiscuous. Khi không có quyền thì không bắt gói được, nhưng vẫn mở được tệp pcap có sẵn để phân tích.
+我已閱讀並了解，只會在有權限或已取得授權的網路上使用	Tôi đã đọc và hiểu, chỉ dùng trên mạng mà tôi có quyền hoặc đã được ủy quyền
+離開	Thoát
+同意並繼續	Đồng ý và tiếp tục
+還原成可聽的內容需要授權	Khôi phục thành nội dung nghe được cần ủy quyền
+把 RTP 還原成可播放的聲音或影像，等於還原通話內容。這可能涉及他人的通訊，未經授權可能違法。	Khôi phục RTP thành âm thanh hay hình ảnh phát được tương đương với khôi phục nội dung cuộc gọi. Việc này có thể liên quan đến liên lạc của người khác; nếu không được ủy quyền có thể là vi phạm pháp luật.
+這個選擇只對目前的擷取檔（工作階段）有效。播放與匯出都會寫入本機稽核紀錄（時間、串流、動作；不含內容），匯出的檔名與中繼資料會標示來源與時間。SRTP 等加密內容不會被解密。	Lựa chọn này chỉ có hiệu lực với tệp bắt gói hiện tại (phiên). Phát và xuất đều được ghi vào nhật ký kiểm tra trên máy (thời gian, luồng, thao tác; không có nội dung), tên tệp và siêu dữ liệu khi xuất sẽ ghi rõ nguồn và thời gian. Nội dung mã hóa như SRTP sẽ không bị giải mã.
+我已取得授權（自己的通話，或已有書面授權的測試與障礙排除）	Tôi đã được ủy quyền (cuộc gọi của chính mình, hoặc thử nghiệm và khắc phục sự cố có ủy quyền bằng văn bản)
+確認並繼續	Xác nhận và tiếp tục
+［缺口：缺 %d 位元組］	[khoảng trống: thiếu %d byte]
+匯出串流	Xuất luồng
+無法寫入	Không ghi được
+已匯出到 %s	Đã xuất vào %s
+%s → %s：%llu 位元組　%s → %s：%llu 位元組%s	%s → %s: %llu byte  %s → %s: %llu byte%s
+　（有缺口：封包遺失或沒擷取到）	; có khoảng trống: gói bị mất hoặc không bắt được
+十六進位	Thập lục phân
+原始	Thô
+匯出…	Xuất…
+這條串流沒有資料	Luồng này không có dữ liệu
+紅＝第一個位址送出、藍＝對方送出（依序號重組，處理重傳與重疊）	Đỏ = do địa chỉ đầu tiên gửi, xanh = do bên kia gửi (ghép theo số thứ tự, xử lý truyền lại và chồng lấn)
+封包註解	Ghi chú gói
+輸入註解…	Nhập ghi chú…
+第 %d 個字元附近：%s	Gần ký tự thứ %d: %s
+按 Tab 自動完成	Nhấn Tab để tự hoàn thành
+無法開啟	Không mở được
+擷取結束	Bắt gói đã kết thúc
+不儲存	Không lưu
+儲存…	Lưu…
+尚未儲存的擷取	Bản bắt gói chưa lưu
+這次擷取的封包只在記憶體裡，關閉後就會消失。要儲存嗎？	Các gói của lần bắt này chỉ nằm trong bộ nhớ và sẽ mất khi đóng. Bạn có muốn lưu không?
+SRTP 已加密：只做統計，不解密	SRTP đã mã hóa: chỉ thống kê, không giải mã
+不支援（編碼：%s）；可匯出原始負載	Không hỗ trợ (codec: %s); có thể xuất tải thô
+不支援 Opus：系統沒有 libopus（請安裝 libopus0）	Không hỗ trợ Opus: hệ thống không có libopus (hãy cài libopus0)
+未取得授權：不能匯出可聽音訊	Chưa được ủy quyền: không thể xuất âm thanh nghe được
+沒有可匯出的音訊	Không có âm thanh để xuất
+兩個方向的取樣率不同，無法合併	Tốc độ lấy mẫu của hai hướng khác nhau, không thể gộp
+無法寫入：%s	Không ghi được: %s
+寫入失敗	Ghi thất bại
+未取得授權：不能匯出內容	Chưa được ủy quyền: không thể xuất nội dung
+未取得授權：不能還原影像	Chưa được ủy quyền: không thể khôi phục hình ảnh
+不支援的影像編碼：%s（支援 H264、VP8）	Không hỗ trợ codec hình ảnh: %s (hỗ trợ H264, VP8)
+無法開啟檔案：%s	Không mở được tệp: %s
+不是一般檔案	Không phải tệp thông thường
+檔案太小，不是封包擷取檔	Tệp quá nhỏ, không phải tệp bắt gói
+無法映射檔案：%s	Không ánh xạ được tệp: %s
+系統沒有 zlib（libz.so.1），不支援 .gz；請先解壓縮	Hệ thống không có zlib (libz.so.1) nên không hỗ trợ .gz; hãy giải nén trước
+解壓縮失敗，或解壓後超過 2 GB 上限	Giải nén thất bại, hoặc sau khi giải nén vượt giới hạn 2 GB
+解壓後太小	Quá nhỏ sau khi giải nén
+不認得的檔案格式（只支援 pcap 與 pcapng）	Không nhận ra định dạng tệp (chỉ hỗ trợ pcap và pcapng)
+檔案損毀	Tệp bị hỏng
+沒有密碼	Không có mật khẩu
+系統沒有安裝 gpg，無法加密	Hệ thống chưa cài gpg nên không thể mã hóa
+gpg 加密失敗	Mã hóa bằng gpg thất bại

@@ -1,0 +1,8 @@
+# test
+Include /etc/ssh/sshd_config.d/*.conf
+PermitRootLogin prohibit-password
+PasswordAuthentication yes
+PermitRootLogin yes
+Match User backup
+    PasswordAuthentication no
+    PermitEmptyPasswords yes

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- 備份的特權輔助程式：經過 pkexec 執行 /usr/libexec/pomelo/pomelo-backup-admin。
+     只接受 export-now／install-timer／remove-timer 三個子命令與一個數字的使用者編號，而且只能替呼叫的使用者自己操作；
+     只讀 /etc 與套件清單，匯出到 /var/lib/pomelo-backup/<uid>/（擁有者是那位使用者）。預設不啟用，使用者勾選「系統設定」並同意才會呼叫。 -->
+<policyconfig>
+  <vendor>Pomelo</vendor>
+  <vendor_url>https://fedora.tw</vendor_url>
+  <action id="tw.fedora.pomelo.backup-admin">
+    <description>Export system settings for backup</description>
+    <description xml:lang="zh_TW">匯出系統設定供備份使用</description>
+    <description xml:lang="zh_CN">导出系统设置供备份使用</description>
+    <message>Pomelo Backup needs administrator permission to read /etc and the package list so they can be included in your backup.</message>
+    <message xml:lang="zh_TW">Pomelo 備份需要管理員權限，才能讀取 /etc 與已安裝套件清單，納入你的備份。</message>
+    <message xml:lang="zh_CN">Pomelo 备份需要管理员权限，才能读取 /etc 与已安装软件包清单，纳入你的备份。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/pomelo/pomelo-backup-admin</annotate>
+  </action>
+</policyconfig>

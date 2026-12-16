@@ -1,0 +1,9 @@
+[Unit]
+Description=Pomelo Host Doctor: take one sample (exits right away)
+ConditionPathExists=/usr/bin/pomelo-doctor
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pomelo-doctor --sample --quiet
+Nice=19
+IOSchedulingClass=idle

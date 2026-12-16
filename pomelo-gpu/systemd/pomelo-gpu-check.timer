@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# 預設關閉：不在 timers.target.wants 裡；設定頁顯示的指令 systemctl --user enable --now pomelo-gpu-check.timer 才會啟用
+[Unit]
+Description=Pomelo GPU Monitor periodic check (every 5 minutes)
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

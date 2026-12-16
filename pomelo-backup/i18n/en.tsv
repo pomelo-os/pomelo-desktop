@@ -1,0 +1,564 @@
+用法：pomelo-backup [選項]\n  （不加選項）          開啟備份視窗\n  --setup               開啟設定精靈\n  --status [--json]     有沒有備份、最近一次是什麼時候（給主機醫生讀取）\n  --list                列出備份計畫\n  --detect [--json]     偵測電腦上既有的備份跡象（唯讀）\n  --run 計畫            立刻備份（systemd 服務也是呼叫它）\n  --estimate 計畫       只預估這次要傳多少，不寫入\n  --run-all-due         補跑到期的計畫\n  --run-all             立刻跑全部（沒暫停、不需要密碼、備份位置有接上的計畫）\n  --pause 計畫 / --resume 計畫\n  --snapshots 計畫      列出快照\n  --restore 計畫 日期 路徑… [--to 資料夾] [--overwrite|--both] [--dry-run]\n                        還原；預設不覆蓋現有檔案。路徑可以是原本的完整路徑，或快照裡的「標籤/子路徑」\n  --verify 計畫 [日期] [--full]\n  --prune 計畫 [--dry-run]    依保留策略清掉舊快照\n  --delete-snapshot 計畫 日期 --yes\n  --new 計畫代號 --name 名稱 --src 資料夾… --dest 備份位置 [--freq daily|weekly|…] [--at HH:MM] …（建立計畫）\n  --delete-plan 計畫 [--yes]  只刪設定與排程，不刪既有備份\n  --install-timer 計畫 [--unit-dir 資料夾] [--no-systemctl]\n  --ack [天數] / --unack      標為正常（我用其他方式備份）\n  --notify-check        太久沒備份時通知（24 小時節流）\n  --json  --help\n結束碼：0 成功、1 警告、2 失敗、3 備份位置沒接上、4 另一個備份正在進行\n	Usage: pomelo-backup [options]\n  (no options)          open the backup window\n  --setup               open the setup wizard\n  --status [--json]     whether a backup exists and when the last one ran (read by Host Doctor)\n  --list                list backup plans\n  --detect [--json]     detect existing backup traces on this computer (read-only)\n  --run PLAN            back up now (the systemd service calls this too)\n  --estimate PLAN       only estimate how much would be transferred, write nothing\n  --run-all-due         run plans that are overdue\n  --run-all             run everything now (plans that are not paused, need no password, and whose destination is connected)\n  --pause PLAN / --resume PLAN\n  --snapshots PLAN      list snapshots\n  --restore PLAN DATE PATH... [--to FOLDER] [--overwrite|--both] [--dry-run]\n                        restore; existing files are not overwritten by default. A path can be the original full path or "label/subpath" inside the snapshot\n  --verify PLAN [DATE] [--full]\n  --prune PLAN [--dry-run]    remove old snapshots according to the retention policy\n  --delete-snapshot PLAN DATE --yes\n  --new PLAN_ID --name NAME --src FOLDER... --dest DESTINATION [--freq daily|weekly|...] [--at HH:MM] ... (create a plan)\n  --delete-plan PLAN [--yes]  delete only the settings and schedule, not existing backups\n  --install-timer PLAN [--unit-dir FOLDER] [--no-systemctl]\n  --ack [DAYS] / --unack      mark as OK (I back up another way)\n  --notify-check        notify when there has been no backup for too long (throttled to 24 hours)\n  --json  --help\nExit codes: 0 success, 1 warning, 2 failure, 3 destination not connected, 4 another backup is running\n
+正常	OK
+注意	Attention
+沒有備份	No backup
+無法判斷	Unknown
+還沒有備份計畫。用 pomelo-backup --setup 建立。	No backup plan yet. Create one with pomelo-backup --setup.
+沒有偵測到任何備份工具、排程或快照。	No backup tools, schedules or snapshots were detected.
+預估：來源共 %s、%ld 個檔案，這次大約要寫入 %s\n	Estimate: %s of source data in %ld files; about %s will be written this time\n
+找不到這份快照	Snapshot not found
+這個路徑不在這份快照的來源裡：%s\n	This path is not in the source of this snapshot: %s\n
+請指定要還原的路徑	Specify the paths to restore
+預估：%ld 個檔案（%llu 位元組），%ld 個同名衝突\n	Estimate: %ld files (%llu bytes), %ld name conflicts\n
+還原完成：複製 %ld 個檔案（%llu 位元組），同名衝突 %ld 個，略過 %ld 個，失敗 %ld 個\n	Restore complete: copied %ld files (%llu bytes), %ld name conflicts, %ld skipped, %ld failed\n
+被覆蓋的檔案已先移到：%s\n	Overwritten files were moved to: %s\n
+已建立計畫 %s\n	Plan %s created\n
+無法列出這個資料夾	Cannot list this folder
+已暫停 %s\n	%s paused\n
+已繼續 %s\n	%s resumed\n
+沒有可驗證的快照	No snapshot to verify
+會刪除 %d 份快照：\n%s	This will delete %d snapshots:\n%s
+已刪除 %d 份快照：\n%s	Deleted %d snapshots:\n%s
+這會永久刪除那份快照；確定的話加上 --yes	This permanently deletes the snapshot; add --yes to confirm
+已刪除	Deleted
+這會刪除計畫的設定與排程（不會刪除已經做好的備份）；確定的話加上 --yes	This deletes the plan's settings and schedule (existing backups are kept); add --yes to confirm
+已刪除計畫（備份資料沒有動）	Plan deleted (backup data untouched)
+已標為正常，%d 天後再提醒\n	Marked as OK; you will be reminded again in %d days\n
+SSH 備份位置目前還不支援	SSH destinations are not supported yet
+備份用的外接硬碟（%s）沒有接上	The external drive used for backups (%s) is not connected
+備份用的網路位置（%s）沒有連上	The network location used for backups (%s) is not connected
+掛載點上接的不是原本設定的那顆硬碟	The drive mounted there is not the one originally configured
+備份資料夾不存在：%s	Backup folder does not exist: %s
+備份位置（%s）在要備份的資料夾（%s）裡面，會一直備份自己；請換一個位置	The destination (%s) is inside the folder being backed up (%s) and would back itself up endlessly; choose another location
+要備份的資料夾（%s）在備份位置裡面；請換一個位置	The folder to back up (%s) is inside the destination; choose another location
+在外接硬碟或網路位置上找到 restic 備份庫	Found a restic repository on an external drive or network location
+在外接硬碟或網路位置上找到 Borg 備份庫	Found a Borg repository on an external drive or network location
+在外接硬碟上找到 Timeshift 快照	Found Timeshift snapshots on an external drive
+systemd 定時器裡有備份用的排程（只能確認有排程，不能確認備份內容）	A backup schedule exists in the systemd timers (this only confirms a schedule, not the backup contents)
+cron 排程裡有備份用的指令碼	A backup script exists in the cron schedule
+ZFS 快照在同一個儲存池上；硬碟壞掉時快照也一起不見，不是異地備份	ZFS snapshots are on the same pool; if the drive fails the snapshots are lost too, so this is not an off-site backup
+LVM 快照在同一組硬碟上，不是異地備份	LVM snapshots are on the same drives; this is not an off-site backup
+Timeshift 只備份系統檔案（不含個人資料夾），而且通常和系統在同一顆硬碟上	Timeshift only backs up system files (not personal folders) and is usually on the same drive as the system
+找到 Timeshift 的設定，但沒有快照	Found Timeshift settings but no snapshots
+btrfs 快照在同一顆硬碟上，不是異地備份	btrfs snapshots are on the same drive; this is not an off-site backup
+偵測到 restic 的設定，但找不到備份庫；請確認備份真的有在跑	Found restic settings but no repository; make sure backups are really running
+偵測到 borgmatic 的設定；備份庫的最近時間要看 systemd 定時器或外接硬碟	Found borgmatic settings; check the systemd timers or the external drive for the repository's latest time
+找到 rsnapshot 的快照資料夾	Found an rsnapshot snapshot folder
+找到 rsnapshot 的設定，但快照資料夾是空的	Found rsnapshot settings, but the snapshot folder is empty
+從快取資料夾推測最近一次執行時間；備份實際放在哪裡要看它的設定	The last run time is inferred from the cache folder; check its settings to see where backups are stored
+找到 Back In Time 的快照資料夾	Found a Back In Time snapshot folder
+找到 Back In Time 的設定，但沒有找到快照	Found Back In Time settings, but no snapshots
+這台電腦有備份伺服器的用戶端；最近一次備份要到伺服器上看，這裡無法判斷	This computer has a backup server client; check the server for the latest backup, it cannot be determined here
+只是設定了雲端帳號；有沒有排程在同步，看下面的 systemd 與 cron	Only a cloud account is set up; see systemd and cron below for whether a sync is scheduled
+這是「同步」不是「備份」：在一邊刪掉或被勒索軟體加密，另一邊也會跟著變	This is "sync", not "backup": if a file is deleted on one side or encrypted by ransomware, the other side changes too
+已暫停	Paused
+硬碟故障、誤刪、勒索軟體、被入侵時，備份是唯一能救回資料的方法。	When a drive fails, files are deleted by mistake, or ransomware or an intruder strikes, a backup is the only way to get your data back.
+建議做法：設定自動備份，並遵守 3-2-1 原則——3 份資料、2 種儲存媒體、1 份放在異地（例如另一棟房子或雲端）。按「設定備份」用精靈建立。	Recommended: set up automatic backups and follow the 3-2-1 rule: 3 copies of your data, on 2 kinds of media, with 1 kept off-site (for example in another building or in the cloud). Click "Set up backup" to use the wizard.
+備份幾乎是空的	The backup is nearly empty
+%s（%s）最後一次備份是 %s，但裡面只有一點點資料。	%s (%s) last backed up on %s, but it contains very little data.
+為什麼重要：備份是空的，等於沒有備份。請檢查備份的來源資料夾有沒有設對。	Why it matters: an empty backup is the same as no backup. Check that the source folders are set correctly.
+有備份，最後一次是 %s，存在 %s	A backup exists; last one %s, stored on %s
+有備份，最後一次是 %s	A backup exists; last one %s
+%s：%s，存在 %s。每次備份後會自動驗證。	%s: %s, stored on %s. It is verified automatically after each backup.
+%s：%s（%s）。偵測到備份工具或排程，不代表備份內容一定能還原；建議偶爾試著還原一個檔案。	%s: %s (%s). Detecting a backup tool or schedule does not guarantee the backup can be restored; try restoring a file now and then.
+備份和原始資料在同一顆硬碟上，不是真正的備份	The backup is on the same drive as the original data, so it is not a real backup
+%s 最後一次是 %s，但放在同一顆硬碟上（%s）。硬碟壞掉時，資料和備份會一起不見。	%s last ran %s, but it is stored on the same drive (%s). If the drive fails, the data and the backup are lost together.
+建議做法：把備份改存到外接硬碟、另一台電腦或網路位置。	Recommended: store backups on an external drive, another computer or a network location.
+最近一次備份失敗了（%s）	The latest backup failed (%s)
+已經 %ld 天沒有備份了	No backup for %ld days
+最後一次成功的備份是 %s（%s，%s）。	The last successful backup was %s (%s, %s).
+偵測到 %s，但無法判斷最近一次備份是什麼時候	Detected %s, but cannot tell when the latest backup ran
+請打開那個備份工具確認最近一次備份的時間；確定有在備份的話，可以按「標為正常」。	Open that backup tool to check the time of the latest backup; if you are sure backups are running, click "Mark as OK".
+沒有偵測到任何備份	No backup detected
+只找到雲端同步工具。同步不是備份：在一邊刪掉檔案、或被勒索軟體加密，另一邊也會跟著變。	Only cloud sync tools were found. Sync is not backup: if a file is deleted on one side or encrypted by ransomware, the other side changes too.
+沒有找到備份工具、備份排程、快照或外接硬碟上的備份。	No backup tools, backup schedules, snapshots or backups on external drives were found.
+已標為正常（我用其他方式備份），%s 前不再提醒	Marked as OK (I back up another way); no reminders until %s
+備份	Backup
+正在檢查有沒有備份…	Checking for backups...
+無法判斷有沒有備份（沒有安裝備份程式）	Cannot tell whether a backup exists (no backup program installed)
+開啟備份	Open Backup
+設定備份	Set up backup
+標為正常	Mark as OK
+無法判斷有沒有備份	Cannot tell whether a backup exists
+備份檢查沒有回應。	The backup check did not respond.
+沒有安裝「備份」程式，主機醫生沒辦法檢查備份。	The Backup program is not installed, so Host Doctor cannot check your backups.
+硬碟故障、誤刪、勒索軟體、被入侵時，備份是唯一能救回資料的方法。安裝 Pomelo 備份就能自動備份，並由主機醫生追蹤。	When a drive fails, files are deleted by mistake, or ransomware or an intruder strikes, a backup is the only way to get your data back. Install Pomelo Backup to back up automatically and have Host Doctor keep track.
+找不到要備份的資料夾：%s（已略過）	Folder to back up not found: %s (skipped)
+已取消	Cancelled
+無法預估備份大小（rsync 結束碼 %d）：%s	Cannot estimate the backup size (rsync exit code %d): %s
+沒有任何可以備份的資料夾	No folders available to back up
+備份位置的空間不夠：這次大約要 %s（外加安全餘量），只剩 %s。已停止，沒有動到原有的備份	Not enough space at the destination: this backup needs about %s (plus a safety margin) and only %s is left. Stopped; existing backups were not touched
+預估完成	Estimate complete
+無法在備份位置建立資料夾	Cannot create a folder at the destination
+備份被中斷，已清掉未完成的部分；原有的備份沒有動	The backup was interrupted and the unfinished part was removed; existing backups were not touched
+備份失敗（rsync 結束碼 %d）：%s	Backup failed (rsync exit code %d): %s
+無法寫入快照標記檔	Cannot write the snapshot marker file
+無法完成快照（改名失敗）	Cannot finish the snapshot (rename failed)
+找不到壓縮程式 %s，請先安裝	Compression program %s not found; please install it
+找不到 tar，請先安裝	tar not found; please install it
+加密備份需要 gpg 與你輸入的密碼	Encrypted backups need gpg and the password you enter
+無法在備份位置建立檔案	Cannot create a file at the destination
+封存失敗（tar %d、壓縮 %d、加密 %d）：%s	Archiving failed (tar %d, compression %d, encryption %d): %s
+封存檔是空的	The archive is empty
+無法完成封存檔（改名失敗）	Cannot finish the archive (rename failed)
+無法寫入標記檔	Cannot write the marker file
+不支援這種備份位置	This kind of destination is not supported
+名稱不是備份快照	The name is not a backup snapshot
+這個資料夾不是 Pomelo 備份建立的（沒有標記檔），不會刪除	This folder was not created by Pomelo Backup (no marker file), so it will not be deleted
+無法刪除	Cannot delete
+備份失敗：%s	Backup failed: %s
+備份完成，但有些檔案沒有備份：%s	Backup finished, but some files were not backed up: %s
+略過了 %d 個檔案。	Skipped %d files.
+備份完成：%s	Backup finished: %s
+這個計畫已經有備份正在進行	A backup is already running for this plan
+現在用電池，依設定略過這次備份	On battery power; skipping this backup as configured
+SSH 備份位置目前還不支援，請先把遠端位置掛載（例如 SMB、NFS、sshfs）再選它	SSH destinations are not supported yet; mount the remote location first (for example SMB, NFS or sshfs) and choose it
+找不到 rsync，請先安裝（備份快照要用它）	rsync not found; please install it (snapshot backups need it)
+無法建立備份資料夾	Cannot create the backup folder
+無法在備份位置建立資料夾（沒有寫入權限？）	Cannot create a folder at the destination (no write permission?)
+備份位置裡已經有一個不是這個計畫建立的同名資料夾，為了不混在一起，已停止	The destination already has a folder with the same name that this plan did not create; stopped to avoid mixing them up
+無法寫入備份位置（沒有寫入權限？）	Cannot write to the destination (no write permission?)
+備份位置不能寫入	The destination is not writable
+這個備份位置的檔案系統不支援硬連結（例如 FAT／exFAT），請改用「封存模式」	The file system at this destination does not support hard links (for example FAT/exFAT); use "archive mode" instead
+系統磁碟的剩餘空間太少（不到 64 MB），已停止備份	The system disk is almost full (under 64 MB free); backup stopped
+快速驗證發現 %d 個檔案與來源不同、%d 個遺失	Quick verify found %d files that differ from the source and %d missing
+備份完成：封存檔大小 %s	Backup finished: archive size %s
+備份完成：%ld 個檔案，這次新增 %s	Backup finished: %ld files, %s added this time
+備份完成，但有 %d 個檔案沒有備份（沒有權限或備份時消失）	Backup finished, but %d files were not backed up (no permission, or they disappeared during the backup)
+；依保留策略清掉 %d 份舊快照	; removed %d old snapshots according to the retention policy
+整個家目錄	Entire home folder
+ 等 %d 個資料夾	 and %d folders
+每小時（第 %d 分）	Hourly (at minute %d)
+每天 %02d:%02d	Daily at %02d:%02d
+每週%s %02d:%02d	Weekly on %s at %02d:%02d
+每月 %d 日 %02d:%02d	Monthly on day %d at %02d:%02d
+外接硬碟插上時	When the external drive is plugged in
+只在手動時備份	Manual backups only
+開始備份：%s	Starting backup: %s
+輸入備份密碼	Enter backup password
+這個計畫的備份是加密的。密碼不會存在這台電腦上；忘記就無法找回備份，請務必記好。	This plan's backup is encrypted. The password is not stored on this computer; if you forget it, the backup cannot be recovered, so keep it safe.
+正在取消…	Cancelling...
+無法儲存	Cannot save
+已暫停：%s	Paused: %s
+已繼續：%s	Resumed: %s
+找不到備份資料夾（外接硬碟沒接上？）	Backup folder not found (external drive not connected?)
+還沒有可以驗證的快照	No snapshot to verify yet
+%s（複本）	%s (copy)
+無法複製	Cannot copy
+已複製為新計畫（已暫停）：%s	Copied as a new plan (paused): %s
+刪除這個備份計畫？	Delete this backup plan?
+只會刪除計畫的設定與排程，之後不再自動備份。已經做好的備份資料夾預設不會動，你仍然可以用檔案管理員取回檔案。	This only deletes the plan's settings and schedule; automatic backups stop. Existing backup folders are left alone by default, and you can still get files back with Files.
+同時刪除這個計畫所有的備份資料（無法復原）	Also delete all backup data of this plan (cannot be undone)
+會刪除所有由 Pomelo 備份建立的快照。刪除之前請確定你不再需要它們。其他不是這個工具建立的檔案不會被刪除。	This deletes every snapshot created by Pomelo Backup. Make sure you no longer need them. Files not created by this tool will not be deleted.
+刪除計畫	Delete plan
+取消	Cancel
+取消備份	Cancel backup
+立即備份	Back up now
+繼續	Resume
+暫停	Pause
+編輯…	Edit...
+還原…	Restore...
+複製為新計畫	Copy as new plan
+開啟備份資料夾	Open backup folder
+驗證最新的快照	Verify latest snapshot
+檢視紀錄	View log
+刪除計畫…	Delete plan...
+已標為正常，90 天後再提醒	Marked as OK; you will be reminded in 90 days
+標為正常？	Mark as OK?
+如果你已經用別的方式備份（例如另一個備份程式、雲端備份服務、公司的備份系統），可以標為正常。90 天後會再問你一次。\n\n要記得：同步（Dropbox、Nextcloud 之類）不是備份。	If you already back up another way (for example another backup program, a cloud backup service, or your company's backup system), you can mark this as OK. You will be asked again in 90 days.\n\nRemember: sync (Dropbox, Nextcloud and the like) is not backup.
+立即備份全部	Back up all now
+開始備份	Start backup
+＋ 新增計畫	+ New plan
+正在檢查電腦上的備份…	Checking for backups on this computer...
+沒有設定備份	No backup set up
+電腦壞掉、誤刪檔案或中了勒索軟體時，沒有備份就救不回來。設定只要三步，之後會自動執行。	If your computer breaks, you delete files by mistake or ransomware strikes, you cannot get them back without a backup. Setup takes three steps, then it runs automatically.
+正在備份…	Backing up...
+備份在背景進行，可以關掉這個視窗；進度會在下面顯示。	The backup runs in the background; you can close this window. Progress is shown below.
+還沒有成功備份過	No successful backup yet
+計畫已經設定好了。按計畫上的「立即備份」做第一次備份。	The plan is set up. Click "Back up now" on the plan to make the first backup.
+備份正常：最近一次 %s成功	Backup is fine: last one succeeded %s
+為什麼重要，怎麼做	Why it matters and what to do
+標為正常（我用其他方式備份）	Mark as OK (I back up another way)
+已標為正常，%s 前不再提醒	Marked as OK; no reminders until %s
+取消標記	Unmark
+為什麼要備份？	Why back up?
+硬碟壞掉：硬碟遲早會壞，壞了裡面的照片與文件就拿不回來。	Drive failure: drives fail sooner or later, and the photos and documents on them cannot be recovered.
+誤刪或改壞：備份可以回到昨天、上個月的樣子。	Accidental deletion or damage: a backup lets you go back to yesterday or last month.
+勒索軟體、被入侵：檔案被加密時，沒被碰到的備份是唯一的出路。	Ransomware or intrusion: when files are encrypted, an untouched backup is the only way out.
+三步設定：選要備份什麼 → 選存到哪裡 → 選多久備份一次。之後由系統排程自動執行，不用一直開著。	Three steps: choose what to back up, choose where to store it, choose how often. The system schedule then runs it automatically; you do not need to keep it open.
+最近備份	Latest backup
+還沒有成功的備份	No successful backup yet
+下次排程	Next scheduled
+沒有自動排程	No automatic schedule
+備份資料量	Backup size
+最新一份快照	Latest snapshot
+快照數	Snapshots
+每份都是完整的資料夾	Each one is a complete folder
+備份位置沒接上	Destination not connected
+備份位置剩餘空間	Free space at destination
+近 30 天 %d 次成功、%d 次失敗	Last 30 days: %d succeeded, %d failed
+成功率	Success rate
+還沒有紀錄	No records yet
+備份計畫	Backup plans
+%s　→　%s	%s  →  %s
+%s　下次：%s	%s  Next: %s
+備份中	Backing up
+還沒有執行過	Never run
+最近：%s　%s	Latest: %s  %s
+成功	Success
+成功（有警告）	Success (with warnings)
+失敗	Failed
+%s：已處理 %ld／%ld 個檔案　%s　速度 %s/秒　剩下約 %s	%s: %ld of %ld files processed  %s  speed %s/s  about %s left
+計算中	Calculating
+驗證	Verify
+整理	Tidy up
+編輯	Edit
+還原	Restore
+紀錄	Log
+電腦上其他的備份跡象	Other backup traces on this computer
+偵測到備份工具的設定，不等於備份有效；只有「最後一次」的時間可信。	A detected backup tool's settings do not mean the backup is valid; only the "last run" time can be trusted.
+同步，不算備份	Sync, not backup
+最後一次：%s	Last: %s
+最後一次：未知	Last: unknown
+和系統在同一顆硬碟上：硬碟壞掉就一起不見	On the same drive as the system: if the drive fails, both are lost
+好	Good
+選擇資料夾	Choose folder
+↑ 上一層	↑ Up
+家目錄	Home
+（這裡沒有其他資料夾）	(No other folders here)
+顯示隱藏的資料夾	Show hidden folders
+選擇這個資料夾	Choose this folder
+輸入密碼	Enter password
+確定	OK
+還原：複製 %ld 個檔案，略過 %ld 個，失敗 %ld 個%s%s	Restore: copied %ld files, skipped %ld, failed %ld%s%s
+已刪除 %d 份快照	Deleted %d snapshots
+無法開始	Cannot start
+無法建立背景工作。	Cannot create a background task.
+正在驗證…	Verifying...
+正在計算要還原的內容…	Working out what to restore...
+正在還原…	Restoring...
+正在刪除…	Deleting...
+可以取消；已經還原的檔案不會被刪除	You can cancel; files already restored will not be deleted
+一次最多選 48 項；可以改選上一層的資料夾	Select up to 48 items at a time; you can choose a parent folder instead
+已刪除這份快照	Snapshot deleted
+刪除這份快照？	Delete this snapshot?
+只會刪除這一份由 Pomelo 備份建立的快照；其他日期的快照不受影響（共用的檔案仍然保留在其他快照裡）。\n\n刪除後無法復原。	This deletes only this one snapshot created by Pomelo Backup; snapshots from other dates are not affected (shared files stay in the other snapshots).\n\nThis cannot be undone.
+刪除快照	Delete snapshot
+還原整份快照…	Restore entire snapshot...
+在檔案管理員開啟	Open in Files
+驗證（快速）	Verify (quick)
+完整驗證（比對每個檔案）	Full verify (compare every file)
+刪除此快照…	Delete this snapshot...
+載入中…	Loading...
+還沒有備份計畫	No backup plan yet
+設定備份並做過一次之後，就能在這裡挑日期、挑檔案還原。	After you set up a backup and run it once, you can pick a date and the files to restore here.
+這個計畫還沒有備份	This plan has no backup yet
+到備份頁按「立即備份」做第一次備份，或檢查備份位置有沒有接上。	Go to the Backup page and click "Back up now" for the first backup, or check that the destination is connected.
+這個檔案在以下的備份裡有舊版本。挑一個還原，現在的檔案不會被蓋掉（會另存成帶時間的副本）。	This file has older versions in the backups below. Pick one to restore; the current file will not be overwritten (it is saved as a copy with a timestamp).
+備份裡找不到這個檔案的舊版本。	No older version of this file was found in the backups.
+大小 %s　修改時間 %s	Size %s  Modified %s
+還原這個版本	Restore this version
+瀏覽整份備份…	Browse entire backup...
+選一個日期	Pick a date
+%s　%s　%ld 個檔案　%s	%s  %s  %ld files  %s
+有警告	With warnings
+這份是「封存檔」（tar 壓縮檔）：不能逐一瀏覽，但可以還原整份，或在終端機用 pomelo-backup --restore 指定路徑。\n還原整份時會依照上面的衝突規則處理，不會蓋掉現有的檔案。	This is an "archive" (tar file): you cannot browse it item by item, but you can restore all of it, or use pomelo-backup --restore in a terminal with specific paths.\nRestoring all follows the conflict rules above and will not overwrite existing files.
+‹ 上一層	‹ Up
+備份內容	Backup contents
+搜尋這個資料夾的檔名	Search file names in this folder
+沒有符合的檔名	No matching file names
+這個資料夾是空的	This folder is empty
+%d 項　（載入 %ld 毫秒）	%d items  (loaded in %ld ms)
+還原到	Restore to
+原位置（不會蓋掉現有檔案）	Original location (existing files are not overwritten)
+另一個資料夾	Another folder
+變更…	Change...
+同名的檔案預設保留現有的；預覽時可以改成「用備份覆蓋」（現有的先移到「還原前備份」）或「兩者都保留」。	Files with the same name keep the current version by default; in the preview you can switch to "Overwrite with backup" (the current file is moved to "Before restore" first) or "Keep both".
+還原所選的 %d 項…	Restore the %d selected...
+在清單勾選要還原的檔案或資料夾	Tick the files or folders to restore in the list
+開啟資料夾	Open folder
+略過	Skipped
+全部	All
+%ld 個檔案　%s　耗時 %ld 秒	%ld files  %s  took %ld s
+快照：%s　結束碼 %d	Snapshot: %s  exit code %d
+略過 %d 個檔案	Skipped %d files
+還沒有紀錄。備份、驗證與還原做過之後會記在這裡（只記時間、數量與訊息，不含檔案內容）。	No records yet. Backups, verifications and restores will be logged here (only times, counts and messages, never file contents).
+設定	Settings
+提醒	Reminders
+超過幾天沒有備份就提醒	Remind me after this many days without a backup
+%d 天	%d days
+提醒會用桌面通知（同一件事 24 小時只通知一次），點通知會開啟這個程式。	Reminders use desktop notifications (once per 24 hours for the same issue); clicking one opens this program.
+已標為正常（我用其他方式備份），%s 之前不再提醒。	Marked as OK (I back up another way); no reminders before %s.
+沒有標記。如果你用別的程式或服務備份，可以在備份頁的建議下方按「標為正常」，90 天後會再問。	Not marked. If you back up with another program or service, click "Mark as OK" under the suggestion on the Backup page; you will be asked again in 90 days.
+排程與需要的程式	Schedule and required programs
+排程：systemd 使用者定時器（時間到才執行，跑完就結束；關機時錯過的，開機後補跑）	Schedule: systemd user timer (runs when due and exits; anything missed while powered off runs after startup)
+排程：這個工作階段沒有 systemd 使用者服務，請用 crontab 或登入時執行 pomelo-backup --run-all-due	Schedule: this session has no systemd user services; use crontab, or run pomelo-backup --run-all-due at login
+快照備份必須	Required for snapshot backups
+封存檔必須	Required for archives
+封存檔壓縮（建議）	Archive compression (recommended)
+封存檔壓縮的備用	Archive compression fallback
+加密封存檔（選用）	Archive encryption (optional)
+找不到：請用軟體中心安裝	Not found: install it from Software
+資料放在哪裡	Where data is stored
+設定：%s	Settings: %s
+紀錄：%s	Log: %s
+開啟設定資料夾	Open settings folder
+主機醫生	Host Doctor
+主機醫生會檢查「有沒有備份」，並在總覽顯示備份卡片。	Host Doctor checks "whether a backup exists" and shows a backup card in the overview.
+開啟主機醫生	Open Host Doctor
+完整驗證結果	Full verification result
+驗證結果	Verification result
+無法還原	Cannot restore
+找不到要還原的項目	Nothing to restore was found
+複製了 %ld 個檔案（%s）。\n同名衝突 %ld 個，其中略過 %ld 個。%s%s	Copied %ld files (%s).\n%ld name conflicts, %ld of them skipped. %s%s
+\n有檔案失敗：	\nSome files failed:
+\n\n被覆蓋的檔案已先移到：\n%s	\n\nOverwritten files were moved to:\n%s
+還原已取消	Restore cancelled
+還原完成，但有問題	Restore finished, but with problems
+還原完成	Restore complete
+還原整份快照？	Restore the entire snapshot?
+還原預覽	Restore preview
+會還原 %ld 個檔案、%ld 個資料夾（%s）到：%s	Will restore %ld files and %ld folders (%s) to: %s
+原來的位置	the original location
+其中 %ld 個檔案已經存在。要怎麼處理？	%ld of these files already exist. What should happen?
+保留現有的	Keep existing
+用備份覆蓋	Overwrite with backup
+兩者都保留	Keep both
+同名的檔案不動，只還原現在沒有的。（最安全，預設）	Files with the same name are left alone; only missing files are restored. (Safest, default)
+現有的同名檔案會先被移到「還原前備份」資料夾，再放回備份的版本；不會直接蓋掉。	Existing files with the same name are first moved to the "Before restore" folder, then the backup version is put back; nothing is overwritten directly.
+現有的檔案不動，備份的版本另存成帶時間後綴的副本。	Existing files are left alone; the backup version is saved as a copy with a timestamp suffix.
+沒有同名的檔案，不會覆蓋任何東西。	No files share a name, so nothing will be overwritten.
+這是整份還原：資料量可能很大，會寫入很多檔案。建議先還原到「另一個資料夾」確認內容，再自己搬。	This is a full restore: it can be large and write many files. Restore to "Another folder" first to check the contents, then move things yourself.
+我了解，繼續	I understand, continue
+不限	No limit
+略過大於 100 MB	Skip files over 100 MB
+略過大於 1 GB	Skip files over 1 GB
+略過大於 5 GB	Skip files over 5 GB
+文件	Documents
+文件、試算表、簡報	Documents, spreadsheets, presentations
+圖片	Pictures
+照片與圖片	Photos and images
+影片	Videos
+影片檔案（通常很大）	Video files (usually large)
+音樂	Music
+音樂檔案	Music files
+桌面	Desktop
+放在桌面上的檔案	Files on the desktop
+下載	Downloads
+下載資料夾（常常只是暫時的）	Downloads folder (often only temporary)
+瀏覽器與郵件資料	Browser and mail data
+書籤、密碼庫、郵件（快取會自動排除）	Bookmarks, password vault, mail (caches are excluded automatically)
+Pomelo 設定	Pomelo settings
+桌面設定、行事曆等（~/.config/pomelo、~/.local/share/pomelo）	Desktop settings, calendar and more (~/.config/pomelo, ~/.local/share/pomelo)
+系統設定（選用，需要管理員權限）	System settings (optional, needs administrator rights)
+/etc、已安裝套件清單、crontab、系統單元、使用者清單	/etc, installed package list, crontab, system units, user list
+家目錄裡的全部（自動排除快取與垃圾桶）	Everything in your home folder (caches and trash excluded automatically)
+本機的「Backups」資料夾	Local "Backups" folder
+無法開啟計畫	Cannot open the plan
+不能用這個資料夾	This folder cannot be used
+自訂資料夾最多 8 個	At most 8 custom folders
+不能用這個位置	This location cannot be used
+備份什麼	What to back up
+備份到哪裡	Where to back up
+多久備份一次	How often
+確認	Confirm
+不能寫入：請檢查權限，或選別的位置	Not writable: check permissions or choose another location
+空間可能不夠：預估要 %s（含餘量），只剩 %s	Space may not be enough: about %s needed (with margin), only %s left
+備份在同一顆硬碟上，硬碟壞掉就一起不見——最好選外接硬碟或另一台電腦	The backup would be on the same drive, so a drive failure loses both; an external drive or another computer is best
+和要備份的資料在同一顆硬碟上，硬碟壞掉就一起不見	On the same drive as the data to back up, so a drive failure loses both
+這個檔案系統（例如 FAT／exFAT）不支援硬連結與權限：會改用「封存模式」（壓縮成 tar 檔）	This file system (for example FAT/exFAT) does not support hard links and permissions: "archive mode" (compressed tar file) will be used instead
+可以寫入，空間夠	Writable, enough space
+外接硬碟	External drive
+磁碟	Disk
+網路位置	Network location
+本機	This computer
+找不到 pomelo-backup-admin：系統設定的備份需要安裝它	pomelo-backup-admin not found: it must be installed for system settings backups
+計畫已儲存，但無法建立排程：%s\n\n沒有 systemd 使用者服務時，可以把這一行加進 crontab（crontab -e）：\n%s\n\n登入時執行 pomelo-backup --run-all-due 也能補跑錯過的備份。	The plan was saved, but the schedule could not be created: %s\n\nWithout systemd user services, add this line to crontab (crontab -e):\n%s\n\nRunning pomelo-backup --run-all-due at login also catches up on missed backups.
+排程需要手動設定	The schedule needs manual setup
+這個登入工作階段沒有 systemd 使用者服務，所以沒有自動建立排程。\n\n請把這一行加進 crontab（crontab -e）：\n%s\n\n也可以讓登入時執行 pomelo-backup --run-all-due，補跑錯過的備份。	This login session has no systemd user services, so no schedule was created automatically.\n\nAdd this line to crontab (crontab -e):\n%s\n\nYou can also run pomelo-backup --run-all-due at login to catch up on missed backups.
+已儲存，開始第一次備份：%s	Saved; starting the first backup: %s
+已儲存：%s	Saved: %s
+我的備份	My backup
+要備份什麼？	What to back up?
+勾選要保護的東西。右邊的大小是估計值，在背景計算，不會卡住畫面。	Tick what you want to protect. Sizes on the right are estimates, calculated in the background without freezing the window.
+已包含在「整個家目錄」裡	Already included in "Entire home folder"
+找不到這個資料夾	This folder was not found
+需要管理員同意	Administrator approval needed
+估計中…	Estimating...
+自訂資料夾	Custom folders
+＋ 新增資料夾…	+ Add folder...
+移除	Remove
+可以加入任何資料夾；沒有加也沒關係。	You can add any folder; it is fine to add none.
+不備份這些	Do not back up
+快取、垃圾桶、虛擬機與容器的大型映像檔預設不備份（那些請在各自的程式裡備份）	Caches, trash, and large virtual machine and container images are not backed up by default (back those up in their own programs)
+新增排除規則，例如 *.iso 或 node_modules（萬用字元 * ?，不是正規表示式）	Add an exclude rule, for example *.iso or node_modules (wildcards * ?, not regular expressions)
+新增	Add
+這個規則不合法（不能以空白或 + - ! # ; : 開頭）	This rule is not valid (it cannot start with a space or + - ! # ; :)
+還原預設	Restore defaults
+大檔案：	Large files:
+要備份到哪裡？	Where to back up?
+最好是另一顆硬碟（例如外接硬碟）；和資料在同一顆硬碟上，硬碟壞掉時就一起不見。	Another drive is best (for example an external drive); on the same drive as your data, a drive failure loses both.
+%s　可用 %s／共 %s　%s	%s  %s free of %s  %s
+沒有偵測到外接硬碟。插上硬碟之後按「重新偵測」，或選下面的自訂位置。	No external drive detected. Plug one in and click "Detect again", or choose a custom location below.
+重新偵測	Detect again
+選擇其他資料夾…	Choose another folder...
+網路位置請先掛載（SMB、NFS、sshfs）再選它；SSH 目的地目前還不支援。	Mount a network location first (SMB, NFS, sshfs) and then choose it; SSH destinations are not supported yet.
+備份格式	Backup format
+快照（建議）	Snapshot (recommended)
+封存檔（tar＋壓縮）	Archive (tar + compression)
+每次備份是一個完整的資料夾，用檔案管理員就能瀏覽；沒有變的檔案共用硬連結，不佔額外空間。	Each backup is a complete folder you can browse with Files; unchanged files share hard links and use no extra space.
+每次備份壓縮成一個 .tar 檔，可以選擇加密；不需要檔案系統支援硬連結，但每次都是完整備份，比較佔空間。	Each backup is compressed into one .tar file, optionally encrypted; it does not need hard link support, but every backup is a full one and uses more space.
+多久備份一次，保留多久？	How often, and how long to keep?
+時間到會由系統排程自動備份；電腦關機時錯過的，開機後會補跑。	The system schedule backs up automatically when it is time; anything missed while the computer was off runs after startup.
+頻率	Frequency
+每小時	Hourly
+每天	Daily
+每週	Weekly
+每月	Monthly
+手動	Manual
+週一	Mon
+週二	Tue
+週三	Wed
+週四	Thu
+週五	Fri
+週六	Sat
+週日	Sun
+星期	Weekday
+%d 日	Day %d
+每小時的第	Minute of the hour
+%d 分	%d min
+時間	Time
+預設凌晨 2 點，電腦通常沒人用	2 AM by default, when the computer is usually idle
+備份用的外接硬碟插上之後，每 30 分鐘內會偵測到並備份一次（目的地沒接上時會立刻結束，不耗電）。一次插上只備份一次。	After the backup drive is plugged in, it is detected within 30 minutes and backed up once (if the destination is not connected it exits at once and uses no power). Only one backup per plug-in.
+不自動備份，需要時按「立即備份」。很容易忘記，建議選一個頻率。	No automatic backups; click "Back up now" when needed. This is easy to forget, so choosing a frequency is recommended.
+保留多久	Retention
+每天一份，保留最近	One per day, keep the last
+每週一份，保留	One per week, keep
+%d 週	%d weeks
+每月一份，保留	One per month, keep
+%d 月	%d months
+封存模式每份都是完整的壓縮檔，保留 %d 份大約會佔用 %s（沒壓縮前的資料量乘以份數）。	In archive mode every copy is a full compressed file; keeping %d copies takes about %s (uncompressed data size times the number of copies).
+大約會佔用 %s ～ %s：第一份是全部資料，之後只多出有變動的檔案（沒變的共用硬連結）。照每天約 5%% 的檔案有變動估計。	About %s to %s: the first snapshot holds all the data, then only changed files add to it (unchanged files share hard links). Estimated with about 5%% of files changing each day.
+空間不足時，自動刪掉最舊的快照（預設關閉）	When space runs low, delete the oldest snapshots automatically (off by default)
+關閉時，空間不夠就停止備份並通知你，不會動既有的備份。	When off, a backup that does not fit stops and notifies you; existing backups are not touched.
+其他選項	Other options
+只在插電時備份	Back up only when plugged in
+低優先權（不拖慢你正在做的事）	Low priority (does not slow down what you are doing)
+備份後快速驗證（比對檔案數與抽樣內容）	Quick verify after backup (compares file counts and samples contents)
+通知	Notifications
+只在失敗時	Only on failure
+每次都通知	Every time
+不通知	None
+用密碼加密（gpg）	Encrypt with a password (gpg)
+加密只能用在「封存檔」格式（上一步可以選）；也可以把備份放在已加密的硬碟上。	Encryption works only with the "Archive" format (choose it in the previous step); you can also keep backups on an encrypted drive.
+密碼不會存在這台電腦上，每次備份與還原都要你輸入；忘記就無法找回。加密的備份只能手動執行。	The password is not stored on this computer; you must enter it for every backup and restore; if you forget it, it cannot be recovered. Encrypted backups can only be run manually.
+計畫名稱	Plan name
+例如：文件 → 外接硬碟	For example: Documents → external drive
+看一下摘要，沒問題就儲存。之後隨時可以在備份頁修改。	Review the summary and save if it looks right. You can change it any time on the Backup page.
+%s　（%s%s）	%s  (%s%s)
+備份到	Back up to
+格式	Format
+快照（可用檔案管理員瀏覽）	Snapshot (browsable with Files)
+封存檔，加密	Archive, encrypted
+多久一次	How often
+保留	Retention
+最近 %d 天每天一份、%d 週每週一份、%d 個月每月一份	Last %d days daily, %d weeks weekly, %d months monthly
+第一次備份	First backup
+約 %s（依硬碟速度而定；之後只傳有變動的檔案，通常很快）	About %s (depends on drive speed; later backups only transfer changed files and are usually fast)
+1 分鐘內	Under 1 minute
+不備份	Not backed up
+%d 項排除規則%s	%d exclude rules%s
+，並略過大檔案	, skipping large files
+你勾選了「系統設定」：按儲存後會跳出管理員密碼視窗，由 pomelo-backup-admin 安裝每天一次的匯出（只讀 /etc 與套件清單）。不同意的話，這一項就不會有內容，其他備份照常進行。	You ticked "System settings": after you save, an administrator password prompt appears so pomelo-backup-admin can install a once-a-day export (reads only /etc and the package list). If you decline, this item will be empty and the other backups carry on as usual.
+加密的備份只能手動執行（按「立即備份」會問你密碼）。記好密碼：忘記就無法找回。	Encrypted backups can only be run manually ("Back up now" asks for the password). Keep the password safe: if you forget it, it cannot be recovered.
+編輯備份計畫	Edit backup plan
+上一步	Back
+下一步	Next
+請至少選一項要備份的東西	Select at least one thing to back up
+請選一個可以用的備份位置	Choose a usable destination
+只儲存	Save only
+儲存並現在備份第一次	Save and run first backup now
+今天	Today
+明天	Tomorrow
+昨天	Yesterday
+%ld 秒	%ld s
+%ld 分鐘	%ld min
+%ld 小時	%ld h
+自動備份與還原	Automatic backup and restore
+排程：systemd	Schedule: systemd
+排程：手動／cron	Schedule: manual / cron
+不常駐：到時間才執行	Not resident: runs only when due
+計畫代號只能用小寫英文、數字與連字號（最長 32 字）	Plan ID may only use lowercase letters, digits and hyphens (up to 32 characters)
+計畫名稱不能是空的，也不能含換行	The plan name cannot be empty or contain line breaks
+請至少選一個要備份的資料夾	Select at least one folder to back up
+要備份的資料夾太多	Too many folders to back up
+排除規則不合法：%s	Invalid exclude rule: %s
+檔案大小上限不合理	The file size limit is not reasonable
+網路位置要寫成 使用者@主機:/路徑	A network location must be written as user@host:/path
+備份位置：%s	Destination: %s
+掛載點：%s	Mount point: %s
+備份位置必須在掛載點之內	The destination must be inside the mount point
+不認得的備份位置種類	Unknown destination type
+不認得的備份格式	Unknown backup format
+加密只能用在封存模式	Encryption works only in archive mode
+不認得的備份頻率	Unknown backup frequency
+時間不合理	The time is not valid
+星期或日期不合理（每月只能選 1～28 日）	The weekday or day is not valid (monthly allows days 1 to 28 only)
+保留數量不合理	The retention count is not valid
+頻寬限制不合理	The bandwidth limit is not valid
+加密的備份需要你輸入密碼，所以只能手動執行（密碼不會存在電腦上）	Encrypted backups need you to enter a password, so they can only be run manually (the password is not stored on the computer)
+無法建立設定資料夾	Cannot create the settings folder
+無法寫入設定檔	Cannot write the settings file
+計畫代號不合法	The plan ID is not valid
+找不到這個備份計畫	This backup plan was not found
+這個設定檔是比較新的版本，請更新 Pomelo	This settings file is from a newer version; please update Pomelo
+設定檔損壞：代號與檔名不符	Settings file is corrupt: the ID does not match the file name
+設定檔損壞或內容不合法：%s	Settings file is corrupt or invalid: %s
+加密的封存檔需要密碼才能檢查內容（只確認檔案存在）	An encrypted archive needs a password to check its contents (only its existence was confirmed)
+封存檔損壞，無法解壓縮	The archive is corrupt and cannot be extracted
+封存檔完整	The archive is intact
+驗證發現問題：%d 個抽樣檔案與來源不同、少了 %d 個檔案	Verification found problems: %d sampled files differ from the source and %d files are missing
+快速驗證通過：檔案數相符，抽樣 %d 個檔案內容一致	Quick verify passed: file counts match, and %d sampled files have identical contents
+完整驗證：%d 個檔案內容與來源不同、%d 個來源檔案不在快照裡（可能是備份之後來源改過，也可能是快照損壞，請看清單）	Full verify: %d files differ from the source and %d source files are not in the snapshot (the source may have changed since the backup, or the snapshot may be damaged; see the list)
+完整驗證通過：快照與目前的來源完全一致	Full verify passed: the snapshot matches the current source exactly
+無法讀取備份	Cannot read the backup
+無法寫入	Cannot write
+寫入失敗	Write failed
+無法完成	Cannot complete
+無法建立「還原前備份」資料夾	Cannot create the "Before restore" folder
+無法把現有的檔案移到還原前備份	Cannot move the existing file to the before-restore folder
+無法建立資料夾	Cannot create the folder
+無法建立符號連結	Cannot create the symbolic link
+路徑不合法：%s	Invalid path: %s
+快照裡沒有這個項目：%s	This item is not in the snapshot: %s
+路徑跑出快照之外：%s	The path escapes the snapshot: %s
+無法建立暫存資料夾	Cannot create a temporary folder
+這個封存檔有加密，需要密碼	This archive is encrypted and needs a password
+找不到封存檔	Archive not found
+無法解開封存檔（密碼錯誤或檔案損壞）	Cannot extract the archive (wrong password or damaged file)
+無法解開封存檔	Cannot extract the archive
+找不到備份資料夾	Backup folder not found
+快照不是資料夾（或是符號連結），不會刪除	The snapshot is not a folder (or is a symbolic link); it will not be deleted
+路徑不合法	Invalid path
+快照路徑跑出備份資料夾之外，不會刪除	The snapshot path escapes the backup folder; it will not be deleted
+這份快照沒有 Pomelo 備份的標記檔，不會刪除	This snapshot has no Pomelo Backup marker file; it will not be deleted
+無法刪除這份快照	Cannot delete this snapshot
+刪除快照時發生錯誤	An error occurred while deleting the snapshot
+無法建立 systemd 使用者單元資料夾	Cannot create the systemd user unit folder
+無法寫入單元檔	Cannot write the unit file
+無法寫入排程	Cannot write the schedule
+systemctl 無法啟用定時器（這個登入工作階段可能沒有 systemd 使用者服務）	systemctl could not enable the timer (this login session may have no systemd user services)
+備份用的硬碟已經 %ld 天沒有接上	The backup drive has not been connected for %ld days
+「%s」要接上備份位置才會備份。	"%s" needs its destination connected to back up.
+「%s」超過 %d 天沒有成功備份。	"%s" has had no successful backup for more than %d days.
+剛剛	Just now
+%ld 分鐘前	%ld minutes ago
+%ld 小時前	%ld hours ago
+%ld 天前	%ld days ago
+路徑是空的	The path is empty
+必須是完整路徑（以 / 開頭）	Must be a full path (starting with /)
+路徑太長	The path is too long
+不能使用根目錄	The root directory cannot be used
+路徑含有換行或控制字元	The path contains line breaks or control characters
+路徑不能包含「..」	The path cannot contain ".."
+從備份還原此檔案的舊版本…	Restore an older version of this file from backup...

@@ -226,7 +226,7 @@ int main(int argc, char *argv[])
 	if (right < 0) {
 		/* 沒指定位置：放在螢幕右上角 */
 		Display *d = XOpenDisplay(NULL);
-		if (d) { right = DisplayWidth(d, DefaultScreen(d)) - 8; XCloseDisplay(d); }
+		if (d) { right = pm_is_rtl() ? (sound_only ? 300 : 340) + 8 : DisplayWidth(d, DefaultScreen(d)) - 8; XCloseDisplay(d); }   /* RTL：左上角 */
 		else right = 800;
 	}
 	pm_ui_popover(right, top);

@@ -36,6 +36,7 @@ typedef struct {
 	char fw_code[PATH_MAX], fw_fmt[16];
 	int fw_smm;
 	int display, bus, nic, net, sound, boot_cd;   /* net：NET_* */
+	int shutdown_wait;               /* 「關機」送出後等客體多少秒；逾時才提示再試或強制關機（10～600，預設 60） */
 	char ports[128];                 /* NAT 的轉送連接埠：「2222:22 8080:80」（本機:虛擬機器） */
 	char bridge[32];                 /* 橋接：接到這台電腦的哪個橋接器（例如 br0） */
 	char resume[64];                 /* 儲存了狀態：下次開機從這個快照繼續 */
@@ -112,6 +113,7 @@ static void vm_defaults(Vm *v, int os)
 	v->nic = os == OS_WINDOWS ? NIC_E1000E : NIC_VIRTIO;
 	v->net = NET_NAT;
 	v->sound = 1;
+	v->shutdown_wait = 60;
 }
 
 /* ARM64：virt 機型沒有 VGA、IDE、PS/2，一律 VirtIO；韌體只有 UEFI，不做安全開機與 TPM */
@@ -165,11 +167,89 @@ static int vm_load(Vm *v, const char *dir, const char *id)
 		else if (!strcmp(k, "ports")) snprintf(v->ports, sizeof v->ports, "%s", val);
 		else if (!strcmp(k, "sound")) v->sound = i;
 		else if (!strcmp(k, "boot")) v->boot_cd = !strcmp(val, "cdrom");
+		else if (!strcmp(k, "shutdown_wait")) v->shutdown_wait = CLAMP(i, 10, 600);
 		else if (!strcmp(k, "resume")) snprintf(v->resume, sizeof v->resume, "%s", val);
 		else if (!strcmp(k, "created")) v->created = atoll(val);
 	}
 	fclose(f);
 	if (!v->name[0]) snprintf(v->name, sizeof v->name, "%s", id);
+	return 0;
+}
+
+/* 改設定前備份 vm.conf：vm.conf.bak1（最新）～bak5，內容真的有變才備份；輸入框每打一個字就存一次，
+ * 所以 20 秒內只留一份（force＝1 時不管）。用硬連結，不會有「vm.conf 暫時不見」的空窗。newconf＝即將換上去的新檔（內容一樣就不備份） */
+#define CONF_BACKUPS 5
+static void conf_bak_path(const Vm *v, int i, char *out, size_t n)
+{
+	char p[PATH_MAX];
+	vm_file(v, "vm.conf", p, sizeof p);
+	snprintf(out, n, "%s.bak%d", p, i);
+}
+
+static int file_same(const char *a, const char *b)
+{
+	FILE *fa = fopen(a, "r"), *fb = fopen(b, "r");
+	int same = fa && fb;
+	while (same) {
+		char x[4096], y[4096];
+		size_t nx = fread(x, 1, sizeof x, fa), ny = fread(y, 1, sizeof y, fb);
+		if (nx != ny || memcmp(x, y, nx)) same = 0;
+		if (nx == 0) break;
+	}
+	if (fa) fclose(fa);
+	if (fb) fclose(fb);
+	return same;
+}
+
+static void vm_conf_backup(const Vm *v, const char *newconf, int force)
+{
+	char cur[PATH_MAX], b1[PATH_MAX], b2[PATH_MAX];
+	vm_file(v, "vm.conf", cur, sizeof cur);
+	struct stat st;
+	if (stat(cur, &st)) return;
+	if (newconf && file_same(cur, newconf)) return;
+	conf_bak_path(v, 1, b1, sizeof b1);
+	if (!force && !stat(b1, &st) && time(NULL) - st.st_mtime < 20) return;
+	for (int i = CONF_BACKUPS - 1; i >= 1; i--) {
+		conf_bak_path(v, i, b1, sizeof b1);
+		conf_bak_path(v, i + 1, b2, sizeof b2);
+		rename(b1, b2);
+	}
+	conf_bak_path(v, 1, b1, sizeof b1);
+	unlink(b1);
+	if (link(cur, b1)) {   /* 不支援硬連結的檔案系統：複製 */
+		FILE *in = fopen(cur, "r"), *out = fopen(b1, "w");
+		char buf[4096];
+		size_t n;
+		while (in && out && (n = fread(buf, 1, sizeof buf, in)) > 0) fwrite(buf, 1, n, out);
+		if (in) fclose(in);
+		if (out) fclose(out);
+	}
+}
+
+/* 還原最近一份備份（還原前現在的設定也會變成備份，可以再還原回來）；回傳 0 = 成功 */
+static int vm_conf_restore(Vm *v)
+{
+	char b1[PATH_MAX], cur[PATH_MAX], tmp[PATH_MAX + 8];
+	conf_bak_path(v, 1, b1, sizeof b1);
+	if (access(b1, R_OK)) return -1;
+	vm_file(v, "vm.conf", cur, sizeof cur);
+	snprintf(tmp, sizeof tmp, "%s.tmp", cur);
+	FILE *in = fopen(b1, "r"), *out = in ? fopen(tmp, "w") : NULL;
+	if (!out) { if (in) fclose(in); return -1; }
+	char buf[4096];
+	size_t n;
+	while ((n = fread(buf, 1, sizeof buf, in)) > 0) fwrite(buf, 1, n, out);
+	fclose(in);
+	if (fclose(out)) { unlink(tmp); return -1; }
+	vm_conf_backup(v, tmp, 1);   /* 現在的內容放進 bak1（原本的 bak1 往後挪；內容就是剛複製的那份，不會遺失） */
+	if (rename(tmp, cur)) return -1;
+	int st = v->state;
+	char id[32], dir[PATH_MAX];
+	snprintf(id, sizeof id, "%s", v->id);
+	snprintf(dir, sizeof dir, "%s", v->dir);
+	if (vm_load(v, dir, id)) return -1;
+	v->state = st;
 	return 0;
 }
 
@@ -197,9 +277,11 @@ static int vm_save(const Vm *v)
 	        v->bus == BUS_SATA ? "sata" : "virtio", v->nic == NIC_E1000E ? "e1000e" : "virtio");
 	fprintf(f, "network = %s\nports = %s\nbridge = %s\nsound = %d\nboot = %s\n",
 	        v->net == NET_BRIDGE ? "bridge" : v->net == NET_NAT ? "nat" : "none", ports, v->bridge, v->sound, v->boot_cd ? "cdrom" : "disk");
+	if (v->shutdown_wait != 60) fprintf(f, "shutdown_wait = %d\n", v->shutdown_wait);
 	if (v->resume[0]) fprintf(f, "resume = %s\n", v->resume);
 	fprintf(f, "created = %lld\n", v->created);
 	if (fclose(f)) { unlink(tmp); return -1; }
+	vm_conf_backup(v, tmp, 0);
 	return rename(tmp, path);
 }
 
@@ -627,6 +709,16 @@ static int qmp_simple(const Vm *v, const char *exec)
 	return ok ? 0 : -1;
 }
 
+/* 送出「關機」（ACPI 電源鍵）。暫停中的客體收不到電源鍵，先讓它繼續跑；回傳 0 = 成功送出 */
+static int qmp_powerdown(const Vm *v)
+{
+	char *r = qmp_call(v, "{\"execute\":\"query-status\"}", 2000);
+	int paused = r && strstr(r, "\"running\": false");
+	free(r);
+	if (paused) qmp_simple(v, "cont");
+	return qmp_simple(v, "system_powerdown");
+}
+
 /* ------------------------------------------------------------------ */
 /* 執行狀態                                                             */
 /* ------------------------------------------------------------------ */
@@ -652,6 +744,65 @@ static pid_t vm_pid(const Vm *v)
 	cmd[n] = 0;
 	vm_run(v, "ctl.sock", sock, sizeof sock);
 	return strstr(cmd, sock) ? (pid_t)pid : 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* 設定欄位的檢查（建立後改光碟、改硬碟位置用）                             */
+/* ------------------------------------------------------------------ */
+
+static int same_file(const char *a, const char *b)
+{
+	struct stat x, y;
+	return !stat(a, &x) && !stat(b, &y) && x.st_dev == y.st_dev && x.st_ino == y.st_ino;
+}
+
+/* 光碟映像：存在、是一般檔案、讀得到、不是空的。副檔名不是 .iso／.img 只提醒（warn）不擋。回傳 0 = 可以用 */
+static int vm_check_iso(const char *path, char *err, size_t en, char *warn, size_t wn)
+{
+	struct stat st;
+	if (warn && wn) warn[0] = 0;
+	if (!path[0]) return 0;
+	if (stat(path, &st)) { snprintf(err, en, "%s：%s", _("找不到這個光碟檔案"), path); return -1; }
+	if (!S_ISREG(st.st_mode)) { snprintf(err, en, "%s", _("這不是一般的檔案（光碟映像要是 .iso 檔）")); return -1; }
+	if (access(path, R_OK)) { snprintf(err, en, "%s", _("沒有權限讀這個光碟檔案")); return -1; }
+	if (st.st_size < 2048) { snprintf(err, en, "%s", _("這個檔案太小，不像是光碟映像")); return -1; }
+	size_t l = strlen(path);
+	int okext = (l > 4 && !strcasecmp(path + l - 4, ".iso")) || (l > 4 && !strcasecmp(path + l - 4, ".img"));
+	if (!okext && warn && wn) snprintf(warn, wn, "%s", _("副檔名不是 .iso 或 .img，請確認選對檔案。"));
+	return 0;
+}
+
+/* 硬碟映像：存在、一般檔案、可讀寫、qemu-img 認得格式、不是別台虛擬機器（或自己的光碟）正在用的檔案。
+ * 回傳 0 = 可以用，ii 是格式與大小 */
+static int vm_check_disk(const Vm *self, const char *path, ImgInfo *ii, char *err, size_t en)
+{
+	struct stat st;
+	if (!path[0] || stat(path, &st)) { snprintf(err, en, "%s：%s", _("找不到這個硬碟檔案"), path); return -1; }
+	if (!S_ISREG(st.st_mode) && !S_ISBLK(st.st_mode)) { snprintf(err, en, "%s", _("這不是硬碟映像檔")); return -1; }
+	if (access(path, R_OK | W_OK)) { snprintf(err, en, "%s", _("沒有權限讀寫這個硬碟檔案（需要可讀可寫）")); return -1; }
+	if (self->iso[0] && same_file(self->iso, path)) { snprintf(err, en, "%s", _("這個檔案已經當成光碟在用了")); return -1; }
+	for (int i = 0; i < nvms; i++) {
+		if (!strcmp(vms[i].id, self->id)) continue;
+		char other[PATH_MAX];
+		vm_disk(&vms[i], other, sizeof other);
+		if (same_file(other, path)) { snprintf(err, en, _("這個硬碟檔案已經是「%s」的硬碟了，兩台一起用會把資料弄壞"), vms[i].name); return -1; }
+	}
+	ImgInfo tmp;
+	if (!ii) ii = &tmp;
+	if (img_info(path, ii)) { snprintf(err, en, "%s", _("讀不出硬碟格式（不是 QEMU 認得的映像檔，或還沒安裝 QEMU）")); return -1; }
+	return 0;
+}
+
+/* 在 dir 底下找不到放得下 need 位元組的空間 */
+static unsigned long long path_free(const char *path)
+{
+	char d[PATH_MAX];
+	snprintf(d, sizeof d, "%s", path);
+	char *sl = strrchr(d, '/');
+	if (sl && sl != d) *sl = 0;
+	struct statvfs sv;
+	if (statvfs(d, &sv)) return 0;
+	return (unsigned long long)sv.f_bavail * sv.f_frsize;
 }
 
 static void vm_refresh(Vm *v)

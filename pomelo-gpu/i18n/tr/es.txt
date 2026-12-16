@@ -1,0 +1,342 @@
+1|Temperatura demasiado alta
+2|Ahora %.0f °C, se alcanzaron al menos %d °C
+3|Una GPU demasiado caliente se reduce la velocidad sola, puede bloquearse en casos graves, y el calor prolongado acorta su vida útil.
+4|Primero reduzca la carga (cierre los cálculos innecesarios). Limpie el polvo de la caja y los ventiladores, compruebe que giran y que hay buena ventilación; eleve el portátil.
+5|Temperatura alta
+6|Ahora %.0f °C, por encima de %d °C
+7|Con temperatura alta la GPU puede empezar a reducir su velocidad y el rendimiento empeora.
+8|Revise la ventilación de la caja y los ventiladores y limpie el polvo; en trabajos largos a plena carga limite la potencia o mejore la refrigeración.
+9|Memoria de vídeo casi llena
+10|%.0f %% usado, por encima de %d %%
+11|Cuando se agota la memoria de vídeo, los programas dan errores «out of memory» o se cierran a la fuerza, y la pantalla puede congelarse.
+12|Abra la página «Procesos», busque el programa que más usa y ciérrelo; o descargue los modelos que no necesite en la página «Modelos de IA»; use un modelo más pequeño, menor resolución o menor tamaño de lote.
+13|Uso alto de memoria de vídeo
+14|Cargar un modelo más o iniciar un trabajo grande podría no caber ya.
+15|Observe qué programas y modelos la usan (páginas «Procesos» y «Modelos de IA») y cierre lo que no necesite.
+16|Reducida por sobrecalentamiento
+17|El controlador informa: %s
+18|La GPU baja sus frecuencias por sí misma para enfriarse, por lo que el rendimiento de cálculo y de juegos cae notablemente.
+19|Mejore la refrigeración (polvo, ventiladores, flujo de aire); si persiste, ajuste la curva de ventiladores o baje el límite de potencia (esta herramienta solo lee, no cambia nada).
+20|Reducida por el límite de potencia
+21|El consumo llegó a su límite y las frecuencias se mantienen bajas; es habitual a plena carga de cálculo, pero si no lo esperaba, revise la fuente de alimentación y los ajustes.
+22|Compruebe que la fuente y los cables de alimentación estén bien conectados; si el límite no es intencionado, revíselo con las herramientas oficiales de NVIDIA (esta herramienta nunca lo cambia).
+23|Ventilador parado pero temperatura alta
+24|Ventilador 0 RPM, temperatura %.0f °C
+25|Un ventilador parado con mucho calor significa que la GPU puede sobrecalentarse muy rápido.
+26|Compruebe que el ventilador no esté bloqueado ni el conector suelto; si está averiado, detenga de inmediato las cargas altas y repárelo o sustitúyalo.
+27|Errores ECC en la memoria de vídeo
+28|Errores no corregibles hasta ahora: %.0f
+29|Los errores ECC indican que la memoria de vídeo puede estar defectuosa y que los resultados de cálculo pueden no ser fiables.
+30|Reinicie y observe si el número sigue creciendo; si es así, contacte con el proveedor para una prueba de hardware o un reemplazo.
+31|Ancho de PCIe reducido
+32|Ahora x%.0f, máximo x%d
+33|Un enlace PCIe más estrecho ralentiza las transferencias; causas habituales: tarjeta mal insertada o problema de la ranura.
+34|Apague, vuelva a insertar la tarjeta y asegúrese de que esté en una ranura conectada directamente a la CPU; si persiste, consulte el manual de la placa base.
+35|Hay una GPU NVIDIA pero no se ha cargado ningún controlador
+36|%s
+37|Sin controlador, la GPU no se puede usar para cálculo ni para aceleración 3D completa, y no se pueden leer el uso ni la temperatura.
+38|La página «Ayuda de controladores» muestra el método oficial de instalación de cada distribución (el controlador propietario de NVIDIA no es software libre; instalarlo o no es decisión suya).
+39|Usando el controlador libre nouveau
+40|nouveau no puede mostrar toda la información de uso, rinde menos y no puede ejecutar CUDA.
+41|Para tener todas las funciones, la página «Ayuda de controladores» explica cómo instalar el controlador oficial de NVIDIA (software propietario, decisión suya).
+42|No se puede comunicar con el controlador de NVIDIA
+43|El controlador no funciona bien, así que no se pueden leer el uso ni el estado de la GPU y los programas de cálculo no pueden ejecutarse.
+44|Causas habituales: el módulo del controlador no se reconstruyó tras actualizar el kernel, Secure Boot bloquea el módulo sin firmar, o las versiones del controlador y la biblioteca difieren (reinicie tras actualizar). Vea los comandos de comprobación en «Ayuda de controladores».
+45|GPU perdida
+46|La GPU ha desaparecido del sistema (GPU has fallen off the bus), normalmente un problema de hardware o de alimentación.
+47|Reinicie; si sigue ocurriendo, revise los cables de alimentación, la ranura y la refrigeración, y busque errores Xid en dmesg.
+48|Se detectó %s, pero no hay controlador NVIDIA cargado
+49|%s usa nouveau
+50|nvidia-smi no puede comunicarse con el controlador
+51|(No se detectó ninguna GPU NVIDIA; puede que solo queden paquetes del controlador)
+52|No se detectó ninguna GPU
+53|%d GPU funcionan con normalidad
+54|%s (GPU %d)
+55|Problema: %s
+56|Requiere atención: %s
+57|Gráficos integrados
+58|Gráficos virtuales
+59|GPU dedicada
+60|Informado por el servicio
+61|De la línea de comandos
+62|Inferido
+63|Probablemente cabe
+64|No cabe en una GPU, quizá repartido entre varias
+65|Probablemente no cabe (requiere descarga a la CPU)
+66|Desconocido
+67|Usando el controlador libre nouveau: no hay información de uso completa y el rendimiento es menor
+68|Sin controlador cargado, solo se puede mostrar el modelo
+69|Solo nombre y frecuencias; uso estimado por RC6/fdinfo; la memoria de vídeo se comparte con el sistema
+70|GPU de una máquina virtual, sin datos de uso
+71|Solo nombre y controlador, sin datos de uso
+72|Compartida con el sistema
+73|Origen de los datos
+74|Controlador NVIDIA
+75|%d GPU, memoria de vídeo %s / %s, potencia total %.0f W
+76|No se puede comunicar con el controlador
+77|Uso
+78|Memoria de vídeo
+79|Temperatura
+80|Ventilador
+81|Potencia
+82|Frecuencia
+83|Memoria
+84|Estado de rendimiento
+85|Motivo de la reducción
+86|Pantallas conectadas
+87|Alertas:
+88|Cargados ahora: %d modelos, ocupan %s de memoria de vídeo
+89|Desconocido
+90|Se necesitan permisos de administrador para ver todos los procesos
+91|Nombre
+92|Usuario
+93|Tipo
+94|Contenedor / servicio
+95|Cálculo + gráficos
+96|Gráficos
+97|Cálculo
+98|Ningún proceso usa una GPU
+99|Cargados:
+100|No se detectaron modelos cargados
+101|Instalados:
+102|No se encontraron modelos instalados
+103|pomelo-gpu — monitor de GPU (solo lectura)
+104|Códigos de salida: 0 normal, 1 alertas, 2 problemas, 3 sin GPU
+105|Opción desconocida
+106|Uso de la GPU
+107|Controlador de memoria
+108|Frecuencia gráfica
+109|Resumen
+110|Procesos
+111|Modelos de IA
+112|Ayuda de controladores
+113|Ajustes
+114|Copiado
+115|Integrada
+116|Virtual
+117|Dedicada
+118|Monitor de GPU
+119|Uso · temperatura · modelos de IA
+120|En pausa
+121|Actualizando…
+122|Problema
+123|Atención
+124|Correcto
+125|Abrir ayuda de controladores
+126|Sin datos
+127|Reducida
+128|Copiar resumen
+129|Ver detalles
+130|Actualizar
+131|Reanudar muestreo
+132|Pausar muestreo
+133|Ajustes…
+134|Leyendo datos de la GPU…
+135|Potencia total
+136|Modelos cargados
+137|Comprobando el controlador de NVIDIA (nvidia-smi)…
+138|Ver procesos
+139|Ver modelos de IA
+140|Ver detalles y tendencia
+141|Recomendaciones
+142|Por qué importa
+143|Qué hacer
+144|Cargando…
+145|nvidia-smi está instalado pero no puede comunicarse con el controlador, y no se detectó otra GPU.
+146|No se detectó ninguna GPU. Si es una máquina virtual, puede que no proporcione ninguna.
+147|Se necesitan permisos de administrador para ver todos los procesos (en la página «Procesos» puede verlos con permisos de administrador)
+148|hace 60 s
+149|hace 10 min
+150|Ahora
+151|Recopilando datos…
+152|Nada que dibujar (elija una métrica abajo)
+153|hace %d min
+154|hace %d s
+155|Exportar CSV
+156|Exportado a %s
+157|Error al exportar
+158|Exportar imagen
+159|‹ Resumen
+160|Últimos 60 segundos
+161|Últimos 10 minutos
+162|Exportar PNG
+163|Reanudar
+164|Pausar
+165|Media
+166|Máx.
+167|Todos los campos
+168|Modelo
+169|Fabricante
+170|Controlador
+171|CUDA (compatible con el controlador)
+172|Capacidad de cálculo
+173|Dirección PCI
+174|Versión de VBIOS
+175|Dispositivo DRM
+176|libre
+177|GTT (memoria del sistema)
+178|Uso del codificador
+179|Uso del decodificador
+180|Velocidad del ventilador
+181|Límite de potencia
+182|Límite de frecuencia gráfica
+183|Frecuencia SM
+184|Frecuencia de memoria
+185|Límite de frecuencia de memoria
+186|Caudal PCIe
+187|Activado
+188|Desactivado
+189|Errores ECC no corregibles
+190|Ninguno
+191|Nota
+192|Instancias MIG
+193|Procesos que usan esta GPU
+194|Ningún proceso usa esta GPU
+195|Cancelar
+196|¿Cerrar %s (PID %d)?\n\nEl programa recibe una solicitud de cierre (SIGTERM) y puede guardar sus datos antes de salir.
+197|¿Forzar el cierre de %s (PID %d)?\n\nLo detiene de inmediato (SIGKILL); se perderán los datos sin guardar.
+198|Cerrar
+199|Forzar cierre
+200|Confirme otra vez: forzar el cierre puede perder datos. ¿Seguro?
+201|Sí, forzar cierre
+202|Enviado
+203|Este proceso pertenece a otra persona (o al sistema). Se necesitan permisos de administrador y solo se cerrará tras autenticarse. ¿Continuar?
+204|Usar permisos de administrador
+205|Enviado (esperando la autenticación de administrador)
+206|Procesos que usan una GPU (NVIDIA por el controlador, AMD/Intel por /proc fdinfo)
+207|Mostrando solo
+208|Leído con permisos de administrador (solo PID, nombre y memoria de vídeo)
+209|Esperando autenticación…
+210|Ver con permisos de administrador
+211|Proporción
+212|Copiar PID
+213|Copiar línea de comandos
+214|Cerrar proceso…
+215|Forzar cierre…
+216|Ver en el monitor del sistema
+217|Ver su contenedor
+218|Quitar filtro
+219|Mostrar solo este proceso
+220|Ningún proceso coincide
+221|Ahora mismo ningún proceso usa una GPU
+222|Vista de administrador (solo PID, nombre y memoria de vídeo)
+223|Cargados ahora: %d modelos (uso de memoria de vídeo desconocido)
+224|Ollama: en ejecución
+225|Ollama: servicio iniciado pero no responde
+226|Ollama: instalado, no iniciado
+227|No se detectó el servicio Ollama; solo se consulta este equipo (127.0.0.1 y sockets UNIX), nunca se escanea la red
+228|Detectando…
+229|En la GPU
+230|Residente
+231|Se descarga en %ld min
+232|Se descarga en %ld s
+233|Descargar
+234|¿Descargar %s?\n\nEsto pide a Ollama que lo quite de la memoria de vídeo (keep_alive=0); los archivos del modelo no se borran.
+235|Descargado
+236|Copiar ruta
+237|Copiar nombre
+238|Mostrar en el gestor de archivos
+239|Instalados (sin cargar): %d
+240|No se encontraron modelos instalados (Ollama, Hugging Face, carpetas .gguf, LM Studio)
+241|La estimación es aproximada: tamaño del modelo más un 10 %  y 512 MiB de margen para la caché KV, comparado con la memoria de vídeo libre ahora; la necesidad real depende también de la longitud de contexto y del tamaño de lote.
+242|Todo es de solo lectura: solo se leen nombres y tamaños de archivo, nunca el contenido de los modelos, y nunca se cargan ni borran modelos. La detección solo habla con este equipo (127.0.0.1 y sockets UNIX) con 1 segundo de tiempo límite.
+243|Copiar comandos
+244|El controlador de NVIDIA está bien, o este equipo no tiene GPU NVIDIA. Abajo hay comandos de comprobación por si los necesita.
+245|Este equipo
+246|Métodos oficiales de instalación por distribución
+247|Secure Boot: %s
+248|Activado
+249|Desactivado
+250|Comandos de comprobación (solo texto, nunca se ejecutan automáticamente)
+251|El controlador propietario de NVIDIA no es software libre: Pomelo no lo incluye, empaqueta ni descarga, y nunca lo instala automáticamente; instalarlo o no es decisión suya. Los comandos son solo para copiar y este programa nunca los ejecuta.
+252|Muestreo
+253|Intervalo de muestreo
+254|Automático: primero NVML (eficiente), nvidia-smi si falta o falla
+255|Automático
+256|Solo NVML
+257|Solo nvidia-smi
+258|Umbrales de alerta
+259|Temperatura: atención (naranja)
+260|Temperatura: crítica (rojo)
+261|Memoria de vídeo: atención (naranja)
+262|Memoria de vídeo: crítica (rojo)
+263|Elementos sobre los que avisar
+264|Notificaciones
+265|Avisar con una notificación de escritorio ante alertas
+266|La misma alerta se notifica una vez cada 30 minutos; solo se comprueba con la ventana abierta
+267|Comprobar también periódicamente con la ventana cerrada (opcional)
+268|Escanear puertos habituales de servicios de IA locales
+269|8000, 8080, 1234, 5000, 7860; por defecto solo se consulta Ollama y los puertos de procesos conocidos
+270|Permitir gestionar modelos de Ollama
+271|El botón «Descargar» solo aparece con esto activado (con confirmación; nunca se ofrece borrar)
+272|Carpetas de modelos adicionales
+273|Separe varias con dos puntos
+274|Este programa es totalmente de solo lectura: nunca cambia la velocidad de los ventiladores, el límite de potencia ni las frecuencias, y todos los datos se quedan en este equipo sin enviarse nunca.
+275|No se detectó ninguna GPU.
+276|Si es una máquina virtual puede que no proporcione GPU; en un equipo físico compruebe que la tarjeta esté bien insertada y ejecute lspci | grep -i vga.
+277|Usando el controlador libre nouveau: no hay información de uso completa y el rendimiento es menor.
+278|Se detectó %s, pero el controlador de NVIDIA aún no está instalado (el controlador incluye nvidia-smi).
+279|Causas posibles:
+280|El controlador de NVIDIA no está instalado
+281|Usando el controlador libre nouveau (sin información de uso completa)
+282|DKMS no reconstruyó el módulo del controlador tras actualizar el kernel
+283|Secure Boot bloquea el módulo del kernel sin firmar
+284|El controlador propietario de NVIDIA no es software libre; Pomelo no lo incluye, descarga ni instala automáticamente, y instalarlo o no es decisión suya. Abajo están los métodos oficiales de instalación por distribución, solo como comandos para copiar; no se ejecuta nada automáticamente.
+285|Se necesita reiniciar después de instalar.
+286|o elegir una versión
+287|versión
+288|Repositorio oficial de Ubuntu (restricted)
+289|Primero active contrib / non-free / non-free-firmware en las fuentes de software
+290|Repositorio non-free de Debian (hay que activarlo primero)
+291|RPM Fusion es un repositorio de terceros
+292|RPM Fusion nonfree (repositorio de terceros)
+293|Repositorio CUDA oficial de NVIDIA (repositorio de terceros; también sirve kmod-nvidia de ELRepo)
+294|Repositorio CUDA oficial de NVIDIA o ELRepo (repositorio de terceros)
+295|Instale el controlador de NVIDIA siguiendo la documentación oficial de su distribución
+296|Secure Boot está activado: la instalación pide una contraseña; en el próximo reinicio elija «Enroll MOK» en la pantalla azul e introduzca esa contraseña para que el módulo del controlador pueda cargarse.
+297|Se detectó %s y nvidia-smi (%s), pero no puede comunicarse con el controlador.
+298|nvidia-smi (%s) está instalado pero no puede comunicarse con el controlador; no se encontró ninguna GPU NVIDIA entre los dispositivos PCI de este equipo, quizá sean paquetes del controlador sobrantes.
+299|Mensaje de nvidia-smi:
+300|El módulo del controlador no está cargado (pruebe a reiniciar primero)
+301|Secure Boot bloquea el módulo del kernel sin firmar (hace falta registrar MOK)
+302|Las versiones del controlador y del kernel o la biblioteca difieren (no se reinició tras actualizar)
+303|El controlador libre nouveau entra en conflicto con el propietario
+304|Secure Boot está activado; lo más probable es que el módulo no esté firmado o el MOK no esté registrado.
+305|El servicio no responde, determinado por la línea de comandos
+306|Determinado por el nombre del proceso, no se encontró archivo de modelo
+307|Carpeta
+308|NVML_ERROR_DRIVER_NOT_LOADED: el controlador de NVIDIA no está cargado
+309|NVML_ERROR_LIB_RM_VERSION_MISMATCH: las versiones del controlador y de la biblioteca difieren (normalmente no se reinició tras actualizar)
+310|Falló la inicialización de NVML
+311|No se encontró libnvidia-ml.so.1
+312|A la biblioteca le falta nvmlInit
+313|Demasiadas GPU
+314|Este proceso no se puede finalizar
+315|Sin permiso (los procesos de otros usuarios requieren permisos de administrador)
+316|El proceso ya no existe
+317|No se encontró nvidia-smi
+318|nvidia-smi no devolvió datos de GPU
+319|nvidia-smi agotó el tiempo (sin respuesta)
+320|nvidia-smi fue interrumpido
+321|Reducción térmica por hardware
+322|Reducción térmica por software
+323|Reducción por freno de potencia
+324|Reducción por hardware
+325|Frecuencias de aplicación fijadas
+326|Sync boost
+327|Ajuste de frecuencia de pantalla
+328|GPU
+329|Uso de la GPU, memoria de vídeo, temperatura y modelos de IA
+330|Abrir el monitor de GPU
+331|%s: memoria de vídeo usada al %.0f %%
+332|%s: uso de la GPU %.0f %%
+333|Temperatura de la GPU %.0f °C
+334|%s: el controlador informa de una reducción por %s
+335|sobrecalentamiento
+336|La memoria de vídeo de la GPU está casi llena (%2$.0f %% usado)
+337|Cuando la memoria de vídeo escasea, los programas que usan la GPU (pantalla, juegos, modelos de IA) se ralentizan o fallan. Abra el monitor de GPU para ver qué programas o modelos de IA la usan y cierre lo que no necesite.
+338|Abrir el monitor de GPU
+339|La GPU está a plena carga (uso %2$.0f %%)
+340|Un programa está usando la GPU por completo, por lo que la pantalla y otros programas de GPU pueden ralentizarse. Abra el monitor de GPU para ver cuál es.
+341|La GPU se redujo por sobrecalentamiento o por el límite de potencia
+342|La GPU baja sus frecuencias para enfriarse o limitar la potencia, por lo que el rendimiento de cálculo y gráfico cae notablemente. Revise la refrigeración (polvo, ventiladores, flujo de aire); el límite de potencia lo fijan el controlador o los ajustes.

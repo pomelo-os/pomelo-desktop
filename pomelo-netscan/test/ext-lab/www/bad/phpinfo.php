@@ -1,0 +1,1 @@
+<html><body><h1>phpinfo()</h1>PHP Version 5.6.40</body></html>

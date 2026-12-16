@@ -1,0 +1,11 @@
+NfilterPOMELO_VPN_IN
+AfilterPOMELO_VPN_IN-pudp--dport1194-jACCEPT
+AfilterPOMELO_VPN_IN-itun+-s10.8.0.0/24-jACCEPT
+JfilterINPUTPOMELO_VPN_IN
+NfilterPOMELO_VPN_FWD
+AfilterPOMELO_VPN_FWD-itun+-s10.8.0.0/24!-otun+-jACCEPT
+AfilterPOMELO_VPN_FWD-otun+-d10.8.0.0/24-mconntrack--ctstateRELATED,ESTABLISHED-jACCEPT
+JfilterFORWARDPOMELO_VPN_FWD
+NnatPOMELO_VPN_NAT
+AnatPOMELO_VPN_NAT-s10.8.0.0/24!-otun+-jMASQUERADE
+JnatPOSTROUTINGPOMELO_VPN_NAT

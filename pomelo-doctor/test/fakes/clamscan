@@ -1,0 +1,8 @@
+#!/bin/sh
+# 假的 clamscan（測試病毒掃描畫面用，不需要安裝 ClamAV）：最後一個參數是資料夾；
+# 內容有 POMELO-FAKE-VIRUS 或 EICAR 測試字串的算找到，其他檔案算 OK；每個檔案睡一下，畫面才看得到進度
+for d; do :; done
+find "$d" -type f | sort | while IFS= read -r f; do
+	if grep -q -e 'POMELO-FAKE-VIRUS' -e 'EICAR-STANDARD-ANTIVIRUS-TEST-FILE' "$f" 2>/dev/null; then echo "$f: Win.Test.EICAR_HDB-1 FOUND"; else echo "$f: OK"; fi
+	sleep ${FAKE_CLAM_DELAY:-0.05}
+done

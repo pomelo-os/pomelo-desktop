@@ -397,6 +397,7 @@ static void draw_to(cairo_t *cr)
 	cairo_paint(cr);
 
 	Rect m = mons[pmon];
+	if (pm_is_rtl()) { cairo_translate(cr, 2 * m.x + m.w, 0); cairo_scale(cr, -1, 1); }   /* RTL：以主螢幕為軸鏡射（字與圖片由 libpomelo 翻回來） */
 	double cx = m.x + m.w / 2.0, k = MIN(m.w / 1440.0, m.h / 900.0);
 	if (k < 0.75) k = 0.75;
 	if (k > 1.6) k = 1.6;
@@ -705,6 +706,7 @@ static int in(Box b, int x, int y) { return b.w > 0 && x >= b.x && x < b.x + b.w
 /* 點了哪裡（全域座標）：X 與原生共用 */
 static void click(int x, int y, int btn)
 {
+	if (pm_is_rtl()) x = 2 * mons[pmon].x + mons[pmon].w - x;   /* 畫面以主螢幕為軸鏡射 */
 	if (btn != 1 || ok_at) return;
 	int n = nusers + (conf_show_other == 1 || nusers == 0 ? 1 : 0);
 	for (int i = 0; i < n; i++) if (in(box_users[i], x, y)) { select_user(i); return; }

@@ -1,0 +1,16 @@
+[Desktop Entry]
+Name=Screenshot
+Name[zh_TW]=螢幕截圖
+Name[zh_CN]=屏幕截图
+Name[ja]=スクリーンショット
+Name[ko]=스크린샷
+GenericName=Screenshot and Screen Recording
+GenericName[zh_TW]=螢幕截圖與錄影
+Comment=截取螢幕、視窗或選取範圍，或錄下螢幕畫面
+Comment[en]=Capture the screen, a window or a selection, or record the screen
+Keywords=screenshot;screen;capture;record;video;截圖;螢幕;錄影;擷取;
+Exec=pomelo-screenshot
+Icon=pomelo-screenshot
+Type=Application
+Categories=Utility;Graphics;
+StartupWMClass=pomelo-screenshot

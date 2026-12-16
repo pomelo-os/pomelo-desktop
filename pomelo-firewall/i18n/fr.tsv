@@ -1,0 +1,710 @@
+# pomelo-firewall Français 翻譯（原文	譯文）
+Telnet 沒有加密，密碼會用明碼在網路上傳送。	Telnet n'est pas chiffré ; les mots de passe circulent en clair sur le réseau.
+改用 SSH（22 埠）；若一定要用，只允許特定 IP。	Utilisez plutôt SSH (port 22) ; si c'est indispensable, n'autorisez que des IP précises.
+FTP 沒有加密，帳號密碼與檔案都能被旁人看到。	FTP n'est pas chiffré ; identifiants, mots de passe et fichiers sont visibles par les autres.
+改用 SFTP（走 SSH）或 FTPS；若一定要用，只允許特定網段。	Utilisez plutôt SFTP (via SSH) ou FTPS ; si c'est indispensable, n'autorisez que des sous-réseaux précis.
+TFTP 完全沒有認證，任何人都能讀寫檔案。	TFTP n'a aucune authentification ; n'importe qui peut lire et écrire des fichiers.
+除非在開機安裝網路中，否則請關閉；需要時只允許特定 IP。	Désactivez-le sauf sur un réseau d'installation par démarrage réseau ; si nécessaire, n'autorisez que des IP précises.
+rsh、rlogin 是過時且不安全的遠端登入，沒有加密。	rsh et rlogin sont des connexions à distance obsolètes et peu sûres, sans chiffrement.
+改用 SSH，並關閉這個埠。	Utilisez plutôt SSH et fermez ce port.
+SMB（檔案分享）暴露在網路上是勒索軟體與漏洞攻擊最常見的入口。	SMB (partage de fichiers) exposé au réseau est la porte d'entrée la plus courante des rançongiciels et des exploits.
+只允許區網（例如 192.168.0.0/16）或特定 IP，不要對全網開放。	N'autorisez que le réseau local (p. ex. 192.168.0.0/16) ou des IP précises ; ne l'ouvrez pas à tout le monde.
+NetBIOS 是舊式檔案分享，常被用來探測與攻擊。	NetBIOS est un ancien partage de fichiers, souvent utilisé pour le repérage et les attaques.
+只允許區網，或直接關閉。	N'autorisez que le réseau local, ou fermez-le simplement.
+RDP 是被暴力破解與漏洞攻擊最多的服務之一。	RDP est l'un des services les plus visés par la force brute et les exploits.
+只允許特定 IP 或透過 VPN 連線；不要對全網開放。	N'autorisez que des IP précises ou passez par un VPN ; ne l'ouvrez pas à tout le monde.
+VNC 的加密與認證通常很弱。	Le chiffrement et l'authentification de VNC sont généralement faibles.
+只允許特定 IP，或改走 SSH 隧道／VPN。	N'autorisez que des IP précises, ou utilisez plutôt un tunnel SSH ou un VPN.
+資料庫直接對全網開放，會被暴力破解與掃描。	Une base de données ouverte à tout le monde sera attaquée par force brute et scannée.
+只允許應用程式主機的 IP 或區網；不要對全網開放。	N'autorisez que l'IP de l'hôte applicatif ou le réseau local ; ne l'ouvrez pas à tout le monde.
+只允許應用程式主機的 IP 或區網。	N'autorisez que l'IP de l'hôte applicatif ou le réseau local.
+MongoDB 對全網開放且沒設密碼，是資料外洩最常見的原因。	MongoDB ouvert à tout le monde sans mot de passe est la cause la plus fréquente de fuites de données.
+只允許應用程式主機的 IP，並確認有開啟認證。	N'autorisez que l'IP de l'hôte applicatif et vérifiez que l'authentification est activée.
+Redis 預設沒有密碼，對全網開放等於讓別人控制你的主機。	Redis n'a pas de mot de passe par défaut ; ouvert à tout le monde, il laisse les autres prendre le contrôle de votre hôte.
+只允許本機或特定 IP。	N'autorisez que la machine locale ou des IP précises.
+Elasticsearch 對全網開放常導致資料被讀取或刪除。	Elasticsearch ouvert à tout le monde entraîne souvent la lecture ou la suppression des données.
+只允許特定 IP，並開啟認證。	N'autorisez que des IP précises et activez l'authentification.
+MQTT 預設沒有加密，裝置資料與控制指令可能被看到或竄改。	MQTT n'est pas chiffré par défaut ; les données et commandes des appareils peuvent être vues ou altérées.
+改用 8883（TLS），或只允許區網／特定 IP。	Utilisez 8883 (TLS), ou n'autorisez que le réseau local ou des IP précises.
+SNMP v1／v2c 用明碼社群字串，資訊容易外洩。	SNMP v1/v2c utilise des chaînes de communauté en clair ; les informations fuient facilement.
+只允許監控主機的 IP，並改用 SNMPv3。	N'autorisez que l'IP de l'hôte de supervision et passez à SNMPv3.
+Docker 沒加密的 API 等於把整台主機的管理員權限交給任何人。	Une API Docker non chiffrée donne à n'importe qui les droits d'administrateur sur tout l'hôte.
+不要對外開放；需要時用 TLS（2376）並限制來源。	Ne l'exposez pas ; si nécessaire, utilisez TLS (2376) et limitez les sources.
+Memcached 沒有認證，且曾被用來放大 DDoS 攻擊。	Memcached n'a pas d'authentification et a servi à des attaques DDoS par amplification.
+對所有來源開放	Ouvert à toutes les sources
+這個埠	Ce port
+如果這台主機就是專門提供這個服務、而且前面有其他保護（VPN、上游防火牆），可以保留並選「不再提示」。	Si cet hôte est dédié à ce service et protégé ailleurs (VPN, pare-feu en amont), vous pouvez le conserver et choisir « Ne plus afficher ».
+改成只允許區網	Limiter au réseau local
+SSH 對所有來源開放，而且沒有速率限制	SSH est ouvert à toutes les sources et sans limitation de débit
+網路上的機器人會不停嘗試猜密碼。	Des robots sur Internet tentent sans cesse de deviner les mots de passe.
+開啟「Pomelo 防護」的自動封鎖與連線數限制，或只允許特定 IP；並建議改用金鑰登入。	Activez le bannissement automatique et les limites de connexions dans « Protection Pomelo », ou n'autorisez que des IP précises ; la connexion par clé est aussi recommandée.
+如果 sshd 已經設定只能用金鑰登入，風險小很多。	Si sshd n'accepte déjà que la connexion par clé, le risque est bien plus faible.
+開啟自動封鎖	Activer le bannissement auto
+允許的來源範圍很大	La plage de sources autorisée est très large
+這個網段包含上千萬個位址，不太可能全部都是你信任的。	Ce sous-réseau contient des dizaines de millions d'adresses ; il est peu probable qu'elles soient toutes de confiance.
+縮小成真正需要的網段或 IP。	Réduisez-la aux sous-réseaux ou IP réellement nécessaires.
+如果這是公司內部的大網段（例如 10.0.0.0/8），可以保留。	S'il s'agit d'un grand réseau interne d'entreprise (p. ex. 10.0.0.0/8), vous pouvez le conserver.
+縮小來源	Réduire la source
+這條規則允許所有來源連入所有埠	Cette règle autorise toutes les sources à accéder à tous les ports
+等於沒有防火牆。	C'est comme n'avoir aucun pare-feu.
+改成只允許需要的埠（例如 22、80、443），或限制來源。	N'autorisez que les ports nécessaires (p. ex. 22, 80, 443), ou limitez la source.
+只有在這條規則是故意放在最後當作「預設允許」時才是正常的。	C'est normal seulement si la règle est volontairement placée en dernier comme « autorisation par défaut ».
+允許了全部種類的 ICMP	Tous les types d'ICMP sont autorisés
+除了 ping 與必要的錯誤通知之外，其他 ICMP（例如重新導向）可能被拿來攻擊。	Hors ping et notifications d'erreur essentielles, les autres ICMP (comme les redirections) peuvent servir à des attaques.
+只允許 echo-request（ping）、destination-unreachable、time-exceeded。	N'autorisez que echo-request (ping), destination-unreachable et time-exceeded.
+這裡只檢查 IPv4 的 ICMP；IPv6 需要 ICMPv6（鄰居探索）才能運作，允許全部 ICMPv6 是正常的。	Seul l'ICMP IPv4 est vérifié ici ; IPv6 a besoin d'ICMPv6 (découverte de voisins) pour fonctionner, donc tout autoriser en ICMPv6 est normal.
+這是臨時規則，已經過期但還在生效	Cette règle est temporaire, expirée mais toujours active
+備註裡的到期日已過，這條規則可能被遺忘了。	La date d'expiration de la note est passée ; cette règle a peut-être été oubliée.
+確認不再需要後刪除或停用。	Supprimez-la ou désactivez-la une fois sûr qu'elle n'est plus nécessaire.
+備註的日期只是文字，系統不會自動移除這條規則。	La date dans la note n'est que du texte ; le système ne supprimera pas la règle automatiquement.
+備註寫的是	La note indique
+但埠是	mais le port est
+備註和實際內容不一致，之後維護的人容易看錯。	La note ne correspond pas au contenu réel, ce qui peut tromper la personne qui fera la maintenance.
+確認要開的是哪個埠，並修正備註或埠。	Vérifiez quel port doit être ouvert et corrigez la note ou le port.
+如果服務改用了非標準埠（例如 SSH 改成 2222），這是正常的。	Si le service utilise un port non standard (p. ex. SSH sur 2222), c'est normal.
+你目前連線的位址	Votre adresse de connexion actuelle
+預設閘道（路由器）	Passerelle par défaut (routeur)
+DNS 伺服器	Serveur DNS
+這條規則會擋掉	Cette règle bloquerait
+擋掉之後可能立刻斷線、無法上網或無法連回這台主機。	Le blocage peut vous déconnecter immédiatement, ou couper l'accès à Internet ou à cet hôte.
+改成更精確的來源，或確認真的要封鎖。	Utilisez une source plus précise, ou vérifiez que vous voulez vraiment bloquer.
+如果你是從別的位址連線，這條可能不影響你。	Si vous vous connectez depuis une autre adresse, cette règle peut ne pas vous affecter.
+這條規則會擋掉整個區網	Cette règle bloque tout le réseau local
+區網內的電腦、印表機都連不到這台主機。	Les ordinateurs et imprimantes du réseau local ne pourront plus joindre cet hôte.
+確認真的要封鎖整個區網。	Vérifiez que vous voulez vraiment bloquer tout le réseau local.
+如果這台是對外伺服器、不需要區網連入，這是正常的。	Si c'est un serveur public sans besoin d'accès depuis le réseau local, c'est normal.
+這條鏈是由其他程式管理的	Cette chaîne est gérée par un autre programme
+直接修改，下次該程式重新載入規則時會被覆蓋。	Si vous la modifiez directement, vos changements seront écrasés au prochain rechargement des règles par ce programme.
+建議到該工具（ufw、firewalld、Docker…）設定；或改放在 INPUT 或 DOCKER-USER。	Configurez-la dans cet outil (ufw, firewalld, Docker...), ou placez votre règle dans INPUT ou DOCKER-USER.
+入站的預設政策是「允許」，而且最後沒有全部擋掉的規則	La politique entrante par défaut est « Autoriser » et aucune règle finale ne bloque tout
+沒有被特別擋掉的埠都是開放的。	Tout port non bloqué explicitement est ouvert.
+套用「基本規則」：允許已建立的連線與 SSH，其餘預設拒絕（會先給你看差異，並有 30 秒自動還原）。	Appliquez les « Règles de base » : autoriser les connexions établies et SSH, rejeter tout le reste par défaut (vous verrez d'abord les différences, avec une annulation automatique après 30 secondes).
+如果這台主機的防火牆在別處（路由器、雲端安全群組、上游設備），這個提示可以忽略。	Si le pare-feu de cet hôte est ailleurs (routeur, groupe de sécurité cloud, équipement en amont), vous pouvez ignorer cet avis.
+套用基本規則	Appliquer les règles de base
+第	Règle 
+條規則永遠不會生效：被第	 ne s'appliquera jamais : elle est masquée par la règle 
+條擋在前面	 qui la précède
+前面的規則已經處理了同樣的封包，這條多餘。	Une règle précédente traite déjà les mêmes paquets ; celle-ci est redondante.
+前面的規則做了相反的處理，這條的意圖不會實現。	Une règle précédente fait l'inverse, donc l'intention de celle-ci ne sera jamais appliquée.
+調整順序（把比較具體的規則放前面），或刪除多餘的規則。	Changez l'ordre (placez la règle la plus précise en premier) ou supprimez la règle redondante.
+如果這條是故意保留備用，可以選「不再提示」。	Si vous gardez cette règle volontairement comme réserve, choisissez « Ne plus afficher ».
+出站全部允許，而且沒有任何記錄	Tout le trafic sortant est autorisé et rien n'est journalisé
+如果主機被入侵，向外連線的行為不會留下紀錄。	Si l'hôte est compromis, les connexions sortantes ne laisseront aucune trace.
+需要時可以對新的出站連線加一條限速的「記錄」規則。	Si nécessaire, ajoutez une règle « Journaliser » à débit limité pour les nouvelles connexions sortantes.
+一般桌面電腦這樣設定很普遍，不一定要處理。	C'est courant sur les ordinateurs de bureau et ce n'est pas forcément à corriger.
+無法讀取目前的 iptables 規則	Impossible de lire les règles iptables actuelles
+規則在你編輯期間被其他程式改動了：	Les règles ont été modifiées par un autre programme pendant votre édition :
+請重新載入後再編輯（為了避免蓋掉別人的修改，沒有寫入任何東西）	Rechargez puis modifiez à nouveau (rien n'a été écrit, pour ne pas écraser les modifications d'autrui)
+無法建立備份，已取消寫回	Impossible de créer une sauvegarde ; l'écriture a été annulée
+寫回失敗，已自動還原到寫回前的備份	Échec de l'écriture ; retour automatique à la sauvegarde faite avant l'écriture
+系統沒有偵測到規則持久化機制（iptables-persistent／iptables-services）	Aucun mécanisme de persistance des règles détecté (iptables-persistent / iptables-services)
+無法讀取規則	Impossible de lire les règles
+為了避免把其他程式管理的規則存進檔案、造成重開機後衝突，沒有同步存檔	Non synchronisé dans un fichier, pour éviter d'enregistrer des règles gérées par d'autres programmes et des conflits après un redémarrage
+請用那些程式自己的方式保存。	Enregistrez-les avec les méthodes propres à ces programmes.
+無法寫入	Impossible d'écrire
+已同步存到	Également enregistré dans
+；請確認 iptables 與 ip6tables 服務已啟用（systemctl enable iptables ip6tables）	; vérifiez que les services iptables et ip6tables sont activés (systemctl enable iptables ip6tables)
+Pomelo 防火牆管理員 — iptables 的圖形管理介面（不取代 iptables、ufw、firewalld，就地讀取、就地寫回）\n\n用法：pomelo-firewall [選項]      沒有選項時開啟視窗\n\n查看\n  --status                  防火牆狀態（各鏈政策、規則數、命中、防護、並存的防火牆）\n  --list [--json]           列出所有規則：白話說明與等價的 iptables 指令\n  --bans                    封鎖清單（Pomelo 防護的 ipset）\n  --backups                 備份清單\n\n修改（需要管理員；寫回前自動備份、預檢、%d 秒內沒有 --confirm 就自動還原）\n  --allow 埠[/協定] [--from CIDR]    允許連入（預設 tcp）。例：--allow 80、--allow 53/udp --from 192.168.1.0/24\n  --deny 埠[/協定]|IP|CIDR           拒絕：埠（丟棄該埠的連入）或 IP（丟棄來自該 IP 的封包）\n  --remove 鏈:編號 [--table 表] [--ipv6]   刪除規則（預設 filter 表、IPv4；編號見 --list）\n  --basic [basic|desktop|web|strict]   套用基本規則範本（預設 basic；INPUT 預設政策改為拒絕，並保留你目前連線的來源）\n  --timeout 秒              自訂自動還原秒數（0＝不設，預設 30）；--yes 略過互動確認；--i-understand 接受預檢警告\n  --confirm                 保留剛才的變更（取消自動還原）\n  --revert                  立刻還原到寫回前的備份\n\n防護（POMELO_* 鏈與 ipset；只管自己的鏈）\n  --protect 等級            loose｜standard｜strict｜off（SYN 洪水、連線數上限、無效封包、反欺騙、自動封鎖）\n  --ban IP [--for 時間]     封鎖 IP（時間例：10m、1h、2d、perm；預設 1h）\n  --unban IP                解除封鎖\n\n備份、匯入匯出\n  --backup [原因]           建立備份（iptables-save 完整輸出）\n  --restore 名稱            回復到某份備份\n  --export 檔               匯出 Pomelo JSON（含白話說明）\n  --export-iptables 檔      匯出 iptables-save 格式（IPv4；IPv6 接在 "# ip6tables" 之後）\n  --import 檔｜--import-iptables 檔   匯入（驗證格式與大小上限、顯示差異、匯入前自動備份；不認得的規則會被拒絕而不是亂寫）\n\n緊急還原（鎖住自己時，在本機終端機或救援模式執行）\n  pomelo-firewall --reset   只移除 Pomelo 自己的防護鏈與 ipset，不碰系統其他規則\n  pomelo-firewall --disable 同上，並取消「開機還原」\n  pomelo-firewall --restore 名稱   或直接用 iptables-restore < /var/lib/pomelo-firewall/backups/名稱.v4\n  最後手段：iptables -P INPUT ACCEPT; iptables -F INPUT\n\n  --json                    機器可讀輸出（--status／--list／--bans／--backups）\n  --help                    顯示這個說明\n	Gestionnaire de pare-feu Pomelo — une interface graphique pour iptables (ne remplace pas iptables, ufw ni firewalld ; lit et écrit les règles sur place)\n\nUsage : pomelo-firewall [options]      Ouvre la fenêtre sans option\n\nConsultation\n  --status                  État du pare-feu (politiques des chaînes, nombre de règles, hits, protection, pare-feu coexistants)\n  --list [--json]           Liste toutes les règles : description en langage clair et commande iptables équivalente\n  --bans                    Liste des bannissements (ipset de la protection Pomelo)\n  --backups                 Liste des sauvegardes\n\nModification (administrateur requis ; sauvegarde et prévérification avant l'écriture, retour automatique si aucun --confirm sous %d secondes)\n  --allow port[/proto] [--from CIDR]    Autoriser en entrée (tcp par défaut). Exemples : --allow 80, --allow 53/udp --from 192.168.1.0/24\n  --deny port[/proto]|IP|CIDR           Refuser : un port (abandonne les entrées vers ce port) ou une IP (abandonne les paquets de cette IP)\n  --remove chaîne:numéro [--table table] [--ipv6]   Supprimer une règle (table filter, IPv4 par défaut ; les numéros sont donnés par --list)\n  --basic [basic|desktop|web|strict]   Appliquer un modèle de règles de base (basic par défaut ; la politique par défaut d'INPUT devient rejet, et la source de votre connexion actuelle est conservée)\n  --timeout secondes        Durée personnalisée avant retour automatique (0 = aucun, 30 par défaut) ; --yes saute la confirmation interactive ; --i-understand accepte les avertissements de prévérification\n  --confirm                 Conserver les changements qui viennent d'être faits (annule le retour automatique)\n  --revert                  Revenir immédiatement à la sauvegarde faite avant l'écriture\n\nProtection (chaînes POMELO_* et ipsets ; ne gère que ses propres chaînes)\n  --protect niveau          loose|standard|strict|off (inondation SYN, limites de connexions, paquets invalides, anti-usurpation, bannissement auto)\n  --ban IP [--for durée]    Bannir une IP (exemples de durée : 10m, 1h, 2d, perm ; 1h par défaut)\n  --unban IP                Lever un bannissement\n\nSauvegarde, import et export\n  --backup [motif]          Créer une sauvegarde (sortie complète d'iptables-save)\n  --restore nom             Restaurer une sauvegarde\n  --export fichier          Exporter en JSON Pomelo (avec descriptions en langage clair)\n  --export-iptables fichier Exporter au format iptables-save (IPv4 ; IPv6 suit « # ip6tables »)\n  --import fichier|--import-iptables fichier   Importer (valide le format et la taille maximale, affiche les différences, sauvegarde avant l'import ; les règles non reconnues sont rejetées et non écrites à l'aveugle)\n\nRécupération d'urgence (si vous vous êtes verrouillé dehors, à lancer sur un terminal local ou en mode secours)\n  pomelo-firewall --reset   Ne supprime que les chaînes de protection et ipsets propres à Pomelo ; les autres règles du système sont intactes\n  pomelo-firewall --disable Pareil, et annule aussi « restaurer au démarrage »\n  pomelo-firewall --restore nom   ou utilisez directement iptables-restore < /var/lib/pomelo-firewall/backups/nom.v4\n  Dernier recours : iptables -P INPUT ACCEPT; iptables -F INPUT\n\n  --json                    Sortie lisible par machine (--status/--list/--bans/--backups)\n  --help                    Afficher cette aide\n
+選項	Option
+缺少參數	Argument manquant
+沒有取得管理員授權（或已取消）	L'autorisation d'administrateur n'a pas été obtenue (ou a été annulée)
+無法啟動 pomelo-firewall-helper	Impossible de lancer pomelo-firewall-helper
+預檢警告：\n	Avertissements de prévérification :\n
+後端	Backend
+！警告：iptables-nft 與 iptables-legacy 兩邊都有規則，兩套規則集會同時評估。	! Avertissement : iptables-nft et iptables-legacy ont chacun des règles ; les deux jeux de règles sont évalués ensemble.
+其他程式管理的規則	Règles gérées par d'autres programmes
+預設唯讀	Lecture seule par défaut
+並存的防火牆（兩邊的規則都會生效）	Pare-feu coexistants (les règles des deux côtés s'appliquent)
+Pomelo 防護	Protection Pomelo
+開啟	Activée
+關閉	Désactivée
+內建鏈規則總數	Total des règles des chaînes intégrées
+封包	Paquets
+提示：INPUT 預設政策是「允許」。可用 --basic 套用基本規則（會先備份，並有自動還原安全網）。	Remarque : la politique par défaut d'INPUT est « Autoriser ». Utilisez --basic pour appliquer les règles de base (sauvegarde préalable, avec filet de sécurité de retour automatique).
+由 	Géré par 
+（唯讀）	 (lecture seule)
+沒有需要改動的地方。	Rien à modifier.
+將會改動：	Sera modifié :
+套用嗎？[y/N] 	Appliquer ? [y/N] 
+已取消，沒有改動任何東西。	Annulé ; rien n'a été modifié.
+沒有套用。確認風險後可加上 --i-understand 重試。	Non appliqué. Après avoir examiné les risques, réessayez avec --i-understand.
+已套用。如果網路與連線正常，請在	Appliqué. Si le réseau et votre connexion sont normaux, exécutez dans les
+秒內執行：pomelo-firewall --confirm（否則自動還原到套用前）	secondes : pomelo-firewall --confirm (sinon retour automatique à l'état d'avant l'application)
+現在按 Enter 保留變更，Ctrl-C 或不動則自動還原… 	Appuyez sur Entrée maintenant pour conserver les changements ; Ctrl-C ou ne rien faire annule automatiquement... 
+已保留。	Conservé.
+時間到，已自動還原。	Temps écoulé ; retour automatique effectué.
+已套用（沒有設定自動還原）。	Appliqué (sans retour automatique).
+--timeout 要在 0–600 秒	--timeout doit être compris entre 0 et 600 secondes
+不認得的選項：	Option non reconnue :
+已保留變更。	Changements conservés.
+已還原到寫回前的備份。	Retour à la sauvegarde faite avant l'écriture effectué.
+已移除 Pomelo 的防護鏈與 ipset（系統其他規則沒有動）。	Chaînes de protection et ipsets de Pomelo supprimés (les autres règles du système n'ont pas été touchées).
+已備份：	Sauvegardé :
+已回復。	Restauré.
+已封鎖	Banni
+已解除封鎖	Bannissement levé
+防護已關閉。	Protection désactivée.
+等級要是 loose、standard、strict 或 off	Le niveau doit être loose, standard, strict ou off
+防護已套用。	Protection appliquée.
+已匯出到	Exporté vers
+讀不到檔案，或超過 4 MB	Fichier illisible ou supérieur à 4 Mo
+有規則被拒絕（不會寫入）。加上 --yes 才會套用其餘的部分。	Certaines règles ont été rejetées (rien ne sera écrit). Ajoutez --yes pour appliquer le reste.
+範本要是 basic、desktop、web 或 strict	Le modèle doit être basic, desktop, web ou strict
+規則編號格式是 鏈:編號，例如 INPUT:3	Le format du numéro de règle est chaîne:numéro, p. ex. INPUT:3
+沒有這條規則	Cette règle n'existe pas
+IP 格式不對	Format d'IP non valide
+協定要是 tcp 或 udp	Le protocole doit être tcp ou udp
+埠格式不對（例如 80、ssh、8000-8100）	Format de port non valide (p. ex. 80, ssh, 8000-8100)
+--from 的格式不對	Format de --from non valide
+建議（重要）	Recommandé (important)
+建議	Recommandé
+沒有 filter/INPUT 鏈	Pas de chaîne filter/INPUT
+（這條鏈有改動）	(cette chaîne a des changements)
+規則數	Règles
+總覽	Aperçu
+規則	Règles
+防護	Protection
+封鎖與允許	Bannis et autorisés
+紀錄	Journal
+備份與歷史	Sauvegardes et historique
+設定與說明	Réglages et aide
+剛剛	À l'instant
+分鐘前	min
+小時前	h
+天前	j
+允許	Autoriser
+丟棄	Abandonner
+拒絕	Rejeter
+記錄	Journaliser
+返回	Retour
+計數	Compter
+跳轉	Sauter
+可能的誤報：	Faux positif possible :
+建議做法	Action recommandée
+不再提示這一條	Ne plus afficher
+尚未取得管理員授權，無法讀取規則	Autorisation d'administrateur pas encore obtenue ; impossible de lire les règles
+正在讀取規則…	Lecture des règles...
+INPUT 第	INPUT n°
+防火牆沒有任何規則	Le pare-feu n'a aucune règle
+所有連入本機的連線都會被允許。建議套用「基本規則」：只開放需要的服務。	Toutes les connexions vers cet hôte sont autorisées. Il est recommandé d'appliquer les « Règles de base » : n'ouvrez que les services nécessaires.
+防火牆有明確的問題需要處理	Le pare-feu a des problèmes évidents à corriger
+發現	Trouvé
+個問題，請看下面的建議（每一條都有白話說明與建議做法）。	problème(s) ; voyez les recommandations ci-dessous (chacune a une description claire et une action recommandée).
+防火牆已啟用，有幾點可以更好	Le pare-feu est actif, avec quelques points à améliorer
+防火牆已啟用，但入站預設是「允許」	Le pare-feu est actif, mais la politique entrante par défaut est « Autoriser »
+沒有被特別擋下的連線都會通過。可以套用基本規則，或看下面的建議。	Les connexions non bloquées explicitement passent. Appliquez les règles de base ou voyez les recommandations ci-dessous.
+防火牆已啟用，保護中	Le pare-feu est actif et vous protège
+入站預設拒絕，只放行你開放的服務。	Le trafic entrant est rejeté par défaut ; seuls les services que vous ouvrez sont autorisés.
+規則由其他防火牆程式把關。	Les règles sont gardées par un autre programme de pare-feu.
+這條鏈由其他程式管理，預設唯讀（直接改會在它重新載入時被覆蓋）	Cette chaîne est gérée par un autre programme et est en lecture seule par défaut (une modification directe sera écrasée à son rechargement)
+已加入待套用的變更（還沒有寫入系統）	Ajouté aux changements en attente (pas encore écrit dans le système)
+這條鏈由其他程式管理，預設唯讀	Cette chaîne est gérée par un autre programme et est en lecture seule par défaut
+已停用：規則收進「停用區」，套用後從系統移除；要用時可以啟用放回原位	Désactivée : la règle passe dans la « zone désactivée » et est retirée du système après application ; activez-la pour la remettre à sa place
+這條規則無法放回（鏈名不符）	Cette règle ne peut pas être remise (nom de chaîne différent)
+已啟用：放回原來的位置（待套用）	Activée : remise à sa position d'origine (en attente)
+系統目前沒有這條鏈	Le système n'a actuellement pas cette chaîne
+只記錄	Journaliser seulement
+全部	Tous
+TCP	TCP
+UDP	UDP
+ICMP	ICMP
+自動（建議）	Auto (recommandé)
+最前面	Tout en haut
+最後面	Tout en bas
+指定位置	Position précise
+目的埠格式不對（例如 22、80,443、8000-8100 或 ssh）	Format de port de destination non valide (p. ex. 22, 80,443, 8000-8100 ou ssh)
+來源埠格式不對	Format de port source non valide
+來源要是單一 IP 或網段（例如 192.168.1.0/24）；多個來源請分成多條規則	La source doit être une IP ou un sous-réseau unique (p. ex. 192.168.1.0/24) ; utilisez des règles séparées pour plusieurs sources
+目的要是單一 IP 或網段	La destination doit être une IP ou un sous-réseau unique
+進階規則（唯讀）	Règle avancée (lecture seule)
+這條規則含有無法用欄位表達的選項（例如特殊模組或目標），為了不改變它原本的意思，這裡只能檢視、停用或刪除，不能用表單編輯。\n\n你可以用「複製為指令」取得它的 iptables 指令。	Cette règle a des options qui ne s'expriment pas avec des champs (modules ou cibles spéciaux). Pour ne pas changer son sens, elle ne peut ici qu'être consultée, désactivée ou supprimée, pas modifiée par le formulaire.\n\nUtilisez « Copier comme commande » pour obtenir sa commande iptables.
+這條鏈由其他程式管理，預設唯讀；請到該程式修改	Cette chaîne est gérée par un autre programme et est en lecture seule par défaut ; modifiez-la dans ce programme
+系統沒有這條鏈	Le système n'a pas cette chaîne
+無法更新這條規則	Impossible de mettre à jour cette règle
+無法插入規則	Impossible d'insérer la règle
+編輯規則	Modifier la règle
+新增規則	Nouvelle règle
+套用到	Appliquer à
+連入本機的封包	Paquets entrant dans cet hôte
+從本機連出的封包	Paquets sortant de cet hôte
+經過本機轉送的封包	Paquets transférés par cet hôte
+Docker 官方建議放使用者規則的地方	Endroit recommandé par Docker pour les règles utilisateur
+動作	Action
+協定	Protocole
+目的埠（ICMP 不用填）	Port de destination (inutile pour ICMP)
+目的埠（服務名稱、80,443、8000-8100）	Port de destination (nom de service, 80,443, 8000-8100)
+來源（空白＝任何；IP 或網段）	Source (vide = toutes ; IP ou sous-réseau)
+相反	Inverser
+連入的網路介面（空白＝任何）	Interface réseau d'entrée (vide = toutes)
+速率限制（空白＝不限；例如 5/sec）	Limite de débit (vide = aucune ; p. ex. 5/sec)
+備註（出現在規則裡，之後好維護）	Note (visible dans la règle, pour faciliter la maintenance)
+放在哪裡（規則由上往下比對，先符合的先生效）	Où la placer (les règles sont évaluées de haut en bas ; la première qui correspond l'emporte)
+位置	Position
+例如：辦公室 SSH	p. ex. SSH du bureau
+維持在原來的位置（可在列表上下移動）	Garder à la position d'origine (utilisez monter/descendre dans la liste)
+記錄命中（限速每分鐘 6 筆，加前綴，可在「紀錄」頁查看）	Journaliser les correspondances (limité à 6 par minute, avec préfixe ; à voir dans la page « Journal »)
+白話說明	Description claire
+等價指令	Commande équivalente
+儲存到待套用	Enregistrer en attente
+加入待套用	Ajouter en attente
+已加入待套用的變更（還沒有寫入系統），請按下方「查看差異並套用」	Ajouté aux changements en attente (pas encore écrit dans le système) ; cliquez sur « Voir les différences et appliquer » ci-dessous
+取消	Annuler
+不會立刻改動系統：先加入待套用，看過差異並預檢之後才寫入。	Rien ne change tout de suite : c'est d'abord ajouté en attente, puis écrit seulement après examen des différences et prévérification.
+15 秒	15 s
+30 秒	30 s
+60 秒	60 s
+120 秒	120 s
+不設	Aucun
+沒有需要套用的變更	Aucun changement à appliquer
+已寫回系統的 iptables（沒有設自動還原）	Écrit dans iptables du système (sans retour automatique)
+預檢發現風險	La prévérification a détecté des risques
+預檢發現風險，沒有套用。請看橘色說明，確認後勾選「我了解」再套用	La prévérification a détecté des risques ; rien n'a été appliqué. Lisez les notes orange, cochez « Je comprends », puis appliquez
+規則在你編輯期間被其他程式改動了	Les règles ont été modifiées par un autre programme pendant votre édition
+為了避免蓋掉別人的修改，沒有寫入任何東西。已重新讀取目前的規則，請再編輯一次。\n\n（Docker、ufw、firewalld、fail2ban 等程式可能在背景更新規則。）	Rien n'a été écrit, pour ne pas écraser les modifications d'autrui. Les règles actuelles ont été rechargées ; modifiez à nouveau.\n\n(Des programmes comme Docker, ufw, firewalld et fail2ban peuvent mettre à jour les règles en arrière-plan.)
+套用失敗	Échec de l'application
+無法執行 helper	Impossible d'exécuter l'assistant (helper)
+套用前先看看會改什麼	Voyez ce qui va changer avant d'appliquer
+條鏈有變更；寫回前會自動備份，只動這些鏈，其他規則一概不碰。	chaîne(s) modifiée(s) ; une sauvegarde est faite automatiquement avant l'écriture, seules ces chaînes sont touchées et toutes les autres règles restent intactes.
+預檢：這個變更可能讓你連不回來	Prévérification : ce changement risque de vous exclure
+我了解這個風險，仍要套用（30 秒內沒按「保留」仍會自動還原）	Je comprends le risque et je veux quand même appliquer (retour automatique si vous n'appuyez pas sur « Conserver » en 30 secondes)
+預檢通過：不會切斷你目前的連線（SSH、遠端桌面）	Prévérification réussie : votre connexion actuelle (SSH, bureau à distance) ne sera pas coupée
+顯示白話說明	Afficher les descriptions claires
+顯示等價指令	Afficher les commandes équivalentes
+建議（針對這次新增或修改的規則）	Recommandations (pour les règles qui viennent d'être ajoutées ou modifiées)
+另外還有	Il y a aussi
+項提醒：	autre(s) avis :
+套用後倒數：	Compte à rebours après application :
+沒按「保留」就自動還原	Retour automatique si « Conserver » n'est pas pressé
+不會自動還原（不建議）	Pas de retour automatique (déconseillé)
+正在寫回…	Écriture en cours...
+請先勾選「我了解」	Cochez d'abord « Je comprends »
+套用（可還原）	Appliquer (réversible)
+已套用，請確認網路與連線正常	Appliqué ; vérifiez que le réseau et votre connexion fonctionnent
+時間到，已自動還原	Temps écoulé ; retour automatique effectué
+已保留變更	Changements conservés
+秒	s
+新規則已經寫入。如果網路和你的連線都正常，請按「保留」。\n\n沒有在倒數結束前按保留，系統會自動回復到套用前的規則——即使這個視窗當掉、連線中斷也會還原。	Les nouvelles règles ont été écrites. Si le réseau et votre connexion sont normaux, appuyez sur « Conserver ».\n\nSi vous n'appuyez pas sur Conserver avant la fin du compte à rebours, le système revient automatiquement aux règles d'avant l'application, même si cette fenêtre plante ou si la connexion tombe.
+保留變更	Conserver les changements
+已保留	Conservé
+現在就還原	Annuler maintenant
+規則已回復到套用前的狀態。你的修改沒有保留；可以重新編輯再試一次。	Les règles ont été remises dans l'état d'avant l'application. Vos modifications n'ont pas été conservées ; vous pouvez les modifier et réessayer.
+新的規則已經生效並保留。若之後出問題，可以在「備份與歷史」回復到任何一個舊版本。	Les nouvelles règles sont actives et conservées. En cas de problème plus tard, vous pouvez restaurer n'importe quelle ancienne version dans « Sauvegardes et historique ».
+基本規則（開箱即用）	Règles de base (prêtes à l'emploi)
+一組常用的入站規則：允許本機內部通訊、已建立的連線、DHCP、ping（限速）與 SSH，丟棄無效封包，其餘入站預設拒絕。已經存在的規則不會重複加入；套用前會先給你看差異，並有 30 秒自動還原。	Un jeu courant de règles entrantes : autoriser le trafic local (loopback), les connexions établies, DHCP, ping (débit limité) et SSH, abandonner les paquets invalides, et rejeter tout le reste en entrée par défaut. Les règles déjà présentes ne sont pas ajoutées deux fois ; vous voyez les différences avant d'appliquer, avec un retour automatique après 30 secondes.
+將加入 INPUT 最前面的規則（IPv4）	Règles qui seront ajoutées en haut d'INPUT (IPv4)
+這些規則已經都存在，不需要新增	Ces règles existent déjà toutes ; rien à ajouter
+嚴格範本會把 SSH 也關掉	Le modèle strict ferme aussi SSH
+入站預設政策會改成「拒絕」	La politique entrante par défaut deviendra « Rejeter »
+沒有列出的連線都會被擋下，包括遠端登入。	Les connexions non listées seront bloquées, y compris la connexion à distance.
+沒有列在規則裡的連入都會被丟棄；如果這台主機提供別的服務（網站、資料庫…），要另外開放。	Les connexions entrantes non listées dans les règles sont abandonnées ; si cet hôte fournit d'autres services (site web, base de données...), ouvrez-les séparément.
+你目前連線的來源位址會自動加入「一律允許」，所以不會把你鎖在門外；套用後仍有 30 秒自動還原。	L'adresse source de votre connexion actuelle est ajoutée automatiquement à « Toujours autoriser », vous ne serez donc pas bloqué dehors ; il y a toujours un retour automatique après 30 secondes.
+套用後有 30 秒自動還原；沒按「保留」就回復，不會把你鎖在門外。	Il y a un retour automatique après 30 secondes ; si vous n'appuyez pas sur « Conserver », il revient en arrière, vous ne serez donc pas bloqué dehors.
+加入待套用並看差異	Ajouter en attente et voir les différences
+這些規則都已經存在	Ces règles existent déjà
+SSH 遠端登入	Connexion SSH à distance
+遠端管理用	Pour l'administration à distance
+網站 HTTP	Site web HTTP
+網站 HTTPS	Site web HTTPS
+DNS	DNS
+檔案分享 SMB	Partage de fichiers SMB
+高風險，建議只開區網	Risque élevé ; ouvrir seulement au réseau local
+遠端桌面 RDP	Bureau à distance RDP
+高風險，建議只開特定 IP	Risque élevé ; ouvrir seulement à des IP précises
+VNC	VNC
+高風險	Risque élevé
+MQTT	MQTT
+列印 IPP	Impression IPP
+MySQL	MySQL
+資料庫，建議不要對全網開放	Base de données ; ne pas ouvrir à tout le monde
+任何人	N'importe qui
+只有區網	Réseau local seulement
+只有指定 IP	IP précises seulement
+新手精靈	Assistant débutant
+選一件你想做的事，我會一步一步帶你，最後給你看將產生的規則與差異，確認後才會寫入。	Choisissez ce que vous voulez faire et je vous guide pas à pas ; à la fin vous voyez les règles et les différences qui en résultent, et rien n'est écrit tant que vous n'avez pas confirmé.
+我要開放一個服務	Ouvrir un service
+我想擋掉某個 IP	Bloquer une IP
+我想只讓公司網路連進來	N'autoriser que le réseau de mon entreprise
+例如讓別人連到你的網站、SSH 或遠端桌面。	Par exemple, laisser d'autres personnes joindre votre site web, SSH ou le bureau à distance.
+例如有人一直嘗試登入，或不想讓某個位址連到這台主機。	Par exemple, quelqu'un essaie sans cesse de se connecter, ou vous ne voulez pas qu'une adresse joigne cet hôte.
+只允許指定的網段（例如 192.168.10.0/24）連到常用服務。	N'autoriser que le sous-réseau indiqué (p. ex. 192.168.10.0/24) à joindre les services courants.
+1. 開放哪個服務？	1. Quel service ouvrir ?
+2. 讓誰連進來？	2. Qui peut se connecter ?
+要擋掉哪個 IP 或網段？	Quelle IP ou quel sous-réseau bloquer ?
+會在 INPUT 最前面加一條「丟棄」規則（對方不會收到任何回應）。如果想要有時限的封鎖（例如 1 小時後自動解除），請到「封鎖與允許」頁，使用 Pomelo 的封鎖清單。	Ajoute une règle « Abandonner » en haut d'INPUT (l'autre côté ne reçoit aucune réponse). Pour un bannissement limité dans le temps (p. ex. levé automatiquement après 1 heure), utilisez la liste de bannissement de Pomelo dans la page « Bannis et autorisés ».
+允許哪個網段？	Quel sous-réseau autoriser ?
+會加一條規則：只有這個網段能連到 SSH、HTTP、HTTPS（22、80、443）。其他來源連這些埠不會被這條規則放行；要完全擋掉其他人，請搭配「基本規則」把入站預設改成拒絕。	Ajoute une règle : seul ce sous-réseau peut joindre SSH, HTTP et HTTPS (22, 80, 443). Les autres sources ne sont pas autorisées par cette règle ; pour bloquer complètement tous les autres, utilisez aussi les « Règles de base » pour mettre la politique entrante par défaut sur rejet.
+下一步：看規則與建議	Suite : voir les règles et recommandations
+上一步	Précédent
+位元組	octets
+讀不到檔案，或超過 4 MB 上限	Fichier illisible ou supérieur à la limite de 4 Mo
+格式不對	Format non valide
+匯入時有	Lors de l'import,
+條規則被拒絕（不認得的選項、格式不對、唯讀的鏈），不會寫入；其餘通過驗證的部分在下面。	règle(s) ont été rejetées (options non reconnues, mauvais format, chaînes en lecture seule) ; rien ne sera écrit. Les parties qui ont passé la validation sont ci-dessous.
+驗證完成：將改動	Validation terminée : va modifier
+行	lignes
+（有規則被拒絕，不會寫入）	(certaines règles ont été rejetées ; rien ne sera écrit)
+匯入與匯出規則	Importer et exporter les règles
+格式	Format
+iptables-save（相容所有工具）	iptables-save (compatible avec tous les outils)
+Pomelo JSON（含白話說明）	JSON Pomelo (avec descriptions claires)
+檔案路徑	Chemin du fichier
+匯出目前規則	Exporter les règles actuelles
+匯入並先看差異	Importer et voir les différences
+匯出：目前系統的規則（IPv4 與 IPv6、所有表；不含計數）。\n匯入：先驗證格式（大小上限 4 MB、規則上限 20000 條），不認得的選項、模組或目標會被拒絕而不是亂寫；通過的部分只會改動檔案裡出現的鏈，顯示差異後才寫入，寫入前自動備份，並有 30 秒自動還原。	Export : les règles actuelles du système (IPv4 et IPv6, toutes les tables ; compteurs exclus).\nImport : le format est d'abord validé (taille maximale 4 Mo, 20000 règles maximum) ; les options, modules ou cibles non reconnus sont rejetés plutôt qu'écrits à l'aveugle ; les parties qui passent ne modifient que les chaînes présentes dans le fichier, sont écrites après examen des différences, sont sauvegardées automatiquement avant l'écriture et ont un retour automatique après 30 secondes.
+10 分鐘	10 minutes
+1 小時	1 heure
+24 小時	24 heures
+永久	Permanent
+完成	Terminé
+失敗	Échec
+封鎖一個 IP	Bannir une IP
+IP 或網段	IP ou sous-réseau
+封鎖多久（到期自動解除，由 ipset 處理，不需常駐程式）	Durée du bannissement (levé automatiquement à l'expiration, géré par ipset ; aucun démon nécessaire)
+系統沒有安裝 ipset：會退回成逐條 iptables 規則（沒有逾時，數量多時較慢）。建議安裝 ipset 套件。	ipset n'est pas installé : retour à une règle iptables par entrée (sans expiration, plus lent avec beaucoup d'entrées). L'installation du paquet ipset est recommandée.
+封鎖	Bannir
+好	OK
+回復到這份備份？	Restaurer cette sauvegarde ?
+會把 iptables 的規則整個回復成這份備份的內容（IPv4 與 IPv6）。回復前會先自動備份目前的狀態，所以隨時可以再換回來。\n\n注意：Docker、ufw 等程式在備份之後新增的規則會一併消失，直到它們重新載入。	Cela restaure entièrement les règles iptables au contenu de cette sauvegarde (IPv4 et IPv6). L'état actuel est d'abord sauvegardé automatiquement, vous pouvez donc revenir en arrière à tout moment.\n\nRemarque : les règles ajoutées par Docker, ufw et programmes similaires après cette sauvegarde sont perdues jusqu'à leur rechargement.
+回復	Restaurer
+防火牆管理員	Gestionnaire de pare-feu
+iptables 的好用介面	Une interface conviviale pour iptables
+未連線	Non connecté
+nft 與 legacy 並存！	nft et legacy coexistent !
+系統現有規則（就地編輯）	Règles du système (modifiées sur place)
+條鏈有待套用的變更（還沒有寫入系統）	chaîne(s) avec des changements en attente (pas encore écrits dans le système)
+放棄	Abandonner
+已放棄待套用的變更	Changements en attente abandonnés
+查看差異並套用	Voir les différences et appliquer
+全部動作	Toutes les actions
+其他	Autre
+已複製指令	Commande copiée
+新增規則…	Nouvelle règle...
+基本規則…	Règles de base...
+匯入／匯出…	Importer/Exporter...
+編輯…	Modifier...
+複製這條規則…	Dupliquer cette règle...
+停用（收進停用區）	Désactiver (déplacer vers la zone désactivée)
+上移	Monter
+下移	Descendre
+移到最前面	Tout en haut
+移到最後面	Tout en bas
+刪除	Supprimer
+複製為指令	Copier comme commande
+顯示命中紀錄	Afficher le journal des correspondances
+系統現有的 iptables 規則：由上往下比對，先符合的先生效；就地讀取、就地寫回	Règles iptables actuelles du système : évaluées de haut en bas, la première qui correspond l'emporte ; lues et écrites sur place
+＋ 新增規則	+ Nouvelle règle
+編輯	Modifier
+複製	Dupliquer
+停用	Désactiver
+↑	↑
+↓	↓
+搜尋規則、埠、IP…	Rechercher règles, ports, IP...
+顯示空的鏈	Afficher les chaînes vides
+需要管理員授權才能讀取 iptables 規則	L'autorisation d'administrateur est nécessaire pour lire les règles iptables
+第一次會跳出密碼視窗（polkit）；授權後在這個視窗開著的期間不會再問。	Une boîte de dialogue de mot de passe (polkit) apparaît la première fois ; une fois autorisé, elle ne redemande rien tant que cette fenêtre reste ouverte.
+授權並讀取	Autoriser et lire
+沒有符合的規則	Aucune règle correspondante
+清除上面的篩選或搜尋看看	Essayez d'effacer le filtre ou la recherche ci-dessus
+預設	Par défaut
+由	Géré par 
+ 管理（唯讀）	 (lecture seule)
+Docker 建議放使用者規則	Docker recommande de placer les règles utilisateur ici
+條規則	règle(s)
+封包經過	Paquets passés
+進階	Avancé
+新增／修改	Nouvelle / modifiée
+位置變更	Déplacée
+唯讀	Lecture seule
+尚未命中	Aucune correspondance
+Docker 管理的鏈：DOCKER-USER 可以放自己的規則，其他 Docker 鏈請不要改動	Chaînes gérées par Docker : vous pouvez mettre vos règles dans DOCKER-USER ; ne modifiez pas les autres chaînes Docker
+由其他程式管理：直接修改會在它重新載入時被覆蓋，建議到該工具設定（預設唯讀）	Gérée par un autre programme : les modifications directes sont écrasées à son rechargement ; configurez-la dans cet outil (lecture seule par défaut)
+進階規則：含有無法用欄位表達的選項，原樣保留；可以停用、刪除或移動，但不能用表單編輯	Règle avancée : a des options qui ne s'expriment pas avec des champs et est conservée telle quelle ; elle peut être désactivée, supprimée ou déplacée, mais pas modifiée avec le formulaire
+這條規則沒有發現明確的風險	Aucun risque évident trouvé dans cette règle
+在規則上點一下，再按「編輯」，或直接按兩下	Cliquez sur une règle puis sur « Modifier », ou double-cliquez dessus
+在規則上點一下，再按「刪除」	Cliquez sur une règle puis sur « Supprimer »
+套用基本規則…	Appliquer les règles de base...
+開放埠、允許 IP	Ouvrir un port, autoriser une IP
+改埠、來源、動作	Changer port, source, action
+刪除規則	Supprimer une règle
+可先看差異	Voir d'abord les différences
+狀態	État
+政策、命中、並存	Politique, correspondances, coexistence
+基本規則	Règles de base
+一鍵套用常用組	Appliquer un jeu courant en un clic
+匯入／匯出	Importer/Exporter
+iptables 與 JSON	iptables et JSON
+被擋下的連線	Connexions bloquées
+三步內完成	En trois étapes
+開放一個埠	Ouvrir un port
+選服務、選誰能連、確認 → 完成	Choisir un service, choisir qui peut se connecter, confirmer → terminé
+輸入 IP、選時間 → 完成	Saisir une IP, choisir une durée → terminé
+選格式 → 存成檔案	Choisir un format → enregistrer dans un fichier
+入站 INPUT	Entrée INPUT
+預設：允許（注意）	Par défaut : Autoriser (attention)
+預設：拒絕	Par défaut : Rejeter
+轉送 FORWARD	Transfert FORWARD
+預設：允許	Par défaut : Autoriser
+預設：拒絕（Docker 常見）	Par défaut : Rejeter (courant avec Docker)
+出站 OUTPUT	Sortie OUTPUT
+命中的封包	Paquets correspondants
+filter 表累計	Total de la table filter
+被封鎖的 IP	IP bannies
+Pomelo 防護開啟	Protection Pomelo activée
+Pomelo 防護關閉	Protection Pomelo désactivée
+同時有 iptables-nft 與 iptables-legacy 兩套規則集，兩邊都會評估（常見問題）。	Les jeux de règles iptables-nft et iptables-legacy existent tous deux et sont évalués ensemble (problème courant).
+ 正在運作，兩邊的規則都會生效。	 est en cours d'exécution ; les règles des deux côtés s'appliquent.
+同時有 iptables-nft 與 iptables-legacy 兩套規則集，兩邊都會評估。 	Les jeux de règles iptables-nft et iptables-legacy existent tous deux et sont évalués ensemble. 
+這些規則由其他程式管理，預設唯讀：	Ces règles sont gérées par d'autres programmes et sont en lecture seule par défaut :
+。直接改它們的鏈，下次它們重新載入就會被覆蓋，建議到該工具設定。	. Une modification directe de leurs chaînes sera écrasée à leur prochain rechargement ; configurez-les dans cet outil.
+防護已套用（部分功能受限）	Protection appliquée (certaines fonctions limitées)
+防護已套用	Protection appliquée
+洪水限速、連線數限制、自動封鎖——在核心內執行（iptables＋ipset），不需要常駐程式；只使用自己的 POMELO_* 鏈	Limites contre les inondations, limites de connexions, bannissement auto — tout s'exécute dans le noyau (iptables + ipset), sans démon ; seules ses propres chaînes POMELO_* sont utilisées
+Pomelo 防護：開啟中	Protection Pomelo : activée
+Pomelo 防護：尚未開啟	Protection Pomelo : pas encore activée
+INPUT 最前面有一條跳轉到 POMELO_INPUT；可以一鍵移除乾淨	INPUT contient en haut un saut vers POMELO_INPUT ; il peut être retiré proprement en un clic
+開啟後才會建立 POMELO_* 鏈與 ipset；不會動你現有的規則	Les chaînes POMELO_* et les ipsets ne sont créés qu'après activation ; vos règles existantes ne sont pas touchées
+寬鬆	Souple
+標準	Standard
+嚴格	Strict
+自訂	Personnalisé
+保護等級	Niveau de protection
+更新並套用	Mettre à jour et appliquer
+開啟防護	Activer la protection
+一鍵移除	Retirer en un clic
+已移除 Pomelo 的防護鏈與 ipset，系統其他規則沒有動	Chaînes de protection et ipsets de Pomelo supprimés ; les autres règles du système n'ont pas été touchées
+沒有安裝 ipset：自動封鎖與封鎖清單需要它（逾時、數萬筆）。洪水限速與連線數限制不受影響。請安裝 ipset 套件。	ipset n'est pas installé : le bannissement auto et la liste de bannissement en ont besoin (expiration, dizaines de milliers d'entrées). Les limites contre les inondations et de connexions ne sont pas affectées. Installez le paquet ipset.
+洪水與畸形封包	Inondations et paquets malformés
+丟棄無效與畸形封包	Abandonner les paquets invalides et malformés
+連線狀態不正常的封包，以及 SYN+FIN、全部旗標、無旗標等掃描與攻擊用的 TCP 組合	Paquets avec un état de connexion anormal, et combinaisons TCP utilisées pour les scans et attaques comme SYN+FIN, tous les indicateurs ou aucun indicateur
+反欺騙	Anti-usurpation
+丟棄不可能的來源：loopback、保留位址、自己的位址從外面進來	Abandonner les sources impossibles : loopback, adresses réservées et votre propre adresse arrivant de l'extérieur
+SYN 洪水限速（每個來源 IP）	Limite SYN flood (par IP source)
+同一個 IP 每秒新連線超過下面的數字就丟棄（容許瞬間突發）	Abandonner les nouvelles connexions d'une même IP au-dessus du nombre ci-dessous par seconde (les brèves rafales sont tolérées)
+ping 速率限制	Limite de débit du ping
+每秒超過上限的 ping 直接丟棄；必要的 ICMP 錯誤通知與 IPv6 鄰居探索不受影響	Abandonner les pings au-dessus de la limite par seconde ; les avis d'erreur ICMP essentiels et la découverte de voisins IPv6 ne sont pas affectés
+門檻（建議值已依等級設好，自訂時再調整）	Seuils (valeurs recommandées définies par niveau ; à ajuster en mode personnalisé)
+SYN／秒	SYN/s
+突發	Rafale
+ping／秒	ping/s
+同時連線上限	Connexions simultanées max.
+啟用連線數限制	Activer la limite de connexions
+自動封鎖（類似 fail2ban，在核心內執行）	Bannissement auto (comme fail2ban, s'exécute dans le noyau)
+同一個 IP 連線太頻繁就封鎖	Bannir les IP qui se connectent trop souvent
+在時間窗內對指定埠建立超過次數的新連線 → 加入有逾時的封鎖清單（ipset），到期自動解除	Plus que le nombre donné de nouvelles connexions vers les ports listés dans la fenêtre de temps → ajout à une liste de bannissement avec expiration (ipset), levée automatiquement à l'expiration
+掃描／暴力連線偵測	Détection de scan / force brute
+同一個 IP 每分鐘新連線超過上限就封鎖（沒有 psd 模組，所以用新連線速率近似）	Bannir une IP dont les nouvelles connexions par minute dépassent la limite (pas de module psd, donc approximé par le débit de nouvelles connexions)
+埠	Ports
+次數	Nombre
+在	En
+秒內	s
+掃描上限/分	Limite de scan/min
+封鎖時間	Durée du bannissement
+重犯加重（×6、×24）	Aggraver en cas de récidive (×6, ×24)
+私有網段不自動封鎖（防誤傷）	Ne pas bannir automatiquement les sous-réseaux privés (évite les dommages collatéraux)
+目前設定的白話說明	Description claire des réglages actuels
+關於 DDoS：本機防火牆只能降低到達本機的洪水對本機的影響、擋掉可以識別的異常來源。\n如果攻擊把你的網路頻寬塞滿（volumetric DDoS），封包在到達這台主機之前就已經把線路占滿，本機防火牆無能為力——需要上游處理：聯絡 ISP、使用雲端或 CDN 的 DDoS 防護、在路由器上限速。這個工具不能「防止 DDoS」。	À propos des DDoS : un pare-feu local ne peut que réduire l'impact sur cet hôte des inondations qui l'atteignent, et bloquer les sources anormales reconnaissables.\nSi une attaque sature votre bande passante (DDoS volumétrique), les paquets saturent la liaison avant d'atteindre cet hôte et un pare-feu local n'y peut rien ; il faut une aide en amont : contactez votre FAI, utilisez une protection DDoS cloud ou CDN, ou limitez le débit sur le routeur. Cet outil ne peut pas « empêcher les DDoS ».
+分鐘	minutes
+小時	heures
+天	jours
+已複製	Copié
+已匯出封鎖清單到	Liste de bannissement exportée vers
+封鎖一個 IP…	Bannir une IP...
+匯出封鎖清單	Exporter la liste de bannissement
+從白名單移除	Retirer de la liste d'autorisation
+解除封鎖	Lever le bannissement
+改成永久封鎖	Rendre permanent
+加入白名單（並解除封鎖）	Ajouter à la liste d'autorisation (et lever le bannissement)
+複製 IP	Copier l'IP
+用 ipset 實作：數萬筆也快，到期自動解除；白名單優先於封鎖，不會被自動封鎖	Basé sur ipset : rapide avec des dizaines de milliers d'entrées, levée automatique à l'expiration ; la liste d'autorisation passe avant les bannissements et n'est jamais bannie automatiquement
+＋ 封鎖一個 IP	+ Bannir une IP
+封鎖清單	Liste de bannissement
+允許清單（白名單）	Liste d'autorisation
+掃描／連線過於頻繁（自動）	Scan / trop de connexions (auto)
+連線過於頻繁（自動）	Trop de connexions (auto)
+剩	reste
+自動：掃描	Auto : scan
+手動	Manuel
+自動	Auto
+目前沒有被封鎖的 IP	Aucune IP n'est bannie pour le moment
+手動封鎖、Pomelo 防護的自動封鎖（連線太頻繁）與日誌式自動封鎖都會出現在這裡。可以右鍵：解除封鎖、改永久、加入白名單、複製 IP。	Les bannissements manuels, les bannissements auto de la Protection Pomelo (trop de connexions) et ceux basés sur les journaux apparaissent tous ici. Clic droit pour lever le bannissement, rendre permanent, ajouter à la liste d'autorisation ou copier l'IP.
+加入允許的 IP 或網段	Ajouter une IP ou un sous-réseau autorisé
+加入	Ajouter
+移除	Retirer
+白名單是空的	La liste d'autorisation est vide
+白名單的 IP 永遠不會被封鎖。開啟防護時，你目前連線的來源會自動加入。\n\n白名單用 ipset 實作，在 Pomelo 防護的最前面放行；要讓某個 IP 連到特定埠，請到「規則」頁新增規則。	Les IP de la liste d'autorisation ne sont jamais bannies. À l'activation de la protection, la source de votre connexion actuelle est ajoutée automatiquement.\n\nLa liste d'autorisation est basée sur ipset et passe tout en haut de la Protection Pomelo ; pour laisser une IP joindre des ports précis, ajoutez une règle dans la page « Règles ».
+被擋下（也可選擇被允許）的連線；只有在這一頁開著時才會每 5 秒讀一次核心日誌，離開就不再讀	Connexions bloquées (et éventuellement autorisées) ; le journal du noyau n'est lu toutes les 5 secondes que lorsque cette page est ouverte, et plus du tout quand vous la quittez
+篩選：IP、埠、動作、前綴…	Filtrer : IP, port, action, préfixe...
+匯出 CSV	Exporter en CSV
+重新讀取	Recharger
+時間	Heure
+動作／前綴	Action/préfixe
+來源	Source
+目的埠	Port dest.
+介面	Interface
+沒有符合篩選的紀錄	Aucune entrée de journal ne correspond au filtre
+還沒有紀錄	Pas encore d'entrées de journal
+要看到連線，請在規則上勾選「記錄命中」（新增規則表單），或在「防護」頁開啟記錄。記錄用 iptables 的 LOG 目標，加了速率限制（每分鐘 6 筆）與前綴，不會把磁碟寫爆；容器內的網路命名空間預設不會輸出核心日誌，要在實機上看。	Pour voir les connexions, cochez « Journaliser les correspondances » sur une règle (dans le formulaire de nouvelle règle), ou activez la journalisation dans la page « Protection ». La journalisation utilise la cible LOG d'iptables, avec une limite de débit (6 par minute) et un préfixe pour ne pas remplir le disque ; les espaces de noms réseau dans les conteneurs n'écrivent pas de journaux du noyau par défaut, vérifiez donc sur une vraie machine.
+每次寫回前都自動備份（iptables-save 的完整輸出，保留最近 30 份）；可以回復到任何一個舊版本	Une sauvegarde est faite automatiquement avant chaque écriture (sortie complète d'iptables-save, les 30 dernières sont conservées) ; vous pouvez restaurer n'importe quelle ancienne version
+立即備份	Sauvegarder maintenant
+備份	Sauvegardes
+變更紀錄（誰、何時、改了什麼）	Historique des changements (qui, quand, quoi)
+還沒有備份	Pas encore de sauvegardes
+寫回規則	Réécriture des règles
+按了保留	« Conserver » pressé
+時間到，自動還原	Temps écoulé, retour automatique
+回復備份	Restauration de sauvegarde
+封鎖 IP	Bannir une IP
+套用防護	Appliquer la protection
+移除防護	Retirer la protection
+同步存到系統規則檔	Enregistrer aussi dans le fichier de règles du système
+已同步存檔	Enregistré dans le fichier
+沒有同步存檔	Non enregistré dans le fichier
+已啟用開機還原	Restauration au démarrage activée
+沒有啟用	Non activée
+開機時 pomelo-firewall.service 會把現在的規則還原（載入失敗時維持現狀並記錄）。	Au démarrage, pomelo-firewall.service restaure les règles actuelles (si le chargement échoue, l'état actuel est conservé et l'échec est journalisé).
+已清除「不再提示」的記憶	Mémoire « Ne plus afficher » effacée
+目前的系統	Système actuel
+iptables-nft：iptables 指令寫進 nftables 核心，和 nft、firewalld、ufw 看到同一份規則	iptables-nft : la commande iptables écrit dans le noyau nftables et voit les mêmes règles que nft, firewalld et ufw
+iptables-legacy：舊式 xtables 規則集，和 nftables 是各自獨立的兩套	iptables-legacy : l'ancien jeu de règles xtables, indépendant de nftables (deux jeux séparés)
+已安裝	Installé
+沒有（自動封鎖需要）	Non installé (nécessaire au bannissement auto)
+持久化	Persistance
+沒有偵測到（iptables-persistent／iptables-services）	Non détectée (iptables-persistent / iptables-services)
+並存的防火牆	Pare-feu coexistants
+沒有偵測到 ufw 或 firewalld	Ni ufw ni firewalld détectés
+！iptables-nft 與 iptables-legacy 兩邊都有規則：兩套規則集同時生效，容易互相矛盾	! iptables-nft et iptables-legacy ont tous deux des règles : les deux jeux de règles s'appliquent ensemble et se contredisent facilement
+讓規則在重新開機後還在	Conserver les règles après un redémarrage
+系統已經有持久化機制：寫回後可以「同步存到系統的規則檔」。存檔前會先備份舊檔，不會靜默覆蓋；如果有 Docker、k3s、ufw 等管理的鏈就不會存（避免重開機後衝突）。	Le système a déjà un mécanisme de persistance : après l'écriture, vous pouvez « enregistrer aussi dans le fichier de règles du système ». L'ancien fichier est sauvegardé avant l'enregistrement, jamais écrasé en silence ; si des chaînes gérées par Docker, k3s, ufw et similaires existent, rien n'est enregistré (pour éviter les conflits après un redémarrage).
+系統沒有偵測到持久化機制。可以讓 Pomelo 在開機時還原（會新增並啟用 pomelo-firewall.service；預設不啟用，同意才建立）。	Aucun mécanisme de persistance n'a été détecté. Pomelo peut restaurer les règles au démarrage (cela crée et active pomelo-firewall.service ; non activé par défaut, créé seulement avec votre accord).
+啟用開機還原	Activer la restauration au démarrage
+與 ufw、firewalld、Docker 並存：\n• 它們在 nftables 之上運作，iptables-nft 的規則和它們一起評估——任何一邊丟棄，封包就被丟棄。\n• 它們管理的鏈（ufw-*、DOCKER*、KUBE-*、f2b-* 等）在這裡標示「由某某管理」，預設唯讀；直接改，下次它們重新載入就會被覆蓋。ufw 請用 ufw allow，firewalld 請用 firewall-cmd --permanent --add-port=…。\n• DOCKER-USER 是 Docker 官方建議放使用者規則的地方，可以編輯。\n• Pomelo 不會停用任何一個。	Coexistence avec ufw, firewalld et Docker :\n• Ils fonctionnent au-dessus de nftables, et les règles iptables-nft sont évaluées avec les leurs : si l'un des deux côtés abandonne un paquet, il est abandonné.\n• Les chaînes qu'ils gèrent (ufw-*, DOCKER*, KUBE-*, f2b-*, etc.) sont marquées « gérée par ... » ici et sont en lecture seule par défaut ; les modifications directes sont écrasées à leur prochain rechargement. Pour ufw utilisez ufw allow ; pour firewalld utilisez firewall-cmd --permanent --add-port=...\n• DOCKER-USER est l'endroit que Docker recommande officiellement pour les règles utilisateur, et il peut être modifié.\n• Pomelo n'en désactive aucun.
+鎖住自己時（在本機終端機或救援模式）：\n  pomelo-firewall --reset        只移除 Pomelo 的防護鏈與 ipset\n  pomelo-firewall --revert       立刻還原到寫回前的備份\n  pomelo-firewall --restore 名稱  回復到某份備份（備份在 /var/lib/pomelo-firewall/backups/）\n  iptables -P INPUT ACCEPT; iptables -F INPUT   最後手段	Si vous vous êtes verrouillé dehors (sur un terminal local ou en mode secours) :\n  pomelo-firewall --reset        Ne supprime que les chaînes de protection et ipsets de Pomelo\n  pomelo-firewall --revert       Revenir immédiatement à la sauvegarde faite avant l'écriture\n  pomelo-firewall --restore nom  Restaurer une sauvegarde (les sauvegardes sont dans /var/lib/pomelo-firewall/backups/)\n  iptables -P INPUT ACCEPT; iptables -F INPUT   Dernier recours
+清除「不再提示」的記憶	Effacer la mémoire « Ne plus afficher »
+載入中…	Chargement...
+預檢發現風險，沒有套用	La prévérification a détecté des risques ; rien n'a été appliqué
+無法解析的規則	Règle illisible
+不認得的模組	Module non reconnu
+不認得的目標	Cible non reconnue
+不認得的選項	Option non reconnue
+目標名稱不合法	Nom de cible non valide
+不支援這個目標	Cette cible n'est pas prise en charge
+協定不合法	Protocole non valide
+指定埠時協定必須是 TCP 或 UDP	Un port exige que le protocole soit TCP ou UDP
+目的埠格式不對（例如 22 或 80,443 或 8000:8100）	Format de port de destination non valide (p. ex. 22 ou 80,443 ou 8000:8100)
+TCP 旗標只能用在 TCP	Les indicateurs TCP ne peuvent s'utiliser qu'avec TCP
+ICMP 類型只能用在 ICMP	Le type ICMP ne peut s'utiliser qu'avec ICMP
+目的位址格式不對（IP 或 網段/前綴）	Format d'adresse de destination non valide (IP ou sous-réseau/préfixe)
+來源位址格式不對（IP 或 網段/前綴）	Format d'adresse source non valide (IP ou sous-réseau/préfixe)
+來源與目的必須同為 IPv4 或同為 IPv6	La source et la destination doivent être toutes deux en IPv4 ou toutes deux en IPv6
+網路介面名稱不合法	Nom d'interface réseau non valide
+連線狀態不合法	État de connexion non valide
+限速格式不對（例如 5/sec、30/min）	Format de limite de débit non valide (p. ex. 5/sec, 30/min)
+備註只能用文字、數字與 . _ - : , / ( ) + @ # =	La note ne peut contenir que du texte, des chiffres et . _ - : , / ( ) + @ # =
+ipset 名稱不合法	Nom d'ipset non valide
+記錄前綴不合法	Préfixe de journal non valide
+reject-with 不合法	reject-with non valide
+規則太長	Règle trop longue
+已建立或相關的連線（回應封包）	Connexions établies ou associées (paquets de réponse)
+已建立的連線	Connexions établies
+新的連線	Nouvelles connexions
+無效封包	Paquets invalides
+相關連線	Connexions associées
+連入本機	Entrant vers cet hôte
+從本機連出	Sortant de cet hôte
+轉送	Transfert
+丟棄（不回應）	Abandonner (sans réponse)
+拒絕（回覆對方）	Rejeter (répondre à l'expéditeur)
+回到上一層鏈繼續比對： 	Retour à la chaîne précédente et poursuite de l'évaluation : 
+記錄到系統日誌： 	Journaliser dans le journal système : 
+記錄（nflog）： 	Journaliser (nflog) : 
+跳到鏈	Sauter à la chaîne
+只計數（沒有動作）： 	Compter seulement (aucune action) : 
+本機內部（loopback）通訊	Trafic local (loopback)
+連線狀態	État de connexion
+ping 要求	requête ping
+ 連線要求（SYN）	 demande de connexion (SYN)
+旗標	Indicateurs
+不是來自 	Pas de 
+來自 	De 
+目的不是 	La destination n'est pas 
+目的是 	La destination est 
+不是從	Pas depuis l'interface
+從	Depuis l'interface
+介面進入	(entrant)
+不是由	Pas sortant par l'interface
+介面送出	(sortant)
+來源埠	Port source
+目的	Destination
+不在	Pas dans
+ipset 清單 	Liste ipset 
+速率限制	Limite de débit
+所有封包	Tous les paquets
+無法用欄位表達	Ne s'exprime pas avec des champs
+設定太長	Réglage trop long
+設定行太長	Ligne de réglage trop longue
+設定格式不對	Format de réglage non valide
+設定值太長	Valeur de réglage trop longue
+設定值不是數字：	La valeur du réglage n'est pas un nombre :
+不認得的設定項目：	Réglage non reconnu :
+無法建立備份	Impossible de créer la sauvegarde
+防護規則載入失敗（沒有改動任何東西）	Échec du chargement des règles de protection (rien n'a été modifié)
+沒有安裝 ipset：已套用洪水與連線限制，但自動封鎖需要 ipset（請安裝 ipset 套件）	ipset n'est pas installé : limites d'inondation et de connexions appliquées, mais le bannissement auto a besoin d'ipset (installez le paquet ipset)
+這個系統的 IPv6 防火牆不可用（核心沒有 ip6tables 表），只套用了 IPv4	Le pare-feu IPv6 n'est pas disponible sur ce système (le noyau n'a pas de table ip6tables) ; seul IPv4 a été appliqué
+原因含有不允許的字元	La raison contient des caractères non autorisés
+需要 ipset	ipset est requis
+無法建立待確認標記	Impossible de créer le marqueur de confirmation en attente
+無法啟動還原計時器	Impossible de démarrer le minuteur de retour
+你目前的連線來源	La source de votre connexion actuelle
+套用後這個來源連入會被擋下；現有連線通常不會立刻斷，但斷線後就連不回來。	Après application, les connexions entrantes depuis cette source seront bloquées ; les connexions existantes ne sont généralement pas coupées tout de suite, mais vous ne pourrez plus vous reconnecter après une déconnexion.
+無法確定套用後是否還能連入（規則含有無法判斷的條件）。	Impossible de savoir si vous pourrez encore vous connecter après application (la règle a des conditions qui ne peuvent pas être évaluées).
+SYN 速率要在 1 到 100000 之間	Le débit SYN doit être compris entre 1 et 100000
+連線數上限不合理	La limite de connexions est déraisonnable
+ICMP 速率不合理	Le débit ICMP est déraisonnable
+連線限制的埠格式不對	Format de port non valide pour la limite de connexions
+自動封鎖的埠格式不對	Format de port non valide pour le bannissement auto
+自動封鎖：次數 2–1000、時間 5–86400 秒	Bannissement auto : nombre 2–1000, durée 5–86400 secondes
+封鎖時間不合理	La durée de bannissement est déraisonnable
+掃描偵測：每分鐘 5–100000 次	Détection de scan : 5–100000 par minute
+新連線速率不合理	Le débit de nouvelles connexions est déraisonnable
+以下防護在核心內執行，不需要常駐程式；只作用在連入本機的封包。	Les protections suivantes s'exécutent dans le noyau, sans démon, et ne s'appliquent qu'aux paquets entrant dans cet hôte.
+丟棄無效封包（連線狀態不正常的封包）	Abandonner les paquets invalides (paquets avec un état de connexion anormal)
+丟棄畸形 TCP 封包（SYN+FIN、全部旗標、無旗標等掃描與攻擊用的組合）	Abandonner les paquets TCP malformés (SYN+FIN, tous les indicateurs, aucun indicateur et autres combinaisons utilisées pour les scans et attaques)
+反欺騙：丟棄不可能的來源位址（loopback、保留位址、自己的位址從外面進來）	Anti-usurpation : abandonner les adresses sources impossibles (loopback, adresses réservées, votre propre adresse arrivant de l'extérieur)
+SYN 洪水：同一個 IP 每秒新連線超過	SYN flood : abandonner quand une IP fait plus de
+次就丟棄	nouvelles connexions par seconde
+容許瞬間	Tolérer des rafales de
+ping 速率限制：每秒超過	Limite de débit du ping : abandonner au-delà de
+個就丟棄	par seconde
+同一個 IP 同時連線數超過	Rejeter les nouvelles connexions quand une IP a plus de
+就拒絕新連線	connexions simultanées
+同一個 IP 每秒新連線超過	Une IP fait plus de
+自動封鎖（埠	nouvelles connexions par seconde
+所有 TCP	Bannissement auto (ports
+次新連線／	tout TCP
+秒就封鎖	nouvelles connexions /
+，重犯加重 ×6、×24	secondes → bannissement
+掃描／暴力連線：每分鐘新連線超過	, aggravé ×6, ×24 en cas de récidive
+次就封鎖	Scan / force brute : bannir quand les nouvelles connexions par minute dépassent
+私有網段與本機不會被自動封鎖（防誤傷）	Les sous-réseaux privés et cet hôte ne sont jamais bannis automatiquement (évite les dommages collatéraux)
+基本（建議）	Basique (recommandé)
+允許本機內部、已建立的連線、ping（限速）、DHCP 與 SSH；丟棄無效封包；入站預設拒絕。	Autoriser le loopback local, les connexions établies, le ping (débit limité), DHCP et SSH ; abandonner les paquets invalides ; rejeter l'entrée par défaut.
+桌面電腦	Poste de travail
+同「基本」，但不開放 SSH：只有你連出去的連線與回應能進來。	Comme « Basique », mais SSH n'est pas ouvert : seules les connexions que vous initiez et leurs réponses entrent.
+網站伺服器	Serveur web
+同「基本」，另外開放 HTTP（80）與 HTTPS（443）。	Comme « Basique », avec en plus HTTP (80) et HTTPS (443).
+只允許本機內部與已建立的連線，其餘一律拒絕（連 SSH 與 ping 都不開；會自動保留你目前連線的來源）。	Autoriser seulement le loopback local et les connexions établies, et rejeter tout le reste (SSH et ping ne sont pas ouverts non plus ; la source de votre connexion actuelle est conservée automatiquement).
+，	, 
+、	, 
+（	 (
+）	)
+ICMP（ping 等）	ICMP (ping, etc.)
+ICMPv6（鄰居探索、ping 等）	ICMPv6 (découverte de voisins, ping, etc.)
+遠端桌面 RDP	Bureau à distance RDP
+列印 IPP	Impression IPP
+列印 9100	Impression 9100
+預設拒絕	Par défaut Rejeter
+預設允許	Par défaut Autoriser
+開啟 Pomelo 防火牆	Ouvrir le pare-feu Pomelo
+管理防火牆	Gérer le pare-feu
+白話規則、風險建議、30 秒自動還原；不取代 ufw／firewalld	Règles en langage clair, conseils de risque, annulation automatique en 30 s ; ne remplace pas ufw/firewalld
+按「開啟 Pomelo 防火牆」：用白話介面管理 iptables（就地寫回現有規則，不取代 ufw／firewalld），套用前會預檢、顯示差異，並有 30 秒自動還原。這個程式本身不改防火牆。	Appuyez sur « Ouvrir le pare-feu Pomelo » : gérez iptables en langage clair (modifie les règles existantes sur place, ne remplace pas ufw/firewalld) ; vérification préalable, aperçu des différences et retour automatique après 30 secondes. Ce programme ne modifie pas lui-même le pare-feu.

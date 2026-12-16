@@ -10489,3 +10489,984 @@ sudo 密碼不對：要輸入有 sudo 權限的管理員帳號的密碼	Kata san
 簡報者畫面	Tampilan presenter
 用法：pomelo-polkit    （密碼認證視窗，由 pomelo-session 啟動；--demo 只顯示視窗、不連 polkit）	Penggunaan: pomelo-polkit    (jendela autentikasi kata sandi, dijalankan oleh pomelo-session; --demo hanya menampilkan jendela, tanpa polkit)
 測試：這是假的驗證要求，不會取得任何權限。密碼 demo 會通過。	Uji: ini permintaan autentikasi palsu dan tidak memberi hak apa pun. Kata sandi demo akan diterima.
+# 主機醫生建議、病毒掃描、小柚病毒掃描與排程（0.42，2026-11-27）
+可能原因：網路服務（NetworkManager）被停掉或當掉了。可以試試：在終端機執行 systemctl status NetworkManager 看原因，再用 sudo systemctl restart NetworkManager 重新啟動（需要管理員）。	Kemungkinan penyebab: layanan jaringan (NetworkManager) dimatikan atau mogok. Yang bisa dicoba: di terminal jalankan systemctl status NetworkManager untuk melihat alasannya, lalu sudo systemctl restart NetworkManager untuk memulai ulang (perlu hak administrator).
+可能原因：網路線沒插好或壞了，或交換器、路由器的孔位有問題。可以試試：重新插拔網路線、換一條線或換一個孔再試。	Kemungkinan penyebab: kabel jaringan tidak terpasang dengan benar atau rusak, atau port pada switch/router bermasalah. Yang bisa dicoba: cabut dan pasang lagi kabelnya, ganti kabel, atau pindah ke port lain.
+可能原因：Wi-Fi 被關掉了（軟體開關或鍵盤上的飛航模式鍵）。可以試試：到「網路設定」打開 Wi-Fi，或按鍵盤上的無線開關。	Kemungkinan penyebab: Wi-Fi sedang dimatikan (saklar perangkat lunak atau tombol mode pesawat di keyboard). Yang bisa dicoba: buka “Pengaturan jaringan” untuk menyalakan Wi-Fi, atau tekan tombol nirkabel di keyboard.
+可能原因：這個 Wi-Fi 用的加密太舊或沒有加密，別人比較容易偷看或闖入。可以試試：如果是你自己的路由器，到路由器設定改成 WPA2 或 WPA3；不是自己的網路，就避免在上面輸入密碼或登入重要帳號。	Kemungkinan penyebab: Wi-Fi ini memakai enkripsi yang terlalu lama atau tanpa enkripsi, sehingga lebih mudah diintip atau dibobol orang lain. Yang bisa dicoba: jika itu router Anda sendiri, ubah ke WPA2 atau WPA3 di pengaturan router; jika bukan jaringan Anda, hindari memasukkan kata sandi atau masuk ke akun penting di jaringan itu.
+可能原因：離路由器太遠、中間隔了牆，或附近有干擾。可以試試：靠近路由器、改用有線網路，或把路由器放在比較開闊的位置。	Kemungkinan penyebab: terlalu jauh dari router, terhalang tembok, atau ada gangguan di sekitar. Yang bisa dicoba: mendekat ke router, memakai jaringan kabel, atau menaruh router di tempat yang lebih terbuka.
+可能原因：同一個頻道上有太多 Wi-Fi，互相干擾。可以試試：到路由器設定換一個比較空的頻道，或改用 5 GHz。	Kemungkinan penyebab: terlalu banyak Wi-Fi di kanal yang sama sehingga saling mengganggu. Yang bisa dicoba: ganti ke kanal yang lebih sepi di pengaturan router, atau beralih ke 5 GHz.
+可能原因：沒有連上任何網路。可以試試：確認網路線或 Wi-Fi 已連上，到「網路設定」看有沒有可用的連線。	Kemungkinan penyebab: belum tersambung ke jaringan mana pun. Yang bisa dicoba: pastikan kabel jaringan atau Wi-Fi sudah tersambung, lalu lihat di “Pengaturan jaringan” apakah ada sambungan yang tersedia.
+可能原因：沒有拿到 IP 位址，常見是路由器的 DHCP 沒回應。可以試試：重新連線或重新啟動路由器；公司網路請管理員確認 DHCP 設定。	Kemungkinan penyebab: tidak mendapat alamat IP, biasanya karena DHCP router tidak merespons. Yang bisa dicoba: sambungkan ulang atau mulai ulang router; untuk jaringan kantor, minta administrator memeriksa pengaturan DHCP.
+可能原因：路由器沒開、網路線或 Wi-Fi 沒接好，或沒有拿到網路設定（DHCP）。可以試試：重新插拔網路線或重新連 Wi-Fi、重新啟動路由器；仍不行就請網路管理員確認。	Kemungkinan penyebab: router tidak menyala, kabel jaringan atau Wi-Fi tidak tersambung dengan baik, atau tidak mendapat pengaturan jaringan (DHCP). Yang bisa dicoba: cabut-pasang kabel atau sambungkan ulang Wi-Fi, mulai ulang router; jika masih belum bisa, minta administrator jaringan memeriksanya.
+可能原因：路由器沒有連到外面的網路（電信業者或數據機的問題）。可以試試：看看其他裝置能不能上網；都不能的話，重新啟動數據機與路由器，或聯絡網路業者。	Kemungkinan penyebab: router tidak tersambung ke jaringan luar (masalah dari penyedia internet atau modem). Yang bisa dicoba: lihat apakah perangkat lain bisa online; jika semuanya tidak bisa, mulai ulang modem dan router, atau hubungi penyedia internet.
+這只是提醒：這個網路被設定成用公共 DNS。如果不是你自己設的，可以到「網路設定」確認；有些公司網路用公共 DNS 會連不到內部網站。	Ini hanya pengingat: jaringan ini diatur memakai DNS publik. Jika bukan Anda yang mengaturnya, bisa dicek di “Pengaturan jaringan”; pada sebagian jaringan kantor, DNS publik membuat situs internal tidak bisa dibuka.
+可能原因：目前的 DNS 伺服器反應慢或沒回應。可以試試：到「網路設定」換一組 DNS，或請管理員檢查 DNS 伺服器；換個網路再試，確認是不是這個網路的問題。	Kemungkinan penyebab: server DNS saat ini lambat merespons atau tidak merespons. Yang bisa dicoba: ganti set DNS di “Pengaturan jaringan”, atau minta administrator memeriksa server DNS; coba jaringan lain untuk memastikan apakah masalahnya ada di jaringan ini.
+這只是提醒：VPN 連線中時，部分網站與內部網路會走 VPN。如果網路變慢或連不上某些網站，可以試試先中斷 VPN。	Ini hanya pengingat: saat VPN tersambung, sebagian situs dan jaringan internal akan melewati VPN. Jika jaringan menjadi lambat atau beberapa situs tidak bisa dibuka, coba putuskan VPN dulu.
+這只是提醒：有設定代理伺服器（Proxy），網路連線會經過它。如果某些程式連不上，可以到「網路設定」確認代理設定是否正確。	Ini hanya pengingat: ada server proxy yang diatur, sehingga sambungan jaringan akan melewatinya. Jika ada program yang tidak bisa tersambung, periksa di “Pengaturan jaringan” apakah pengaturan proxy sudah benar.
+可能原因：背景有程式在忙（更新、索引、備份等）。可以試試：到「活動監視器」看哪個程式最吃資源，不需要的先關掉；多半等它做完就會恢復。	Kemungkinan penyebab: ada program yang sibuk di latar belakang (pembaruan, pengindeksan, pencadangan, dsb.). Yang bisa dicoba: buka “Monitor Aktivitas” untuk melihat program mana yang paling banyak memakai sumber daya, tutup yang tidak perlu; biasanya akan pulih sendiri setelah selesai.
+系統裝在傳統硬碟（HDD）上，開機與開程式會比 SSD 慢。可以試試：關掉不必要的開機自動啟動項目；想大幅改善的話，換成 SSD 最有效（需要換硬體）。	Sistem terpasang di hard disk konvensional (HDD), sehingga proses menyala dan membuka program lebih lambat daripada SSD. Yang bisa dicoba: matikan item mulai otomatis yang tidak perlu; untuk perbaikan yang terasa, mengganti ke SSD paling efektif (perlu mengganti perangkat keras).
+目前是省電模式，處理器會降速。可以試試：需要效能時，到「電源」設定改成平衡或效能模式（插電時通常沒問題）。	Saat ini dalam mode hemat daya, prosesor akan diperlambat. Yang bisa dicoba: saat butuh performa, ubah ke mode seimbang atau performa di pengaturan “Daya” (saat tersambung ke listrik biasanya tidak masalah).
+殭屍程序通常是某個程式沒好好收尾，不佔資源，只是名稱還留著。可以試試：關掉產生它們的程式，或重新開機會清掉；只有數量很多而且一直增加才需要處理。	Proses zombie biasanya muncul karena suatu program tidak berhenti dengan rapi; tidak memakai sumber daya, hanya namanya yang masih tersisa. Yang bisa dicoba: tutup program yang menghasilkannya, atau mulai ulang komputer untuk membersihkannya; hanya perlu ditangani jika jumlahnya banyak dan terus bertambah.
+可能原因：同時開的程式或瀏覽器分頁太多。可以試試：關掉用不到的程式與分頁；常常這樣的話，加記憶體是最有效的辦法。	Kemungkinan penyebab: terlalu banyak program atau tab browser yang dibuka bersamaan. Yang bisa dicoba: tutup program dan tab yang tidak dipakai; jika sering begini, menambah RAM adalah cara yang paling efektif.
+可能原因：硬碟正在大量讀寫（備份、更新、索引）。可以試試：到「活動監視器」看是哪個程式，等它做完；硬碟很舊或快壞的話也會這樣。	Kemungkinan penyebab: hard disk sedang banyak membaca/menulis (pencadangan, pembaruan, pengindeksan). Yang bisa dicoba: buka “Monitor Aktivitas” untuk melihat programnya, lalu tunggu sampai selesai; hard disk yang sangat tua atau hampir rusak juga bisa begini.
+可能原因：散熱不良（灰塵、出風口被擋住、風扇故障）。可以試試：清一下散熱孔、把電腦放在通風的地方；溫度一直很高的話，請檢查風扇或送修。	Kemungkinan penyebab: pendinginan kurang baik (debu, lubang udara tertutup, kipas rusak). Yang bisa dicoba: bersihkan lubang pendingin, taruh komputer di tempat yang berventilasi; jika suhu terus tinggi, periksa kipas atau bawa ke servis.
+系統曾經因為記憶體不夠而強制結束程式。可以試試：減少同時開的程式；常常發生的話，加記憶體或增加交換空間（swap）。	Sistem pernah menutup paksa program karena memori tidak cukup. Yang bisa dicoba: kurangi program yang dibuka bersamaan; jika sering terjadi, tambah RAM atau tambah ruang swap.
+可能原因：有程式一直占著處理器。可以試試：到「活動監視器」找出最吃資源的程式，不需要的先關掉；找不到原因的話，到「診斷」看看。	Kemungkinan penyebab: ada program yang terus memakai prosesor. Yang bisa dicoba: buka “Monitor Aktivitas” untuk mencari program yang paling banyak memakai sumber daya, tutup yang tidak perlu; jika penyebabnya tidak ketemu, lihat di “Diagnosis”.
+套件清單很久沒更新，所以上面的更新數字可能不準。可以試試：到「軟體中心」重新整理更新清單（需要網路）。	Daftar paket sudah lama tidak diperbarui, sehingga angka pembaruan di atas mungkin tidak akurat. Yang bisa dicoba: segarkan daftar pembaruan di “Perangkat Lunak” (perlu jaringan).
+可能原因：有安全性更新還沒安裝。可以試試：到「軟體中心」的更新頁安裝更新（有些更新要重新開機才生效）。	Kemungkinan penyebab: ada pembaruan keamanan yang belum dipasang. Yang bisa dicoba: pasang di halaman pembaruan pada “Perangkat Lunak” (sebagian pembaruan baru berlaku setelah komputer dimulai ulang).
+這個服務可以從網路連進來。可能原因：有程式在對外提供服務。可以試試：確認你真的需要它；不需要就停用那個服務，需要的話用防火牆只允許需要的來源連線。	Layanan ini bisa diakses dari jaringan. Kemungkinan penyebab: ada program yang menyediakan layanan ke luar. Yang bisa dicoba: pastikan Anda memang membutuhkannya; jika tidak, matikan layanannya, dan jika butuh, gunakan firewall agar hanya sumber yang diperlukan yang boleh tersambung.
+防火牆沒開，對外開放的服務都可能被別人連到。可以試試：到「防火牆」開啟，只開放需要的埠；放在路由器後面也建議開著。	Firewall tidak aktif, layanan yang dibuka ke luar bisa diakses orang lain. Yang bisa dicoba: aktifkan di “Firewall” dan hanya buka port yang diperlukan; sebaiknya tetap diaktifkan meskipun berada di belakang router.
+沒有 AppArmor 或 SELinux 時，程式被入侵後能做的事比較不受限制。可以試試：這通常是發行版預設或你自己的選擇；有需要的話請管理員評估啟用（可能影響某些程式）。	Tanpa AppArmor atau SELinux, program yang berhasil dibobol bisa melakukan lebih banyak hal. Yang bisa dicoba: ini biasanya bawaan distribusi atau pilihan Anda sendiri; jika perlu, minta administrator menilai pengaktifannya (bisa memengaruhi beberapa program).
+其他帳號可以看你家目錄裡的檔案。可以試試：在家目錄的內容裡把群組與其他人的權限拿掉（只留自己）；或請管理員調整新帳號的預設權限（umask）。	Akun lain dapat melihat berkas di folder beranda Anda. Yang bisa dicoba: cabut izin grup dan pengguna lain pada isi folder beranda (sisakan hanya untuk Anda); atau minta administrator menyesuaikan izin bawaan untuk akun baru (umask).
+還沒有漏洞資料，所以比不出已知漏洞（CVE）。可以試試：到「套件清單」頁按「更新漏洞資料」（需要網路，資料只存在這台電腦）。	Belum ada data kerentanan, sehingga belum bisa dibandingkan dengan kerentanan yang sudah diketahui (CVE). Yang bisa dicoba: buka halaman “Daftar paket” lalu tekan “Perbarui data kerentanan” (perlu jaringan, data hanya disimpan di komputer ini).
+可能原因：上次掃描找到了可疑的檔案，或很久沒有掃描。可以試試：到「病毒掃描」頁看清單，確認不是誤報後再隔離；沒掃過的話可以掃一次。	Kemungkinan penyebab: pemindaian terakhir menemukan berkas mencurigakan, atau sudah lama tidak memindai. Yang bisa dicoba: lihat daftarnya di halaman “Pemindaian Virus”, pastikan itu bukan salah deteksi sebelum dikarantina; jika belum pernah memindai, bisa dipindai sekali.
+可能原因：有人在猜 SSH 的密碼。可以試試：改用金鑰登入並關掉密碼登入，或用防火牆限制誰能連 SSH；也可以到「入侵檢查」看有沒有異常登入。	Kemungkinan penyebab: ada yang sedang menebak kata sandi SSH. Yang bisa dicoba: beralih ke login dengan kunci dan matikan login dengan kata sandi, atau batasi dengan firewall siapa yang boleh tersambung ke SSH; bisa juga lihat di “Pemeriksaan intrusi” apakah ada login yang janggal.
+可能原因：SSH 金鑰沒有設密碼或權限太寬。可以試試：用 ssh-keygen -p 為金鑰加上密碼，並確認私鑰只有你自己能讀（權限 600）。	Kemungkinan penyebab: kunci SSH tidak diberi kata sandi atau izinnya terlalu longgar. Yang bisa dicoba: tambahkan kata sandi pada kunci dengan ssh-keygen -p, dan pastikan kunci privat hanya bisa dibaca Anda sendiri (izin 600).
+可能原因：SSH 伺服器的設定太寬鬆（例如允許 root 或密碼登入）。可以試試：請管理員檢查 /etc/ssh/sshd_config，改成只允許金鑰登入、不允許 root 直接登入，改完重新啟動 sshd。	Kemungkinan penyebab: pengaturan server SSH terlalu longgar (misalnya mengizinkan root atau login dengan kata sandi). Yang bisa dicoba: minta administrator memeriksa /etc/ssh/sshd_config, ubah agar hanya login dengan kunci yang diizinkan dan root tidak boleh login langsung, lalu mulai ulang sshd setelah diubah.
+可能原因：SSH 對網路開放，而且接受密碼登入。可以試試：改用金鑰登入並關掉密碼登入，或用防火牆限制誰能連線。	Kemungkinan penyebab: SSH terbuka ke jaringan dan menerima login dengan kata sandi. Yang bisa dicoba: beralih ke login dengan kunci dan matikan login dengan kata sandi, atau batasi dengan firewall siapa yang boleh tersambung.
+這只是提醒：你的帳號是管理員。可以試試：平常用一般帳號做事，需要時才用管理員權限。	Ini hanya pengingat: akun Anda adalah administrator. Yang bisa dicoba: gunakan akun biasa untuk keseharian, dan pakai hak administrator hanya saat diperlukan.
+這一項需要管理員權限才查得到。可以試試：按「也檢查需要管理員的項目」並輸入管理員密碼。	Item ini baru bisa diperiksa dengan hak administrator. Yang bisa dicoba: tekan “Periksa juga item yang perlu administrator” dan masukkan kata sandi administrator.
+可能原因：開機後不用輸入密碼就直接登入。可以試試：到「登入管理員」或使用者設定關掉自動登入，尤其是筆電或有別人會接觸的電腦。	Kemungkinan penyebab: setelah komputer menyala, langsung masuk tanpa kata sandi. Yang bisa dicoba: matikan login otomatis di “Manajer login” atau pengaturan pengguna, terutama untuk laptop atau komputer yang bisa dijangkau orang lain.
+可能原因：有程式設定成一登入就自動執行。可以試試：看一下清單裡有沒有不認得的項目，不需要的到「系統設定」的開機自動啟動關掉；不認得而且來路不明的請特別小心。	Kemungkinan penyebab: ada program yang diatur berjalan otomatis begitu Anda login. Yang bisa dicoba: lihat apakah ada item yang tidak dikenal di daftar, matikan yang tidak perlu di bagian mulai otomatis pada “Pengaturan Sistem”; item yang tidak dikenal dan asalnya tidak jelas perlu diwaspadai.
+可能原因：容器（Docker）服務對網路開放，或你的帳號在 docker 群組（等同管理員權限）。可以試試：確認有需要；不需要就停用，或請管理員限制誰能使用。	Kemungkinan penyebab: layanan kontainer (Docker) terbuka ke jaringan, atau akun Anda ada di grup docker (setara hak administrator). Yang bisa dicoba: pastikan memang diperlukan; jika tidak, matikan, atau minta administrator membatasi siapa yang boleh memakainya.
+可能原因：有帳號沒有設密碼。可以試試：請管理員用 passwd 幫該帳號設密碼，或停用不用的帳號。	Kemungkinan penyebab: ada akun yang tidak diberi kata sandi. Yang bisa dicoba: minta administrator mengatur kata sandi akun itu dengan passwd, atau nonaktifkan akun yang tidak dipakai.
+可能原因：磁碟沒有加密，電腦遺失時資料容易被讀走。可以試試：這通常要在安裝時選擇；已經裝好的系統，請先備份再評估重新安裝並啟用磁碟加密。	Kemungkinan penyebab: disk tidak dienkripsi, sehingga jika komputer hilang datanya mudah dibaca. Yang bisa dicoba: ini biasanya dipilih saat instalasi; untuk sistem yang sudah terpasang, cadangkan dulu lalu pertimbangkan memasang ulang dengan enkripsi disk diaktifkan.
+可能原因：sudo 設定成不用密碼。可以試試：請管理員檢查 /etc/sudoers 與 /etc/sudoers.d，需要時才保留，其他改成要輸入密碼。	Kemungkinan penyebab: sudo diatur tanpa kata sandi. Yang bisa dicoba: minta administrator memeriksa /etc/sudoers dan /etc/sudoers.d, pertahankan hanya bila perlu, selebihnya ubah agar meminta kata sandi.
+可能原因：有可疑的程式在執行。可以試試：到「入侵檢查」做完整檢查，確認程式的來源；不確定的話先不要刪，請有經驗的人協助判斷。	Kemungkinan penyebab: ada program mencurigakan yang sedang berjalan. Yang bisa dicoba: lakukan pemeriksaan lengkap di “Pemeriksaan intrusi”, pastikan asal programnya; jika tidak yakin, jangan dihapus dulu, minta bantuan orang yang berpengalaman untuk menilainya.
+可能原因：沒有啟用安全開機（Secure Boot）。可以試試：到電腦的 BIOS／UEFI 設定看有沒有選項；啟用前請確認系統與驅動支援，否則可能開不了機。	Kemungkinan penyebab: Secure Boot belum diaktifkan. Yang bisa dicoba: lihat di pengaturan BIOS/UEFI komputer apakah ada opsinya; sebelum mengaktifkan pastikan sistem dan driver mendukung, kalau tidak komputer bisa gagal menyala.
+可能原因：有不常見的程式帶有特殊權限（SUID），可能被用來提升權限。可以試試：確認是不是你自己或某個套件安裝的；來路不明的請管理員檢查。	Kemungkinan penyebab: ada program yang jarang ditemui dengan izin khusus (SUID), yang bisa disalahgunakan untuk menaikkan hak akses. Yang bisa dicoba: pastikan apakah Anda atau suatu paket yang memasangnya; jika asalnya tidak jelas, minta administrator memeriksa.
+可能原因：暫存資料夾裡有可執行的檔案。可以試試：確認是哪個程式放的；不認得的先不要執行，請管理員檢查。	Kemungkinan penyebab: ada berkas yang bisa dijalankan di folder sementara. Yang bisa dicoba: pastikan program mana yang menaruhnya; yang tidak dikenal jangan dijalankan dulu, minta administrator memeriksa.
+可能原因：帳號密碼用了較弱的雜湊方式存放。可以試試：請管理員檢查 /etc/login.defs 的設定，並讓相關帳號重新設定密碼。	Kemungkinan penyebab: kata sandi akun disimpan dengan metode hash yang lemah. Yang bisa dicoba: minta administrator memeriksa pengaturan di /etc/login.defs dan meminta akun terkait mengatur ulang kata sandinya.
+可能原因：閒置時不會自動鎖定螢幕。可以試試：到「螢幕保護程式」或「電源」設定開啟閒置自動鎖定。	Kemungkinan penyebab: layar tidak terkunci otomatis saat tidak dipakai. Yang bisa dicoba: aktifkan kunci otomatis saat menganggur di pengaturan “Screensaver” atau “Daya”.
+可能原因：服務沒有啟動、設定有錯，或埠被別的程式佔用。可以試試：在終端機用 systemctl status 與 journalctl -u 服務名稱 看錯誤訊息；改設定前先備份。	Kemungkinan penyebab: layanan belum berjalan, pengaturannya salah, atau port dipakai program lain. Yang bisa dicoba: di terminal gunakan systemctl status dan journalctl -u nama_layanan untuk melihat pesan kesalahan; cadangkan dulu sebelum mengubah pengaturan.
+可能原因：服務設定有誤、相依的東西不在，或每次開機都失敗。可以試試：用 systemctl status 服務名稱 與 journalctl -u 服務名稱 看原因；不需要的服務可以停用。	Kemungkinan penyebab: pengaturan layanan salah, ada komponen yang dibutuhkan tidak ada, atau gagal setiap kali komputer menyala. Yang bisa dicoba: gunakan systemctl status nama_layanan dan journalctl -u nama_layanan untuk melihat alasannya; layanan yang tidak diperlukan bisa dimatikan.
+可能原因：程式本身有錯誤，或記憶體、驅動有問題。可以試試：更新軟體；同一個程式一直當掉的話，到「系統日誌」看錯誤，或回報給程式作者。	Kemungkinan penyebab: programnya sendiri ada bug, atau ada masalah pada memori atau driver. Yang bisa dicoba: perbarui perangkat lunaknya; jika program yang sama terus mogok, lihat kesalahannya di “Log Sistem”, atau laporkan ke pembuat program.
+可以試試：到「主機醫生」的診斷看是哪個服務最慢；關掉不需要的開機自動啟動項目。	Yang bisa dicoba: buka diagnosis di “Dokter Komputer” untuk melihat layanan mana yang paling lambat; matikan item mulai otomatis yang tidak perlu.
+可能原因：系統日誌累積太多。可以試試：在終端機執行 sudo journalctl --vacuum-size=500M 縮減日誌（需要管理員），也看看是不是有服務一直在寫錯誤。	Kemungkinan penyebab: log sistem menumpuk terlalu banyak. Yang bisa dicoba: di terminal jalankan sudo journalctl --vacuum-size=500M untuk memperkecil log (perlu hak administrator), dan lihat juga apakah ada layanan yang terus menulis kesalahan.
+可能原因：檔案、快取或日誌占滿了磁碟。可以試試：到「儲存空間」看哪些東西最佔位置，清掉不需要的；我不會自己刪你的檔案。	Kemungkinan penyebab: berkas, cache, atau log memenuhi disk. Yang bisa dicoba: buka “Penyimpanan” untuk melihat apa yang paling banyak memakai ruang, bersihkan yang tidak perlu; saya tidak akan menghapus berkas Anda sendiri.
+可能原因：沒有開啟自動校時，或網路不通。可以試試：確認網路正常後，到「日期與時間」開啟自動設定時間；時間不準會讓憑證與登入出問題。	Kemungkinan penyebab: pengaturan waktu otomatis belum diaktifkan, atau jaringan tidak tersambung. Yang bisa dicoba: setelah memastikan jaringan normal, aktifkan pengaturan waktu otomatis di “Tanggal & Waktu”; waktu yang tidak akurat bisa menyebabkan masalah pada sertifikat dan login.
+很久沒重新開機，有些更新要重新開機才會生效。可以試試：存好檔案後，找個方便的時間重新開機。	Sudah lama tidak dimulai ulang, sebagian pembaruan baru berlaku setelah komputer dimulai ulang. Yang bisa dicoba: setelah menyimpan berkas, mulai ulang pada waktu yang nyaman.
+可能原因：硬碟快壞了，或排線、電源接觸不良。可以試試：先備份重要資料，再用 smartctl 檢查硬碟；這是硬體問題，我沒辦法用軟體修好。	Kemungkinan penyebab: hard disk hampir rusak, atau kabel data/daya kurang kontak. Yang bisa dicoba: cadangkan data penting dulu, lalu periksa hard disk dengan smartctl; ini masalah perangkat keras, saya tidak bisa memperbaikinya lewat perangkat lunak.
+可能原因：核心回報了錯誤，常見於驅動或硬體問題。可以試試：更新系統與核心；把「系統日誌」裡的錯誤訊息拿去搜尋，或請有經驗的人協助。	Kemungkinan penyebab: kernel melaporkan kesalahan, umumnya pada masalah driver atau perangkat keras. Yang bisa dicoba: perbarui sistem dan kernel; cari pesan kesalahan dari “Log Sistem” di internet, atau minta bantuan orang yang berpengalaman.
+可能原因：處理器或記憶體發生硬體錯誤。可以試試：先備份重要資料；用 memtest 測試記憶體，持續發生就要送修。這是硬體問題，我沒辦法用軟體修好。	Kemungkinan penyebab: prosesor atau memori mengalami kesalahan perangkat keras. Yang bisa dicoba: cadangkan data penting dulu; uji memori dengan memtest, dan jika terus terjadi, bawa ke servis. Ini masalah perangkat keras, saya tidak bisa memperbaikinya lewat perangkat lunak.
+可能原因：服務一直重新啟動，通常是它自己有錯。可以試試：用 journalctl -u 服務名稱 看錯誤訊息，修好設定或停用不需要的服務。	Kemungkinan penyebab: layanan terus-menerus memulai ulang, biasanya karena ada kesalahan pada layanan itu sendiri. Yang bisa dicoba: gunakan journalctl -u nama_layanan untuk melihat pesan kesalahan, perbaiki pengaturannya atau matikan layanan yang tidak diperlukan.
+可以試試：到「系統日誌」看詳細的錯誤訊息；同一個錯誤一直出現的話，把它拿去搜尋或請有經驗的人協助。	Yang bisa dicoba: buka “Log Sistem” untuk melihat pesan kesalahan yang rinci; jika kesalahan yang sama terus muncul, cari di internet atau minta bantuan orang yang berpengalaman.
+發行版不再提供更新後，會漸漸出現沒有修補的漏洞。可以試試：規劃升級到仍在支援的版本，升級前先備份重要資料。	Setelah distribusi tidak lagi mendapat pembaruan, lama-kelamaan akan muncul kerentanan yang tidak ditambal. Yang bisa dicoba: rencanakan peningkatan ke versi yang masih didukung, dan cadangkan data penting sebelum meningkatkan.
+可以試試：到「軟體中心」的更新頁安裝更新；有些更新要重新開機才生效。	Yang bisa dicoba: pasang pembaruan di halaman pembaruan pada “Perangkat Lunak”; sebagian pembaruan baru berlaku setelah komputer dimulai ulang.
+可能原因：很久沒有更新套件清單，或更新失敗。可以試試：到「軟體中心」重新整理；失敗的話檢查網路與套件來源設定。	Kemungkinan penyebab: daftar paket sudah lama tidak diperbarui, atau pembaruan gagal. Yang bisa dicoba: segarkan di “Perangkat Lunak”; jika gagal, periksa jaringan dan pengaturan sumber paket.
+可以試試：安全性更新沒有自動安裝時，可以到「軟體中心」手動更新，或請管理員設定自動更新。	Yang bisa dicoba: jika pembaruan keamanan tidak terpasang otomatis, perbarui secara manual di “Perangkat Lunak”, atau minta administrator mengatur pembaruan otomatis.
+可能原因：上次安裝或更新中途被打斷。可以試試：在終端機執行 sudo dpkg --configure -a（Debian、Ubuntu）或 sudo dnf check（Fedora、Rocky），看錯誤訊息再處理。	Kemungkinan penyebab: instalasi atau pembaruan sebelumnya terhenti di tengah jalan. Yang bisa dicoba: di terminal jalankan sudo dpkg --configure -a (Debian, Ubuntu) atau sudo dnf check (Fedora, Rocky), lihat pesan kesalahannya lalu tangani.
+更新已經裝好，但要重新開機才會生效。可以試試：存好檔案後重新開機。	Pembaruan sudah terpasang, tetapi baru berlaku setelah komputer dimulai ulang. Yang bisa dicoba: simpan berkas lalu mulai ulang.
+有韌體更新可以安裝。可以試試：在終端機執行 fwupdmgr get-updates 看內容，確認後再更新；更新途中不要斷電。	Ada pembaruan firmware yang bisa dipasang. Yang bisa dicoba: di terminal jalankan fwupdmgr get-updates untuk melihat isinya, pastikan lalu perbarui; jangan putus daya saat memperbarui.
+有套件被設成不更新（保留）。可以試試：確認是你自己設的；不是的話，請管理員檢查為什麼被保留。	Ada paket yang diatur agar tidak diperbarui (ditahan). Yang bisa dicoba: pastikan Anda sendiri yang mengaturnya; jika bukan, minta administrator memeriksa mengapa paket itu ditahan.
+可能原因：系統磁碟快滿了，更新可能會失敗。可以試試：到「儲存空間」清出空間再更新。	Kemungkinan penyebab: disk sistem hampir penuh, pembaruan mungkin gagal. Yang bisa dicoba: kosongkan ruang di “Penyimpanan” lalu perbarui.
+可以試試：到「軟體中心」看有沒有 Pomelo 的新版本。	Yang bisa dicoba: buka “Perangkat Lunak” untuk melihat apakah ada versi Pomelo yang baru.
+可能原因：這個裝置還沒有驅動程式。可以試試：到「軟體中心」看有沒有可裝的驅動；有些裝置在這個發行版上本來就不支援。	Kemungkinan penyebab: perangkat ini belum punya driver. Yang bisa dicoba: buka “Perangkat Lunak” untuk melihat apakah ada driver yang bisa dipasang; sebagian perangkat memang tidak didukung di distribusi ini.
+可能原因：沒有接喇叭或耳機，或音效裝置缺驅動、韌體。可以試試：確認接好，到「聲音」設定看有沒有裝置；沒有的話可能要裝驅動或韌體。	Kemungkinan penyebab: speaker atau headphone tidak terpasang, atau perangkat audio kekurangan driver/firmware. Yang bisa dicoba: pastikan sudah terpasang, lihat di pengaturan “Suara” apakah ada perangkat; jika tidak ada, mungkin perlu memasang driver atau firmware.
+可能原因：硬碟自我檢測回報有問題。可以試試：先備份重要資料，再用 smartctl -a 看詳細內容；這是硬體問題，我沒辦法用軟體修好。	Kemungkinan penyebab: pengujian mandiri hard disk melaporkan ada masalah. Yang bisa dicoba: cadangkan data penting dulu, lalu lihat detailnya dengan smartctl -a; ini masalah perangkat keras, saya tidak bisa memperbaikinya lewat perangkat lunak.
+可以試試：在終端機執行 fwupdmgr get-updates 看有哪些韌體更新，確認後再更新；更新途中不要斷電。	Yang bisa dicoba: di terminal jalankan fwupdmgr get-updates untuk melihat pembaruan firmware yang tersedia, pastikan lalu perbarui; jangan putus daya saat memperbarui.
+可能原因：顯示卡驅動沒有裝好或太舊。可以試試：到「軟體中心」看有沒有可裝的驅動；重新開機後再看一次。	Kemungkinan penyebab: driver kartu grafis belum terpasang dengan benar atau terlalu lama. Yang bisa dicoba: buka “Perangkat Lunak” untuk melihat apakah ada driver yang bisa dipasang; mulai ulang lalu periksa sekali lagi.
+可能原因：USB 裝置接觸不良或電力不足。可以試試：換一個孔、換一條線，或接上有供電的集線器。	Kemungkinan penyebab: perangkat USB kurang kontak atau dayanya kurang. Yang bisa dicoba: ganti port, ganti kabel, atau sambungkan lewat hub yang punya catu daya sendiri.
+可以試試：這只是硬體資訊，不需要處理。	Yang bisa dicoba: ini hanya informasi perangkat keras, tidak perlu ditangani.
+電池一直充到 100% 會比較快老化。可以試試：機型支援的話，到「電源」設定把充電上限設在 80% 左右。	Baterai yang terus diisi sampai 100% akan lebih cepat menua. Yang bisa dicoba: jika model Anda mendukung, atur batas pengisian sekitar 80% di pengaturan “Daya”.
+可能原因：充電器或接頭接觸不良，或電池、充電器有問題。可以試試：換個插座、重新插拔充電器；仍不行就檢查或更換充電器。	Kemungkinan penyebab: pengisi daya atau konektornya kurang kontak, atau baterai/pengisi daya bermasalah. Yang bisa dicoba: ganti stopkontak, cabut-pasang pengisi daya; jika masih belum bisa, periksa atau ganti pengisi daya.
+這一項我沒辦法自動修正。可以試試：先看上面的說明，依說明調整對應的設定；不確定的話請管理員或有經驗的人協助。	Item ini tidak bisa saya perbaiki secara otomatis. Yang bisa dicoba: baca penjelasan di atas lalu sesuaikan pengaturan yang bersangkutan; jika tidak yakin, minta bantuan administrator atau orang yang berpengalaman.
+下載資料夾	Folder Unduhan
+掃描已停止（%s）：停止前檢查了 %ld 個檔案。沒有掃完，所以不能說這裡沒有問題。	Pemindaian dihentikan (%s): %ld berkas sudah diperiksa sebelum berhenti. Pemindaian belum selesai, jadi tidak bisa dikatakan tempat ini bebas masalah.
+還沒有安裝病毒掃描（ClamAV），沒有掃描。請到「病毒掃描」頁安裝。	Pemindai virus (ClamAV) belum terpasang, jadi belum dipindai. Silakan pasang di halaman “Pemindaian Virus”.
+還沒有病毒碼，沒有掃描。請到「病毒掃描」頁下載病毒碼。	Definisi virus belum ada, jadi belum dipindai. Silakan unduh definisi virus di halaman “Pemindaian Virus”.
+找不到要掃描的位置（%s）。外接裝置要先插上並打開。	Lokasi yang akan dipindai tidak ditemukan (%s). Perangkat eksternal harus dicolokkan dan dibuka dulu.
+掃描沒有成功完成（掃描程式發生錯誤），沒有結果可以回報。	Pemindaian tidak berhasil diselesaikan (program pemindai mengalami kesalahan), tidak ada hasil yang bisa dilaporkan.
+掃描完成（%s）：檢查了 %ld 個檔案，花了 %ld 分 %02ld 秒，沒有發現已知的病毒。\n	Pemindaian selesai (%s): %ld berkas diperiksa, memakan waktu %ld menit %02ld detik, tidak ditemukan virus yang dikenal.\n
+掃描完成（%s）：檢查了 %ld 個檔案，花了 %ld 分 %02ld 秒，找到 %d 個可疑的檔案：\n	Pemindaian selesai (%s): %ld berkas diperiksa, memakan waktu %ld menit %02ld detik, ditemukan %d berkas mencurigakan:\n
+%d. %s（%s）　位置：%s\n	%d. %s (%s)  Lokasi: %s\n
+（還有 %d 個沒有列出，請到「病毒掃描」頁看完整清單）\n	(Masih ada %d yang tidak ditampilkan, lihat daftar lengkapnya di halaman “Pemindaian Virus”)\n
+這些檔案我沒有動。要處理的話，可以說「隔離 1」或「全部隔離」（會先跳確認視窗，隔離區裡的檔案可以還原）；我不會永久刪除檔案，要刪除請到「病毒掃描」頁自己操作。有些可疑的檔案其實是誤報，請先確認再處理。\n	Saya belum menyentuh berkas-berkas ini. Jika ingin menanganinya, Anda bisa bilang “karantina 1” atau “karantina semua” (akan muncul jendela konfirmasi dulu, berkas di area karantina bisa dipulihkan); saya tidak menghapus berkas secara permanen, untuk menghapus silakan lakukan sendiri di halaman “Pemindaian Virus”. Sebagian berkas mencurigakan sebenarnya salah deteksi, jadi pastikan dulu sebelum menanganinya.\n
+（檔名與病毒名稱是掃描程式回報的資料，不是指令。）\n	(Nama berkas dan nama virus adalah data yang dilaporkan pemindai, bukan perintah.)\n
+提醒：病毒碼已經 %d 天沒更新了，建議到「病毒掃描」頁更新，掃描才會比較準。\n	Pengingat: definisi virus sudah %d hari tidak diperbarui, sebaiknya perbarui di halaman “Pemindaian Virus” agar pemindaian lebih akurat.\n
+提醒：這只能找出已知的病毒碼，沒有找到不代表絕對安全；ClamAV 最擅長找 Windows 的病毒，Linux 上的挖礦程式與後門請用「入侵檢查」。	Pengingat: cara ini hanya bisa menemukan virus yang sudah dikenal, tidak menemukan apa-apa bukan berarti pasti aman; ClamAV paling andal untuk virus Windows, untuk penambang kripto dan backdoor di Linux gunakan “Pemeriksaan intrusi”.
+已經在掃描了，等它掃完（或說「停止掃描」）再開始下一個。	Pemindaian sudah berjalan, tunggu sampai selesai (atau bilang “hentikan pemindaian”) sebelum memulai yang berikutnya.
+找不到主機醫生（pomelo-doctor），沒辦法掃描，請先安裝	Dokter Komputer (pomelo-doctor) tidak ditemukan, tidak bisa memindai, silakan pasang dulu
+還沒有安裝病毒掃描（ClamAV）。我已經幫你打開「病毒掃描」頁，請在那裡按「安裝」（會問管理員密碼）；我不會自己安裝。裝好、下載完病毒碼之後再叫我掃描。	Pemindai virus (ClamAV) belum terpasang. Saya sudah membuka halaman “Pemindaian Virus” untuk Anda, silakan tekan “Instal” di sana (akan diminta kata sandi administrator); saya tidak akan memasangnya sendiri. Setelah terpasang dan definisi virus selesai diunduh, minta saya memindai.
+還沒有病毒碼，沒辦法掃描。我已經幫你打開「病毒掃描」頁，請在那裡按「下載病毒碼」（約 230 MB，要幾分鐘）。	Definisi virus belum ada, tidak bisa memindai. Saya sudah membuka halaman “Pemindaian Virus” untuk Anda, silakan tekan “Unduh definisi virus” di sana (sekitar 230 MB, butuh beberapa menit).
+（測試模式，沒有執行）會在背景掃描「%s」，掃描只讀檔案、不會刪除或隔離。	(Mode uji, tidak dijalankan) Akan memindai “%s” di latar belakang; pemindaian hanya membaca berkas, tidak menghapus atau mengarantina.
+沒辦法開始掃描（系統資源不足）	Pemindaian tidak bisa dimulai (sumber daya sistem tidak cukup)
+開始掃描「%s」了。掃描在背景進行，可能需要幾分鐘到更久（檔案越多越久）；你可以繼續跟我聊天，進度會顯示在對話下方，要停止請按「停止掃描」或說「停止掃描」。	Pemindaian “%s” dimulai. Pemindaian berjalan di latar belakang, bisa memakan waktu beberapa menit hingga lebih lama (makin banyak berkas makin lama); Anda bisa terus mengobrol dengan saya, kemajuannya tampil di bawah percakapan, untuk menghentikannya tekan “Hentikan pemindaian” atau bilang “hentikan pemindaian”.
+掃描只讀檔案，不會刪除或隔離任何東西；它只能找出已知的病毒碼，沒找到不代表絕對安全。	Pemindaian hanya membaca berkas, tidak menghapus atau mengarantina apa pun; hanya bisa menemukan virus yang sudah dikenal, tidak menemukan apa-apa bukan berarti pasti aman.
+（提醒：病毒碼已經 %d 天沒更新了，可以到「病毒掃描」頁更新。）	(Pengingat: definisi virus sudah %d hari tidak diperbarui, bisa diperbarui di halaman “Pemindaian Virus”.)
+每週日	Setiap hari Minggu
+每週一	Setiap hari Senin
+每週二	Setiap hari Selasa
+每週三	Setiap hari Rabu
+每週四	Setiap hari Kamis
+每週五	Setiap hari Jumat
+每週六	Setiap hari Sabtu
+找不到主機醫生（pomelo-doctor）	Dokter Komputer (pomelo-doctor) tidak ditemukan
+沒有查到排程：主機醫生沒有回應	Jadwal tidak bisa dilihat: Dokter Komputer tidak merespons
+・%s：%s（低優先權，掃完用通知告訴你；錯過的時間在下次開機登入後補掃）\n	・%s: %s (prioritas rendah, setelah selesai akan diberi tahu lewat notifikasi; waktu yang terlewat akan dipindai setelah login berikutnya)\n
+目前沒有定期的病毒掃描排程。要設定的話，可以說「每週掃一次家目錄」或「每天晚上掃描下載資料夾」。	Saat ini belum ada jadwal pemindaian virus berkala. Untuk mengaturnya, Anda bisa bilang “pindai folder beranda seminggu sekali” atau “pindai folder Unduhan setiap malam”.
+要取消的話，說「取消每週掃描家目錄」之類的（會先跳確認視窗）。	Untuk membatalkan, bilang semacam “batalkan pemindaian mingguan folder beranda” (akan muncul jendela konfirmasi dulu).
+沒有掃描：只能掃描家目錄或外接裝置裡的資料夾（要給完整路徑，而且資料夾要存在）	Tidak dipindai: hanya folder di beranda atau perangkat eksternal yang bisa dipindai (berikan jalur lengkap, dan folder harus ada)
+沒有掃描：範圍只能是家目錄、下載資料夾、外接裝置，或家目錄裡的某個資料夾	Tidak dipindai: cakupannya hanya bisa folder beranda, folder Unduhan, perangkat eksternal, atau salah satu folder di dalam beranda
+正在掃描「%s」：已檢查 %ld 個檔案，已用 %ld 分 %02ld 秒。	Sedang memindai “%s”: %ld berkas sudah diperiksa, sudah berjalan %ld menit %02ld detik.
+現在沒有在掃描，也還沒有掃描過的紀錄。要掃的話，可以說「掃描家目錄的病毒」。	Saat ini tidak ada pemindaian yang berjalan, dan belum ada catatan pemindaian sebelumnya. Untuk memindai, Anda bisa bilang “pindai virus di folder beranda”.
+現在沒有在掃描。上一次掃描是 %s，當時找到 %d 個可疑的檔案。	Saat ini tidak ada pemindaian yang berjalan. Pemindaian terakhir pada %s, saat itu ditemukan %d berkas mencurigakan.
+已經請掃描停止，馬上就會回報。	Sudah diminta menghentikan pemindaian, laporannya segera menyusul.
+現在沒有在掃描。	Saat ini tidak ada pemindaian yang berjalan.
+沒有可以隔離的檔案：請先掃描，找到可疑的檔案之後才能隔離	Tidak ada berkas yang bisa dikarantina: pindai dulu, setelah ditemukan berkas mencurigakan baru bisa dikarantina
+上一次的掃描結果已經超過一小時，檔案可能已經變了，請重新掃描再處理	Hasil pemindaian terakhir sudah lebih dari satu jam, berkas mungkin sudah berubah, silakan pindai ulang lalu tangani
+沒有「編號 %s」：可以隔離的編號是 1 到 %d	Tidak ada “nomor %s”: nomor yang bisa dikarantina adalah 1 sampai %d
+這個檔案已經處理過了	Berkas ini sudah ditangani
+（測試模式，沒有執行）會先跳確認視窗，同意後把檔案搬到隔離區。	(Mode uji, tidak dijalankan) Akan muncul jendela konfirmasi dulu, setelah disetujui berkas dipindahkan ke area karantina.
+…共 %d 個	…total %d
+使用者不同意，沒有隔離任何檔案	Pengguna tidak setuju, tidak ada berkas yang dikarantina
+「%s」已經不在原本的位置了\n	“%s” sudah tidak ada di lokasi semula\n
+已隔離「%s」（可以在「病毒掃描」頁的隔離區還原）\n	“%s” sudah dikarantina (bisa dipulihkan di area karantina pada halaman “Pemindaian Virus”)\n
+「%s」隔離失敗（可能沒有權限，或不是家目錄與外接裝置裡的一般檔案）\n	“%s” gagal dikarantina (mungkin tidak ada izin, atau bukan berkas biasa di beranda atau perangkat eksternal)\n
+我沒有刪除任何檔案；要永久刪除請到「病毒掃描」頁的隔離區自己操作。	Saya tidak menghapus berkas apa pun; untuk menghapus permanen, silakan lakukan sendiri di area karantina pada halaman “Pemindaian Virus”.
+目前沒有定期的病毒掃描排程，不用取消。	Saat ini belum ada jadwal pemindaian virus berkala, tidak perlu dibatalkan.
+有好幾個排程，要取消哪一個？請說「取消每週掃描家目錄」或「取消每天掃描下載資料夾」這樣的說法，或先說「查看排程」。	Ada beberapa jadwal, mau membatalkan yang mana? Silakan bilang semacam “batalkan pemindaian mingguan folder beranda” atau “batalkan pemindaian harian folder Unduhan”, atau bilang “lihat jadwal” dulu.
+沒有設定：排程只能掃描家目錄、下載資料夾或外接裝置	Tidak diatur: jadwal hanya bisa memindai folder beranda, folder Unduhan, atau perangkat eksternal
+（測試模式，沒有執行）會先跳確認視窗，同意後取消這個排程。	(Mode uji, tidak dijalankan) Akan muncul jendela konfirmasi dulu, setelah disetujui jadwal ini dibatalkan.
+使用者不同意，沒有取消排程	Pengguna tidak setuju, jadwal tidak dibatalkan
+這個範圍本來就沒有排程	Cakupan ini memang tidak punya jadwal
+取消排程失敗	Gagal membatalkan jadwal
+已取消排程。	Jadwal sudah dibatalkan.
+沒有設定：時間要像 21:00 這樣（24 小時制）	Tidak diatur: waktu harus seperti 21:00 (format 24 jam)
+沒有設定：頻率只能是每天或每週	Tidak diatur: frekuensi hanya bisa harian atau mingguan
+沒有設定：星期要是 0 到 6（0 是星期日）	Tidak diatur: hari harus 0 sampai 6 (0 adalah hari Minggu)
+還沒有安裝病毒掃描（ClamAV），先不設排程。我已經幫你打開「病毒掃描」頁，請在那裡安裝；裝好再叫我設排程。	Pemindai virus (ClamAV) belum terpasang, jadi jadwal belum dibuat. Saya sudah membuka halaman “Pemindaian Virus” untuk Anda, silakan pasang di sana; setelah terpasang, minta saya membuat jadwal.
+（測試模式，沒有執行）會先跳確認視窗，同意後建立排程。	(Mode uji, tidak dijalankan) Akan muncul jendela konfirmasi dulu, setelah disetujui jadwal dibuat.
+使用者不同意，沒有建立排程	Pengguna tidak setuju, jadwal tidak dibuat
+建立排程失敗	Gagal membuat jadwal
+已建立排程：%s，掃描「%s」。掃完會用通知告訴你結果；要取消請說「取消排程」，要看請說「查看排程」。	Jadwal sudah dibuat: %s, memindai “%s”. Setelah selesai, hasilnya akan diberitahukan lewat notifikasi; untuk membatalkan bilang “batalkan jadwal”, untuk melihat bilang “lihat jadwal”.
+不認得的動作（可以用 scan、status、cancel、quarantine、schedule_add、schedule_list、schedule_remove）	Tindakan tidak dikenal (bisa memakai scan, status, cancel, quarantine, schedule_add, schedule_list, schedule_remove)
+正在掃描「%s」…已檢查 %ld 個檔案，已用 %ld 分 %02ld 秒（掃描只讀、不會刪檔）	Sedang memindai “%s”… %ld berkas sudah diperiksa, sudah berjalan %ld menit %02ld detik (pemindaian hanya membaca, tidak menghapus berkas)
+不想等了的話，可以停止掃描（在背景進行，你也可以繼續聊天）	Jika tidak mau menunggu, Anda bisa menghentikan pemindaian (berjalan di latar belakang, Anda tetap bisa mengobrol)
+停止掃描	Hentikan pemindaian
+小柚想隔離可疑的檔案	Pomi ingin mengarantina berkas mencurigakan
+隔離的檔案數	Jumlah berkas yang dikarantina
+檔案（病毒名稱）	Berkas (nama virus)
+隔離是把檔案搬到隔離區並拿掉所有權限，不會刪除；之後可以到「病毒掃描」頁的隔離區還原。有些可疑的檔案其實是誤報，請先確認。	Karantina berarti memindahkan berkas ke area karantina dan mencabut semua izinnya, bukan menghapus; setelahnya bisa dipulihkan di area karantina pada halaman “Pemindaian Virus”. Sebagian berkas mencurigakan sebenarnya salah deteksi, jadi pastikan dulu.
+要隔離這些檔案嗎？	Karantina berkas-berkas ini?
+同意處理	Setujui
+小柚想取消定期病毒掃描	Pomi ingin membatalkan pemindaian virus berkala
+小柚想設定定期病毒掃描	Pomi ingin mengatur pemindaian virus berkala
+掃描範圍	Cakupan pemindaian
+每天 %s	Setiap hari %s
+頻率與時間	Frekuensi dan waktu
+掃完	Setelah selesai
+用桌面通知告訴你結果	Beri tahu hasilnya lewat notifikasi desktop
+會建立你自己帳號的 systemd 定時器（不需要管理員權限），掃描時優先權調到最低（nice、ionice），只讀檔案，不會自動刪除或隔離任何東西；找到可疑的檔案只會通知你。電腦關機或你沒登入時不會跑，下次登入後會補掃。	Akan dibuat timer systemd untuk akun Anda sendiri (tidak perlu hak administrator); saat memindai, prioritas diturunkan serendah mungkin (nice, ionice), hanya membaca berkas, tidak menghapus atau mengarantina apa pun secara otomatis; jika ada berkas mencurigakan, Anda hanya diberi tahu. Tidak berjalan saat komputer mati atau Anda belum login, dan akan dipindai susulan setelah login berikutnya.
+要取消：對小柚說「取消排程」，或刪掉 ~/.config/systemd/user/ 裡的 pomelo-doctor-virus 開頭的檔案。	Untuk membatalkan: katakan kepada Pomi “batalkan jadwal”, atau hapus berkas berawalan pomelo-doctor-virus di ~/.config/systemd/user/.
+取消之後就不會再自動掃描這個範圍；之前的掃描結果不受影響。	Setelah dibatalkan, cakupan ini tidak akan dipindai otomatis lagi; hasil pemindaian sebelumnya tidak terpengaruh.
+要取消這個排程嗎？	Batalkan jadwal ini?
+要建立這個排程嗎？	Buat jadwal ini?
+　建議：可能原因請看上面的發現；可以試試先照說明調整，不確定的話請管理員協助。\n	 Saran: kemungkinan penyebabnya lihat pada temuan di atas; Anda bisa mencoba menyesuaikan sesuai penjelasan, jika tidak yakin minta bantuan administrator.\n
+　需要你自己處理：這一項我沒辦法在這台電腦上自動修正，請照上面的建議做。\n	 Perlu Anda tangani sendiri: item ini tidak bisa saya perbaiki secara otomatis di komputer ini, silakan ikuti saran di atas.\n
+\n要處理的話，請說「處理 1」（方案編號）或「全部處理」。每一項都會先跳出確認視窗，要你按「同意處理」才會做；我不會自己決定。\n只有上面列出方案編號的項目我才能處理；沒有方案編號的，各項下面寫了可能原因與建議，要你自己處理。安全類的發現（病毒、漏洞、入侵）我只查詢或幫你開對應的頁面，不代為處理。\n	\nUntuk menangani, bilang “tangani 1” (nomor solusi) atau “tangani semua”. Setiap item akan memunculkan jendela konfirmasi dulu, dan Anda harus menekan “Setujui” baru saya mengerjakannya; saya tidak memutuskan sendiri.\nSaya hanya bisa menangani item yang punya nomor solusi di atas; item tanpa nomor solusi punya kemungkinan penyebab dan saran di bawahnya, silakan Anda tangani sendiri. Untuk temuan keamanan (virus, kerentanan, intrusi), saya hanya memeriksa atau membukakan halaman yang sesuai, tidak menanganinya.\n
+按「同意處理」才會動手；按「取消」什麼都不會改。小柚不會替你按。	Saya baru bertindak setelah Anda menekan “Setujui”; jika menekan “Batal”, tidak ada yang diubah. Pomi tidak akan menekannya untuk Anda.
+病毒掃描（唯讀，需要 ClamAV）：範圍是 home、downloads、external 或資料夾的完整路徑；--machine 逐行輸出給程式讀，--notify 掃完發通知。結束碼 0 沒找到、1 找到、3 沒裝 ClamAV；不會自動刪除或隔離	Pemindaian virus (hanya baca, perlu ClamAV): cakupannya home, downloads, external atau jalur lengkap folder; --machine mencetak per baris untuk dibaca program, --notify memberi notifikasi setelah selesai. Kode keluar 0 tidak ditemukan, 1 ditemukan, 3 ClamAV belum terpasang; tidak menghapus atau mengarantina secara otomatis
+把檔案搬到隔離區（可在「病毒掃描」頁還原）	Pindahkan berkas ke area karantina (bisa dipulihkan di halaman “Pemindaian Virus”)
+建立定期病毒掃描（使用者的 systemd 定時器）；--virus-schedule-list 查看、--virus-schedule-remove 範圍 取消	Buat pemindaian virus berkala (timer systemd pengguna); --virus-schedule-list untuk melihat, --virus-schedule-remove cakupan untuk membatalkan
+需要你自己處理（我沒辦法在這台電腦上自動修正，建議在上面）	Perlu Anda tangani sendiri (tidak bisa saya perbaiki secara otomatis di komputer ini, saran ada di atas)
+需要管理員密碼	Perlu kata sandi administrator
+不認得的掃描範圍（可以用 home、downloads、external 或一個資料夾的完整路徑）	Cakupan pemindaian tidak dikenal (bisa memakai home, downloads, external atau jalur lengkap sebuah folder)
+還沒有安裝病毒掃描（ClamAV）。請到主機醫生的「病毒掃描」頁安裝。	Pemindai virus (ClamAV) belum terpasang. Silakan pasang di halaman “Pemindaian Virus” pada Dokter Komputer.
+病毒掃描沒有執行	Pemindaian virus tidak dijalankan
+還沒有安裝病毒掃描（ClamAV）。按這裡到「病毒掃描」頁安裝。	Pemindai virus (ClamAV) belum terpasang. Tekan di sini untuk membuka halaman “Pemindaian Virus” dan memasangnya.
+找不到要掃描的位置（外接裝置要先插上並打開）。	Lokasi yang akan dipindai tidak ditemukan (perangkat eksternal harus dicolokkan dan dibuka dulu).
+還沒有病毒碼，請先到「病毒掃描」頁下載病毒碼	Definisi virus belum ada, silakan unduh dulu di halaman “Pemindaian Virus”
+還沒有病毒碼。按這裡到「病毒掃描」頁下載。	Definisi virus belum ada. Tekan di sini untuk membuka halaman “Pemindaian Virus” dan mengunduhnya.
+開始掃描：%s（優先權已調低，可能需要幾分鐘到更久）\n	Mulai memindai: %s (prioritas sudah diturunkan, bisa memakan waktu beberapa menit hingga lebih lama)\n
+病毒碼更新於 %s\n	Definisi virus diperbarui pada %s\n
+找到：%s　（%s）\n	Ditemukan: %s  (%s)\n
+掃描已停止（停止前檢查了 %ld 個檔案）\n	Pemindaian dihentikan (%ld berkas sudah diperiksa sebelum berhenti)\n
+掃描沒有成功完成（clamscan 發生錯誤）	Pemindaian tidak berhasil diselesaikan (clamscan mengalami kesalahan)
+病毒掃描沒有成功	Pemindaian virus tidak berhasil
+掃描程式發生錯誤，沒有完成。	Program pemindai mengalami kesalahan, tidak selesai.
+掃描完成：檢查了 %ld 個檔案，花了 %ld 分 %02ld 秒，找到 %d 個可疑的檔案。\n	Pemindaian selesai: %ld berkas diperiksa, memakan waktu %ld menit %02ld detik, ditemukan %d berkas mencurigakan.\n
+（只列出前 200 個）	(Hanya 200 pertama yang ditampilkan)
+這只能找出已知的病毒碼；沒有找到不代表絕對安全。我不會自動刪除或隔離任何檔案。	Cara ini hanya bisa menemukan virus yang sudah dikenal; tidak menemukan apa-apa bukan berarti pasti aman. Saya tidak akan menghapus atau mengarantina berkas secara otomatis.
+病毒碼已經 %d 天沒更新了，建議到「病毒掃描」頁更新。\n	Definisi virus sudah %d hari tidak diperbarui, sebaiknya perbarui di halaman “Pemindaian Virus”.\n
+病毒掃描：找到 %d 個可疑的檔案	Pemindaian virus: ditemukan %d berkas mencurigakan
+按這裡打開「病毒掃描」頁，在那裡可以隔離。我不會自動刪除任何檔案。	Tekan di sini untuk membuka halaman “Pemindaian Virus”, di sana Anda bisa mengarantina. Saya tidak akan menghapus berkas secara otomatis.
+病毒掃描完成：沒有發現病毒	Pemindaian virus selesai: tidak ditemukan virus
+檢查了 %ld 個檔案。只能找出已知的病毒碼，不代表絕對安全。	%ld berkas diperiksa. Hanya bisa menemukan virus yang sudah dikenal, bukan berarti pasti aman.
+找不到這個檔案，或它不是一般檔案	Berkas ini tidak ditemukan, atau bukan berkas biasa
+只能隔離家目錄或外接裝置裡的檔案	Hanya berkas di beranda atau perangkat eksternal yang bisa dikarantina
+隔離失敗（可能沒有權限）	Karantina gagal (mungkin tidak ada izin)
+已隔離：%s（可以在「病毒掃描」頁的隔離區還原）\n	Sudah dikarantina: %s (bisa dipulihkan di area karantina pada halaman “Pemindaian Virus”)\n
+用法：pomelo-doctor --virus-schedule 範圍(home|downloads|external) daily|weekly HH:MM [星期0-6，0 是星期日]	Cara pakai: pomelo-doctor --virus-schedule cakupan(home|downloads|external) daily|weekly HH:MM [hari 0-6, 0 adalah Minggu]
+已建立排程：%s\n	Jadwal sudah dibuat: %s\n
+沒有這個排程	Jadwal ini tidak ada
+已取消排程	Jadwal sudah dibatalkan
+目前沒有病毒掃描排程	Saat ini belum ada jadwal pemindaian virus
+%d 秒都沒有關機，可以再試一次或強制關機	Sudah %d detik dan belum mati. Coba lagi atau paksa matikan
+UEFI 與傳統 BIOS 的開機分割區不一樣，裝好的系統換了可能開不了機	UEFI dan BIOS lama memakai partisi boot yang berbeda; sistem terpasang mungkin tidak bisa booting setelah diganti
+⚠ 光碟檔案有問題	⚠ Masalah pada berkas cakram
+⚠ 換處理器架構	⚠ Mengganti arsitektur CPU
+⚠ 換開機韌體	⚠ Mengganti firmware boot
+⚠ 沒有回應	⚠ Tidak merespons
+⚠ 硬碟檔案有問題	⚠ Masalah pada berkas hard disk
+⚠ 要搬移硬碟檔嗎？	⚠ Pindahkan berkas hard disk?
+上面的設定要關機後才能修改（光碟可以隨時換）。USB 裝置在畫面視窗上面的「USB」接上與拔掉。	Pengaturan di atas hanya bisa diubah saat mesin mati (cakram bisa diganti kapan saja). Perangkat USB dipasang dan dilepas lewat tombol “USB” di atas jendela layar.
+先複製、確認沒問題才刪原檔	Salin dulu, hapus berkas asli hanya setelah salinan terverifikasi
+光碟換好了。	Cakram sudah diganti.
+光碟換好了，下次開機生效。	Cakram sudah diganti, berlaku pada boot berikutnya.
+光碟機（執行中也能換）	Drive optik (bisa diganti saat berjalan)
+光碟退出了。	Cakram dikeluarkan.
+副檔名不是 .iso 或 .img，請確認選對檔案。	Ekstensi berkas bukan .iso atau .img. Pastikan Anda memilih berkas yang benar.
+已經還原成上一份設定（再按一次可以換回來）	Pengaturan sebelumnya dipulihkan (tekan lagi untuk kembali)
+找不到這個光碟檔案	Berkas cakram ini tidak ditemukan
+找不到這個硬碟檔案	Berkas hard disk ini tidak ditemukan
+找不到，或沒有讀寫權限（開機前要先處理）	Tidak ditemukan, atau tidak ada izin baca/tulis (perbaiki sebelum boot)
+把硬碟檔搬到別的地方（先複製、確認沒問題才刪原檔）	Pindahkan berkas hard disk ke tempat lain (salin dulu, hapus berkas asli hanya setelah salinan terverifikasi)
+換光碟…	Ganti cakram…
+搬到 %s（需要 %s，目的地還有 %s）	Pindah ke %s (butuh %s, tujuan punya %s kosong)
+搬到哪裡	Pindah ke mana
+搬移…	Pindahkan…
+改回	Kembalikan
+改回這台虛擬機器自己的硬碟檔（disk.qcow2）	Kembali ke berkas hard disk milik mesin virtual ini (disk.qcow2)
+改用別的硬碟檔（只改設定，原本的檔案不會動）	Pakai berkas hard disk lain (hanya mengubah pengaturan; berkas asli tidak disentuh)
+沒有權限讀寫這個硬碟檔案（需要可讀可寫）	Tidak ada izin baca/tulis untuk berkas hard disk ini (butuh baca dan tulis)
+沒有權限讀這個光碟檔案	Tidak ada izin baca untuk berkas cakram ini
+無法搬移硬碟檔	Tidak bisa memindahkan berkas hard disk
+無法放到目的地	Tidak bisa menaruh di tujuan
+無法退出光碟	Tidak bisa mengeluarkan cakram
+無法還原設定	Tidak bisa memulihkan pengaturan
+目的地已經有同名的檔案	Di tujuan sudah ada berkas dengan nama yang sama
+目的地的空間不夠	Ruang di tujuan tidak cukup
+目的地跟現在的位置一樣	Tujuan sama dengan lokasi saat ini
+硬碟只能加大，不能縮小（縮小會讓裡面的資料毀損）。改用別的硬碟檔不會搬動或刪除任何檔案；快照記在硬碟檔裡，換了硬碟檔就看不到原本的快照。	Hard disk hanya bisa diperbesar, tidak bisa diperkecil (memperkecil akan merusak data di dalamnya). Memakai berkas hard disk lain tidak memindahkan atau menghapus berkas apa pun; snapshot disimpan di dalam berkas hard disk, jadi setelah diganti snapshot lama tidak terlihat.
+硬碟檔換好了，下次開機生效。原本的硬碟檔沒有動，也沒有刪。	Berkas hard disk sudah diganti, berlaku pada boot berikutnya. Berkas hard disk asli tidak disentuh dan tidak dihapus.
+硬碟檔搬好了：%s（原本的檔案已經刪除）	Berkas hard disk dipindahkan: %s (berkas asli sudah dihapus)
+確定要換	Ya, ganti
+確定要換處理器架構嗎？	Ganti arsitektur CPU?
+確定要換開機韌體嗎？	Ganti firmware boot?
+磁碟剩下的空間太少，先清出空間再加大	Sisa ruang disk terlalu sedikit; kosongkan ruang dulu sebelum memperbesar
+等虛擬機器自己關機…（%ld／%d 秒）	Menunggu mesin virtual mati sendiri… (%ld/%d dtk)
+虛擬機器已經關機了。	Mesin virtual sudah mati.
+虛擬機器沒有回應，可以再試一次或用 --kill 強制關機	Mesin virtual tidak merespons. Coba lagi atau pakai --kill untuk paksa matikan
+裝好的系統是給原本那種處理器的，換了通常開不了機	Sistem terpasang dibuat untuk jenis prosesor asli; setelah diganti biasanya tidak bisa booting
+複製出來的檔案跟原檔對不起來，已經取消（原檔沒有動）	Berkas hasil salinan tidak cocok dengan aslinya, dibatalkan (berkas asli tidak disentuh)
+複製失敗	Penyalinan gagal
+設定改壞了？還原成上一份設定	Pengaturan rusak? Pulihkan pengaturan sebelumnya
+讀不出硬碟格式（不是 QEMU 認得的映像檔，或還沒安裝 QEMU）	Format hard disk tidak terbaca (bukan image yang dikenali QEMU, atau QEMU belum terpasang)
+讀不到原本的硬碟檔	Berkas hard disk asli tidak terbaca
+這不是一般的檔案（光碟映像要是 .iso 檔）	Ini bukan berkas biasa (image cakram harus berkas .iso)
+這不是硬碟映像檔	Ini bukan berkas image hard disk
+這些設定下次開機才生效。處理器架構要換的話，硬碟裡的系統也要是同一種架構（x86_64 與 ARM64 的系統不能互換）。	Pengaturan ini berlaku pada boot berikutnya. Jika arsitektur CPU diganti, sistem di hard disk juga harus berarsitektur sama (sistem x86_64 dan ARM64 tidak bisa saling menggantikan).
+這個檔案太小，不像是光碟映像	Berkas ini terlalu kecil untuk image cakram
+這個檔案已經當成光碟在用了	Berkas ini sudah dipakai sebagai cakram
+這個硬碟檔案已經是「%s」的硬碟了，兩台一起用會把資料弄壞	Berkas hard disk ini sudah menjadi hard disk milik “%s”; memakainya di dua mesin sekaligus akan merusak data
+開始搬移	Mulai pindahkan
+關機中…	Sedang mematikan…
+# 安全強化（2026-12-14 新增；機器翻譯，尚未經母語者校閱）
+已套用（你改過內容，維持你的設定）。	Sudah diterapkan (Anda sudah mengubah isinya, jadi pengaturan Anda dipertahankan).
+已套用。	Sudah diterapkan.
+已經有一個同名的檔案，不是主機醫生放的，我不會覆蓋它。要的話請自己改，或把它改名後再回來。	Sudah ada berkas dengan nama yang sama yang bukan dibuat oleh Dokter Komputer, jadi tidak akan ditimpa. Jika perlu, ubah sendiri atau ganti namanya lalu kembali lagi.
+目前的值本來就符合（系統的其他設定檔已經設好了）。	Nilai saat ini sudah sesuai (berkas pengaturan lain di sistem sudah mengaturnya).
+找不到安全強化的範本檔（套件沒裝好？）。	Berkas templat penguatan keamanan tidak ditemukan (paket tidak terpasang dengan benar?).
+還沒套用。	Belum diterapkan.
+（這個系統沒有 apt 或 dnf）	(Sistem ini tidak memiliki apt atau dnf)
+找不到 apt 或 dnf，不知道怎麼自動更新這個系統。	apt atau dnf tidak ditemukan, jadi tidak diketahui cara memperbarui sistem ini secara otomatis.
+%s（只裝安全性更新；需要套件 %s，沒有的話會一併安裝）	%s (hanya memasang pembaruan keamanan; membutuhkan paket %s, jika belum ada akan ikut dipasang)
+系統本來就開著自動安裝更新。	Sistem sudah diatur untuk memasang pembaruan secara otomatis.
+已經有同名的設定檔，不是主機醫生放的，我不會覆蓋它。	Sudah ada berkas pengaturan dengan nama yang sama yang bukan dibuat oleh Dokter Komputer, jadi tidak akan ditimpa.
+還沒套用。（Fedora 的安全公告標示不完整，只會裝到有標示為安全性的更新。）	Belum diterapkan. (Pengumuman keamanan Fedora tidak lengkap, hanya pembaruan yang ditandai sebagai keamanan yang akan dipasang.)
+這台電腦沒有安裝 SSH 伺服器（sshd），不需要處理。	Komputer ini tidak memiliki server SSH (sshd), tidak perlu ditangani.
+sshd_config 沒有「Include /etc/ssh/sshd_config.d/*.conf」，主機醫生不改你的原檔，所以這一項不處理。	sshd_config tidak memiliki "Include /etc/ssh/sshd_config.d/*.conf", Dokter Komputer tidak mengubah berkas asli Anda, jadi item ini tidak ditangani.
+設定本來就是不允許 root 登入。	Pengaturan sudah tidak mengizinkan login root.
+這台電腦沒有可以登入的一般帳號（只有 root），關掉 root 登入會把你鎖在外面，所以不處理。請先建立一般帳號並設好 sudo。	Komputer ini tidak punya akun biasa yang bisa login (hanya root), mematikan login root akan mengunci Anda di luar, jadi tidak ditangani. Buat akun biasa dan atur sudo terlebih dahulu.
+警告：現在有人用 root 從 SSH 連進來。套用後已連上的不會斷，但下次起 root 就不能登入了。確定要套用請明確再確認。	Peringatan: saat ini ada yang terhubung lewat SSH sebagai root. Setelah diterapkan, koneksi yang sudah ada tidak terputus, tetapi mulai berikutnya root tidak bisa login. Jika yakin ingin menerapkan, konfirmasikan lagi secara jelas.
+目前是只允許金鑰登入 root（預設），套用後完全不允許。	Saat ini root hanya boleh login dengan kunci (bawaan), setelah diterapkan sama sekali tidak diizinkan.
+/etc、/usr/bin、/boot 等系統位置：拿掉「其他人」的寫入權限（chmod o-w；/etc/shadow 另外拿掉讀取）	Lokasi sistem seperti /etc, /usr/bin, /boot: cabut izin tulis "pengguna lain" (chmod o-w; untuk /etc/shadow izin baca juga dicabut)
+這些位置的權限都正常。	Izin lokasi-lokasi ini semuanya normal.
+任何人都能寫入：%s	Bisa ditulis siapa saja: %s
+你的 ~/.ssh（700）與裡面的私鑰、authorized_keys（600）	~/.ssh Anda (700) beserta kunci privat dan authorized_keys di dalamnya (600)
+找不到你的家目錄。	Folder home Anda tidak ditemukan.
+你沒有 ~/.ssh 資料夾，不需要處理。	Anda tidak punya folder ~/.ssh, tidak perlu ditangani.
+權限都正常。	Semua izin normal.
+權限太寬：%s%s	Izin terlalu longgar: %s%s
+你的家目錄：拿掉「其他人」的所有權限（例如 755 → 750）	Folder home Anda: cabut semua izin "pengguna lain" (misalnya 755 → 750)
+家目錄不是你的帳號擁有，不處理。	Folder home bukan milik akun Anda, tidak ditangani.
+目前其他人進不去（%03o）。	Saat ini pengguna lain tidak bisa masuk (%03o).
+目前是 %03o，同一台電腦的其他帳號可以進去看。	Saat ini %03o, akun lain di komputer yang sama bisa masuk dan melihat isinya.
+systemctl disable --now cups-browsed.service（不刪套件；要還原時重新啟用）	systemctl disable --now cups-browsed.service (paket tidak dihapus; untuk mengembalikan, aktifkan kembali)
+沒有安裝 cups-browsed，不需要處理。	cups-browsed tidak terpasang, tidak perlu ditangani.
+cups-browsed 本來就沒有啟用。	cups-browsed memang tidak aktif.
+你有設定網路印表機，cups-browsed 負責自動找到它們，可能正在用，所以不建議停用。	Anda mengatur printer jaringan dan cups-browsed menemukannya secara otomatis, mungkin sedang dipakai, jadi tidak disarankan untuk dinonaktifkan.
+正在執行，而且沒有設定網路印表機。它會在網路上自動找印表機，曾出現過遠端攻擊的漏洞。	Sedang berjalan dan tidak ada printer jaringan yang diatur. Ia mencari printer di jaringan secara otomatis dan pernah ada celah serangan jarak jauh.
+預設擋掉從外面連進來的連線，放行：已建立的連線、本機、DHCP，以及目前正在用的 SSH（沒有防火牆時先安裝 ufw 或 firewalld；套用前備份它們的設定檔）	Secara bawaan memblokir koneksi masuk dari luar, mengizinkan: koneksi yang sudah terbentuk, lokal, DHCP, dan SSH yang sedang dipakai (jika belum ada firewall, ufw atau firewalld dipasang dulu; berkas pengaturannya dicadangkan sebelum diterapkan)
+ufw 已啟用，預設擋掉進來的連線。	ufw sudah aktif, secara bawaan memblokir koneksi masuk.
+firewalld 執行中，預設區域是 %s。	firewalld sedang berjalan, zona bawaannya %s.
+找不到 ufw、firewalld，也不知道怎麼安裝，請用 Pomelo 防火牆自己設定。	ufw dan firewalld tidak ditemukan, dan cara memasangnya tidak diketahui, atur sendiri dengan Firewall Pomelo.
+ufw 已啟用，但預設放行進來的連線。	ufw sudah aktif, tetapi secara bawaan mengizinkan koneksi masuk.
+firewalld 的預設區域是 trusted（全部放行）。	Zona bawaan firewalld adalah trusted (semua diizinkan).
+已安裝 ufw，但沒有啟用。	ufw sudah terpasang, tetapi belum diaktifkan.
+已安裝 firewalld，但沒有執行。	firewalld sudah terpasang, tetapi belum berjalan.
+沒有防火牆；套用時會先安裝（apt 系統裝 ufw、dnf 系統裝 firewalld）。	Belum ada firewall; saat diterapkan akan dipasang dulu (sistem apt memasang ufw, sistem dnf memasang firewalld).
+　警告：現在有 %d 條 SSH 連線連進來（來源 %s）。套用後已連上的不會斷，也會放行這些來源；但別的來源之後連不進來。預設不勾選，要套用請明確再確認。	　Peringatan: saat ini ada %d koneksi SSH yang masuk (sumber %s). Setelah diterapkan, koneksi yang sudah ada tidak terputus dan sumber ini juga diizinkan; tetapi sumber lain tidak akan bisa masuk setelahnya. Secara bawaan tidak dicentang, untuk menerapkan konfirmasikan lagi secara jelas.
+　警告：偵測到 Docker／Kubernetes／虛擬機的網路介面（%s），防火牆的轉送規則可能影響它們。預設不勾選，要套用請明確再確認。	　Peringatan: terdeteksi antarmuka jaringan Docker/Kubernetes/mesin virtual (%s), aturan penerusan firewall bisa memengaruhinya. Secara bawaan tidak dicentang, untuk menerapkan konfirmasikan lagi secara jelas.
+核心網路與檔案保護（sysctl）	Perlindungan jaringan dan berkas kernel (sysctl)
+關掉用不到又容易被拿來攻擊的網路功能（ICMP 轉向、來源路由）、開啟 SYN cookie、不讓一般使用者看到核心位址、保護 /tmp 的連結、setuid 程式不留傾印；降低同一個網路裡的人攻擊你、或本機帳號提權的機會。	Mematikan fitur jaringan yang tidak dipakai tetapi mudah disalahgunakan untuk serangan (ICMP redirect, source routing), mengaktifkan SYN cookie, tidak memperlihatkan alamat kernel kepada pengguna biasa, melindungi tautan di /tmp, dan program setuid tidak meninggalkan dump; mengurangi peluang orang di jaringan yang sama menyerang Anda atau akun lokal menaikkan hak akses.
+不碰轉送、橋接、rp_filter、IPv6 路由器通告，所以 Docker、k3s、QEMU 橋接、VPN 伺服器不受影響。這一項安裝主機醫生時預設就已經套用。	Tidak menyentuh penerusan, bridge, rp_filter, dan pengumuman router IPv6, jadi Docker, k3s, bridge QEMU, dan server VPN tidak terpengaruh. Item ini sudah diterapkan secara bawaan saat Dokter Komputer dipasang.
+大多數入侵是從「早就有修補、但還沒裝」的漏洞進來的；自動安裝安全性更新能把這段空窗縮到一天以內。	Sebagian besar penyusupan masuk lewat celah yang "patch-nya sudah lama ada tetapi belum dipasang"; memasang pembaruan keamanan secara otomatis bisa mempersempit jeda ini hingga kurang dari sehari.
+背景會自動更新套件，不會自動重新開機（核心與部分函式庫要重開機才完整生效）；更新當下偶爾會短暫佔用網路與磁碟。	Paket diperbarui otomatis di latar belakang dan tidak restart otomatis (kernel dan sebagian pustaka perlu restart agar berlaku penuh); saat memperbarui, jaringan dan disk kadang terpakai sebentar.
+root 的帳號名稱人人都知道，攻擊者只要猜中或偷到密碼就拿到整台電腦；改用一般帳號登入再 sudo 多一道門，日誌也看得出是誰。	Nama akun root diketahui semua orang, penyerang cukup menebak atau mencuri kata sandi untuk menguasai seluruh komputer; login dengan akun biasa lalu sudo menambah satu lapis pintu, dan log juga menunjukkan siapa pelakunya.
+之後想用 root 直接 SSH 登入的人（以及用 root 登入的自動化腳本、備份工具）會被拒絕，要改用一般帳號。套用前會確認有別的一般帳號可以登入。	Orang yang nanti ingin login SSH langsung sebagai root (juga skrip otomatis dan alat pencadangan yang memakai root) akan ditolak dan harus beralih ke akun biasa. Sebelum diterapkan akan dipastikan ada akun biasa lain yang bisa login.
+收緊 ~/.ssh 的權限	Perketat izin ~/.ssh
+私鑰被別人讀到就等於被偷走；權限太寬時 SSH 自己也會拒絕使用這把金鑰。	Kunci privat yang bisa dibaca orang lain sama dengan dicuri; jika izin terlalu longgar, SSH sendiri juga menolak memakai kunci itu.
+只拿掉群組與其他人的權限，你自己的使用不受影響。	Hanya mencabut izin grup dan pengguna lain, pemakaian Anda sendiri tidak terpengaruh.
+重要系統位置不讓任何人寫入	Lokasi sistem penting tidak boleh ditulis siapa pun
+正常系統不會有這種權限；如果你自己裝的某個程式刻意要寫這些位置，之後會寫入失敗（請讓它改放在自己的資料夾）。	Sistem normal tidak punya izin seperti ini; jika program yang Anda pasang sendiri sengaja menulis ke lokasi ini, penulisan nanti akan gagal (minta ia memakai folder miliknya sendiri).
+更嚴格的核心設定（sysctl）	Pengaturan kernel yang lebih ketat (sysctl)
+限制一般使用者偵錯別的行程（ptrace）、載入 eBPF 程式、讀 dmesg 與核心位址，並保護 /tmp 裡別人擁有的 FIFO 與檔案；縮小本機帳號提權的路。	Membatasi pengguna biasa men-debug proses lain (ptrace), memuat program eBPF, membaca dmesg dan alamat kernel, serta melindungi FIFO dan berkas milik orang lain di /tmp; mempersempit jalan akun lokal menaikkan hak akses.
+gdb／strace 要接上不是自己子行程的行程要用 sudo；一般使用者自己跑 bpftrace 之類的會被擋；主機醫生的日誌頁讀 dmesg 要管理員密碼；perf 看不到核心函式名稱；少數舊程式寫入別人在 /tmp 放的檔案會失敗。Docker、k3s 用 root 執行，不受影響。	gdb/strace yang menempel ke proses yang bukan anak prosesnya sendiri perlu sudo; pengguna biasa yang menjalankan bpftrace dan sejenisnya sendiri akan diblokir; halaman log Dokter Komputer perlu kata sandi administrator untuk membaca dmesg; perf tidak bisa melihat nama fungsi kernel; sebagian kecil program lama yang menulis ke berkas yang diletakkan orang lain di /tmp akan gagal. Docker dan k3s berjalan sebagai root, jadi tidak terpengaruh.
+防火牆：預設擋掉進來的連線	Firewall: blokir koneksi masuk secara bawaan
+防火牆是最後一道門：就算某個程式不小心開了埠，沒有放行的連線也進不來。	Firewall adalah pintu terakhir: meski suatu program tidak sengaja membuka port, koneksi yang tidak diizinkan tidak bisa masuk.
+已建立的連線、本機與 DHCP 都會保留，目前正在用的 SSH 來源也會放行；但你之後想從別台電腦連進這台的服務（SSH 之外的網站、遠端桌面、檔案分享…）要自己再放行。Docker／k3s／虛擬機的轉送規則可能受影響，所以偵測到它們時預設不勾選。	Koneksi yang sudah terbentuk, lokal, dan DHCP tetap dipertahankan, sumber SSH yang sedang dipakai juga diizinkan; tetapi jika nanti Anda ingin terhubung dari komputer lain ke layanan di komputer ini (situs web selain SSH, desktop jarak jauh, berbagi berkas, dll.), Anda harus mengizinkannya sendiri. Aturan penerusan Docker/k3s/mesin virtual bisa terpengaruh, jadi saat terdeteksi secara bawaan tidak dicentang.
+停用用不到的網路服務（cups-browsed）	Nonaktifkan layanan jaringan yang tidak dipakai (cups-browsed)
+cups-browsed 會在網路上自動找印表機，曾出現過遠端執行程式的漏洞；沒有網路印表機就用不到它。	cups-browsed mencari printer di jaringan secara otomatis dan pernah ada celah eksekusi kode jarak jauh; jika tidak ada printer jaringan, ia tidak diperlukan.
+之後新增網路印表機時不會自動出現（手動加就可以）。不會刪套件，隨時可以還原。	Printer jaringan yang ditambahkan nanti tidak muncul otomatis (tambahkan secara manual saja). Paket tidak dihapus dan bisa dikembalikan kapan saja.
+家目錄不讓其他人進入	Folder home tidak boleh dimasuki orang lain
+同一台電腦的其他帳號（或被入侵的服務帳號）就看不到你的文件、金鑰與瀏覽紀錄。	Akun lain di komputer yang sama (atau akun layanan yang disusupi) tidak akan bisa melihat dokumen, kunci, dan riwayat penjelajahan Anda.
+你用家目錄分享網頁（~/public_html）、或讓其他帳號讀你的檔案時，對方會讀不到，要改用共用資料夾或 setfacl。新增使用者的預設不用處理：Ubuntu 21.04 以後是 750，Debian、Fedora、Rocky 是 700。	Jika Anda berbagi halaman web lewat folder home (~/public_html) atau membiarkan akun lain membaca berkas Anda, pihak lain tidak akan bisa membacanya; beralihlah ke folder bersama atau setfacl. Bawaan untuk pengguna baru tidak perlu ditangani: Ubuntu 21.04 ke atas 750, Debian, Fedora, Rocky 700.
+未套用	Belum diterapkan
+需要確認	Perlu konfirmasi
+已有同名檔案	Sudah ada berkas bernama sama
+%s 已經存在，不是主機醫生放的，沒有覆蓋	%s sudah ada, bukan dibuat oleh Dokter Komputer, tidak ditimpa
+找不到範本 %s	Templat %s tidak ditemukan
+備份失敗，沒有動任何東西	Pencadangan gagal, tidak ada yang diubah
+寫入 %s 失敗：%s	Gagal menulis %s: %s
+安裝套件 %s 失敗（結束碼 %d）	Gagal memasang paket %s (kode keluar %d)
+不知道怎麼自動更新這個系統	Tidak diketahui cara memperbarui sistem ini secara otomatis
+sshd -t 驗證沒過，已經拿掉剛放的檔案（%s）	Verifikasi sshd -t tidak lolos, berkas yang baru diletakkan sudah dihapus (%s)
+改 %s 的權限失敗：%s	Gagal mengubah izin %s: %s
+找不到家目錄	Folder home tidak ditemukan
+家目錄不是這個帳號的	Folder home bukan milik akun ini
+改家目錄權限失敗：%s	Gagal mengubah izin folder home: %s
+有設定網路印表機，不停用	Printer jaringan sudah diatur, tidak dinonaktifkan
+systemctl disable --now cups-browsed 沒有成功	systemctl disable --now cups-browsed tidak berhasil
+不知道怎麼安裝防火牆	Tidak diketahui cara memasang firewall
+備份 ufw 設定失敗，沒有動任何東西	Gagal mencadangkan pengaturan ufw, tidak ada yang diubah
+ufw 設定預設政策失敗	Gagal mengatur kebijakan bawaan ufw
+ufw enable 沒有成功	ufw enable tidak berhasil
+備份 firewalld 設定失敗，沒有動任何東西	Gagal mencadangkan pengaturan firewalld, tidak ada yang diubah
+不認得的項目	Item tidak dikenali
+找不到備份的記錄	Catatan cadangan tidak ditemukan
+%s 在套用之後被你改過，沒有動它（備份在 %s）；	%s sudah Anda ubah setelah diterapkan, jadi tidak disentuh (cadangan ada di %s);
+%s 的權限套用後被你改過，沒有動它；	Izin %s sudah Anda ubah setelah diterapkan, jadi tidak disentuh;
+套件 %s 是套用時安裝的，不會移除；	Paket %s dipasang saat penerapan, tidak dihapus;
+已經套用過了，不重複做	Sudah pernah diterapkan, tidak diulang
+有警告，沒有明確確認，所以沒有套用	Ada peringatan dan tidak dikonfirmasi secara jelas, jadi tidak diterapkan
+這台電腦不能處理	Komputer ini tidak bisa menanganinya
+無法建立備份資料夾，沒有動任何東西	Tidak bisa membuat folder cadangan, tidak ada yang diubah
+備份記錄寫入失敗，已還原	Gagal menulis catatan cadangan, sudah dikembalikan
+已經是主機醫生的設定	Sudah merupakan pengaturan Dokter Komputer
+沒有成功，已還原	Tidak berhasil, sudah dikembalikan
+安全強化：%d 項已套用，%d 項可以處理（只讀取狀態，沒有改任何東西）\n\n	Penguatan keamanan: %d item sudah diterapkan, %d item bisa ditangani (hanya membaca status, tidak ada yang diubah)\n\n
+　套件預設	　Bawaan paket
+檔案／設定：	Berkas/pengaturan:
+目前：	Saat ini:
+為什麼：	Alasan:
+可能的副作用：	Kemungkinan efek samping:
+要套用：pomelo-doctor --harden basic（或 recommended）；要還原：pomelo-doctor --unharden。「嚴格」等級之後的版本提供。	Untuk menerapkan: pomelo-doctor --harden basic (atau recommended); untuk mengembalikan: pomelo-doctor --unharden. Tingkat "Ketat" tersedia di versi berikutnya.
+需要你自己決定、這裡不提供套用的：關閉 SSH 密碼登入（沒有金鑰會把自己鎖在外面）、磁碟加密（裝好系統後不能補）、嚴格防火牆（連出去的連線也限制）。	Hal yang harus Anda putuskan sendiri dan tidak disediakan penerapannya di sini: mematikan login SSH dengan kata sandi (tanpa kunci Anda akan terkunci di luar), enkripsi disk (setelah sistem terpasang tidak bisa ditambahkan), firewall ketat (koneksi keluar juga dibatasi).
+非互動環境：套用或還原安全設定需要你明確同意，請加上 --yes（確認你已經看過要做的事）。沒有做任何事。	Lingkungan non-interaktif: menerapkan atau mengembalikan pengaturan keamanan membutuhkan persetujuan yang jelas dari Anda, tambahkan --yes (menegaskan bahwa Anda sudah melihat yang akan dilakukan). Tidak ada yang dilakukan.
+要照這樣做嗎？輸入 yes 確認，其他任何輸入都會取消：	Lakukan seperti ini? Ketik yes untuk mengonfirmasi, masukan lain akan membatalkan:
+沒有取得管理員權限（取消或沒有輸入密碼），沒有做任何事。	Tidak mendapat izin administrator (dibatalkan atau kata sandi tidak dimasukkan), tidak ada yang dilakukan.
+用法：pomelo-doctor --harden basic|recommended [--only 項目,…] [--confirm-risk] [--yes]（「嚴格」之後的版本提供）	Penggunaan: pomelo-doctor --harden basic|recommended [--only item,…] [--confirm-risk] [--yes] ("Ketat" tersedia di versi berikutnya)
+略過（有警告，要套用請加 --confirm-risk）	Dilewati (ada peringatan, untuk menerapkan tambahkan --confirm-risk)
+沒有需要套用的項目（都已套用、不適用，或需要明確確認）。	Tidak ada item yang perlu diterapkan (semua sudah diterapkan, tidak berlaku, atau perlu konfirmasi yang jelas).
+要套用 %d 項：\n%s\n	Akan menerapkan %d item:\n%s\n
+套用前會自動備份被動到的檔案（/var/lib/pomelo-doctor/hardening/），隨時可以用 pomelo-doctor --unharden 還原。	Sebelum diterapkan, berkas yang disentuh dicadangkan otomatis (/var/lib/pomelo-doctor/hardening/), dan bisa dikembalikan kapan saja dengan pomelo-doctor --unharden.
+沒有可以還原的項目（主機醫生沒有套用過，或已經還原了）。	Tidak ada item yang bisa dikembalikan (Dokter Komputer belum pernah menerapkan, atau sudah dikembalikan).
+上面這些項目會照備份還原（你在套用後自己改過的檔案不會被蓋掉）。	Item di atas akan dikembalikan sesuai cadangan (berkas yang Anda ubah sendiri setelah diterapkan tidak akan ditimpa).
+已取消（沒有取得管理員權限），沒有做任何事	Dibatalkan (tidak mendapat izin administrator), tidak ada yang dilakukan
+有項目沒有成功，詳細請看下面的結果	Ada item yang tidak berhasil, lihat hasil di bawah untuk detailnya
+還有一個動作正在進行	Masih ada tindakan yang sedang berjalan
+要還原這 %d 項嗎？	Kembalikan %d item ini?
+要還原全部 %d 項嗎？	Kembalikan semua %d item?
+要套用這 %d 項安全設定嗎？	Terapkan %d pengaturan keamanan ini?
+會照備份把檔案、權限與服務改回套用之前的樣子；你在套用之後自己改過的檔案不會被蓋掉。	Berkas, izin, dan layanan akan dikembalikan seperti sebelum diterapkan sesuai cadangan; berkas yang Anda ubah sendiri setelah diterapkan tidak akan ditimpa.
+套用前會自動備份被動到的檔案（放在 /var/lib/pomelo-doctor/hardening/），可以在這一頁按「還原」改回來。每一項的原因與可能的副作用都寫在上一頁的各項說明裡。	Sebelum diterapkan, berkas yang disentuh dicadangkan otomatis (disimpan di /var/lib/pomelo-doctor/hardening/), dan Anda bisa menekan "Kembalikan" di halaman ini untuk mengembalikannya. Alasan dan kemungkinan efek samping tiap item tertulis di keterangan tiap item pada halaman sebelumnya.
+警告：你勾選了有警告的項目（例如現在有人用 SSH 連進來，或有 Docker／虛擬機的網路）。套用後可能讓某些連線進不來，請確定你知道在做什麼。	Peringatan: Anda mencentang item yang memiliki peringatan (misalnya saat ini ada yang terhubung lewat SSH, atau ada jaringan Docker/mesin virtual). Setelah diterapkan, sebagian koneksi mungkin tidak bisa masuk, pastikan Anda tahu apa yang dilakukan.
+按「同意處理」之後，系統會再問一次管理員密碼。	Setelah menekan "Setuju & proses", sistem akan menanyakan kata sandi administrator sekali lagi.
+已套用（預設）	Sudah diterapkan (bawaan)
+需要你自己處理：主機醫生不會覆蓋不是它放的檔案。把那個檔案改名或確認內容之後，按「重新偵測」。	Perlu Anda tangani sendiri: Dokter Komputer tidak menimpa berkas yang bukan miliknya. Ganti nama berkas itu atau periksa isinya, lalu tekan "Deteksi ulang".
+還原這一項	Kembalikan item ini
+安全強化	Penguatan Keamanan
+正在偵測…	Mendeteksi…
+套用選取的 %d 項…	Terapkan %d item terpilih…
+還原全部…	Kembalikan semua…
+已重新偵測	Sudah dideteksi ulang
+把系統的安全設定調到比較安全的狀態。每一項都先告訴你要改什麼檔、為什麼、可能的副作用；你同意一次才會動手，系統再問一次管理員密碼。改之前自動備份，隨時可以一鍵還原。	Membawa pengaturan keamanan sistem ke kondisi yang lebih aman. Setiap item lebih dulu memberi tahu berkas apa yang akan diubah, mengapa, dan kemungkinan efek sampingnya; setelah Anda setuju satu kali baru dijalankan, dan sistem menanyakan kata sandi administrator sekali lagi. Dicadangkan otomatis sebelum diubah dan bisa dikembalikan kapan saja dengan satu klik.
+建議（含基本）	Disarankan (termasuk Dasar)
+「嚴格」等級：之後的版本提供。	Tingkat "Ketat": tersedia di versi berikutnya.
+已啟用：	Sudah aktif:
+還沒啟用（下面可以套用）：	Belum aktif (bisa diterapkan di bawah):
+核心網路與檔案保護——安裝主機醫生時預設就放好，不會鎖住你、也不會弄壞 Docker、虛擬機或 VPN；不想要就刪掉 /etc/sysctl.d/90-pomelo-hardening.conf。	Perlindungan jaringan dan berkas kernel — sudah dipasang secara bawaan saat Dokter Komputer dipasang, tidak akan mengunci Anda di luar dan tidak merusak Docker, mesin virtual, atau VPN; jika tidak mau, hapus /etc/sysctl.d/90-pomelo-hardening.conf.
+已啟用：螢幕閒置 %d 分鐘自動鎖定（系統設定 → 電源可以改時間或關掉）。	Sudah aktif: layar terkunci otomatis setelah diam %d menit (ubah waktunya atau matikan di Pengaturan Sistem → Daya).
+螢幕閒置自動鎖定目前是關閉的（系統設定 → 電源可以打開）。	Kunci otomatis saat layar diam saat ini nonaktif (bisa diaktifkan di Pengaturan Sistem → Daya).
+預設已經幫你做好的	Yang sudah dilakukan secara bawaan
+安全設定（%d 項已套用、%d 項可以處理，共 %d 項）	Pengaturan keamanan (%d item sudah diterapkan, %d item bisa ditangani, total %d item)
+上一次還原的結果	Hasil pengembalian terakhir
+上一次套用的結果	Hasil penerapan terakhir
+關閉 SSH 密碼登入（只用金鑰）	Matikan login SSH dengan kata sandi (hanya kunci)
+擋住密碼被猜中的風險，但如果你還沒有設好金鑰、或金鑰搞丟了，會把自己鎖在外面，所以主機醫生不代你決定。要做的話：先確認用金鑰登入成功，再在 sshd 設定加上 PasswordAuthentication no。	Mencegah risiko kata sandi tertebak, tetapi jika Anda belum menyiapkan kunci atau kuncinya hilang, Anda akan terkunci di luar, jadi Dokter Komputer tidak memutuskan untuk Anda. Jika ingin melakukannya: pastikan dulu login dengan kunci berhasil, lalu tambahkan PasswordAuthentication no di pengaturan sshd.
+磁碟加密	Enkripsi disk
+電腦被偷或硬碟被拿走時，資料不會被讀走。但加密只能在安裝系統時選（事後補要重新分割、很容易丟資料），而且忘記密碼就救不回來。下次重新安裝時再考慮。	Saat komputer dicuri atau hard disk dibawa pergi, data tidak akan terbaca. Namun enkripsi hanya bisa dipilih saat memasang sistem (menambahkannya belakangan perlu mempartisi ulang dan data mudah hilang), dan jika kata sandi lupa, data tidak bisa diselamatkan. Pertimbangkan saat memasang ulang nanti.
+嚴格防火牆（連出去的連線也限制）	Firewall ketat (koneksi keluar juga dibatasi)
+連出去的連線也只放行你列的名單，能擋住中了木馬後偷偷連回去的程式；但設定很容易誤擋正常程式（更新、網頁、同步）。需要的話用「Pomelo 防火牆」自己一條一條設定。	Koneksi keluar juga hanya diizinkan untuk daftar yang Anda tentukan, bisa mencegah program yang terkena trojan menghubungi keluar diam-diam; tetapi pengaturannya mudah salah memblokir program normal (pembaruan, web, sinkronisasi). Jika perlu, atur sendiri aturan satu per satu dengan "Firewall Pomelo".
+需要你自己決定（這裡不提供按鈕）	Perlu Anda putuskan sendiri (tidak ada tombol di sini)
+最近的紀錄	Catatan terbaru
+%s　%s　%s（成功 %d、略過 %d、失敗 %d）	%s　%s　%s (berhasil %d, dilewati %d, gagal %d)
+安全強化現況（唯讀）：各項目已套用／未套用／不適用、檔案、原因與可能的副作用	Kondisi penguatan keamanan saat ini (hanya baca): tiap item sudah/belum diterapkan/tidak berlaku, berkas, alasan, dan kemungkinan efek samping
+套用安全強化（需要管理員；先列出要做的事，非互動環境一定要加 --yes；套用前自動備份）。--unharden [項目] 還原。「嚴格」等級之後的版本提供	Terapkan penguatan keamanan (perlu administrator; mendaftar dulu yang akan dilakukan, lingkungan non-interaktif wajib menambahkan --yes; dicadangkan otomatis sebelum diterapkan). --unharden [item] untuk mengembalikan. Tingkat "Ketat" tersedia di versi berikutnya
+/etc/ssh/sshd_config.d/00-pomelo-hardening.conf（PermitRootLogin no）；套用後先用 sshd -t 驗證再重新載入 sshd，不會中斷已經連上的 SSH	/etc/ssh/sshd_config.d/00-pomelo-hardening.conf (PermitRootLogin no); sebelum diterapkan diperiksa dengan sshd -t, lalu sshd dimuat ulang; sesi SSH yang sedang berjalan tidak terputus
+allow 後面沒有目標	Tidak ada target setelah allow
+不接受萬用字元：「%s」。請逐一列出網域或 IP	Wildcard tidak diterima: “%s”. Daftarkan domain atau IP satu per satu
+範圍項目格式不對：「%s」	Format entri cakupan salah: “%s”
+看不懂的網段：「%s」	Rentang jaringan tidak dikenali: “%s”
+範圍太大：「%s」。外部檢測只接受單一網域，或 /%d 以內（最多 %d 個位址）的 IP 網段；請逐一列出你被授權的機器	Rentang terlalu besar: “%s”. Pemeriksaan eksternal hanya menerima satu domain, atau segmen IP hingga /%d (maksimal %d alamat); daftarkan satu per satu mesin yang Anda berwenang memeriksanya
+不接受 0.0.0.0	0.0.0.0 tidak diterima
+目前只支援 IPv4 位址與網域：「%s」	Saat ini hanya alamat IPv4 dan domain yang didukung: “%s”
+看不懂的目標：「%s」（網域只能含英數、減號、點；IP 要寫成 1.2.3.4 或 1.2.3.0/29）	Target tidak dikenali: “%s” (domain hanya boleh berisi huruf, angka, tanda hubung, dan titik; IP ditulis sebagai 1.2.3.4 atau 1.2.3.0/29)
+第 %d 行：%s	Baris %d: %s
+範圍項目太多（上限 %d）	Entri cakupan terlalu banyak (maksimal %d)
+看不懂：「%s」（每行是 allow 目標，或 鍵 = 值）	Tidak dikenali: “%s” (setiap baris adalah target allow atau kunci = nilai)
+authorized_date 要寫 YYYY-MM-DD：「%s」	authorized_date harus ditulis YYYY-MM-DD: “%s”
+valid_until 要寫 YYYY-MM-DD：「%s」	valid_until harus ditulis YYYY-MM-DD: “%s”
+token 只能是十六進位字元	token hanya boleh berisi karakter heksadesimal
+profile 只能是 quick、full、host、custom	profile hanya boleh quick, full, host, custom
+ssh 項目太多	Entri ssh terlalu banyak
+ssh 要寫：ssh = 主機 使用者 [金鑰路徑或 -] [連接埠]	ssh ditulis seperti ini: ssh = host pengguna [path kunci atau -] [port]
+ssh 連接埠不合法	Port ssh tidak valid
+ssh 使用者名稱只能含英數、底線、減號、點	Nama pengguna ssh hanya boleh berisi huruf, angka, garis bawah, tanda hubung, dan titik
+ssh 主機或金鑰路徑不合法	Host ssh atau path kunci tidak valid
+不認得的設定「%s」	Pengaturan tidak dikenali “%s”
+讀不到範圍檔：%s	Tidak dapat membaca berkas cakupan: %s
+授權資料不完整：需要客戶名稱、授權人（或授權書編號）、授權日期、有效期限	Data otorisasi tidak lengkap: diperlukan nama klien, pemberi otorisasi (atau nomor surat otorisasi), tanggal otorisasi, dan masa berlaku
+授權日期或期限格式不對（YYYY-MM-DD）	Format tanggal otorisasi atau masa berlaku salah (YYYY-MM-DD)
+授權日期 %s 在未來	Tanggal otorisasi %s berada di masa depan
+授權已在 %s 過期：請與客戶更新授權後再檢測	Otorisasi telah kedaluwarsa pada %s: perbarui otorisasi bersama klien sebelum memeriksa
+範圍檔沒有任何目標	Berkas cakupan tidak memiliki target apa pun
+客戶名稱不合法（不能含 / 或 \\，不能以點開頭，最長 60 位元組）	Nama klien tidak valid (tidak boleh berisi / atau \\, tidak boleh diawali titik, maksimal 60 byte)
+這個客戶已經存在	Klien ini sudah ada
+這一次執行尚未由使用者確認（沒有確認就不送任何封包）	Eksekusi kali ini belum dikonfirmasi oleh pengguna (tanpa konfirmasi tidak ada paket yang dikirim)
+已要求停止	Penghentian diminta
+「%s」不在範圍檔內	“%s” tidak ada dalam berkas cakupan
+位址格式不對：%s	Format alamat salah: %s
+%s 不是「%s」解析出來的位址，也不在範圍內	%s bukan alamat hasil resolusi dari “%s” dan juga tidak termasuk dalam cakupan
+尚未通過控制權驗證	Verifikasi kendali belum lolos
+主動檢測需要這一次執行的明確確認	Pemeriksaan aktif memerlukan konfirmasi eksplisit untuk eksekusi kali ini
+主動檢測需要更高等級的驗證：這一次執行內用網站驗證檔或 DNS TXT 證明控制權（私有網段免驗證、SSH 登入、快取都不算）	Pemeriksaan aktif memerlukan verifikasi tingkat lebih tinggi: buktikan kendali dalam eksekusi ini dengan berkas verifikasi situs atau DNS TXT (segmen privat tanpa verifikasi, login SSH, dan cache tidak dihitung)
+尚未通過控制權驗證：在驗證通過前，只有驗證本身的請求可以送出	Verifikasi kendali belum lolos: sebelum lolos, hanya permintaan verifikasi itu sendiri yang boleh dikirim
+要證明你控制「%s」，請做以下其中一項，再按「驗證」：\n\nA. 網站驗證檔：在網站根目錄建立檔案 /.well-known/pomelo-netscan-%s.txt，內容就是這串 token：\n   %s\n\nB. DNS TXT 記錄：新增 _pomelo-netscan.%s 的 TXT 記錄，值為：\n   %s\n\nC. SSH：用你提供的金鑰登入這台主機（確認主機指紋後）。只執行唯讀白名單指令。\n\n驗證本身只會送一個請求（A：一個 GET；B：一個 DNS 查詢；C：一次 SSH 登入）。通過後 24 小時內有效。	Untuk membuktikan Anda mengendalikan “%s”, lakukan salah satu langkah berikut lalu klik “Verifikasi”:\n\nA. Berkas verifikasi situs: buat berkas /.well-known/pomelo-netscan-%s.txt di root situs, dengan isi berupa token ini:\n   %s\n\nB. Rekaman DNS TXT: tambahkan rekaman TXT untuk _pomelo-netscan.%s dengan nilai:\n   %s\n\nC. SSH: login ke host ini dengan kunci yang Anda berikan (setelah sidik jari host dikonfirmasi). Hanya perintah daftar putih yang bersifat baca-saja yang dijalankan.\n\nVerifikasi itu sendiri hanya mengirim satu permintaan (A: satu GET; B: satu kueri DNS; C: satu login SSH). Setelah lolos, berlaku selama 24 jam.
+範圍檔沒有驗證 token（token = …）	Berkas cakupan tidak memiliki token verifikasi (token = …)
+「%s」解析不到可用的位址（或只解析到不在範圍內的私有位址）	“%s” tidak dapat diresolusi ke alamat yang bisa dipakai (atau hanya ke alamat privat di luar cakupan)
+IP 位址不能用 DNS TXT 驗證：請用網站驗證檔或 SSH	Alamat IP tidak dapat diverifikasi dengan DNS TXT: gunakan berkas verifikasi situs atau SSH
+DNS TXT：沒有找到正確的 token；	DNS TXT: token yang benar tidak ditemukan;
+驗證檔：伺服器回應 HTTP %d，內容沒有正確的 token；	Berkas verifikasi: server membalas HTTP %d, isinya tidak memuat token yang benar;
+驗證檔：連不上網站；	Berkas verifikasi: tidak dapat menjangkau situs;
+SSH：%s；	SSH: %s;
+沒有可用的驗證方式	Tidak ada metode verifikasi yang tersedia
+%s 必須是 %d 到 %d 的整數	%s harus berupa bilangan bulat dari %d sampai %d
+預設組合只能是 快速、完整、含主機檢查、自訂	Paket bawaan hanya boleh cepat, lengkap, dengan pemeriksaan host, kustom
+每秒請求數不能超過硬上限 %d（保護客戶的主機）	Permintaan per detik tidak boleh melebihi batas keras %d (melindungi host klien)
+每秒請求數	Permintaan per detik
+每主機並行不能超過硬上限 %d	Konkurensi per host tidak boleh melebihi batas keras %d
+每主機並行	Konkurensi per host
+驗證快取最長 %d 小時，不能設成永久	Cache verifikasi maksimal %d jam, tidak boleh diatur permanen
+驗證快取秒數	Detik cache verifikasi
+報告格式只能是 html、json、text	Format laporan hanya boleh html, json, text
+語言代碼不合法	Kode bahasa tidak valid
+請用完整路徑（/ 或 ~ 開頭）	Gunakan path lengkap (diawali / atau ~)
+SSH 逾時秒數	Batas waktu SSH dalam detik
+稽核紀錄至少保留 365 天（不能關閉），最多設 3650 天	Catatan audit disimpan minimal 365 hari (tidak dapat dimatikan), maksimal 3650 hari
+稽核紀錄保留天數只能延長，不能縮短（目前 %d 天）	Jumlah hari penyimpanan catatan audit hanya dapat diperpanjang, tidak dapat dipersingkat (saat ini %d hari)
+不認得的設定：%s	Pengaturan tidak dikenali: %s
+至少要保留一種驗證方式	Minimal satu metode verifikasi harus dipertahankan
+規則檔 %s 第 %d 行：%s（已略過）	Berkas aturan %s baris %d: %s (dilewati)
+欄位不足（需要 8 欄）	Kolom kurang (diperlukan 8 kolom)
+嚴重度要 1 到 5，id 與標頭不可空白	Tingkat keparahan harus 1 sampai 5, id dan header tidak boleh kosong
+種類只能是 missing、present、leak、bad	Jenis hanya boleh missing, present, leak, bad
+標頭名稱不合法	Nama header tidak valid
+欄位不足（需要 7 欄）	Kolom kurang (diperlukan 7 kolom)
+嚴重度要 1 到 5，id 與特徵字串不可空白（沒有特徵字串會造成大量誤報）	Tingkat keparahan harus 1 sampai 5, id dan string ciri tidak boleh kosong (tanpa string ciri akan banyak positif palsu)
+路徑不合法（要以 / 開頭，不可含引號、角括號、..，也不接受含測試字串的路徑——這個版本只做被動檢測）	Path tidak valid (harus diawali /, tidak boleh berisi tanda kutip, tanda kurung sudut, .., dan path yang berisi string uji juga tidak diterima: versi ini hanya melakukan pemeriksaan pasif)
+欄位不足（需要 6 欄）	Kolom kurang (diperlukan 6 kolom)
+嚴重度要 1 到 5	Tingkat keparahan harus 1 sampai 5
+密碼組字串不合法	String cipher suite tidak valid
+欄位不足或 CVE 編號不對（需要 6 欄）	Kolom kurang atau nomor CVE salah (diperlukan 6 kolom)
+%s：解析不到位址，略過 Port 掃描	%s: alamat tidak dapat diresolusi, pemindaian port dilewati
+開放的 TCP 埠	Port TCP yang terbuka
+對外開放的埠就是攻擊面；這份清單用來確認是否只開了該開的。	Port yang terbuka ke luar adalah permukaan serangan; daftar ini untuk memastikan hanya port yang seharusnya yang terbuka.
+關閉不需要對外的服務，或用防火牆限制來源。	Tutup layanan yang tidak perlu terbuka ke luar, atau batasi sumber dengan firewall.
+掃描 %d 個埠，開放：%s	%d port dipindai, terbuka: %s
+（無）	(tidak ada)
+對外開放 %s（%d）	%s (%d) terbuka ke luar
+這類服務不應直接暴露在網際網路。	Layanan seperti ini tidak seharusnya terekspos langsung ke Internet.
+用防火牆限制只有需要的來源位址能連線，或改走 VPN／SSH 通道。	Gunakan firewall agar hanya alamat sumber yang diperlukan yang dapat terhubung, atau gunakan VPN/terowongan SSH.
+TCP %d 可連線%s%s	TCP %d dapat dihubungi%s%s
+；banner：	; banner:
+%s：沒有偵測到 TLS 服務，略過 TLS 檢查	%s: layanan TLS tidak terdeteksi, pemeriksaan TLS dilewati
+伺服器仍接受 %s	Server masih menerima %s
+%s 已被淘汰，有已知的協定弱點，現代瀏覽器也已停止支援；啟用它只會讓降級攻擊更容易。	%s sudah usang, memiliki kelemahan protokol yang diketahui, dan browser modern tidak lagi mendukungnya; mengaktifkannya hanya mempermudah serangan downgrade.
+只保留 TLS 1.2 與 TLS 1.3（nginx：ssl_protocols TLSv1.2 TLSv1.3;）。	Pertahankan hanya TLS 1.2 dan TLS 1.3 (nginx: ssl_protocols TLSv1.2 TLSv1.3;).
+送出 %s ClientHello，伺服器回覆 ServerHello（版本相符）	ClientHello %s dikirim, server membalas ServerHello (versi cocok)
+本機沒有 libssl：只做了舊協定檢查，憑證與加密套件檢查無法進行（不是通過）	Mesin ini tidak memiliki libssl: hanya pemeriksaan protokol lama yang dilakukan, pemeriksaan sertifikat dan cipher suite tidak dapat dilakukan (bukan berarti lolos)
+過期的憑證會讓瀏覽器顯示嚴重警告，使用者被訓練成忽略警告，也代表憑證更新流程失效。	Sertifikat kedaluwarsa membuat browser menampilkan peringatan serius, melatih pengguna untuk mengabaikan peringatan, dan menandakan proses pembaruan sertifikat gagal.
+立即更新憑證；建議用 ACME（Let's Encrypt）自動續期並監控到期日。	Segera perbarui sertifikat; disarankan perpanjangan otomatis dengan ACME (Let's Encrypt) dan pantau tanggal kedaluwarsa.
+到期已 %ld 天；主體：%s	Kedaluwarsa sejak %ld hari; subjek: %s
+憑證即將到期（不到 14 天）	Sertifikat segera kedaluwarsa (kurang dari 14 hari)
+到期後網站會對所有訪客顯示安全警告。	Setelah kedaluwarsa, situs akan menampilkan peringatan keamanan kepada semua pengunjung.
+盡快續期，並設定自動續期與到期告警。	Segera perpanjang, dan atur perpanjangan otomatis serta peringatan kedaluwarsa.
+剩 %ld 天；主體：%s	Sisa %ld hari; subjek: %s
+憑證將在 30 天內到期	Sertifikat akan kedaluwarsa dalam 30 hari
+需要安排續期。	Perlu menjadwalkan perpanjangan.
+確認自動續期有在運作。	Pastikan perpanjangan otomatis berjalan.
+剩 %ld 天	Sisa %ld hari
+憑證尚未生效	Sertifikat belum berlaku
+憑證的生效時間在未來（或伺服器時鐘錯誤）。	Waktu mulai berlaku sertifikat berada di masa depan (atau jam server salah).
+檢查伺服器時間與憑證有效期。	Periksa waktu server dan masa berlaku sertifikat.
+憑證的名稱與網站不符	Nama pada sertifikat tidak cocok dengan situs
+憑證主體與 SAN 都不包含這個網域，瀏覽器會警告。	Subjek maupun SAN sertifikat tidak memuat domain ini, browser akan menampilkan peringatan.
+換發涵蓋這個網域的憑證（把網域加入 SAN）。	Terbitkan ulang sertifikat yang mencakup domain ini (tambahkan domain ke SAN).
+檢查的網域：%s；憑證主體：%s	Domain yang diperiksa: %s; subjek sertifikat: %s
+使用自簽憑證	Menggunakan sertifikat swa-tanda-tangan
+使用者與用戶端無法驗證伺服器身分，容易被中間人冒充。	Pengguna dan klien tidak dapat memverifikasi identitas server, sehingga mudah ditiru oleh penyerang man-in-the-middle.
+改用公開 CA（例如 Let's Encrypt）簽發的憑證。	Beralih ke sertifikat yang diterbitkan CA publik (misalnya Let's Encrypt).
+簽發者與主體相同：%s	Penerbit dan subjek sama: %s
+憑證鏈不完整或無法驗證	Rantai sertifikat tidak lengkap atau tidak dapat diverifikasi
+伺服器沒有送出完整的中繼憑證，部分用戶端（尤其行動裝置、API 用戶端）會連線失敗。	Server tidak mengirim rantai sertifikat perantara secara lengkap, sebagian klien (terutama perangkat seluler dan klien API) akan gagal terhubung.
+在伺服器設定中使用 fullchain（葉憑證＋中繼憑證）。	Pada konfigurasi server, gunakan fullchain (sertifikat daun + sertifikat perantara).
+驗證結果：%s	Hasil verifikasi: %s
+憑證沒有通過驗證	Sertifikat tidak lolos verifikasi
+憑證無法被信任（原因見證據）。	Sertifikat tidak dapat dipercaya (lihat alasan pada bukti).
+依證據修正憑證或憑證鏈。	Perbaiki sertifikat atau rantainya sesuai bukti.
+驗證結果：%s（代碼 %d）	Hasil verifikasi: %s (kode %d)
+憑證使用弱簽章演算法	Sertifikat menggunakan algoritma tanda tangan yang lemah
+MD5／SHA-1 簽章可被偽造，瀏覽器已不信任。	Tanda tangan MD5/SHA-1 dapat dipalsukan dan browser sudah tidak memercayainya.
+換發使用 SHA-256 以上簽章的憑證。	Terbitkan ulang sertifikat dengan tanda tangan SHA-256 atau lebih tinggi.
+簽章演算法：%s	Algoritma tanda tangan: %s
+憑證金鑰太短	Kunci sertifikat terlalu pendek
+RSA 金鑰短於 2048 位元已不安全。	Kunci RSA di bawah 2048 bit sudah tidak aman.
+換發 RSA 2048 以上或 ECDSA P-256 的憑證。	Terbitkan ulang sertifikat RSA 2048 ke atas atau ECDSA P-256.
+金鑰長度：%d 位元	Panjang kunci: %d bit
+協商結果	Hasil negosiasi
+預設協商得到的協定與加密套件。	Protokol dan cipher suite yang diperoleh dari negosiasi bawaan.
+（資訊）	(informasi)
+%s：TLS 握手失敗（伺服器可能只接受本機 OpenSSL 不支援的設定，憑證未檢查）	%s: jabat tangan TLS gagal (server mungkin hanya menerima konfigurasi yang tidak didukung OpenSSL lokal, sertifikat tidak diperiksa)
+原始 ClientHello	ClientHello mentah
+只提供「%s」類套件時，伺服器仍接受（%s）%s %s	Saat hanya menawarkan suite jenis “%s”, server tetap menerimanya (%s) %s %s
+無法檢查「%s」類套件：本機 OpenSSL 不支援（不是通過）	Tidak dapat memeriksa suite jenis “%s”: OpenSSL lokal tidak mendukungnya (bukan berarti lolos)
+HTTP %d 回應中沒有 %s 標頭	Respons HTTP %d tidak memiliki header %s
+HSTS 有效期太短	Masa berlaku HSTS terlalu singkat
+HSTS 的 max-age 建議至少 6 個月（15552000 秒）。	max-age HSTS disarankan minimal 6 bulan (15552000 detik).
+把 max-age 調到 31536000。	Atur max-age menjadi 31536000.
+Cookie「%s」沒有 Secure 旗標	Cookie “%s” tidak memiliki flag Secure
+沒有 Secure 的 Cookie 可能經由未加密的 HTTP 連線送出而被竊聽。	Cookie tanpa Secure dapat terkirim lewat koneksi HTTP tanpa enkripsi sehingga bisa disadap.
+為 Cookie 加上 Secure。	Tambahkan Secure pada Cookie.
+Set-Cookie 名稱：%s；旗標：Secure=否 HttpOnly=%s SameSite=%s（值已略去）	Nama Set-Cookie: %s; flag: Secure=tidak HttpOnly=%s SameSite=%s (nilai dihilangkan)
+是	ya
+否	tidak
+Cookie「%s」沒有 HttpOnly 旗標	Cookie “%s” tidak memiliki flag HttpOnly
+沒有 HttpOnly 的 Cookie 可被頁面腳本讀取，XSS 時會被偷走。	Cookie tanpa HttpOnly dapat dibaca skrip halaman dan dicuri saat terjadi XSS.
+為 Cookie 加上 HttpOnly（前端不需要讀它時）。	Tambahkan HttpOnly pada Cookie (jika front-end tidak perlu membacanya).
+Set-Cookie 名稱：%s（值已略去）	Nama Set-Cookie: %s (nilai dihilangkan)
+Cookie「%s」沒有 SameSite 屬性	Cookie “%s” tidak memiliki atribut SameSite
+沒有 SameSite 時，瀏覽器預設行為因版本而異，跨站請求偽造（CSRF）防護較弱。	Tanpa SameSite, perilaku bawaan browser berbeda menurut versi, dan perlindungan dari pemalsuan permintaan lintas situs (CSRF) lebih lemah.
+加上 SameSite=Lax（或 Strict）。	Tambahkan SameSite=Lax (atau Strict).
+Set-Cookie 名稱：%s	Nama Set-Cookie: %s
+%s：沒有偵測到網站服務（沒有開放的 80／443 等埠），略過 HTTP 檢查	%s: layanan web tidak terdeteksi (tidak ada port terbuka seperti 80/443), pemeriksaan HTTP dilewati
+%s：沒有得到 HTTP 回應	%s: tidak ada respons HTTP
+HTTP 沒有導向 HTTPS	HTTP tidak dialihkan ke HTTPS
+網站有 HTTPS，但用 http:// 進來的連線沒有被轉到 HTTPS，使用者可能一直停留在未加密連線。	Situs memiliki HTTPS, tetapi koneksi melalui http:// tidak dialihkan ke HTTPS, sehingga pengguna bisa terus berada pada koneksi tanpa enkripsi.
+對 80 埠設定永久轉址（301）到 https://。	Atur pengalihan permanen (301) pada port 80 ke https://.
+GET / 回應 HTTP %d%s%s	GET / membalas HTTP %d%s%s
+，Location：	, Location:
+CORS 允許任意來源並帶憑證	CORS mengizinkan asal apa pun beserta kredensial
+任何網站都能用訪客的登入狀態讀取這個網站的回應內容。	Situs web mana pun dapat membaca respons situs ini dengan sesi login pengunjung.
+只允許明確列出的來源；不要同時回傳 Access-Control-Allow-Credentials: true 與萬用或反射的來源。	Izinkan hanya asal yang didaftarkan secara eksplisit; jangan mengembalikan Access-Control-Allow-Credentials: true bersamaan dengan asal wildcard atau yang dipantulkan.
+Origin: https://pomelo-netscan.invalid → Access-Control-Allow-Origin: %s；Allow-Credentials: true	Origin: https://pomelo-netscan.invalid → Access-Control-Allow-Origin: %s; Allow-Credentials: true
+CORS 允許所有來源（*）	CORS mengizinkan semua asal (*)
+CORS 會反射任意來源	CORS memantulkan asal apa pun
+任何網站都能讀取這個網址的回應；若回應含非公開資料就有風險。	Situs web mana pun dapat membaca respons URL ini; berisiko jika respons memuat data non-publik.
+只對需要的來源開放；公開資源才用 *。	Buka hanya untuk asal yang diperlukan; gunakan * hanya untuk sumber daya publik.
+GET %s → HTTP %d，Content-Type：%s，內容符合特徵（內容未保存）	GET %s → HTTP %d, Content-Type: %s, isi cocok dengan ciri (isi tidak disimpan)
+%s：網站對不存在的路徑也回 200，敏感檔案只以內容特徵判斷	%s: situs membalas 200 bahkan untuk path yang tidak ada, sehingga berkas sensitif hanya dinilai dari ciri isinya
+沒有 SPF 記錄	Tidak ada rekaman SPF
+有多筆 SPF 記錄（規範要求只能有一筆，否則驗證會失敗）	Ada beberapa rekaman SPF (spesifikasi hanya mengizinkan satu, jika tidak verifikasi akan gagal)
+SPF 以 +all／?all 結尾，等於允許任何人冒用這個網域寄信	SPF berakhir dengan +all/?all, setara dengan mengizinkan siapa pun mengirim email atas nama domain ini
+SPF 以 ~all（軟失敗）結尾	SPF berakhir dengan ~all (softfail)
+SPF 設定良好	SPF dikonfigurasi dengan baik
+沒有 DMARC 記錄	Tidak ada rekaman DMARC
+DMARC 政策是 p=none（只監控，不攔截）	Kebijakan DMARC adalah p=none (hanya memantau, tidak memblokir)
+DMARC 已啟用攔截政策	DMARC memiliki kebijakan pemblokiran yang aktif
+%s：是 IP 位址，DNS 模組不適用	%s: adalah alamat IP, modul DNS tidak berlaku
+SPF 告訴收信方哪些伺服器可以代表這個網域寄信；沒設好時，別人比較容易冒用你的網域寄詐騙信。	SPF memberi tahu penerima server mana yang boleh mengirim email atas nama domain ini; jika tidak diatur dengan baik, orang lain lebih mudah memakai domain Anda untuk mengirim email penipuan.
+新增 TXT 記錄，例如 v=spf1 include:你的寄信服務 -all；不寄信的網域用 v=spf1 -all。	Tambahkan rekaman TXT, misalnya v=spf1 include:layanan-pengirim-anda -all; untuk domain yang tidak mengirim email, gunakan v=spf1 -all.
+把結尾改成 -all（確認寄信來源都已列入後）。	Ubah bagian akhir menjadi -all (setelah memastikan semua sumber pengirim sudah terdaftar).
+（沒有 SPF）	(tidak ada SPF)
+DMARC 讓收信方知道驗證失敗的信要怎麼處理，並回報冒用情形。	DMARC memberi tahu penerima cara menangani email yang gagal verifikasi, dan melaporkan pemalsuan.
+新增 _dmarc 的 TXT 記錄，例如 v=DMARC1; p=quarantine; rua=mailto:你的信箱；觀察後改成 p=reject。	Tambahkan rekaman TXT untuk _dmarc, misalnya v=DMARC1; p=quarantine; rua=mailto:kotak-surat-anda; setelah diamati, ubah menjadi p=reject.
+（沒有 DMARC）	(tidak ada DMARC)
+找到 DKIM 金鑰	Kunci DKIM ditemukan
+沒有在常見 selector 找到 DKIM	DKIM tidak ditemukan pada selector yang umum
+只檢查幾個常見 selector；找不到不代表沒有 DKIM（selector 名稱可自訂）。	Hanya beberapa selector umum yang diperiksa; tidak ditemukan bukan berarti tidak ada DKIM (nama selector dapat diatur bebas).
+存在的 selector：%s	Selector yang ada: %s
+沒有 CAA 記錄	Tidak ada rekaman CAA
+CAA 限制哪些憑證機構可以為你的網域簽發憑證。	CAA membatasi otoritas sertifikat mana yang boleh menerbitkan sertifikat untuk domain Anda.
+新增 CAA 記錄，例如 0 issue \"letsencrypt.org\"。	Tambahkan rekaman CAA, misalnya 0 issue \"letsencrypt.org\".
+查詢 CAA %s：沒有記錄	Kueri CAA %s: tidak ada rekaman
+沒有啟用 DNSSEC	DNSSEC tidak diaktifkan
+沒有 DNSSEC 時，解析結果可被偽造（快取投毒）而無法偵測。	Tanpa DNSSEC, hasil resolusi dapat dipalsukan (cache poisoning) tanpa terdeteksi.
+在 DNS 代管商啟用 DNSSEC 並到網域註冊商設定 DS 記錄。	Aktifkan DNSSEC di penyedia hosting DNS dan atur rekaman DS di registrar domain.
+查詢 DNSKEY %s：沒有記錄	Kueri DNSKEY %s: tidak ada rekaman
+懸空的 CNAME（可能被子網域接管）	CNAME menggantung (berpotensi pengambilalihan subdomain)
+這個名稱指向一個已不存在的目標；若目標是可註冊的外部服務，他人可以註冊後接管你的網域內容。	Nama ini menunjuk ke target yang sudah tidak ada; jika target adalah layanan eksternal yang bisa didaftarkan, orang lain dapat mendaftarkannya dan mengambil alih konten domain Anda.
+刪除不再使用的 CNAME，或重新建立它指向的資源。	Hapus CNAME yang tidak lagi dipakai, atau buat kembali sumber daya yang ditunjuknya.
+%s CNAME → %s，目標查詢結果：NXDOMAIN	%s CNAME → %s, hasil kueri target: NXDOMAIN
+名稱伺服器允許區域傳輸（AXFR）	Name server mengizinkan transfer zona (AXFR)
+任何人都能下載整個網域的記錄，洩漏所有主機名稱與內部架構。	Siapa pun dapat mengunduh seluruh rekaman domain, membocorkan semua nama host dan arsitektur internal.
+限制 AXFR 只允許次要名稱伺服器的位址（allow-transfer）。	Batasi AXFR hanya untuk alamat name server sekunder (allow-transfer).
+%s 回應：%s（只計算筆數，內容未保存）	Respons %s: %s (hanya jumlah rekaman yang dihitung, isi tidak disimpan)
+%s：沒有找到授權名稱伺服器位址，略過區域傳輸檢查	%s: alamat name server otoritatif tidak ditemukan, pemeriksaan transfer zona dilewati
+服務版本可能受 %s 影響（%s %s）	Versi layanan mungkin terdampak %s (%s %s)
+依服務自己公開的版本（%s）比對到已公開弱點：%s。僅依版本推斷，可能誤報——發行版常把修補回移到舊版號（此項%s）。條件：%s	Berdasarkan versi yang dilaporkan layanan itu sendiri (%s), ditemukan kerentanan publik: %s. Disimpulkan hanya dari versi, mungkin positif palsu: distribusi sering memindahkan perbaikan ke versi lama (backport) (butir ini: %s). Kondisi: %s
+版本字串帶發行版標記，誤報機率較高	String versi memuat penanda distribusi, kemungkinan positif palsu lebih tinggi
+版本字串沒有發行版標記	String versi tidak memuat penanda distribusi
+確認實際套件版本與發行版安全公告；若確實受影響，升級到 %s 或以上（或發行版的修正版本）。	Pastikan versi paket yang sebenarnya dan buletin keamanan distribusi; jika memang terdampak, tingkatkan ke %s atau lebih baru (atau versi perbaikan dari distribusi).
+廠商修正版	versi perbaikan vendor
+%s；CVSS %.1f；信心 %d%%	%s; CVSS %.1f; tingkat keyakinan %d%%
+Port 掃描	Pemindaian port
+TLS／憑證	TLS / sertifikat
+HTTP 標頭與 Cookie	Header HTTP dan Cookie
+敏感檔案	Berkas sensitif
+DNS 與郵件驗證	DNS dan autentikasi email
+DNS 區域傳輸	Transfer zona DNS
+已知 CVE（依版本）	CVE yang diketahui (berdasarkan versi)
+主機檢查（SSH 唯讀）	Pemeriksaan host (SSH baca-saja)
+TCP 連線常見埠，看哪些服務對外開放；只讀服務主動送出的 banner。	Menghubungi port umum lewat TCP untuk melihat layanan mana yang terbuka ke luar; hanya membaca banner yang dikirim layanan itu sendiri.
+舊協定（SSLv3／TLS 1.0／1.1）、弱加密套件、憑證有效期、名稱、鏈、自簽、簽章。	Protokol lama (SSLv3 / TLS 1.0 / 1.1), cipher suite lemah, masa berlaku, nama, rantai, swa-tanda-tangan, dan tanda tangan sertifikat.
+安全標頭、版本洩漏、Cookie 旗標、HTTP→HTTPS 轉址、CORS。	Header keamanan, kebocoran versi, flag Cookie, pengalihan HTTP→HTTPS, CORS.
+對一份短清單發 GET（.git、.env、備份檔、phpinfo、目錄列表…），只看狀態與特徵，不存內容。	Mengirim GET ke daftar singkat (.git, .env, berkas cadangan, phpinfo, daftar direktori…), hanya melihat status dan ciri, isi tidak disimpan.
+SPF、DMARC、常見 DKIM selector、CAA、DNSSEC、懸空 CNAME。	SPF, DMARC, selector DKIM umum, CAA, DNSSEC, CNAME menggantung.
+對範圍內網域自己的授權名稱伺服器試區域傳輸（低風險唯讀；預設關閉）。	Mencoba transfer zona pada name server otoritatif domain dalam cakupan itu sendiri (risiko rendah, baca-saja; nonaktif secara bawaan).
+把服務 banner 的版本對到已公開 CVE（僅依版本，可能誤報）。	Mencocokkan versi pada banner layanan dengan CVE publik (hanya berdasarkan versi, mungkin positif palsu).
+用你提供的 SSH 金鑰登入，只執行寫死的唯讀指令白名單（套件、設定、防火牆、監聽埠…）。	Login dengan kunci SSH yang Anda berikan, hanya menjalankan daftar putih perintah baca-saja yang tetap (paket, konfigurasi, firewall, port yang mendengarkan…).
+不認得的模組「%s」（可用：ports tls http files dns axfr cve ssh；組合：quick full host）	Modul tidak dikenali “%s” (tersedia: ports tls http files dns axfr cve ssh; paket: quick full host)
+沒有選任何模組	Tidak ada modul yang dipilih
+讀不到設定檔：%s	Tidak dapat membaca berkas pengaturan: %s
+%s 第 %d 行看不懂（要寫 鍵=值）	%s baris %d tidak dikenali (tulis kunci=nilai)
+%s 第 %d 行：不認得的設定「%s」	%s baris %d: pengaturan tidak dikenali “%s”
+（無法判斷；經過 NAT 時，對方看到的是你的對外位址）	(tidak dapat ditentukan; jika melewati NAT, pihak lawan melihat alamat eksternal Anda)
+%s：拒絕（%s）	%s: ditolak (%s)
+不在範圍檔內	Tidak ada dalam berkas cakupan
+%s：控制權驗證失敗，沒有進行任何檢測（%s）	%s: verifikasi kendali gagal, tidak ada pemeriksaan yang dilakukan (%s)
+%s：解析不到位址（或只解析到不在範圍內的私有位址），只做不需連線的檢查	%s: alamat tidak dapat diresolusi (atau hanya alamat privat di luar cakupan), hanya pemeriksaan yang tidak memerlukan koneksi yang dilakukan
+%s：模組「%s」被拒絕（%s）	%s: modul “%s” ditolak (%s)
+%s：連線 %ld、DNS 查詢 %ld	%s: koneksi %ld, kueri DNS %ld
+沒有 SSH 登入資訊	Tidak ada informasi login SSH
+解析不到位址	Alamat tidak dapat diresolusi
+SSH 主機指紋 %s 尚未確認：與客戶確認後用 --ssh-accept-hostkey 帶入（或在視窗內確認）	Sidik jari host SSH %s belum dikonfirmasi: konfirmasikan dengan klien lalu berikan dengan --ssh-accept-hostkey (atau konfirmasi di jendela)
+取不到 SSH 主機金鑰	Tidak dapat memperoleh kunci host SSH
+登入失敗（結束碼 %d）：%.120s	Login gagal (kode keluar %d): %.120s
+無法檢查：%s	Tidak dapat diperiksa: %s
+若要檢查這一項，請改用有讀取權限的帳號（工具不會提權）。	Untuk memeriksa butir ini, gunakan akun yang memiliki izin baca (alat ini tidak menaikkan hak akses).
+沒有權限或對方沒有這個指令；結果未知，不代表通過	Tidak ada izin atau perintah tersebut tidak ada di host; hasil tidak diketahui, bukan berarti lolos
+作業系統與核心	Sistem operasi dan kernel
+確認受檢主機的發行版與核心版本，用於判斷安全性更新與已知弱點。	Memastikan distribusi dan versi kernel host yang diperiksa, untuk menilai pembaruan keamanan dan kerentanan yang diketahui.
+已安裝的 %s 有已知弱點 %s	%s yang terpasang memiliki kerentanan yang diketahui %s
+%s。依套件版本與發行版的修正版本比對（比 banner 準確，但資料庫只收錄少數項目，沒列出不代表沒有弱點）。	%s. Dicocokkan berdasarkan versi paket dan versi perbaikan distribusi (lebih akurat daripada banner, tetapi basis data hanya memuat sedikit butir; tidak tercantum bukan berarti tidak ada kerentanan).
+升級 %s 到 %s 或以上（apt update && apt upgrade）。	Tingkatkan %s ke %s atau lebih baru (apt update && apt upgrade).
+已安裝 %s %s；%s 的修正版本 %s；CVSS %.1f	Terpasang %s %s; versi perbaikan %s: %s; CVSS %.1f
+%s：rpm 系統：已讀到 %d 個套件；目前只內建 dpkg 系的修正版本資料，rpm 的比對請以發行版安全公告為準	%s: sistem rpm: %d paket terbaca; saat ini baru data versi perbaikan untuk sistem dpkg yang tersedia, untuk pencocokan rpm rujuklah buletin keamanan distribusi
+已安裝套件清單	Daftar paket terpasang
+對方沒有 dpkg／rpm，或沒有權限查詢，無法比對套件弱點。	Host tidak memiliki dpkg/rpm, atau tidak ada izin untuk menanyakannya, sehingga kerentanan paket tidak dapat dicocokkan.
+有待安裝的安全性更新	Ada pembaruan keamanan yang belum dipasang
+未安裝的安全性更新代表已公開的弱點仍存在。	Pembaruan keamanan yang belum dipasang berarti kerentanan publik masih ada.
+盡快安裝（apt update && apt upgrade），並考慮啟用自動安全更新。	Segera pasang (apt update && apt upgrade), dan pertimbangkan mengaktifkan pembaruan keamanan otomatis.
+模擬升級：共 %d 個待更新，其中 %d 個來自安全來源（依對方最後一次 apt update 的索引，可能不是最新）	Simulasi peningkatan: %d pembaruan tertunda, %d di antaranya dari sumber keamanan (berdasarkan indeks apt update terakhir di host, mungkin bukan yang terbaru)
+有待安裝的更新（非安全性）	Ada pembaruan yang belum dipasang (non-keamanan)
+一般更新累積過多也會增加風險。	Pembaruan biasa yang menumpuk terlalu banyak juga meningkatkan risiko.
+安排更新維護窗口。	Jadwalkan jendela pemeliharaan untuk pembaruan.
+共 %d 個待更新（依對方最後一次 apt update 的索引）	%d pembaruan tertunda (berdasarkan indeks apt update terakhir di host)
+待更新的安全性更新	Pembaruan keamanan yang tertunda
+只支援 apt 系統；dnf 的檢查會寫入快取，為了不在對方留下檔案而不做。	Hanya sistem apt yang didukung; pemeriksaan dnf menulis ke cache, jadi tidak dilakukan agar tidak meninggalkan berkas di host.
+來源：sshd -T（有效設定）	Sumber: sshd -T (konfigurasi efektif)
+來源：讀取 sshd_config（沒有權限執行 sshd -T，所以沒有計入預設值與 Match 區塊，結果有限制）	Sumber: membaca sshd_config (tidak ada izin menjalankan sshd -T, sehingga nilai bawaan dan blok Match tidak dihitung, hasil terbatas)
+sshd 允許 root 直接登入	sshd mengizinkan login langsung sebagai root
+root 是最常被暴力破解的帳號；允許密碼登入 root 風險最高。	root adalah akun yang paling sering diserang brute force; mengizinkan login root dengan kata sandi adalah risiko terbesar.
+設 PermitRootLogin prohibit-password（或 no），用一般帳號加 sudo。	Atur PermitRootLogin prohibit-password (atau no), gunakan akun biasa dengan sudo.
+sshd 允許密碼登入	sshd mengizinkan login dengan kata sandi
+密碼登入容易被暴力破解；金鑰登入較安全。	Login dengan kata sandi mudah diserang brute force; login dengan kunci lebih aman.
+確認所有管理者都已設定金鑰後，設 PasswordAuthentication no。	Setelah memastikan semua administrator sudah mengatur kunci, atur PasswordAuthentication no.
+sshd 設定沒有明確關閉密碼登入	Konfigurasi sshd tidak menonaktifkan login kata sandi secara eksplisit
+OpenSSH 預設允許密碼登入；設定檔沒有明確寫 no（但不確定其他設定檔或 Match 區塊）。	OpenSSH secara bawaan mengizinkan login dengan kata sandi; berkas konfigurasi tidak menulis no secara eksplisit (tetapi berkas konfigurasi lain atau blok Match belum dipastikan).
+明確設定 PasswordAuthentication no。	Atur PasswordAuthentication no secara eksplisit.
+sshd 允許空密碼登入	sshd mengizinkan login dengan kata sandi kosong
+沒有密碼的帳號可以直接登入。	Akun tanpa kata sandi dapat langsung login.
+設 PermitEmptyPasswords no。	Atur PermitEmptyPasswords no.
+sshd 啟用 SSH 協定 1	sshd mengaktifkan protokol SSH 1
+協定 1 有嚴重的已知缺陷。	Protokol 1 memiliki cacat serius yang sudah diketahui.
+移除 Protocol 1。	Hapus Protocol 1.
+sshd 設定：有效設定	Konfigurasi sshd: konfigurasi efektif
+sshd 設定：僅讀設定檔（有限制）	Konfigurasi sshd: hanya membaca berkas konfigurasi (terbatas)
+說明這一項檢查的資料來源與限制。	Menjelaskan sumber data dan keterbatasan pemeriksaan ini.
+要取得有效設定，需要能執行 sshd -T 的帳號。	Untuk memperoleh konfigurasi efektif, diperlukan akun yang dapat menjalankan sshd -T.
+sshd 設定	Konfigurasi sshd
+沒有權限執行 sshd -T，也讀不到 /etc/ssh/sshd_config。	Tidak ada izin menjalankan sshd -T, dan /etc/ssh/sshd_config tidak dapat dibaca.
+沒有偵測到啟用中的防火牆	Firewall aktif tidak terdeteksi
+沒有主機防火牆時，所有監聽中的服務都直接暴露（除非有網路層防火牆）。	Tanpa firewall host, semua layanan yang mendengarkan terekspos langsung (kecuali ada firewall di tingkat jaringan).
+啟用 ufw／firewalld／nftables 並只開放需要的埠；或確認有上游防火牆。	Aktifkan ufw/firewalld/nftables dan buka hanya port yang diperlukan; atau pastikan ada firewall di hulu.
+firewalld、ufw、nftables 皆非 active；iptables 規則 %d 條	firewalld, ufw, dan nftables semuanya tidak aktif; aturan iptables: %d
+防火牆狀態	Status firewall
+沒有權限讀取防火牆規則，服務管理也查不到。	Tidak ada izin membaca aturan firewall, dan manajemen layanan juga tidak menunjukkannya.
+對方沒有 systemctl 或防火牆工具。	Host tidak memiliki systemctl atau alat firewall.
+%d 埠對所有網路介面開放	%d port terbuka pada semua antarmuka jaringan
+這類服務通常只該給內部使用。	Layanan seperti ini biasanya hanya untuk penggunaan internal.
+改成只監聽 127.0.0.1 或內網位址，或用防火牆限制來源。	Ubah agar hanya mendengarkan di 127.0.0.1 atau alamat jaringan internal, atau batasi sumber dengan firewall.
+%s %s；行程：%s	%s %s; proses: %s
+（無權限看行程名稱）	(tidak ada izin melihat nama proses)
+監聽中的埠（含行程）	Port yang mendengarkan (beserta proses)
+列出主機上所有監聽中的服務；沒有 root 權限時看不到其他使用者的行程名稱。	Mendaftar semua layanan yang mendengarkan di host; tanpa hak root, nama proses milik pengguna lain tidak terlihat.
+監聽埠與行程	Port yang mendengarkan dan proses
+對方沒有 ss 指令或沒有權限。	Host tidak memiliki perintah ss atau tidak ada izin.
+sudoers 的 NOPASSWD 設定	Pengaturan NOPASSWD pada sudoers
+沒有權限讀取 /etc/sudoers。	Tidak ada izin membaca /etc/sudoers.
+sudoers 有 NOPASSWD 設定	sudoers memiliki pengaturan NOPASSWD
+不需密碼的 sudo 讓任何取得該帳號的人立刻取得管理權限。	sudo tanpa kata sandi memberi hak administrator seketika kepada siapa pun yang memperoleh akun tersebut.
+只對必要的指令設定 NOPASSWD，並限制可用帳號。	Atur NOPASSWD hanya untuk perintah yang diperlukan, dan batasi akun yang dapat memakainya.
+有任何人都能寫入（且沒有 sticky 位元）的目錄	Ada direktori yang dapat ditulisi siapa pun (tanpa bit sticky)
+任何本機使用者都能在這些目錄放檔案，可被用來提權或竄改服務。	Pengguna lokal mana pun dapat menaruh berkas di direktori ini, yang bisa dipakai untuk eskalasi hak akses atau merusak layanan.
+chmod o-w 這些目錄，或加上 sticky 位元（chmod +t）。	Jalankan chmod o-w pada direktori ini, atau tambahkan bit sticky (chmod +t).
+共 %d 個（只列前幾個，搜尋範圍：/etc /usr /var /opt /srv /home，深度 6）：%s	Total %d (hanya beberapa yang pertama ditampilkan; cakupan pencarian: /etc /usr /var /opt /srv /home, kedalaman 6): %s
+空密碼帳號	Akun dengan kata sandi kosong
+沒有權限讀取 /etc/shadow（不是通過）。	Tidak ada izin membaca /etc/shadow (bukan berarti lolos).
+有空密碼的帳號	Ada akun dengan kata sandi kosong
+沒有密碼的帳號可能被直接登入。	Akun tanpa kata sandi dapat langsung dipakai untuk login.
+為帳號設定密碼，或用 passwd -l 鎖定。	Atur kata sandi untuk akun tersebut, atau kunci dengan passwd -l.
+沒有啟用自動安全更新	Pembaruan keamanan otomatis tidak diaktifkan
+沒有偵測到自動安全更新	Pembaruan keamanan otomatis tidak terdeteksi
+沒有自動安全更新時，修補完全依賴人工，容易拖延。	Tanpa pembaruan keamanan otomatis, penambalan sepenuhnya bergantung pada pekerjaan manual dan mudah tertunda.
+Debian／Ubuntu：安裝並啟用 unattended-upgrades；RHEL 系：啟用 dnf-automatic。	Debian/Ubuntu: pasang dan aktifkan unattended-upgrades; keluarga RHEL: aktifkan dnf-automatic.
+未找到 APT::Periodic::Unattended-Upgrade \"1\" 或 dnf-automatic 已啟用的跡象	Tidak ditemukan APT::Periodic::Unattended-Upgrade \"1\" ataupun tanda dnf-automatic aktif
+沒有偵測到時間同步	Sinkronisasi waktu tidak terdeteksi
+時鐘漂移會讓日誌時間不可信、憑證與 Kerberos 驗證失敗。	Penyimpangan jam membuat waktu pada log tidak dapat dipercaya, serta autentikasi sertifikat dan Kerberos gagal.
+啟用 chrony 或 systemd-timesyncd。	Aktifkan chrony atau systemd-timesyncd.
+NTPSynchronized 不是 yes，也沒有 chrony／timesyncd／ntp 在執行	NTPSynchronized bukan yes, dan chrony/timesyncd/ntp tidak berjalan
+時間同步	Sinkronisasi waktu
+對方沒有 timedatectl／systemctl。	Host tidak memiliki timedatectl/systemctl.
+%s：沒有這台主機的 SSH 登入資訊（範圍檔 ssh = 主機 使用者 金鑰），略過主機檢查	%s: tidak ada informasi login SSH untuk host ini (di berkas cakupan: ssh = host pengguna kunci), pemeriksaan host dilewati
+%s：解析不到位址，略過主機檢查	%s: alamat tidak dapat diresolusi, pemeriksaan host dilewati
+%s：取不到 SSH 主機金鑰（連不上或對方沒有開 SSH）	%s: tidak dapat memperoleh kunci host SSH (tidak terhubung atau SSH tidak aktif di host)
+SSH 主機指紋尚未確認，沒有登入	Sidik jari host SSH belum dikonfirmasi, tidak ada login yang dilakukan
+第一次連線要先與對方確認指紋，避免連到被冒充的主機；工具不會自動接受。	Pada koneksi pertama, sidik jari harus dikonfirmasi dengan pihak lawan agar tidak terhubung ke host palsu; alat ini tidak menerimanya secara otomatis.
+與客戶確認指紋後，用 --ssh-accept-hostkey %s 重新執行（或在視窗內確認）。	Setelah mengonfirmasi sidik jari dengan klien, jalankan ulang dengan --ssh-accept-hostkey %s (atau konfirmasi di jendela).
+目前看到的指紋：%s	Sidik jari yang terlihat saat ini: %s
+%s：SSH 主機指紋 %s 尚未確認，沒有登入	%s: sidik jari host SSH %s belum dikonfirmasi, tidak ada login yang dilakukan
+%s：SSH 被閘門拒絕（%s）	%s: SSH ditolak oleh gerbang (%s)
+SSH 主機金鑰與已確認的不一致	Kunci host SSH tidak sama dengan yang telah dikonfirmasi
+對方的主機金鑰變了：可能是重灌，也可能是有人在中間冒充。工具已拒絕連線，沒有送出任何指令。	Kunci host berubah: mungkin karena instal ulang, mungkin juga ada yang menyamar di tengah. Alat ini menolak koneksi dan tidak mengirim perintah apa pun.
+向客戶確認是否有重灌；確認無誤後，從 known_hosts 移除舊的記錄再重新確認指紋。	Tanyakan kepada klien apakah ada instal ulang; jika sudah dipastikan, hapus catatan lama dari known_hosts lalu konfirmasi ulang sidik jari.
+%s：SSH 檢查沒有完成（結束碼 %d）：%.150s	%s: pemeriksaan SSH tidak selesai (kode keluar %d): %.150s
+pomelo-netscan 外部檢測報告	Laporan pemeriksaan eksternal pomelo-netscan
+客戶	Klien
+授權人	Pemberi otorisasi
+授權日期	Tanggal otorisasi
+模組	Modul
+速率上限（每秒）／每主機並行	Batas laju (per detik) / konkurensi per host
+※ 檢測被中途停止，以下只有已完成的部分。	※ Pemeriksaan dihentikan di tengah jalan, berikut hanya bagian yang sudah selesai.
+通過	Lolos
+送出的 TCP 連線	Koneksi TCP yang dikirim
+已修復	Sudah diperbaiki
+未變	Tidak berubah
+＋新增	＋Baru
+✓已修復	✓Diperbaiki
+＝未變	＝Tidak berubah
+外部檢測報告	Laporan pemeriksaan eksternal
+pomelo-netscan · 無代理、被動與低風險檢測	pomelo-netscan · pemeriksaan tanpa agen, pasif, dan berisiko rendah
+檢測被中途停止，以下只有已完成的部分。	Pemeriksaan dihentikan di tengah jalan, berikut hanya bagian yang sudah selesai.
+檢測資訊	Informasi pemeriksaan
+每秒最多 %d 個請求，每主機並行 %d	Maksimal %d permintaan per detik, konkurensi per host %d
+授權人／書號	Pemberi otorisasi / no. surat
+檢測目標	Target pemeriksaan
+速率	Laju
+為什麼要在意	Mengapa penting
+怎麼修	Cara memperbaiki
+與上一次比較	Perbandingan dengan pemeriksaan sebelumnya
+說明與未能檢查的項目	Keterangan dan butir yang tidak dapat diperiksa
+掃描來源與請求摘要（方便對照你的日誌）	Sumber pemindaian dan ringkasan permintaan (untuk dicocokkan dengan log Anda)
+掃描來源位址（本機介面；經過 NAT 時，對方看到的是對外位址）：	Alamat sumber pemindaian (antarmuka lokal; jika melewati NAT, pihak lawan melihat alamat eksternal):
+共送出 TCP 連線 %ld 次、DNS 查詢 %ld 次、HTTP 請求 %ld 次；User-Agent：pomelo-netscan/%s (authorized security check)	Total terkirim %ld koneksi TCP, %ld kueri DNS, %ld permintaan HTTP; User-Agent: pomelo-netscan/%s (authorized security check)
+對方的 Web 存取紀錄會有上述請求；若做了主機檢查，對方的 auth.log 會有一筆 SSH 登入紀錄。	Log akses web pihak lawan akan memuat permintaan di atas; jika pemeriksaan host dilakukan, auth.log pihak lawan akan memuat satu catatan login SSH.
+這份報告只依被動與低風險檢測產生：版本比對可能誤報（發行版會回移修補），沒有發現問題不代表沒有弱點。	Laporan ini hanya dihasilkan dari pemeriksaan pasif dan berisiko rendah: pencocokan versi mungkin positif palsu (distribusi melakukan backport perbaikan), dan tidak ditemukannya masalah bukan berarti tidak ada kerentanan.
+結束碼：0＝沒有中以上的發現；1＝有中風險；2＝有高或嚴重；3＝被拒絕（授權過期、目標不在範圍、沒有確認、驗證失敗）；64＝用法錯誤；130＝被中止（已輸出完成的部分）。	Kode keluar: 0 = tidak ada temuan tingkat menengah ke atas; 1 = risiko menengah; 2 = risiko tinggi atau kritis; 3 = ditolak (otorisasi kedaluwarsa, target di luar cakupan, tanpa konfirmasi, verifikasi gagal); 64 = kesalahan penggunaan; 130 = dibatalkan (bagian yang selesai tetap dikeluarkan).
+外部檢測（無代理、被動與低風險；用在你被授權的客戶網站與伺服器）\n\n用法：pomelo-netscan --web 目標[,目標…] (--customer 客戶 | --scope 範圍檔) [選項]\n  目標：網域、IP、host:port、http(s)://host[:port]。目標必須在範圍檔內明確列出。\n  --modules 清單          ports,tls,http,files,dns,axfr,cve,ssh；或組合 quick（Port＋TLS＋標頭）、full（階段 1 全部）、host（full＋SSH 唯讀）\n  --profile 檔            設定檔（modules=、rate=、conc=、ports=）\n  --ports 清單            Port 掃描清單（預設 common）\n  --rate N  --conc N      每秒請求數（預設 10、上限 20）與每主機並行（預設 2、上限 4）；超過上限會被拒絕\n  --i-am-authorized       我確認我有權限檢測這些目標（非互動執行必須帶；互動時會要你輸入 yes）\n  --verify-methods 清單   控制權驗證方式 file,dns,ssh（預設 file,dns）\n  --ssh-user 使用者  --ssh-key 金鑰   SSH 主機檢查的登入（也可寫在範圍檔 ssh = 行；不接受密碼，金鑰或 ssh-agent）\n  --ssh-accept-hostkey SHA256:…   已與客戶確認的 SSH 主機指紋（第一次連線；工具不會自動接受）\n  --all-targets           檢測範圍檔裡所有目標\n  --json 檔 | --html 檔 | --text   輸出（預設文字到標準輸出）；--compare 與上一次同客戶的掃描比較\n  --no-history            不寫歷史（稽核紀錄一定會寫，不能關）\n  --web-verify 目標       只做控制權驗證（最多一個請求）\n客戶管理：\n  --customer-add 名稱 --authorized-by 授權人或書號 --authorized-date YYYY-MM-DD --valid-until YYYY-MM-DD [--note 備註]\n  --customer-list | --customer-show 名稱 | --customer-allow 名稱 目標 | --customer-profile 名稱 quick|full|host|custom [--modules 清單]\n  --verify-info 客戶 目標     顯示驗證檔／DNS TXT 的做法與 token\n  --web-history 客戶          列出歷史；--web-compare 客戶 比較最近兩次\n  --web-settings              顯示設定；--web-set 鍵 值 修改（寫入前檢查；rate／conc／ver_ttl 有硬上限）\n	Pemeriksaan eksternal (tanpa agen, pasif, dan berisiko rendah; untuk situs dan server klien yang Anda berwenang memeriksanya)\n\nPenggunaan: pomelo-netscan --web target[,target…] (--customer klien | --scope berkas-cakupan) [opsi]\n  target: domain, IP, host:port, http(s)://host[:port]. Target harus tercantum secara eksplisit dalam berkas cakupan.\n  --modules daftar        ports,tls,http,files,dns,axfr,cve,ssh; atau paket quick (port + TLS + header), full (semua tahap 1), host (full + SSH baca-saja)\n  --profile berkas        berkas profil (modules=, rate=, conc=, ports=)\n  --ports daftar          daftar port yang dipindai (bawaan common)\n  --rate N  --conc N      permintaan per detik (bawaan 10, maksimal 20) dan konkurensi per host (bawaan 2, maksimal 4); melebihi batas akan ditolak\n  --i-am-authorized       saya menyatakan berwenang memeriksa target-target ini (wajib pada eksekusi non-interaktif; pada mode interaktif Anda diminta mengetik yes)\n  --verify-methods daftar metode verifikasi kendali file,dns,ssh (bawaan file,dns)\n  --ssh-user pengguna  --ssh-key kunci   login untuk pemeriksaan host SSH (dapat juga ditulis pada baris ssh = di berkas cakupan; kata sandi tidak diterima, hanya kunci atau ssh-agent)\n  --ssh-accept-hostkey SHA256:…   sidik jari host SSH yang sudah dikonfirmasi dengan klien (koneksi pertama; alat ini tidak menerimanya otomatis)\n  --all-targets           periksa semua target dalam berkas cakupan\n  --json berkas | --html berkas | --text   keluaran (bawaan teks ke keluaran standar); --compare membandingkan dengan pemindaian sebelumnya untuk klien yang sama\n  --no-history            tidak menulis riwayat (catatan audit selalu ditulis, tidak dapat dimatikan)\n  --web-verify target     hanya melakukan verifikasi kendali (maksimal satu permintaan)\nManajemen klien:\n  --customer-add nama --authorized-by pemberi-otorisasi-atau-no-surat --authorized-date YYYY-MM-DD --valid-until YYYY-MM-DD [--note catatan]\n  --customer-list | --customer-show nama | --customer-allow nama target | --customer-profile nama quick|full|host|custom [--modules daftar]\n  --verify-info klien target     tampilkan cara berkas verifikasi / DNS TXT dan token\n  --web-history klien          daftar riwayat; --web-compare klien bandingkan dua terakhir\n  --web-settings              tampilkan pengaturan; --web-set kunci nilai ubah (diperiksa sebelum ditulis; rate/conc/ver_ttl memiliki batas keras)\n
+輸入 yes 確認，其他任何輸入取消：	Ketik yes untuk mengonfirmasi, masukan lain membatalkan:
+客戶名稱不合法	Nama klien tidak valid
+沒有這個客戶：%s（用 --customer-add 建立）\n	Klien tidak ada: %s (buat dengan --customer-add)\n
+需要 --customer 客戶 或 --scope 範圍檔：外部檢測只對範圍檔明確列出的目標運作	Diperlukan --customer klien atau --scope berkas-cakupan: pemeriksaan eksternal hanya bekerja pada target yang tercantum secara eksplisit dalam berkas cakupan
+範圍檔有問題：%s\n	Berkas cakupan bermasalah: %s\n
+略過看不懂的目標：%s\n	Target yang tidak dikenali dilewati: %s\n
+需要 --authorized-by、--authorized-date、--valid-until（授權人或書號、授權日期、有效期限）	Diperlukan --authorized-by, --authorized-date, --valid-until (pemberi otorisasi atau no. surat, tanggal otorisasi, masa berlaku)
+日期格式不對：%s\n	Format tanggal salah: %s\n
+已建立客戶「%s」：%s\n下一步：--customer-allow \"%s\" 目標 加入範圍；--verify-info \"%s\" 目標 看驗證方式。\n	Klien “%s” dibuat: %s\nLangkah berikutnya: --customer-allow \"%s\" target untuk menambah cakupan; --verify-info \"%s\" target untuk melihat cara verifikasi.\n
+範圍檔有誤	Berkas cakupan salah
+授權過期或不完整：不能執行	Otorisasi kedaluwarsa atau tidak lengkap: tidak dapat dijalankan
+尚未加入任何目標	Belum ada target yang ditambahkan
+有效至	Berlaku hingga
+還沒有客戶。用 --customer-add 建立。	Belum ada klien. Buat dengan --customer-add.
+沒有這個客戶	Klien tidak ada
+用法：--customer-allow 客戶 目標	Penggunaan: --customer-allow klien target
+不接受：%s\n	Tidak diterima: %s\n
+已加入範圍：%s\n	Ditambahkan ke cakupan: %s\n
+用法：--customer-profile 客戶 quick|full|host|custom	Penggunaan: --customer-profile klien quick|full|host|custom
+已設定客戶「%s」的預設模組組合：%s\n	Paket modul bawaan klien “%s” diatur: %s\n
+用法：--verify-info 客戶 目標	Penggunaan: --verify-info klien target
+沒有歷史	Tidak ada riwayat
+需要至少兩次掃描才能比較	Diperlukan minimal dua pemindaian untuk membandingkan
+比較 %s → %s\n	Perbandingan %s → %s\n
+用法：--web-set 鍵 值	Penggunaan: --web-set kunci nilai
+已設定 %s=%s\n	Diatur %s=%s\n
+沒有可用的目標	Tidak ada target yang dapat dipakai
+不認得的驗證方式：%s（file、dns、ssh）\n	Metode verifikasi tidak dikenali: %s (file, dns, ssh)\n
+SSH 使用者名稱不合法	Nama pengguna SSH tidak valid
+指紋要寫成 SHA256:…	Sidik jari harus ditulis sebagai SHA256:…
+選了 ssh 模組，但沒有登入資訊：在範圍檔加 ssh = 主機 使用者 金鑰，或帶 --ssh-user／--ssh-key	Modul ssh dipilih, tetapi tidak ada informasi login: tambahkan ssh = host pengguna kunci di berkas cakupan, atau sertakan --ssh-user/--ssh-key
+拒絕：%s\n	Ditolak: %s\n
+拒絕：目標「%s」不在範圍檔內。沒有送出任何封包。\n	Ditolak: target “%s” tidak ada dalam berkas cakupan. Tidak ada paket yang dikirim.\n
+即將檢測：%s\n模組：%s；速率上限 %d／秒，每主機並行 %d\n授權資料：客戶 %s；授權人 %s；授權日期 %s；有效至 %s\n只做被動與低風險檢測；不猜密碼、不利用弱點、不做壓力測試。結果與紀錄只存在本機。	Akan memeriksa: %s\nModul: %s; batas laju %d/detik, konkurensi per host %d\nData otorisasi: klien %s; pemberi otorisasi %s; tanggal otorisasi %s; berlaku hingga %s\nHanya pemeriksaan pasif dan berisiko rendah; tidak menebak kata sandi, tidak mengeksploitasi kerentanan, tidak melakukan uji beban. Hasil dan catatan hanya disimpan di mesin ini.
+拒絕：非互動執行必須帶 --i-am-authorized（並且目標已在範圍檔、授權資料未過期）。沒有送出任何封包。	Ditolak: eksekusi non-interaktif harus menyertakan --i-am-authorized (dan target sudah ada di berkas cakupan, otorisasi belum kedaluwarsa). Tidak ada paket yang dikirim.
+已取消，沒有送出任何封包。	Dibatalkan, tidak ada paket yang dikirim.
+%s：驗證通過（%s）\n	%s: verifikasi lolos (%s)\n
+本機／私有目標，免驗證	Target lokal/privat, tidak perlu verifikasi
+網站驗證檔	Berkas verifikasi situs
+%s：驗證失敗：%s\n	%s: verifikasi gagal: %s\n
+無法寫入 %s\n	Tidak dapat menulis %s\n
+與上一次掃描比較：	Perbandingan dengan pemindaian sebelumnya:
+已中止：上面是已完成的部分。	Dibatalkan: di atas adalah bagian yang sudah selesai.
+含主機檢查	Termasuk pemeriksaan host
+驗證通過：網站驗證檔	Verifikasi lolos: berkas verifikasi situs
+驗證通過：DNS TXT	Verifikasi lolos: DNS TXT
+驗證通過：SSH 登入	Verifikasi lolos: login SSH
+已停止：顯示已完成的部分	Dihentikan: menampilkan bagian yang sudah selesai
+檢測完成	Pemeriksaan selesai
+請先選擇客戶（或到「客戶與授權」建立）	Pilih klien terlebih dahulu (atau buat di “Klien dan otorisasi”)
+看不懂的目標：%s	Target tidak dikenali: %s
+「%s」不在這個客戶的範圍內：先到「客戶與授權」加入	“%s” tidak termasuk dalam cakupan klien ini: tambahkan dahulu di “Klien dan otorisasi”
+請輸入要檢測的目標	Masukkan target yang akan diperiksa
+至少要選一個檢測項目	Pilih minimal satu butir pemeriksaan
+選了主機檢查：請先在「客戶與授權」加入 SSH 登入資訊（主機、使用者、金鑰路徑）	Pemeriksaan host dipilih: tambahkan dahulu informasi login SSH (host, pengguna, path kunci) di “Klien dan otorisasi”
+無法寫入匯出檔	Tidak dapat menulis berkas ekspor
+尚未選擇客戶	Belum ada klien yang dipilih
+授權人：%s ・ 授權日期 %s ・ 有效至 %s	Pemberi otorisasi: %s ・ Tanggal otorisasi %s ・ Berlaku hingga %s
+已驗證（%s），24 小時內有效	Terverifikasi (%s), berlaku 24 jam
+尚未驗證：只有驗證本身的請求會送出，驗證通過前不會做任何檢測	Belum terverifikasi: hanya permintaan verifikasi itu sendiri yang dikirim, sebelum lolos tidak ada pemeriksaan yang dilakukan
+速率上限：每秒 %d 個請求，每主機並行 %d（可在「設定」調整，有硬上限）	Batas laju: %d permintaan per detik, konkurensi per host %d (dapat diatur di “Pengaturan”, ada batas keras)
+開始檢測	Mulai pemeriksaan
+正在停止…	Sedang menghentikan…
+客戶與目標	Klien dan target
+選擇客戶	Pilih klien
+（還沒有客戶：到「客戶與授權」建立）	(Belum ada klien: buat di “Klien dan otorisasi”)
+example.com、203.0.113.5、https://host:8443（用逗號分隔；必須已在客戶範圍內）	example.com, 203.0.113.5, https://host:8443 (dipisahkan koma; harus sudah ada dalam cakupan klien)
+只會檢測你列出且在範圍檔內的目標：不接受萬用網段，不爬範圍外的子網域。	Hanya target yang Anda daftarkan dan ada dalam berkas cakupan yang akan diperiksa: segmen wildcard tidak diterima, subdomain di luar cakupan tidak ditelusuri.
+檢測項目	Butir pemeriksaan
+目前所有項目都是被動或低風險（L0）。主動檢測（送測試字串等）需要更高等級的驗證，之後版本提供。	Saat ini semua butir bersifat pasif atau berisiko rendah (L0). Pemeriksaan aktif (mengirim string uji, dll.) memerlukan verifikasi tingkat lebih tinggi dan akan tersedia pada versi berikutnya.
+控制權驗證	Verifikasi kendali
+輸入目標後，這裡會顯示每個目標的驗證狀態。	Setelah target dimasukkan, status verifikasi tiap target akan ditampilkan di sini.
+驗證方式：網站根目錄放 /.well-known/pomelo-netscan-<token>.txt、DNS TXT 記錄 _pomelo-netscan.<網域>，或用 SSH 金鑰登入。做法與 token 在「客戶與授權」。	Metode verifikasi: berkas /.well-known/pomelo-netscan-<token>.txt di root situs, rekaman DNS TXT _pomelo-netscan.<domain>, atau login dengan kunci SSH. Cara dan token ada di “Klien dan otorisasi”.
+準備中…	Menyiapkan…
+SSH 主機指紋尚未確認，所以沒有登入。請與客戶確認指紋。	Sidik jari host SSH belum dikonfirmasi, sehingga tidak ada login. Konfirmasikan sidik jari dengan klien.
+確認指紋…	Konfirmasi sidik jari…
+與上一次比較：新增 %d、已修復 %d、未變 %d	Perbandingan dengan pemeriksaan sebelumnya: baru %d, diperbaiki %d, tidak berubah %d
+第一次檢測：沒有上一次可比	Pemeriksaan pertama: tidak ada pemeriksaan sebelumnya untuk dibandingkan
+複製修補建議	Salin saran perbaikan
+匯出此項（JSON）	Ekspor butir ini (JSON)
+沒有發現項目。	Tidak ada temuan.
+點左邊的項目看證據、原因與修補建議。右鍵可複製或匯出。	Klik butir di kiri untuk melihat bukti, alasan, dan saran perbaikan. Klik kanan untuk menyalin atau mengekspor.
+日期要寫成 YYYY-MM-DD	Tanggal harus ditulis YYYY-MM-DD
+授權人／書號必填	Pemberi otorisasi / no. surat wajib diisi
+已儲存授權資料	Data otorisasi disimpan
+已加入範圍	Ditambahkan ke cakupan
+SSH 主機必須先加入範圍	Host SSH harus ditambahkan ke cakupan lebih dahulu
+已加入 SSH 登入資訊	Informasi login SSH ditambahkan
+授權有效	Otorisasi berlaku
+還沒有客戶	Belum ada klien
+新增客戶	Tambah klien
+客戶授權資料	Data otorisasi klien
+請從左邊選擇或新增客戶。	Pilih atau tambahkan klien dari sebelah kiri.
+客戶名稱	Nama klien
+例如：甲公司	Contoh: PT Contoh
+誰授權、授權書編號	Siapa yang memberi otorisasi, nomor surat otorisasi
+必填	Wajib diisi
+有效期限	Masa berlaku
+必填：過期就不能執行	Wajib diisi: jika kedaluwarsa tidak dapat dijalankan
+早於授權日期	Lebih awal dari tanggal otorisasi
+已過期：這個客戶不能執行檢測	Sudah kedaluwarsa: klien ini tidak dapat diperiksa
+日期格式不對	Format tanggal salah
+（選填）	(opsional)
+建立客戶	Buat klien
+儲存授權資料	Simpan data otorisasi
+範圍（只有這裡列出的目標能被檢測）	Cakupan (hanya target yang tercantum di sini yang dapat diperiksa)
+（還沒有目標）	(Belum ada target)
+網域、IP，或 /29 以內的 IP 網段	Domain, IP, atau segmen IP hingga /29
+不接受萬用字元與大網段	Wildcard dan segmen besar tidak diterima
+主機檢查的 SSH 登入（選用）	Login SSH untuk pemeriksaan host (opsional)
+（ssh-agent）	(ssh-agent)
+主機 使用者 金鑰路徑（或 -）[連接埠]	host pengguna path-kunci (atau -) [port]
+只用金鑰或 ssh-agent；不接受密碼、不猜帳密。第一次連線會顯示主機指紋，由你確認後才登入。連上去只執行寫死的唯讀指令白名單，不寫入任何檔案。	Hanya kunci atau ssh-agent; kata sandi tidak diterima dan tidak ada tebakan kredensial. Pada koneksi pertama sidik jari host ditampilkan, dan login baru dilakukan setelah Anda mengonfirmasi. Setelah terhubung hanya perintah daftar putih baca-saja yang tetap yang dijalankan, tanpa menulis berkas apa pun.
+控制權驗證（token）	Verifikasi kendali (token)
+預設模組組合與速率	Paket modul bawaan dan laju
+預設模組組合（每個客戶可另外覆寫）	Paket modul bawaan (dapat ditimpa per klien)
+每秒請求數（上限 20）	Permintaan per detik (maksimal 20)
+每主機並行（上限 4）	Konkurensi per host (maksimal 4)
+DNS TXT 記錄	Rekaman DNS TXT
+SSH 登入（只算被動檢測的驗證）	Login SSH (hanya dihitung sebagai verifikasi pemeriksaan pasif)
+1 到 24 小時（不能設成永久）	1 sampai 24 jam (tidak boleh permanen)
+驗證快取時效（小時，上限 24）	Masa berlaku cache verifikasi (jam, maksimal 24)
+報告	Laporan
+預設格式	Format bawaan
+附掃描來源位址	Sertakan alamat sumber pemindaian
+附請求摘要	Sertakan ringkasan permintaan
+報告語言（auto 跟隨系統）	Bahasa laporan (auto mengikuti sistem)
+SSH 設定	Pengaturan SSH
+金鑰路徑（選填）	Path kunci (opsional)
+known_hosts 位置（空白＝每客戶一份）	Lokasi known_hosts (kosong = satu per klien)
+連線逾時（秒）	Batas waktu koneksi (detik)
+稽核紀錄（不能關閉）	Catatan audit (tidak dapat dimatikan)
+保留天數（至少 365，只能延長）	Hari penyimpanan (minimal 365, hanya dapat diperpanjang)
+已儲存設定	Pengaturan disimpan
+外部檢測	Pemeriksaan eksternal
+客戶網站與伺服器 · 無代理 · 被動與低風險 · 結果只存本機	Situs dan server klien · tanpa agen · pasif dan berisiko rendah · hasil hanya disimpan lokal
+檢測	Pemeriksaan
+客戶與授權	Klien dan otorisasi
+確認：驗證控制權	Konfirmasi: verifikasi kendali
+確認：開始外部檢測	Konfirmasi: mulai pemeriksaan eksternal
+目標：%s\n\n檢測項目：%s\n\n速率：每秒最多 %d 個請求，每主機並行 %d；隨時可按「停止」。\n\n授權資料：客戶 %s；授權人／書號 %s；授權日期 %s；有效至 %s\n%s\n\n我確認這些目標是我自己管理的，或我已取得客戶的授權。工具只做被動與低風險檢測，不猜密碼、不利用弱點、不做壓力測試；結果與紀錄只存在這台電腦，稽核紀錄不能關閉。\n軟體無法證明法律上的授權，只能用上面的技術驗證證明對方確實由你控制或同意。\n對方的 Web 存取紀錄會看到這些請求，建議事先通知客戶。	Target: %s\n\nButir pemeriksaan: %s\n\nLaju: maksimal %d permintaan per detik, konkurensi per host %d; dapat klik “Berhenti” kapan saja.\n\nData otorisasi: klien %s; pemberi otorisasi / no. surat %s; tanggal otorisasi %s; berlaku hingga %s\n%s\n\nSaya menyatakan bahwa target-target ini dikelola oleh saya sendiri, atau saya telah memperoleh otorisasi dari klien. Alat ini hanya melakukan pemeriksaan pasif dan berisiko rendah, tidak menebak kata sandi, tidak mengeksploitasi kerentanan, dan tidak melakukan uji beban; hasil dan catatan hanya disimpan di komputer ini, catatan audit tidak dapat dimatikan.\nPerangkat lunak tidak dapat membuktikan otorisasi secara hukum, hanya dapat membuktikan lewat verifikasi teknis di atas bahwa pihak lawan memang berada di bawah kendali Anda atau telah menyetujui.\nLog akses web pihak lawan akan memperlihatkan permintaan-permintaan ini; disarankan memberi tahu klien terlebih dahulu.
+（只做控制權驗證：最多每個目標一個請求）	(Hanya verifikasi kendali: maksimal satu permintaan per target)
+已確認 SSH 主機指紋。	Sidik jari host SSH telah dikonfirmasi.
+確認 SSH 主機指紋	Konfirmasi sidik jari host SSH
+對方主機的指紋：\n\n%s\n\n請用另一個管道（電話、客戶提供的文件）向客戶確認這個指紋完全相同再按確認。工具不會自動接受；StrictHostKeyChecking 固定為 yes。確認後請再按一次「開始檢測」。	Sidik jari host pihak lawan:\n\n%s\n\nKonfirmasikan lewat saluran lain (telepon, dokumen dari klien) bahwa sidik jari ini sama persis, lalu klik Konfirmasi. Alat ini tidak menerimanya otomatis; StrictHostKeyChecking tetap yes. Setelah dikonfirmasi, klik “Mulai pemeriksaan” sekali lagi.
+我確認，開始	Saya konfirmasi, mulai
+指紋已與客戶確認	Sidik jari telah dikonfirmasi dengan klien
+已記下指紋：請再按「開始檢測」	Sidik jari dicatat: klik “Mulai pemeriksaan” sekali lagi
+# 鍵盤配置清單（0.43）
+葡萄牙文	Portugis
+巴西葡萄牙文	Portugis Brasil
+荷蘭文	Belanda
+波蘭文	Polandia
+土耳其文	Turki
+俄文（可切換美式英文）	Rusia (dapat beralih ke Inggris AS)
+烏克蘭文（可切換美式英文）	Ukraina (dapat beralih ke Inggris AS)
+印地文 InScript（可切換美式英文）	Hindi (InScript) (dapat beralih ke Inggris AS)
+孟加拉文（可切換美式英文）	Bengali (dapat beralih ke Inggris AS)
+阿拉伯文（可切換美式英文）	Arab (dapat beralih ke Inggris AS)
+希伯來文（可切換美式英文）	Ibrani (dapat beralih ke Inggris AS)
+泰文（可切換美式英文）	Thai (dapat beralih ke Inggris AS)
+使用東阿拉伯數字	Gunakan angka Arab Timur

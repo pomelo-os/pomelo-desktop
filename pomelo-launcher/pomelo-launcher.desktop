@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=Launcher
+Name[zh_TW]=啟動器
+Name[zh_CN]=启动器
+Name[ja]=ランチャー
+Name[ko]=런처
+Comment=Show all applications
+Comment[zh_TW]=顯示所有應用程式
+Keywords=launcher;applications;apps;menu;啟動器;應用程式;選單;
+Exec=pomelo-launcher
+Icon=pomelo-launcher
+Type=Application
+Categories=System;
+StartupWMClass=pomelo-launcher

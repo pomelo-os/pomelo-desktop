@@ -11,7 +11,8 @@ fonts-noto-cjk;google-noto-sans-cjk-fonts;google-noto-sans-cjk-ttc-fonts
 fonts-wqy-microhei;wqy-microhei-fonts;-
 fonts-arphic-uming;-;-
 fonts-tlwg-loma-ttf;google-noto-sans-thai-fonts;google-noto-sans-thai-fonts
-fonts-noto-core;-;-
+# 阿拉伯文、希伯來文、天城文（印地文）、孟加拉文、泰文的 Noto 字型（Debian 的 fonts-noto-core 是一包全有，這邊是一個一個；libpomelo 的文字排版用，沒有的文字會顯示成方塊）
+fonts-noto-core;google-noto-sans-arabic-fonts, google-noto-sans-hebrew-fonts, google-noto-sans-devanagari-fonts, google-noto-sans-bengali-fonts, google-noto-sans-thai-fonts;google-noto-sans-arabic-fonts, google-noto-sans-hebrew-fonts, google-noto-sans-devanagari-fonts, google-noto-sans-bengali-fonts, google-noto-sans-thai-fonts
 fonts-noto-color-emoji;google-noto-color-emoji-fonts;google-noto-emoji-color-fonts
 fonts-dejavu-core;dejavu-sans-fonts;dejavu-sans-fonts
 yaru-theme-icon;yaru-icon-theme;-

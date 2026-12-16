@@ -1,0 +1,4 @@
+#%PAM-1.0
+# pomelo-lock：用登入密碼解鎖螢幕（Fedora、Rocky、RHEL 系）
+auth       include     system-auth
+account    include     system-auth

@@ -1,0 +1,485 @@
+# 快速通道說法表：英文（en）。右邊是標準中文，交給原本的繁中比對（格式見 gen-lex.py）。
+# 沒有母語者校對：說法只是常見講法的整理，漏掉的說法會交給模型。
+@level	2
+@pre	hey pomi
+@pre	hi pomi
+@pre	ok pomi
+@pre	okay pomi
+@pre	pomi
+@pre	xiaoyou
+@pre	can you please
+@pre	could you please
+@pre	would you please
+@pre	can you
+@pre	could you
+@pre	would you
+@pre	will you
+@pre	please
+@pre	kindly
+@pre	i want you to
+@pre	i would like you to
+@pre	i'd like you to
+@pre	i need you to
+@pre	i want to
+@pre	i would like to
+@pre	i'd like to
+@pre	let's
+@pre	lets
+@pre	go ahead and
+@pre	just
+@suf	please
+@suf	for me
+@suf	right now
+@suf	now
+@suf	thanks
+@suf	thank you
+@suf	if you can
+@suf	if possible
+@suf	would you
+@suf	ok
+@suf	okay
+@num	zero	0
+@num	one	1
+@num	two	2
+@num	three	3
+@num	four	4
+@num	five	5
+@num	six	6
+@num	seven	7
+@num	eight	8
+@num	nine	9
+@num	ten	10
+@num	eleven	11
+@num	twelve	12
+@num	thirteen	13
+@num	fourteen	14
+@num	fifteen	15
+@num	sixteen	16
+@num	seventeen	17
+@num	eighteen	18
+@num	nineteen	19
+@num	twenty	20
+@num	thirty	30
+@num	forty	40
+@num	fifty	50
+@num	sixty	60
+@num	seventy	70
+@num	eighty	80
+@num	ninety	90
+@num	first	1
+@num	second	2
+@num	third	3
+@num	fourth	4
+@num	fifth	5
+@unit	minutes	分鐘
+@unit	minute	分鐘
+@unit	mins	分鐘
+@unit	min	分鐘
+@unit	seconds	秒
+@unit	second	秒
+@unit	secs	秒
+@unit	sec	秒
+@unit	hours	小時
+@unit	hour	小時
+@unit	days	天
+@unit	day	天
+@unit	hrs	小時
+@unit	kilometers	公里
+@unit	kilometres	公里
+@unit	kilometer	公里
+@unit	km	公里
+@unit	meters	公尺
+@unit	metres	公尺
+@unit	meter	公尺
+@unit	centimeters	公分
+@unit	centimetres	公分
+@unit	centimeter	公分
+@unit	cm	公分
+@unit	millimeters	公釐
+@unit	miles	英里
+@unit	mile	英里
+@unit	inches	英吋
+@unit	inch	英吋
+@unit	feet	英呎
+@unit	foot	英呎
+@unit	yards	碼
+@unit	kilograms	公斤
+@unit	kilogram	公斤
+@unit	kg	公斤
+@unit	kilos	公斤
+@unit	kilo	公斤
+@unit	grams	公克
+@unit	pounds	磅
+@unit	pound	磅
+@unit	lbs	磅
+@unit	ounces	盎司
+@unit	liters	公升
+@unit	litres	公升
+@unit	celsius	攝氏
+@unit	fahrenheit	華氏
+@unit	degrees	度
+@unit	gigabytes	GB
+@unit	megabytes	MB
+@unit	percent	%
+# ---- 主機醫生檢測的問題、病毒掃描、隔離、定期掃描（0.42，2026-11-27）----
+{fix|repair|solve|resolve|handle|deal with|take care of|sort out} [the|all] [problems|issues|errors|things] [that] [host doctor|the host doctor] {found|detected|reported|finds|has found}	處理主機醫生檢測的問題
+{fix|repair|solve|resolve|handle|deal with|take care of|sort out} [all of] [the] {host doctor's|host doctors} [problems|issues]	處理主機醫生檢測的問題
+{fix|repair|solve|resolve|handle|deal with|take care of} [the|all] [problems|issues] {found by|detected by|reported by|from} [the] host doctor	處理主機醫生檢測的問題
+{what|which} {problems|issues|errors} {did|does|has|have} [the] host doctor {find|found|detect|detected|report|reported}	主機醫生有什麼問題
+{what|which} {problems|issues} {does|do|has|have} [the] host doctor {got|have|found|detected}	主機醫生有什麼問題
+{what's|what is|whats} wrong {according to|says|with} [the] host doctor	主機醫生有什麼問題
+{what|which} {problems|issues} {did|has|have} [the] host doctor {find|found}	主機醫生有什麼問題
+{show|list|tell me} [me] [the] {problems|issues} [that] [the] host doctor {found|detected|finds}	主機醫生有什麼問題
+{scan|check|search|look through|inspect} [my|the] {home folder|home directory|home dir|home|personal files|my files} for {viruses|a virus|malware}	掃描家目錄的病毒
+{scan|check|search|look through|inspect} [my|the] {downloads folder|downloads directory|downloads|download folder|download directory} for {viruses|a virus|malware}	掃描下載資料夾的病毒
+{scan|check|search|inspect} [my|the] {usb drive|usb stick|usb|external drive|external disk|external device|external storage|flash drive|thumb drive|pen drive|removable drive} for {viruses|a virus|malware}	掃描外接裝置的病毒
+{scan|check|search|inspect} [the] [folder] $1 for {viruses|a virus|malware}	掃描 $1 的病毒
+[automatically] {scan|check} [my|the] {home folder|home directory|home dir|home} [for viruses|for malware] {every week|weekly|once a week|each week}	每週掃描家目錄的病毒
+[automatically] {scan|check} [my|the] {downloads folder|downloads directory|downloads} [for viruses|for malware] {every week|weekly|once a week|each week}	每週掃描下載資料夾的病毒
+[automatically] {scan|check} [my|the] {home folder|home directory|home dir|home} [for viruses|for malware] {every night|every evening|each night|nightly|every day at night}	每天晚上掃描家目錄的病毒
+[automatically] {scan|check} [my|the] {downloads folder|downloads directory|downloads} [for viruses|for malware] {every night|every evening|each night|nightly|every day at night}	每天晚上掃描下載資料夾的病毒
+[automatically] {scan|check} [my|the] {home folder|home directory|home dir|home} [for viruses|for malware] {every day|daily|once a day|each day}	每天掃描家目錄的病毒
+[automatically] {scan|check} [my|the] {downloads folder|downloads directory|downloads} [for viruses|for malware] {every day|daily|once a day|each day}	每天掃描下載資料夾的病毒
+{schedule|set up|set a|create|add|enable} [a] {weekly|regular|automatic|recurring} {virus scan|malware scan|virus check} [of my home folder]	每週掃描家目錄的病毒
+{schedule|set up|set a|create|add|enable} [a] {daily|nightly} {virus scan|malware scan|virus check} [of my home folder]	每天掃描家目錄的病毒
+{show|list|view|check|what are|what is} [me] [my|the] [scheduled|automatic|regular|recurring] {virus scan|virus scans|malware scan|malware scans} {schedule|schedules|jobs|timers}	查看病毒掃描排程
+{cancel|remove|delete|disable|turn off|stop} [my|the] {scheduled|automatic|regular|recurring|weekly|daily|nightly} {virus scan|virus scans|malware scan|malware scans} [schedule|job|timer]	取消病毒掃描排程
+{stop|cancel|abort|halt} [the|my] [virus] {scan|scanning}	停止掃描病毒
+{quarantine|isolate} {all|everything|all of them|them|all files|all of these}	全部隔離
+{quarantine|isolate} [file|item|number|no.|#] $1	隔離 $1
+
+# ---- 打招呼、閒聊 ----
+{hello|hi|hey|hi there|hello there|hey there|howdy|greetings|yo|hiya}	你好
+{how are you|how are you doing|how's it going|how are you today|how have you been}	你好嗎
+{good morning|morning}	早安
+{good afternoon}	午安
+{good evening}	晚上好
+{good night|night night|nighty night|i'm going to bed|i am going to bed}	晚安
+{who are you|what are you|what's your name|what is your name|who am i talking to|introduce yourself}	你是誰
+{what can you do|what are you able to do|what do you do|how can you help|how can you help me|what are your features|what can i ask you|what can i ask you to do}	你會做什麼
+{which model are you|what model are you|what model are you using|what model do you use|which model do you use|which model are you running|what ai model are you}	你是哪個模型
+{are you chatgpt|are you gpt|are you chat gpt}	你是 ChatGPT 嗎
+{thanks|thank you|thanks a lot|thank you so much|thank you very much|thanks so much|many thanks|thx|cheers|much appreciated|thanks pomi}	謝謝
+{bye|bye bye|goodbye|see you|see you later|see ya|later|that's all|that is all|nothing else|never mind|nevermind}	再見
+{sorry|i'm sorry|my bad|excuse me}	對不起
+{i love you}	我愛你
+{good job|well done|great job|nice|awesome|you're great|you are great|you're awesome|you are awesome|you're smart|you are smart|amazing}	你好棒
+{how old are you}	你幾歲
+{sit|sit down|take a seat}	坐下
+{lie down|lay down|take a nap}	躺下
+{stand up|get up}	站起來
+{walk around|go for a walk|take a walk|walk}	走走
+
+# ---- 開程式、設定頁 ----
+{start|launch|run|activate|turn on} [the] screen saver	啟動螢幕保護程式
+screen saver {settings|options|preferences}	螢幕保護程式設定
+{turn off|disable|stop|deactivate} [the] screen saver	關閉螢幕保護程式
+{open|show|go to|launch|start} [me] [the] {date and time|date & time|time and date|clock} settings	打開日期與時間設定
+{open|show|go to|launch|start} [me] [the] {screen time|screentime} settings	打開螢幕使用時間設定
+{open|show|go to|launch|start} [me] [the] {software update|updates|update} settings	打開軟體更新設定
+{open|show|go to|launch|start} [me] [the] {mouse and trackpad|trackpad|touchpad} settings	打開滑鼠設定
+{open|show|go to|launch|start} [me] [the] {battery|power|energy} settings	打開電源設定
+{open|show|go to|launch|start} [me] [the] {input method|input methods|language and input|languages} settings	打開語言設定
+{open|show|go to|launch|start} [me] [the] {desktop picture|background|wallpaper} settings	打開桌布設定
+{open|show|go to|launch|start} [me] [the] {vpn} settings	打開vpn設定
+{open|show|go to|launch|start} [me] [the] $1 settings	打開$1設定
+{open|show|go to|launch|start} [me] [the] settings [for] $1	打開$1設定
+{open|show|go to|launch|start} [me] [the] [system] {settings|preferences}	打開設定
+{open|show|go to|launch|start} [me] [the] health check	打開健康檢查
+{open|show|go to|launch|start} [me] [my|the] downloads [folder]	打開下載資料夾
+{open|show|go to|launch|start} [me] [my|the] documents [folder]	打開文件
+{open|show|go to|launch|start} [me] [my|the] desktop folder	打開桌面資料夾
+{open|show|go to|launch|start} [me] [my|the] pictures [folder]	打開圖片資料夾
+{open|show|go to|launch|start} [me] [my|the] music [folder]	打開音樂資料夾
+{open|show|go to|launch|start} [me] [my|the] videos [folder]	打開影片資料夾
+{open|launch|start|run|fire up|bring up|show|load} [me] [the|my|a|an] [app|application|program] $1	打開$1
+{open|launch|start|run|fire up|bring up} [me] [the|my] $1 [app|application|program]	打開$1
+open [a|another|new] $1 window	再開一個$1
+{go to|visit|browse to|navigate to|open} $1.$2	!打開$1.$2
+
+# ---- 音量、亮度、靜音 ----
+{set|change|adjust|put|turn|bring|lower|raise} [the] [sound|speaker] volume [level] {to|at|up to|down to} $1 [percent|%]	音量調到$1
+volume [level] [to|at|=] $1 [percent|%]	音量$1
+{turn|bring|crank|pump|raise|put} [the] [sound|speaker] volume {up|higher}	大聲一點
+{turn|bring|crank|pump|raise|put} up [the] [sound|speaker] volume	大聲一點
+{turn up|raise|increase|boost|up|amplify} [the] [sound|speaker] volume [a bit|a little|a notch|slightly]	大聲一點
+volume {up|higher|louder}	大聲一點
+{make it|make this|make the sound|make the music|can it be|it needs to be|it should be|a bit|a little|slightly|much|even} louder	大聲一點
+{louder|speak up|more volume|too quiet|it's too quiet|it is too quiet|i can't hear|i can't hear it|i cannot hear anything}	大聲一點
+{turn|bring|put} [the] [sound|speaker] volume {down|lower}	小聲一點
+{turn down|lower|decrease|reduce|drop|down|bring down} [the] [sound|speaker] volume [a bit|a little|a notch|slightly]	小聲一點
+volume {down|lower|quieter|softer}	小聲一點
+{make it|make this|make the sound|make the music|a bit|a little|slightly|much|even} {quieter|softer}	小聲一點
+{quieter|softer|too loud|it's too loud|it is too loud|keep it down|not so loud}	小聲一點
+{mute|silence} [the] {sound|audio|computer|volume|speakers|speaker|pc|laptop|system}	靜音
+{mute|mute it|mute now|shut up|be quiet|quiet}	靜音
+{turn off|switch off|kill|disable} [the] {sound|audio|speakers|speaker}	靜音
+{unmute|un-mute|unmute it|sound on|bring back the sound} [the] [sound|audio|computer|volume|speakers|speaker|pc|laptop|system]	取消靜音
+{turn on|switch on|enable|restore} [the] {sound|audio|speakers|speaker}	取消靜音
+{set|change|adjust|put|turn|bring|lower|raise} [the] [screen|display] brightness [level] {to|at|up to|down to} $1 [percent|%]	亮度調到$1
+[screen|display] brightness [level] [to|at|=] $1 [percent|%]	亮度$1
+{make|turn|set} [the] {screen|display|monitor} {brighter|lighter}	調亮一點
+{turn up|raise|increase|boost|up} [the] [screen|display] brightness [a bit|a little|slightly]	調亮一點
+{turn|bring|put} [the] [screen|display] brightness up	調亮一點
+{brighter|screen brighter|more brightness|brightness up|too dark|the screen is too dark|my screen is too dark|it's too dark|it is too dark}	調亮一點
+{make|turn|set} [the] {screen|display|monitor} {dimmer|darker}	調暗一點
+{dim|darken} [the] {screen|display|monitor}	調暗一點
+{turn down|lower|decrease|reduce|drop|down} [the] [screen|display] brightness [a bit|a little|slightly]	調暗一點
+{turn|bring|put} [the] [screen|display] brightness down	調暗一點
+{dimmer|screen dimmer|less brightness|brightness down|too bright|the screen is too bright|my screen is too bright|it's too bright|it is too bright}	調暗一點
+
+# ---- 開關：深色模式、勿擾、Wi-Fi、藍牙 ----
+{turn|switch|set|put} [the] {dark mode|night mode|dark theme} on	深色模式打開
+{turn|switch|set|put} [the] {dark mode|night mode|dark theme} off	關閉深色模式
+{turn on|switch on|enable|activate|use} [the] {dark mode|night mode|dark theme}	開深色模式
+{turn off|switch off|disable|deactivate} [the] {dark mode|night mode|dark theme}	關閉深色模式
+{turn on|switch on|enable|activate|use|switch to|change to|go to} [the] {light mode|light theme|day mode}	切換到淺色模式
+{turn|switch|set|put} [the] $1 on	打開$1
+{turn|switch|set|put} [the] $1 off	關閉$1
+{turn on|switch on|enable|activate|start} [the] $1	打開$1
+{turn off|switch off|disable|deactivate|stop} [the] $1	關閉$1
+{connect to|join} [the] wi-fi	打開wifi
+
+# ---- 鎖定、電源 ----
+lock [it|the computer|my computer|the screen|my screen|this computer|the pc|my pc|the laptop|my laptop|screen|the desktop|the session|everything]	鎖定螢幕
+{log out|logout|sign out|log off|logoff} [of my account|of the computer|of this computer|of my session|from the computer|from my account]	登出
+{shut down|shutdown|power off|turn off|switch off|power down|halt} [the|my|this] {computer|pc|laptop|machine|system|desktop}	關機
+{shut down|shutdown|power off|power down}	關機
+{restart|reboot} [the|my|this] [computer|pc|laptop|machine|system|desktop]	重新開機
+{suspend|sleep|hibernate|standby} [the|my|this] [computer|pc|laptop|machine|system]	讓電腦睡眠
+{put|set|send} [the|my|this] {computer|pc|laptop|machine|system} to {sleep|standby|suspend}	讓電腦睡眠
+{take|make|grab|capture|do|get} [me] [a|the] {full screen|fullscreen|whole screen|entire screen|full-screen|full} screenshot	截全螢幕
+{take|make|grab|capture|do|get} [me] [a|the] screenshot of {the whole screen|the entire screen|the full screen|everything|the screen|my screen|my whole screen}	截全螢幕
+{screenshot|screen shot|capture|screen capture} {of|for} {the whole screen|the entire screen|the full screen|everything|the screen|my screen}	截全螢幕
+{take|make|grab|capture|do|get} [me] [a|the] screenshot of [a|the|this|my] {window|app}	截這個視窗
+{screenshot|screen shot|capture|screen capture} of [a|the|this|my] window	截這個視窗
+{take|make|grab|capture|do|get} [me] [a|the] {window|area|region|partial|selection} screenshot	區域截圖
+{take|make|grab|capture|do|get} [me] [a|the] screenshot of [an|the|a] {area|region|part|portion|selection}	區域截圖
+{screenshot|screen shot|capture|screen capture} [of] [an|the|a] {area|region|part|portion|selection}	區域截圖
+{take|make|grab|capture|do|get} [me] [a|the] {screenshot|screen shot|screen capture|snapshot of the screen}	截圖
+{screenshot|screen shot|screen capture|capture the screen}	截圖
+
+# ---- 提醒、計時 ----
+{remind me|wake me|wake me up|call me|ping me|tell me|alert me|notify me} {in|after} half an hour to $1	半小時後提醒我$1
+{remind me|wake me|wake me up|call me|ping me|tell me|alert me|notify me} {in|after} half an hour	半小時後叫我
+{remind me|wake me|wake me up|call me|ping me|tell me|alert me|notify me} {in|after} {an|one|1} hour to $1	一小時後提醒我$1
+{remind me|wake me|wake me up|call me|ping me|tell me|alert me|notify me} {in|after} {an|one|1} hour	一小時後叫我
+{remind me|wake me|wake me up|call me|ping me|tell me|alert me|notify me} {in|after} {a|one|1} minute to $1	一分鐘後提醒我$1
+{remind me|wake me|wake me up|call me|ping me|tell me|alert me|notify me} {in|after} $1 to $2	$1後提醒我$2
+{remind me|wake me|wake me up|call me|ping me|tell me|alert me|notify me} {in|after} $1	$1後叫我
+remind me to $2 {in|after} $1	$1後提醒我$2
+{set|start|make|create} [me] [a|an] [timer|alarm|reminder|countdown] {for|of|in} half an hour	半小時後叫我
+{set|start|make|create} [me] [a|an] [timer|alarm|reminder|countdown] {for|of|in} {an|one|1} hour	一小時後叫我
+{set|start|make|create} [me] [a|an] [timer|alarm|reminder|countdown] {for|of|in} $1	$1後叫我
+$1 timer	$1後叫我
+
+# ---- 時間、日期、天氣 ----
+{what time is it|what's the time|what is the time|tell me the time|current time|the time|time|time now|what time is it now|do you know what time it is|what is the current time|what's the current time|got the time|do you have the time|what time do you have|time please|time check|show me the time}	現在幾點
+{what's today's date|what is today's date|what's the date|what is the date|what's the date today|what is the date today|what date is it|what date is it today|today's date|the date|date|what day is it|what day is it today|what is today|what's today|what's the date and day|which day is it|what's the day today}	今天是幾月幾號星期幾
+{what day of the week is it|what day of the week is today|what weekday is it|which weekday is it|day of the week|what's the day of the week|which day of the week is it today|what day is it today of the week}	今天星期幾
+{what's tomorrow's date|what is tomorrow's date|what's the date tomorrow|what is the date tomorrow|what date is tomorrow|tomorrow's date}	明天幾號
+{what day is it tomorrow|what day is tomorrow|what day of the week is tomorrow|what's tomorrow|what weekday is tomorrow}	明天星期幾
+{what was yesterday's date|what's yesterday's date|what was the date yesterday|what date was yesterday|yesterday's date}	昨天是幾月幾號
+{what year is it|which year is it|what's the year|what is the year|what year are we in}	今年是哪一年
+{what month is it|which month is it|what's the month|what is the month}	現在幾月
+[what's|what is|how's|how is|tell me|show me|check] [the] weather [like] {in|at|for} $1 [today|now|right now|outside]	$1天氣
+{what's|what is|how's|how is|tell me|show me|check} [the] weather [like] [today|now|right now|outside|here]	天氣如何
+[what's|what is|how's|how is] [the] weather [like] [today|now|outside|here|right now]	天氣如何
+weather {forecast|report|today|now}	天氣如何
+is it {raining|cold|hot|warm|sunny} [outside|today|now]	天氣如何
+how {hot|cold|warm} is it [outside|today|now]	天氣如何
+
+# ---- 查狀態 ----
+{how much|how many gigabytes of|how many gb of} [free|available|remaining] {disk|storage|drive|hard drive|hard disk|disk drive|ssd} [space|storage|capacity] [is|do i have|are there] [left|free|available|remaining|do i have left|do i have|is there]	硬碟還有多少空間
+{how much|how many gigabytes of} [free|available|remaining] space [is|do i have|are there] [left|free|available|remaining|do i have left|do i have|is there] [on my computer|on this computer|on my disk|on the disk|on my pc|on my hard drive]	硬碟還有多少空間
+{disk|storage|drive|hard drive|hard disk|free} {space|usage|capacity|status}	硬碟還有多少空間
+{is my|is the} {disk|drive|hard drive|hard disk|storage} [almost] full	硬碟還有多少空間
+{how full is my|how full is the} {disk|drive|hard drive|hard disk|storage}	硬碟還有多少空間
+{am i|are we} running out of {disk |storage |drive |hard drive |hard disk }space	硬碟還有多少空間
+{how much|how many gigabytes of} {memory|ram} {is|am i|do i|are we|is being} {in use|using|used|left|free|available|have left|have free|have}	記憶體用了多少
+{how much|how many gigabytes of} {free |available |remaining }{memory|ram} [do i have|is there|is left|is free|is available]	記憶體用了多少
+{memory|ram} {usage|used|status|left|free}	記憶體用了多少
+{how much|what's my|what is my|what's the|what is the|check [my]|show [me] [my]} [the] battery [level|percentage|percent|status|charge|life|power] [is] [left|remaining|do i have]	電量還剩多少
+{how's|how is} [my|the] battery	電量還剩多少
+{battery|battery level|battery percentage|battery life|battery status|power left|how much power is left}	電量還剩多少
+{what's|what is|show|tell me|check|get} [me] [my] [the] {ip|ip address|ip number|local ip|lan ip}	我的IP是多少
+{my ip|my ip address|what is my ip|what's my ip}	我的IP是多少
+{what's|what is|show|tell me} [me] [the] {computer's name|computers name|computer name|hostname|host name|pc name|machine name|name of this computer|name of my computer|name of the computer|name of this machine|name of my pc|computer's hostname|my computer's name}	電腦名稱
+{what|which} {version|os|operating system|system|distro|distribution|linux|version of linux|version of the system|version of the os|version of the operating system|version of this system} {is this|am i running|am i using|is this computer running|do i have|is installed|is it|are we running|is running|is this system|is this computer}	系統版本
+{system|os|operating system|distro|linux} version	系統版本
+{how long has|how long have} {the|my|this} {computer|pc|machine|laptop|system} {been} {on|up|running|powered on|turned on|booted}	電腦開機多久了
+{uptime|what's the uptime|what is the uptime|show uptime|system uptime|how long since boot|how long since i booted|how long since the last reboot|when did i last restart|time since boot}	電腦開機多久了
+{cpu|processor} {usage|load|utilization|utilisation|status}	CPU 使用率
+{how busy is the cpu|how busy is my cpu|how much cpu is being used|how much cpu am i using|how much cpu is in use|what's the cpu usage|what is the cpu usage|how loaded is the cpu|is the cpu busy}	CPU 使用率
+{system|computer|pc|machine} {status|overview|stats|statistics|info|information|summary|resources|resource usage}	系統狀態
+{how is|how's} {the|my} {system|computer|pc|machine} doing	系統狀態
+{how is|how's} the {system|computer} {health|state}	系統狀態
+
+# ---- 健康檢查、診斷 ----
+{run|do|perform|start|make|give me|begin} [a|the|an] [full|complete|quick] {health check|health-check|checkup|check-up|system check|diagnostic|diagnostics|health scan|health report}	幫我做健康檢查
+{check|test|scan|inspect|examine|analyze|analyse} [my|the|this] {computer|pc|system|machine|laptop|desktop}['s|s] [health|state|condition|status]	幫我做健康檢查
+{is my|is the|is this} {computer|pc|system|machine|laptop} {healthy|ok|okay|ok|fine|alright|all right|in good shape|in good condition|working fine|working properly|working correctly|working well}	我的電腦健康嗎
+{is there|are there} {anything wrong|a problem|any problems|any issues|something wrong} with my {computer|pc|system|machine|laptop}	電腦有沒有問題
+{is my|is the|is this} {computer|pc|system|machine|laptop} {secure|safe|protected|secured|safe to use}	電腦安全嗎
+{check|test} [my|the] {network|internet|connection|wifi|wi-fi}	幫我檢查網路
+{is my|is the} {network|internet|connection|wifi|wi-fi} {ok|okay|fine|working|working properly|healthy|good|alright}	幫我檢查網路
+{why is|why's|why does} {my|the} {computer|pc|system|machine|laptop} [so|very|really|too|running|getting] {slow|sluggish|laggy|lagging|slowly|freezing|choppy}	為什麼電腦這麼卡
+{my|the} {computer|pc|laptop|machine} is [so|very|really|too|getting|running] {slow|sluggish|laggy|lagging|slowly|freezing}	電腦好慢
+{why is|why does} {my|the} {computer|pc|machine|laptop} {boot|start|start up|take so long to start|take so long to boot|take so long to start up} [so] {slowly|slow|long}	為什麼開機這麼慢
+{why is the boot so slow|why is booting so slow|boot is slow|startup is slow|slow boot|slow startup|slow start up}	為什麼開機這麼慢
+{how long will my disk last|when will my disk be full|when will the disk fill up|how long until my disk is full|when will my disk run out of space|when will i run out of space}	磁碟還夠用多久
+{how has my computer been this month|health history|checkup history|how's my computer this month|how has the computer been doing this month|this month's health|this month's checkups}	體檢歷史
+{fix|repair|solve|sort out|troubleshoot|resolve} [my|the] {login problem|login problems|login issue|login issues|login trouble|sign-in problem|sign in problem|logon problem|login}	幫我修正登入問題
+{i can't log in|i cannot log in|i can't login|i cannot login|can't log in|cannot log in|can't login|cannot login|unable to log in|i'm unable to log in|login not working|login doesn't work|login does not work|login is broken|black screen after login|black screen after logging in|i'm stuck at the login screen|it goes back to the login screen}	電腦登入不了
+{speed up|accelerate|make faster|boost|optimize|optimise|fix} [my|the|this] {computer|pc|laptop|machine|system}[ speed| performance]	讓電腦變快
+{fix|solve|repair|resolve|sort out} [my|the] {slow computer|slowness|slow pc|slow laptop|slow machine|computer slowness|sluggish computer|slow system|slow performance|performance problem|performance problems}	幫我修正電腦變慢的問題
+{check|inspect|diagnose|examine} [my|the|this] {server|host|machine|computer|system} {status|state}	檢查主機狀態
+{fix|handle|apply|do|process|resolve} {all|everything|all of them|all fixes|all of the fixes|them all|all the suggestions|the suggestions|as suggested|all suggestions}	全部處理
+{fix|handle|apply|do|process|resolve} {option|plan|fix|suggestion|item|number|no\.|#} $1	處理方案$1
+{fix|handle|apply|do|process|resolve} [the] $1 {one|option|fix|plan|suggestion|item}	處理方案$1
+
+# ---- 安全：入侵、登入、防火牆 ----
+{have i been hacked|was my computer hacked|has my computer been hacked|has my pc been hacked|is my computer hacked|is my pc hacked|has someone hacked my computer|has someone broken into my computer|has somebody hacked into my computer|was i hacked|i think i've been hacked|i think i have been hacked|did someone hack my computer|has anyone hacked my computer|is there a hacker on my computer|are there hackers on my computer}	有沒有被入侵
+{check|scan|look|test|search} [my|the|this] [computer|pc|system|machine|laptop] for {intrusions|intrusion|intruders|an intruder|malware|trojans|a trojan|trojan|hackers|a hacker|viruses|a virus|break-ins|break ins|compromise|compromises|signs of intrusion|signs of a break-in}	有沒有被入侵
+{intrusion check|check for intrusion|intrusion scan|intrusion detection|security check|security scan|trojan check|virus check|check for viruses|virus scan}	入侵檢查
+{does my computer have|is there|are there|any} {a trojan|trojans|malware|a virus|viruses|a rootkit|rootkits|spyware|ransomware} [on my computer|on my pc|on this computer|on this machine|on my system|in my computer|in my system|on my laptop|on my machine]	電腦有沒有木馬
+{check|scan|look|search|test} [my|the|this] [computer|pc|system|machine|laptop] for {crypto miners|miners|mining|cryptojacking|mining software|mining programs|cryptominers|coin miners}	檢查有沒有挖礦程式
+{is my|is the|is this} {computer|pc|system|machine|laptop} {mining|being used for mining|running a miner|running miners|mining crypto|mining cryptocurrency|mining coins}	電腦有沒有被挖礦
+{who logged in|who has logged in|who logged into my computer|who has logged into my computer|who has logged in recently|who logged in recently|who logged into this computer recently|who has been logging in|who has accessed my computer|who accessed my computer|who accessed this computer|who has accessed this computer|who connected to my computer|who has connected to my computer|who connected to this computer|who has connected via ssh|who has ssh'd in|who ssh'd into my computer}	最近有誰登入
+{show|list|view|check|display|see} [me] [the|my|recent|latest] [ssh] {login history|logins|login log|login logs|login records|login record|sign-ins|sign ins|login attempts|access log|access logs|auth log|auth logs}	登入紀錄
+{has anyone|did anyone|is anyone|is somebody|is someone|has someone|has somebody|did someone|did somebody} {tried|trying|try|been trying|been trying to|attempted|attempting|guessing|been guessing} [to] {log in|login|guess my password|get in|break in|connect|log into my computer|access my computer|ssh in|hack me|hack my computer|brute force|brute-force} [to my computer|into my computer|my computer|my password|my login|on my computer|recently|lately]	異常登入
+{show|list|view|check|display|see|are there|any|any recent} [me] [the|my|recent|latest|some] {failed logins|failed login attempts|failed login|login failures|failed sign-ins|failed sign ins|failed ssh logins|failed ssh attempts|suspicious logins|suspicious login attempts|unauthorized logins|unauthorized login attempts|unusual logins|strange logins|abnormal logins}	異常登入
+{is the|is my|what's the|what is the|check the|check my|show the|show my|show me the|show me my|tell me the} firewall {on|off|enabled|active|running|up|working|status|state|status please|doing|protecting me|protecting|set up|configured|activated|switched on}	防火牆開著嗎
+{is the|is my} firewall [turned|switched] {on|off|enabled|active|running|up|working}	防火牆開著嗎
+{open|allow|permit|unblock|enable} [tcp|udp] port $1 [in|on|through|for|at] [the|my] firewall	開放$1埠
+{open|allow|permit|unblock|enable} [tcp|udp] port $1	開放$1埠
+{open|allow|permit|unblock|enable} $1 [tcp|udp] port [in|on|through|for|at] [the|my] firewall	開放$1埠
+{block|ban|blacklist|deny|reject|drop|forbid} [ip|the ip|the ip address|ip address|address] $1 [in|on|with|using|from|at|by] [the] [firewall]	封鎖 $1
+{block|ban|blacklist|deny|reject|drop|forbid} [ip|the ip|the ip address|ip address|address] $1	封鎖 $1
+{unblock|unban|whitelist|allow again|un-ban|un-block|remove the ban on|lift the ban on|lift the block on} [ip|the ip|the ip address|ip address|address] $1	解除封鎖 $1
+{which|what} {ips|ip addresses|addresses|ip|hosts|computers|machines|devices} {are|have been|are currently|is|has been|got|were} {blocked|banned|blacklisted|denied}	有哪些 IP 被封鎖
+{list|show|view|display|see} [me] [the|all|all the|my] [blocked|banned|blacklisted] {ips|ip addresses|addresses|ip|bans|blocks|blocked ips|banned ips|blocked addresses|banned addresses|blacklist|ban list|block list|blocked ip addresses|banned ip addresses}	有哪些 IP 被封鎖
+{open|show|go to|view|see|display|launch|start|bring up} [me] [the|my] firewall [log|logs|page|app|window|panel|tab|settings]	打開防火牆設定
+
+# ---- 備份、VPN、網路 ----
+{do i have|is there|have i got|is there a|have i made|did i make|do we have|has my computer got} [a|any|a recent|any recent|a current|my] backup[s] [of my computer|of my files|on my computer|of this computer|set up|configured|made|yet|at all|recently]	有沒有備份
+{when was|when is|when's|what was|what's|what is|when did i make|when did i last make|when did i do|when did the last|when did the computer last|when did my computer last} [the|my|your] [last|latest|most recent|previous] backup [made|done|taken|run|performed|completed|successful|ran|time|status|date|time|taken place]	上次備份是什麼時候
+{backup status|status of the backup|status of my backup|status of backups|backups status|state of my backup|state of the backup|backup state|backup info|backup information|how are my backups|how is my backup|how's my backup|how are the backups|how is the backup}	備份狀態
+{back up|backup|make a backup of|run a backup of|start a backup of|create a backup of|do a backup of} [now|my computer|my files|my data|everything|this computer|my pc|my laptop|the computer|my stuff|my documents|the system|my system|my home folder|my home|it|that|files|data]	現在備份
+{run|start|do|make|create|perform|begin|launch|kick off|trigger} [a|the|my|an] [new|manual|immediate|instant|quick|full|complete] backup [now|right now|immediately]	現在備份
+{set up|setup|configure|create|schedule|setup a|set up a|set up the|configure the|configure a|configure my|set up my|schedule a|schedule my|make a|enable|turn on} [a|the|my|automatic|scheduled|daily|regular|nightly|weekly] [backups|backup] [for me|for my computer|for my files|plan|schedule|settings|now|automatically|automatic|task|job|system|program]	設定備份
+{how do i back up|how can i back up|how do i backup|how can i backup|how do i make a backup|how can i make a backup|how to back up|how to backup|how to make a backup|how should i back up|how should i backup|how do i back up my computer|how do i back up my files|how do you back up|how do you backup} [my computer|my files|my data|everything|this computer|my pc|my laptop|the computer|my stuff|my documents|the system|my system|my home folder|my home|it|that|files|data]	怎麼備份
+{restore|recover|get back|bring back|retrieve|undelete|rescue} [my|the|some|any|all] [deleted|lost|missing|old|previous|erased|accidentally deleted|accidentally erased|removed] [files|file|data|documents|document|stuff|things|photos|pictures|folders|folder|items|backups|backup|versions|version]	還原檔案
+{how many people are|how many users are|how many clients are|how many are|who is|who's|who are|who are all|how many people are currently|how many users are currently|how many clients are currently|how many are currently|how many devices are|how many devices are currently} [currently] [connected|online|logged in|on|using|connected to|using the|on the|on my|in the|connected to my|connected to the] [the|my] vpn [server]	VPN有幾個人連線
+{is|what's|what is|check|show|tell me|how is|how's|status of|state of} [the|my] vpn [server] [status|state|connected|running|up|on|working|enabled|active|connection|connections|online|doing|ok|okay|fine|alive|ready|available|health|healthy|up and running|status please]	VPN伺服器狀態
+{vpn status|vpn state|vpn server status|vpn server state|status of the vpn|status of my vpn|state of the vpn|state of my vpn}	VPN伺服器狀態
+{create|set up|setup|make|build|install|configure|add|start|deploy|launch|new} [a|an|the|my|new|another] [vpn|vpn server]	建立VPN
+{scan|check|probe|sweep|search|survey|map|discover|list|show|find} [the|my|this|our|local|home|office|whole|entire|full|complete|current|wi-fi|wifi] [network|lan|subnet|wlan|net] [for devices|for hosts|for computers|for machines|for clients|now|please]	掃描網路
+{what|which} {devices|computers|machines|hosts|things|gadgets|clients|systems|pcs|phones|stuff} {are|is|are there|is there|are connected|are on|are in|are attached} {on|connected to|in|attached to|on the|connected to the|in the|on my|connected to my|in my} [the|my|this|our|local|home|office] [network|lan|wifi|wi-fi|subnet|net|router]	這個網路有哪些裝置
+{are there|is there|any|do i have|have i got|have you found|do you see|did you find|is there any|are there any} {unknown|unfamiliar|strange|suspicious|unrecognized|unrecognised|rogue|foreign|unexpected|abnormal|odd|weird|unusual|unauthorized|unauthorised|alien|new|unfamiliar|mysterious|unidentified} {devices|computers|machines|hosts|clients|gadgets|systems|things|pcs|phones|stuff|device|computer|machine|host|client|gadget|system|thing|pc|phone} [on|in|connected to|on the|connected to the|on my|connected to my|in my|in the] [the|my|this|our|local|home|office] [network|lan|wifi|wi-fi|subnet|net|router]	有沒有陌生裝置
+{what is|what's|what are|show|tell me|check|list} [the|my] gpu [doing|running|up to|busy with|working on|processing|being used for|used for|used by|busy|status|usage|load|temperature|temp|memory|vram]	GPU 使用率
+{what is|what's|what are|show|tell me|check|list} {using|running on|using up|hogging|occupying|eating|taking up|consuming} the gpu	誰在用顯卡
+{what is the gpu doing|what's the gpu doing|what is running on the gpu|what's running on the gpu|what is using the gpu|what's using the gpu|which process is using the gpu|which program is using the gpu|what programs are using the gpu|what processes are using the gpu|who is using the gpu|who's using the gpu|who is using the graphics card|who's using the graphics card}	誰在用顯卡
+{what is|what's|how much|how's|how is|check|show|tell me|get} [my|the] [gpu|graphics card|video card|graphics|vram] {usage|temperature|temp|load|status|utilization|utilisation|memory|memory usage|used|use|left|remaining|free|available}	GPU 使用率
+{play|resume|start|put on|listen to} [some|my|the] {music|songs|tunes|a song|a tune|audio}	播放音樂
+{pause|hold|stop for a moment|hold on} [the|my|this] {music|song|playback|video|player|audio|track|tune|movie|media|playing|sound}	暫停一下
+pause	暫停一下
+{resume|continue|unpause|keep playing|carry on|go on|play again|keep going|play on|resume playing|resume playback|continue playing|continue playback|play it again|start again|start playing again|play on again|resume the music|continue the music|play the music again|unpause the music} [the|my|this] [music|song|playback|video|player|audio|track|tune|movie|media|playing|sound]	繼續播放
+{next|skip|skip to the next|go to the next|play the next|jump to the next|next up} [the|this|a|my] {song|track|tune|one|music|audio|video|item|file|number|piece}	下一首
+{skip|next}	下一首
+{previous|prior|go back to the previous|go to the previous|play the previous|jump to the previous|go back to the last|play the last|play the one before} [the|this|a|my] {song|track|tune|one|music|audio|video|item|file|number|piece}	上一首
+{previous|go back}	上一首
+{stop|end|halt|quit|turn off|shut off|cut} [the|my|this|all] {music|song|playback|player|audio|playing|tunes|tracks|media|video|movie|sound}	停止播放
+
+# ---- 桌面（工作區） ----
+{switch|go|jump|move|change|navigate|flip} to [the] {next|right} {desktop|workspace|space}	切到下一個桌面
+{switch|go|jump|move|change|navigate|flip} to [the] {previous|last|prior|left} {desktop|workspace|space}	切到上一個桌面
+{switch|go|jump|move|change|navigate|flip} to [the] {desktop|workspace|space} $1	切到桌面$1
+{switch|go|jump|move|change|navigate|flip} to [the] $1 {desktop|workspace|space}	切到桌面$1
+{next|right} {desktop|workspace|space}	切到下一個桌面
+{previous|last|prior|left} {desktop|workspace|space}	上一個桌面
+{move|send|put|take|push|shift} [this|the|current|my|that|it] [window|app] [it] to [the] {next|right} {desktop|workspace|space}	把這個視窗移到下一個桌面
+{move|send|put|take|push|shift} [this|the|current|my|that|it] [window|app] [it] to [the] {previous|last|prior|left} {desktop|workspace|space}	把這個視窗移到上一個桌面
+{move|send|put|take|push|shift} [this|the|current|my|that|it] [window|app] [it] to [a|the] new {desktop|workspace|space}	把這個視窗移到新桌面
+{move|send|put|take|push|shift} [this|the|current|my|that|it] [window|app] [it] to [the] {desktop|workspace|space} $1	把這個視窗移到桌面$1
+{move|send|put|take|push|shift} [this|the|current|my|that|it] [window|app] [it] to [the] $1 {desktop|workspace|space}	把這個視窗移到桌面$1
+{which|what} {desktop|workspace|space} {am i on|am i in|is this|are we on|are we in|is it}	現在在第幾個桌面
+{how many|what number of} {desktops|workspaces|spaces} [are there|do i have|have i got|are open|exist|are available|are set up|are in use|are running|are active]	有幾個桌面
+{show|display|open|see|view|list|get|bring up} [me] [all|all the|an|the|my] {desktops|workspaces|spaces|desktop overview|workspace overview|overview}	桌面總覽
+{add|create|make|open|new|start|get|set up|setup|spawn|insert|build} [a|an|another|one more|the|my] [new] {desktop|workspace|space}	新增桌面
+{show|put|keep|display|pin|stick|make} [this|the|current|my|that|it] [window|app] [it] {on|in|across|over} {all|every|each} {desktops|workspaces|spaces}	讓這個視窗在所有桌面顯示
+
+# ---- 視窗、程式 ----
+{close|quit|exit|kill|shut|end|terminate|stop|stop running|shut down} [the|my|all] $1 [window|windows|app|program|application]	關閉$1
+{minimize|minimise|shrink|hide|put away|tuck away|collapse} [the|my|this] $1 [window|app|program|application]	把$1縮到最小
+{switch to|go to|jump to|bring up|focus|focus on|go back to|bring|show|raise|activate|alt-tab to|alt tab to|change to|swap to|flip to|navigate to|come to|take me to|get to|move to} [the|my] $1 [window|app|program|application]	切換到$1
+
+# ---- 檔案 ----
+{find|search for|look for|locate|search|look up|hunt for|hunt down|dig up|track down|seek|where is|where's|where are|where can i find} [me] [the|a|my|some|any] {file|files|document|documents} [named|called|with|with the name|with the filename|with name|with filename|that is named|that is called|that's named|that's called|containing|about|for] $1	找檔案 $1
+{find|search for|look for|locate|look up|where is|where's} [me] [the|a|my|some|any] $1.$2	!找檔案 $1.$2
+{where is|where's|where did i put|where did i save|where can i find|where did i leave|where do i find|where do i have} [the|a|my|some|any] file $1	$1檔案在哪裡
+$1.$2 file	!$1.$2
+{read|show|display|print|view|cat|list} [me] [the|a|my|some|any] [contents of|content of|text of|text in|text from] [file] $1.$2	!讀一下$1.$2
+{what's in|what is in|what's inside|what is inside|what does it say in|what is written in|what's written in|what does it say inside|show me what's in|tell me what's in|read me what's in|what is stored in|what's stored in} [the|my|a] [file] $1.$2	!$1.$2 裡面寫什麼
+{delete|trash|remove|erase|get rid of|throw away|bin|discard|dispose of|ditch|junk} [the|a|my|some|any] [file] $1.$2	!把$1.$2 丟到垃圾桶
+{move|put|send|throw|toss|drop} [the|a|my|some|any] [file] $1.$2 {to|into|in} the {trash|trash can|bin|recycle bin|garbage|rubbish|wastebasket|dustbin|dumpster}	!把$1.$2 丟到垃圾桶
+{restore|undelete|recover|get back|bring back|undo the deletion of|undo deleting|undo deletion of|undo the removal of|undo removing|put back} [the|a|my|some|any] [file] $1.$2	!還原$1.$2
+{restore|undelete|recover|get back|bring back|put back} [the|a|my|some|any] {file|files|document|documents|item|items|thing|things|stuff} [that|which|i|that i|which i] [just|recently|accidentally|a moment ago|a second ago|a minute ago] [deleted|trashed|removed|threw away|binned|erased|discarded|lost]	還原剛剛刪掉的文件
+{undo|reverse|take back|revert|cancel} [the|that|my|last|previous] [deletion|delete|removal|trashing|trash|remove]	還原剛剛刪掉的文件
+{add|append|write|put|insert|type|jot down|note|record|log|attach|tack on|include|stick|enter|input|place|save|post|set|pin|slap|throw|drop|stash|store|file|list|register|tag|mark|scribble|pencil in|key in} $1 {to|at|in|into|onto|on|at the end of|to the end of|at the bottom of|to the bottom of|to the end|at the end|in the end of|onto the end of|on the end of|after the end of|at the very end of} [the|my] [end of] [file|note|list|document|text|doc] $2	在$2最後面加上$1
+# 開文件並寫進去、寫一份…到文件、查…然後寫到文件並開啟（0.42；標準中文由 quick-doc.c 的 q_doc_compose 接；說法的層數不能太深，ql_m 最多 12 層）
+{open|launch|start} [up] [a new|a blank|a|an|the new|the|my new|my|another|new|blank|one] {document|doc|word document|writer document|text document}	開新文件
+{open|launch|start} [up] [a new|a blank|a|an|the new|the|my new|my|another|new|blank|one] {spreadsheet|sheet|workbook}	開新試算表
+{open|launch|start} [up] [a new|a blank|a|an|the new|the|my new|my|another|new|blank|one] {presentation|slideshow|slide deck|deck}	開新簡報
+{open|create|make|start|begin|set up|open up} [a new|a blank|a|an|the new|the|my new|my|another|new|blank|one] {document|doc|word document|writer document|text document} [and|then|and then|, and|, then|,] {write|put|type|enter|add|insert|jot|save} [a|my|the] {my self-introduction|my self introduction|my intro|my bio|an introduction about me|about me} [in it|into it|in there|there|in|into]	開啟文件 並將我的自我介紹寫進去
+{open|create|make|start|begin|set up|open up} [a new|a blank|a|an|the new|the|my new|my|another|new|blank|one] {document|doc|word document|writer document|text document} [and|then|and then|, and|, then|,] {write|put|type|enter|add|insert|jot|save} [a|my|the] {self-introduction|self introduction|self-intro|self intro|introduction of myself|introduction about myself|intro about myself|a bio|bio} [in it|into it|in there|there|in|into]	開啟文件 並將自我介紹寫進去
+{open|create|make|start|begin|set up|open up} [a new|a blank|a|an|the new|the|my new|my|another|new|blank|one] {document|doc|word document|writer document|text document} [and|then|and then|, and|, then|,] {write|put|type|enter|add|insert|jot|save} [a|my|the] $1 [in it|into it|in there|there|in|into]	開啟文件 並將$1寫進去
+{write|put|type|enter|add|insert|jot|save} [a|an|the] {my self-introduction|my self introduction|my intro|my bio|an introduction about me|about me} {in|into|to|on} [a new|a blank|a|an|the new|the|my new|my|another|new|blank|one] {document|doc|word document|writer document|text document}	寫一份我的自我介紹到文件
+{write|put|type|enter|add|insert|jot|save} [a|an|the] {self-introduction|self introduction|self-intro|self intro|introduction of myself|introduction about myself|intro about myself|a bio|bio} {in|into|to|on} [a new|a blank|a|an|the new|the|my new|my|another|new|blank|one] {document|doc|word document|writer document|text document}	寫一份自我介紹到文件
+{write|draft|compose|create|make|prepare} [me] [a|an|the|my|another|one] $1 {in|into|to|on} [a new|a blank|a|an|the new|the|my new|my|another|new|blank|one] {document|doc|word document|writer document|text document}	寫一份$1到文件
+{write|draft|compose|create|make|prepare} [me] [a|an|the|my|another|one] $1 {document|doc|word document|writer document|text document}	建立一份$1文件
+{search|look up|look for|find|check|google} [for] $1 [and|then|and then|, and|, then|,] {write|put|save|type|enter|copy} [it|the results|the result|them|that|this|the information|the info] {in|into|to|onto} [a new|a blank|a|an|the new|the|my new|my|another|new|blank|one] {document|doc|word document|writer document|text document} [and|then|and then|, and|, then|,] {open it|open the document|open the doc|open|show it|show me}	查詢$1 然後寫到文件內 並開啟文件
+{search|look up|look for|find|check|google} [for] $1 [and|then|and then|, and|, then|,] {write|put|save|type|enter|copy} [it|the results|the result|them|that|this|the information|the info] {in|into|to|onto} [a new|a blank|a|an|the new|the|my new|my|another|new|blank|one] {document|doc|word document|writer document|text document}	查詢$1 然後寫到文件內
+{create|make|add|new|start|begin|set up|build|open|generate|produce|prepare|write|draft|compose|get|give me|i need|i want} [a|an|the|my|another|one|me a|me an|new|blank|empty|fresh] [new|blank|empty|fresh] {document|doc|text document|word document|word processor document|writer document|file}	新增空白文件
+{create|make|add|new|start|begin|set up|build|open|generate|produce|prepare|write|draft|compose|get|give me|i need|i want} [a|an|the|my|another|one|me a|me an|new|blank|empty|fresh] [new|blank|empty|fresh] {spreadsheet|sheet|workbook|excel file|excel sheet|calc sheet} [named|called|titled] $1	建立空白試算表 $1
+{create|make|add|new|start|begin|set up|build|open|generate|produce|prepare|write|draft|compose|get|give me|i need|i want} [a|an|the|my|another|one|me a|me an|new|blank|empty|fresh] [new|blank|empty|fresh] {presentation|slideshow|slide deck|deck|slides|powerpoint} [named|called|titled] $1	建立空白簡報 $1
+{create|make|add|new|start|begin|set up|build|open|generate|produce|prepare|write|draft|compose|get|give me|i need|i want} [a|an|the|my|another|one|me a|me an|new|blank|empty|fresh] [new|blank|empty|fresh] {spreadsheet|sheet|workbook|excel file|excel sheet|calc sheet}	建立空白試算表
+{create|make|add|new|start|begin|set up|build|open|generate|produce|prepare|write|draft|compose|get|give me|i need|i want} [a|an|the|my|another|one|me a|me an|new|blank|empty|fresh] [new|blank|empty|fresh] {presentation|slideshow|slide deck|deck|slides|powerpoint}	建立空白簡報
+{create|make|add|new|start|begin|set up|build|open|generate|produce|prepare|write|draft|compose|get|give me|i need|i want} [a|an|the|my|another|one|me a|me an|new|blank|empty|fresh] [new|blank|empty|fresh] {expense sheet|expense report|expense tracker|budget sheet|budget spreadsheet|spending sheet|spending tracker|budget|expenses|expense table}	建立本月開支表
+
+# ---- 套件 ----
+{install|get|download|add|setup|set up} $1 and $2	安裝$1和$2
+{install|get|download|add|setup|set up} [the|a|an|me] [package|software|program|app|application] $1	安裝$1
+{install|get|download|add|setup|set up} $1	安裝$1
+{uninstall|remove|delete|get rid of|purge|erase|deinstall} [the|a|an|me] [package|software|program|app|application] $1	移除$1
+{uninstall|remove|delete|get rid of|purge|erase|deinstall} $1	移除$1
+{is|are} $1 {installed|on my computer|on this computer|on my system|on my machine|on my pc|on my laptop}	有沒有裝$1
+{do i have|have i got|do we have} $1 {installed|on my computer|on this computer|on my system|on my machine|on my pc|on my laptop}	有沒有裝$1
+{have i installed|did i install} $1	有沒有裝$1
+{update|upgrade|refresh} [my|the|this] [system|computer|pc|machine|laptop|software|packages|programs|apps|applications] [now]	install updates
+{install|apply|run|do|perform|get} [the|all|all the|my|available|pending|system|software] updates	install updates
+
+# ---- 行事曆 ----
+{what's|what is|what do i have|what have i got|what do i have on|what have i got on|what is on|what's on|what is happening|what's happening|what's going on|what is going on|show me|show|tell me|list|read|check|any|do i have anything|do i have any events|do i have any appointments|do i have any plans|am i busy|am i free|what are my plans|what's my schedule|what is my schedule|what's the schedule|my schedule|my agenda|my plans|my events|my appointments} [on|in|for|at|the|my|me] [calendar|schedule|agenda|plans|events|appointments|plan|event|appointment|diary|planner|day|things] [for|on|today|do i have|have i got|is there|are there] {today|today's}	今天有什麼行程
+{what's|what is|what do i have|what have i got|what do i have on|what have i got on|what is on|what's on|show me|show|tell me|list|read|check|any|do i have anything|do i have any events|do i have any appointments|do i have any plans|am i busy|am i free|what are my plans|what's my schedule|what is my schedule|my schedule|my agenda|my plans|my events|my appointments} [on|in|for|at|the|my|me] [calendar|schedule|agenda|plans|events|appointments|plan|event|appointment|diary|planner|day|things] [for|on|do i have|have i got|is there|are there] tomorrow	明天有什麼事
+{what's|what is|what do i have|what have i got|what do i have on|what have i got on|what is on|what's on|show me|show|tell me|list|read|check|any|do i have anything|do i have any events|do i have any appointments|do i have any plans|am i busy|am i free|what are my plans|what's my schedule|what is my schedule|my schedule|my agenda|my plans|my events|my appointments} [on|in|for|at|the|my|me] [calendar|schedule|agenda|plans|events|appointments|plan|event|appointment|diary|planner|day|things] [for|on|do i have|have i got|is there|are there] {this week|the week|this week's}	這週有什麼行程
+{what's|what is|what do i have|what have i got|what do i have on|what have i got on|what is on|what's on|show me|show|tell me|list|read|check|any|do i have anything|do i have any events|do i have any appointments|do i have any plans|am i busy|am i free|what are my plans|what's my schedule|what is my schedule|my schedule|my agenda|my plans|my events|my appointments} [on|in|for|at|the|my|me] [calendar|schedule|agenda|plans|events|appointments|plan|event|appointment|diary|planner|day|things] [for|on|do i have|have i got|is there|are there] {next week|next week's}	下週有什麼事
+{what's|what is|what do i have|what have i got|what do i have on|what have i got on|what is on|what's on|show me|show|tell me|list|read|check|any|do i have anything|do i have any events|do i have any appointments|do i have any plans|am i busy|am i free|what are my plans|what's my schedule|what is my schedule|my schedule|my agenda|my plans|my events|my appointments} [on|in|for|at|the|my|me] [calendar|schedule|agenda|plans|events|appointments|plan|event|appointment|diary|planner|day|things] [for|on|do i have|have i got|is there|are there] {this month|the month|this month's}	這個月有什麼行程
+
+# ---- 計算、換算 ----
+[what is|what's|calculate|compute|how much is|how much are|calc|work out|figure out|solve|evaluate|tell me|give me] [the result of] $1 {times|multiplied by|x|\*} $2	$1乘以$2
+[what is|what's|calculate|compute|how much is|how much are|calc|work out|figure out|solve|evaluate|tell me|give me] [the result of] $1 {divided by|over|/} $2	$1除以$2
+[what is|what's|calculate|compute|how much is|how much are|calc|work out|figure out|solve|evaluate|tell me|give me] [the result of] $1 plus $2	$1+$2
+[what is|what's|calculate|compute|how much is|how much are|calc|work out|figure out|solve|evaluate|tell me|give me] [the result of] $1 minus $2	$1-$2
+[what is|what's|calculate|compute|how much is|how much are|calc|work out|figure out|solve|evaluate|tell me|give me] $1 percent of $2	$2 的 $1%
+[what is|what's|calculate|compute|how much is|how much are|calc|work out|figure out|solve|evaluate|tell me|give me] $1% of $2	$2 的 $1%
+[what is|what's|calculate|compute|how much is|how much are|calc|work out|figure out|solve|evaluate|tell me|give me] [the] square root of $1	根號 $1
+[what is|what's|calculate|compute|how much is|how much are|calc|work out|figure out|solve|evaluate|tell me|give me] $1 squared	$1 的平方
+[what is|what's|calculate|compute|how much is|how much are|calc|work out|figure out|solve|evaluate|tell me|give me] $1 to the power of $2	$1 的 $2 次方
+{convert|change|translate|turn|transform} $1 {to|into|in} $2	$1等於多少$2
+how many $2 {is|are} [in] $1	$1是幾$2
+how many $1 {are there in|are in|is in|in|are there in a|are in a|in a} [a|an|one|1] $2	一$2有幾$1
+{what is|what's} $1 in $2	$1是幾$2
+[the] $1 one	第$1個
+number $1	第$1個
+$1 in $2	$1是幾$2

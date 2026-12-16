@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- 主機醫生「入侵檢查」與「日誌」的管理員那一份（只讀）：經過 pkexec 執行 /usr/libexec/pomelo/pomelo-doctor-intr-admin。
+     跟安全總覽的 tw.fedora.pomelo.doctor-admin 分開，授權的是「這一個動作」；它只接受白名單裡的兩種操作（scan、log 來源）。 -->
+<policyconfig>
+  <vendor>Pomelo</vendor>
+  <vendor_url>https://fedora.tw</vendor_url>
+  <action id="tw.fedora.pomelo.doctor-intr-admin">
+    <description>Read system logs and run the intrusion check for other users (read only)</description>
+    <description xml:lang="zh_TW">以只讀方式讀取系統日誌，並檢查其他使用者與 root 的入侵跡象</description>
+    <description xml:lang="zh_CN">以只读方式读取系统日志，并检查其他用户与 root 的入侵迹象</description>
+    <message>Host Doctor needs administrator permission to read protected logs (such as auth.log and btmp) and to check root's and other users' files for signs of intrusion. It only reads; nothing is changed.</message>
+    <message xml:lang="zh_TW">主機醫生需要管理員權限，才能讀取受保護的日誌（例如 auth.log、btmp），並檢查 root 與其他使用者的檔案有沒有入侵跡象。只會讀取，不會修改任何東西。</message>
+    <message xml:lang="zh_CN">主机医生需要管理员权限，才能读取受保护的日志（例如 auth.log、btmp），并检查 root 与其他用户的文件有没有入侵迹象。只会读取，不会修改任何东西。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/pomelo/pomelo-doctor-intr-admin</annotate>
+  </action>
+</policyconfig>

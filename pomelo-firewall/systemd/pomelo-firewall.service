@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# 選用：開機時還原 Pomelo 存的規則。只有「系統沒有任何持久化機制（iptables-persistent／iptables-services）」、
+# 而且使用者在「設定與說明」按了「啟用開機還原」才會 enable；預設不啟用。載入失敗時維持目前規則（不會讓機器失去網路），並寫進變更紀錄。
+[Unit]
+Description=Pomelo firewall: restore saved iptables rules at boot
+Documentation=man:iptables-restore(8)
+DefaultDependencies=no
+After=local-fs.target
+Before=network-pre.target
+Wants=network-pre.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/pomelo/pomelo-firewall-helper boot-restore
+# 失敗不影響開機
+SuccessExitStatus=0 1
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

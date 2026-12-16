@@ -1,0 +1,342 @@
+1|Nhiệt độ quá cao
+2|Hiện %.0f °C, đã đạt từ %d °C trở lên
+3|Card đồ họa quá nóng sẽ tự giảm tốc độ, nặng thì có thể treo máy, và nóng lâu dài làm giảm tuổi thọ.
+4|Trước hết hãy giảm tải (tắt các tác vụ tính toán không cần). Vệ sinh bụi trong thùng máy và quạt, kiểm tra quạt có quay và thông gió tốt; với laptop hãy kê cao lên.
+5|Nhiệt độ hơi cao
+6|Hiện %.0f °C, vượt %d °C
+7|Khi nhiệt độ cao, card đồ họa có thể bắt đầu giảm tốc độ và hiệu năng kém đi.
+8|Kiểm tra thông gió thùng máy và quạt, vệ sinh bụi; với công việc chạy hết công suất lâu dài, hãy cân nhắc giới hạn công suất hoặc tăng cường tản nhiệt.
+9|Bộ nhớ video gần đầy
+10|Đã dùng %.0f%%, vượt %d%%
+11|Khi bộ nhớ video hết, chương trình báo lỗi «out of memory» hoặc bị buộc thoát, màn hình cũng có thể đơ.
+12|Mở trang «Tiến trình», tìm chương trình dùng nhiều nhất rồi thoát nó; hoặc gỡ các mô hình không cần ở trang «Mô hình AI»; dùng mô hình nhỏ hơn, độ phân giải hoặc kích thước lô thấp hơn.
+13|Mức dùng bộ nhớ video cao
+14|Nạp thêm một mô hình hoặc bắt đầu một công việc lớn có thể không còn vừa.
+15|Theo dõi chương trình và mô hình nào đang dùng (các trang «Tiến trình» và «Mô hình AI») và đóng những thứ không cần.
+16|Bị giảm tốc vì quá nóng
+17|Trình điều khiển báo: %s
+18|Card đồ họa tự hạ xung nhịp để làm mát, nên hiệu năng tính toán và chơi game giảm rõ rệt.
+19|Cải thiện tản nhiệt (bụi, quạt, luồng khí); nếu thường xuyên xảy ra, hãy chỉnh đường cong quạt hoặc hạ giới hạn công suất (công cụ này chỉ đọc, không thay đổi gì).
+20|Bị giảm tốc do giới hạn công suất
+21|Công suất đã chạm giới hạn và xung nhịp bị giữ thấp; khi tính toán hết tải điều này thường gặp, nhưng nếu không như mong đợi hãy kiểm tra nguồn và cài đặt.
+22|Kiểm tra nguồn và dây điện đã cắm chắc chắn; nếu giới hạn không phải chủ ý, hãy kiểm tra cài đặt bằng công cụ chính thức của NVIDIA (công cụ này không bao giờ thay đổi nó).
+23|Quạt không quay nhưng nhiệt độ cao
+24|Quạt 0 RPM, nhiệt độ %.0f °C
+25|Quạt dừng trong khi rất nóng nghĩa là card đồ họa có thể quá nhiệt rất nhanh.
+26|Kiểm tra quạt không bị kẹt và đầu nối không lỏng; nếu quạt hỏng, hãy dừng ngay tải nặng rồi sửa hoặc thay.
+27|Lỗi ECC trong bộ nhớ video
+28|Số lỗi không sửa được tính đến nay: %.0f
+29|Lỗi ECC cho thấy bộ nhớ video có thể bị lỗi và kết quả tính toán có thể không đáng tin.
+30|Khởi động lại và xem số lỗi có tiếp tục tăng không; nếu tăng, hãy liên hệ nhà cung cấp để kiểm tra phần cứng hoặc thay thế.
+31|Độ rộng PCIe bị giảm
+32|Hiện x%.0f, tối đa x%d
+33|Liên kết PCIe hẹp hơn làm chậm truyền dữ liệu; nguyên nhân thường gặp là card cắm chưa chặt hoặc lỗi khe cắm.
+34|Tắt máy, cắm lại card và đảm bảo nó ở khe nối trực tiếp với CPU; nếu vẫn vậy, xem sách hướng dẫn bo mạch chủ.
+35|Có card NVIDIA nhưng chưa nạp trình điều khiển
+36|%s
+37|Không có trình điều khiển thì không thể dùng card để tính toán hay tăng tốc 3D đầy đủ, và không đọc được mức dùng hay nhiệt độ.
+38|Trang «Hướng dẫn trình điều khiển» có cách cài chính thức cho từng bản phân phối (trình điều khiển độc quyền của NVIDIA không phải phần mềm tự do; cài hay không do bạn quyết định).
+39|Đang dùng trình điều khiển mã nguồn mở nouveau
+40|nouveau không hiển thị đầy đủ thông tin sử dụng, hiệu năng thấp hơn và không chạy được CUDA.
+41|Để có đủ tính năng, xem trang «Hướng dẫn trình điều khiển» về cách cài trình điều khiển chính thức của NVIDIA (phần mềm độc quyền, bạn tự quyết định).
+42|Không giao tiếp được với trình điều khiển NVIDIA
+43|Trình điều khiển hoạt động không bình thường nên không đọc được mức dùng và trạng thái của card, các chương trình tính toán cũng không chạy được.
+44|Nguyên nhân thường gặp: mô-đun trình điều khiển không được dựng lại sau khi cập nhật nhân, Secure Boot chặn mô-đun chưa ký, hoặc phiên bản trình điều khiển và thư viện khác nhau (hãy khởi động lại sau khi nâng cấp). Xem lệnh kiểm tra ở trang «Hướng dẫn trình điều khiển».
+45|Card đồ họa bị mất kết nối
+46|Card đã rơi khỏi hệ thống (GPU has fallen off the bus), thường là lỗi phần cứng hoặc nguồn điện.
+47|Hãy khởi động lại; nếu vẫn xảy ra, kiểm tra dây nguồn, khe cắm và tản nhiệt, và tìm lỗi Xid trong dmesg.
+48|Phát hiện %s nhưng chưa nạp trình điều khiển NVIDIA
+49|%s đang dùng nouveau
+50|nvidia-smi không giao tiếp được với trình điều khiển
+51|(Không phát hiện card NVIDIA; có thể chỉ là gói trình điều khiển còn sót lại)
+52|Không phát hiện card đồ họa
+53|%d card đồ họa hoạt động bình thường
+54|%s (GPU %d)
+55|Có vấn đề: %s
+56|Cần chú ý: %s
+57|Card tích hợp
+58|Card ảo
+59|Card rời
+60|Do dịch vụ báo cáo
+61|Từ dòng lệnh
+62|Suy đoán
+63|Có lẽ vừa
+64|Không vừa một card, có thể chia ra nhiều card
+65|Có lẽ không vừa (cần chuyển bớt sang CPU)
+66|Không rõ
+67|Đang dùng trình điều khiển nouveau mã nguồn mở: thông tin sử dụng không đầy đủ và hiệu năng thấp hơn
+68|Chưa nạp trình điều khiển, chỉ hiển thị được tên model
+69|Chỉ có tên và xung nhịp; mức dùng ước lượng từ RC6/fdinfo; bộ nhớ video dùng chung với hệ thống
+70|Card của máy ảo, không có dữ liệu sử dụng
+71|Chỉ có tên và trình điều khiển, không có dữ liệu sử dụng
+72|Dùng chung với hệ thống
+73|Nguồn dữ liệu
+74|Trình điều khiển NVIDIA
+75|%d card, bộ nhớ video %s / %s, tổng công suất %.0f W
+76|Không giao tiếp được với trình điều khiển
+77|Mức dùng
+78|Bộ nhớ video
+79|Nhiệt độ
+80|Quạt
+81|Công suất
+82|Xung nhịp
+83|Bộ nhớ
+84|Trạng thái hiệu năng
+85|Lý do giảm tốc
+86|Màn hình đang kết nối
+87|Cảnh báo:
+88|Đang nạp: %d mô hình, chiếm %s bộ nhớ video
+89|Không rõ
+90|Cần quyền quản trị để xem tất cả tiến trình
+91|Tên
+92|Người dùng
+93|Loại
+94|Container / dịch vụ
+95|Tính toán + đồ họa
+96|Đồ họa
+97|Tính toán
+98|Không có tiến trình nào đang dùng card đồ họa
+99|Đang nạp:
+100|Không phát hiện mô hình nào đang nạp
+101|Đã cài:
+102|Không tìm thấy mô hình đã cài
+103|pomelo-gpu — trình giám sát GPU (chỉ đọc)
+104|Mã thoát: 0 bình thường, 1 có cảnh báo, 2 có vấn đề, 3 không có card
+105|Tùy chọn không hợp lệ
+106|Mức dùng GPU
+107|Bộ điều khiển bộ nhớ
+108|Xung nhịp đồ họa
+109|Tổng quan
+110|Tiến trình
+111|Mô hình AI
+112|Hướng dẫn trình điều khiển
+113|Cài đặt
+114|Đã sao chép
+115|Tích hợp
+116|Ảo
+117|Rời
+118|Giám sát GPU
+119|Mức dùng · nhiệt độ · mô hình AI
+120|Đã tạm dừng
+121|Đang làm mới…
+122|Vấn đề
+123|Chú ý
+124|Bình thường
+125|Mở hướng dẫn trình điều khiển
+126|Không có dữ liệu
+127|Bị giảm tốc
+128|Sao chép tóm tắt
+129|Xem chi tiết
+130|Làm mới
+131|Tiếp tục lấy mẫu
+132|Tạm dừng lấy mẫu
+133|Cài đặt…
+134|Đang đọc dữ liệu GPU…
+135|Tổng công suất
+136|Mô hình đang nạp
+137|Đang kiểm tra trình điều khiển NVIDIA (nvidia-smi)…
+138|Xem tiến trình
+139|Xem mô hình AI
+140|Xem chi tiết và xu hướng
+141|Đề xuất
+142|Vì sao quan trọng
+143|Nên làm gì
+144|Đang tải…
+145|nvidia-smi đã được cài nhưng không giao tiếp được với trình điều khiển, và không phát hiện card nào khác.
+146|Không phát hiện card đồ họa. Nếu là máy ảo, có thể không cung cấp card.
+147|Cần quyền quản trị để xem tất cả tiến trình (ở trang «Tiến trình» bạn có thể xem bằng quyền quản trị)
+148|60 giây trước
+149|10 phút trước
+150|Bây giờ
+151|Đang thu thập dữ liệu…
+152|Không có gì để vẽ (hãy chọn chỉ số bên dưới)
+153|%d phút trước
+154|%d giây trước
+155|Xuất CSV
+156|Đã xuất ra %s
+157|Xuất thất bại
+158|Xuất hình ảnh
+159|‹ Tổng quan
+160|60 giây gần nhất
+161|10 phút gần nhất
+162|Xuất PNG
+163|Tiếp tục
+164|Tạm dừng
+165|Trung bình
+166|Tối đa
+167|Tất cả trường
+168|Model
+169|Nhà sản xuất
+170|Trình điều khiển
+171|CUDA (do trình điều khiển hỗ trợ)
+172|Khả năng tính toán
+173|Địa chỉ PCI
+174|Phiên bản VBIOS
+175|Thiết bị DRM
+176|còn trống
+177|GTT (bộ nhớ hệ thống)
+178|Mức dùng bộ mã hóa
+179|Mức dùng bộ giải mã
+180|Tốc độ quạt
+181|Giới hạn công suất
+182|Giới hạn xung nhịp đồ họa
+183|Xung nhịp SM
+184|Xung nhịp bộ nhớ
+185|Giới hạn xung nhịp bộ nhớ
+186|Thông lượng PCIe
+187|Bật
+188|Tắt
+189|Lỗi ECC không sửa được
+190|Không có
+191|Ghi chú
+192|Các phiên bản MIG
+193|Tiến trình đang dùng card này
+194|Không có tiến trình nào đang dùng card này
+195|Hủy
+196|Thoát %s (PID %d)?\n\nChương trình sẽ nhận yêu cầu thoát (SIGTERM) và có thể lưu dữ liệu trước khi thoát.
+197|Buộc thoát %s (PID %d)?\n\nViệc này dừng nó ngay lập tức (SIGKILL); dữ liệu chưa lưu sẽ mất.
+198|Thoát
+199|Buộc thoát
+200|Xác nhận lần nữa: buộc thoát có thể làm mất dữ liệu. Bạn chắc chắn chứ?
+201|Có, buộc thoát
+202|Đã gửi
+203|Tiến trình này thuộc người khác (hoặc hệ thống). Cần quyền quản trị và chỉ kết thúc sau khi xác thực. Tiếp tục?
+204|Dùng quyền quản trị
+205|Đã gửi (đang chờ xác thực quản trị)
+206|Các tiến trình đang dùng card đồ họa (NVIDIA lấy từ trình điều khiển, AMD/Intel lấy từ fdinfo trong /proc)
+207|Chỉ hiển thị
+208|Đã đọc bằng quyền quản trị (chỉ PID, tên và bộ nhớ video)
+209|Đang chờ xác thực…
+210|Xem bằng quyền quản trị
+211|Tỷ lệ
+212|Sao chép PID
+213|Sao chép dòng lệnh
+214|Thoát tiến trình…
+215|Buộc thoát…
+216|Xem trong trình giám sát hệ thống
+217|Xem container của nó
+218|Xóa bộ lọc
+219|Chỉ hiển thị tiến trình này
+220|Không có tiến trình phù hợp
+221|Hiện không có tiến trình nào đang dùng card đồ họa
+222|Chế độ xem quản trị (chỉ PID, tên và bộ nhớ video)
+223|Đang nạp: %d mô hình (chưa rõ mức dùng bộ nhớ video)
+224|Ollama: đang chạy
+225|Ollama: dịch vụ đã khởi động nhưng không phản hồi
+226|Ollama: đã cài, chưa chạy
+227|Không phát hiện dịch vụ Ollama; chỉ kiểm tra máy này (127.0.0.1 và UNIX socket), không bao giờ quét mạng
+228|Đang phát hiện…
+229|Trên card
+230|Thường trú
+231|Sẽ gỡ sau %ld phút
+232|Sẽ gỡ sau %ld giây
+233|Gỡ khỏi bộ nhớ
+234|Gỡ %s khỏi bộ nhớ?\n\nViệc này yêu cầu Ollama đưa nó ra khỏi bộ nhớ video (keep_alive=0); tệp mô hình không bị xóa.
+235|Đã gỡ khỏi bộ nhớ
+236|Sao chép đường dẫn
+237|Sao chép tên
+238|Hiện trong trình quản lý tệp
+239|Đã cài (chưa nạp): %d
+240|Không tìm thấy mô hình đã cài (Ollama, Hugging Face, thư mục .gguf, LM Studio)
+241|Ước tính chỉ mang tính tương đối: kích thước mô hình cộng khoảng 10%  và 512 MiB dự phòng cho bộ nhớ đệm KV, so với bộ nhớ video còn trống hiện tại; nhu cầu thực tế còn phụ thuộc độ dài ngữ cảnh và kích thước lô.
+242|Mọi thứ chỉ đọc: chỉ đọc tên và kích thước tệp, không đọc nội dung mô hình, và không bao giờ nạp hay xóa mô hình. Việc phát hiện chỉ kết nối máy này (127.0.0.1 và UNIX socket) với thời gian chờ 1 giây.
+243|Sao chép lệnh
+244|Trình điều khiển NVIDIA không có vấn đề, hoặc máy này không có card NVIDIA. Bên dưới là các lệnh kiểm tra khi cần.
+245|Máy này
+246|Cách cài chính thức theo từng bản phân phối
+247|Secure Boot: %s
+248|Bật
+249|Tắt
+250|Lệnh kiểm tra (chỉ là văn bản, không bao giờ tự chạy)
+251|Trình điều khiển độc quyền của NVIDIA không phải phần mềm tự do: Pomelo không đi kèm, không đóng gói, không tải xuống và không bao giờ tự cài; cài hay không do bạn quyết định. Các lệnh chỉ để sao chép và chương trình này không bao giờ chạy chúng.
+252|Lấy mẫu
+253|Khoảng cách lấy mẫu
+254|Tự động: thử NVML trước (hiệu quả), dùng nvidia-smi nếu thiếu hoặc lỗi
+255|Tự động
+256|Chỉ dùng NVML
+257|Chỉ dùng nvidia-smi
+258|Ngưỡng cảnh báo
+259|Nhiệt độ: chú ý (cam)
+260|Nhiệt độ: nghiêm trọng (đỏ)
+261|Bộ nhớ video: chú ý (cam)
+262|Bộ nhớ video: nghiêm trọng (đỏ)
+263|Mục cần nhắc
+264|Thông báo
+265|Nhắc bằng thông báo trên màn hình khi có cảnh báo
+266|Cùng một cảnh báo chỉ thông báo một lần trong 30 phút; chỉ kiểm tra khi cửa sổ đang mở
+267|Cũng kiểm tra định kỳ khi cửa sổ đóng (tùy chọn)
+268|Quét các cổng dịch vụ AI cục bộ thường gặp
+269|8000, 8080, 1234, 5000, 7860; mặc định chỉ hỏi Ollama và cổng của các tiến trình đã biết
+270|Cho phép quản lý mô hình Ollama
+271|Nút «Gỡ khỏi bộ nhớ» chỉ xuất hiện khi bật (cần xác nhận; không bao giờ cho xóa)
+272|Thư mục mô hình bổ sung
+273|Nhiều thư mục cách nhau bằng dấu hai chấm
+274|Chương trình này hoàn toàn chỉ đọc: không bao giờ đổi tốc độ quạt, giới hạn công suất hay xung nhịp, và mọi dữ liệu ở lại máy này, không tải lên.
+275|Không phát hiện card đồ họa.
+276|Nếu là máy ảo, có thể không cung cấp card; trên máy thật hãy kiểm tra card đã cắm chắc và chạy lspci | grep -i vga.
+277|Đang dùng trình điều khiển nouveau mã nguồn mở: thông tin sử dụng không đầy đủ và hiệu năng thấp hơn.
+278|Phát hiện %s nhưng chưa cài trình điều khiển NVIDIA (trình điều khiển đi kèm nvidia-smi).
+279|Nguyên nhân có thể:
+280|Chưa cài trình điều khiển NVIDIA
+281|Đang dùng trình điều khiển nouveau mã nguồn mở (không có thông tin sử dụng đầy đủ)
+282|DKMS không dựng lại mô-đun trình điều khiển sau khi cập nhật nhân
+283|Secure Boot chặn mô-đun nhân chưa ký
+284|Trình điều khiển độc quyền của NVIDIA không phải phần mềm tự do; Pomelo không đi kèm, không tải xuống và không tự cài, cài hay không do bạn quyết định. Bên dưới là cách cài chính thức theo từng bản phân phối, chỉ liệt kê dưới dạng lệnh để sao chép; không có gì tự chạy.
+285|Sau khi cài cần khởi động lại.
+286|hoặc chọn phiên bản
+287|phiên bản
+288|Kho chính thức của Ubuntu (restricted)
+289|Trước hết bật contrib / non-free / non-free-firmware trong nguồn phần mềm
+290|Kho non-free của Debian (cần bật trước)
+291|RPM Fusion là kho của bên thứ ba
+292|RPM Fusion nonfree (kho của bên thứ ba)
+293|Kho CUDA chính thức của NVIDIA (kho của bên thứ ba; kmod-nvidia của ELRepo cũng dùng được)
+294|Kho CUDA chính thức của NVIDIA hoặc ELRepo (kho của bên thứ ba)
+295|Hãy cài trình điều khiển NVIDIA theo tài liệu chính thức của bản phân phối của bạn
+296|Secure Boot đang bật: lúc cài sẽ yêu cầu đặt một mật khẩu; ở lần khởi động lại kế tiếp hãy chọn «Enroll MOK» trên màn hình xanh và nhập mật khẩu đó để mô-đun trình điều khiển có thể nạp.
+297|Phát hiện %s và nvidia-smi (%s), nhưng nó không giao tiếp được với trình điều khiển.
+298|nvidia-smi (%s) đã được cài nhưng không giao tiếp được với trình điều khiển; không thấy card NVIDIA nào trong các thiết bị PCI của máy này, có thể chỉ là gói trình điều khiển còn sót lại.
+299|Thông báo từ nvidia-smi:
+300|Mô-đun trình điều khiển chưa được nạp (hãy thử khởi động lại trước)
+301|Secure Boot chặn mô-đun nhân chưa ký (cần đăng ký MOK)
+302|Phiên bản trình điều khiển và nhân hoặc thư viện khác nhau (chưa khởi động lại sau khi nâng cấp)
+303|Trình điều khiển nouveau mã nguồn mở xung đột với trình điều khiển độc quyền
+304|Secure Boot đang bật; rất có thể mô-đun chưa được ký hoặc MOK chưa được đăng ký.
+305|Dịch vụ không phản hồi, xác định từ dòng lệnh
+306|Xác định từ tên tiến trình, không tìm thấy tệp mô hình
+307|Thư mục
+308|NVML_ERROR_DRIVER_NOT_LOADED: chưa nạp trình điều khiển NVIDIA
+309|NVML_ERROR_LIB_RM_VERSION_MISMATCH: phiên bản trình điều khiển và thư viện khác nhau (thường do chưa khởi động lại sau khi nâng cấp)
+310|Khởi tạo NVML thất bại
+311|Không tìm thấy libnvidia-ml.so.1
+312|Thư viện thiếu nvmlInit
+313|Quá nhiều card đồ họa
+314|Không thể kết thúc tiến trình này
+315|Không có quyền (tiến trình của người dùng khác cần quyền quản trị)
+316|Tiến trình không còn tồn tại
+317|Không tìm thấy nvidia-smi
+318|nvidia-smi không trả về dữ liệu GPU
+319|nvidia-smi quá thời gian (không phản hồi)
+320|nvidia-smi đã bị dừng
+321|Giảm tốc nhiệt bởi phần cứng
+322|Giảm tốc nhiệt bởi phần mềm
+323|Giảm tốc do power brake
+324|Giảm tốc bởi phần cứng
+325|Xung nhịp do ứng dụng chỉ định
+326|Sync boost
+327|Thiết lập xung nhịp màn hình
+328|GPU
+329|Mức dùng GPU, bộ nhớ video, nhiệt độ và mô hình AI
+330|Mở trình giám sát GPU
+331|%s: đã dùng %.0f%% bộ nhớ video
+332|%s: mức dùng GPU %.0f%%
+333|Nhiệt độ GPU %.0f °C
+334|%s: trình điều khiển báo bị giảm tốc do %s
+335|quá nóng
+336|Bộ nhớ video của GPU gần đầy (đã dùng %2$.0f%%)
+337|Khi bộ nhớ video cạn, các chương trình dùng GPU (màn hình, game, mô hình AI) sẽ chậm hoặc treo. Mở trình giám sát GPU để xem chương trình hay mô hình AI nào đang dùng và đóng những thứ không cần.
+338|Mở trình giám sát GPU
+339|GPU đang chạy hết tải (mức dùng %2$.0f%%)
+340|Có chương trình đang dùng hết GPU nên màn hình và các chương trình dùng GPU khác có thể chậm. Mở trình giám sát GPU để xem là chương trình nào.
+341|GPU bị giảm tốc vì quá nóng hoặc giới hạn công suất
+342|GPU hạ xung nhịp để làm mát hoặc giới hạn công suất, nên hiệu năng tính toán và đồ họa giảm rõ rệt. Kiểm tra tản nhiệt (bụi, quạt, luồng khí); giới hạn công suất do trình điều khiển hoặc cài đặt quy định.

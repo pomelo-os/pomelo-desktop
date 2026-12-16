@@ -1,0 +1,13 @@
+# pomelo-netscan 外部檢測：HTTP 標頭規則（Tab 分隔；# 開頭是註解）
+# 欄位：id ⇥ 標頭 ⇥ 種類 ⇥ 條件 ⇥ 嚴重度(1資訊 2低 3中 4高 5嚴重) ⇥ 標題 ⇥ 為什麼要在意 ⇥ 怎麼修
+# 種類：missing＝缺少就回報（條件 https＝只檢查 HTTPS 回應）；present＝出現就回報；leak＝值裡有「名稱/版本號」就回報；bad＝值含條件字串就回報
+# 使用者可在 ~/.config/pomelo/netscan/ext/web-headers.tsv 追加自己的規則（同格式；格式錯的行會被略過並顯示行號）。
+http.csp	Content-Security-Policy	missing		3	缺少 Content-Security-Policy	沒有內容安全政策時，若網站有 XSS 弱點，瀏覽器沒有第二道防線擋掉惡意腳本。	在網站或反向代理加上 Content-Security-Policy 標頭，從 default-src 'self' 開始逐步放寬。
+http.xfo	X-Frame-Options	missing		2	缺少 X-Frame-Options（點擊劫持防護）	別人可以把你的頁面嵌進他的網站誘導使用者點擊（clickjacking）。	加上 X-Frame-Options: DENY（或 SAMEORIGIN），或用 CSP 的 frame-ancestors。
+http.xcto	X-Content-Type-Options	missing		2	缺少 X-Content-Type-Options: nosniff	瀏覽器可能把上傳的檔案猜成可執行的腳本類型。	加上 X-Content-Type-Options: nosniff。
+http.referrer	Referrer-Policy	missing		2	缺少 Referrer-Policy	完整網址（可能含代碼或識別碼）會被送給外部網站。	加上 Referrer-Policy: strict-origin-when-cross-origin 或更嚴格。
+http.permissions	Permissions-Policy	missing		2	缺少 Permissions-Policy	沒有限制網頁可用的瀏覽器功能（相機、定位、麥克風…）。	加上 Permissions-Policy，只開放需要的功能，例如 camera=(), microphone=(), geolocation=()。
+http.hsts	Strict-Transport-Security	missing	https	3	缺少 HSTS（Strict-Transport-Security）	使用者第一次用 http:// 連線時可能被降級攻擊攔截；沒有 HSTS 瀏覽器不會強制使用 HTTPS。	在 HTTPS 回應加上 Strict-Transport-Security: max-age=31536000; includeSubDomains（確認所有子網域都支援 HTTPS 再加 includeSubDomains）。
+http.xpb	X-Powered-By	present		2	洩漏 X-Powered-By	告訴攻擊者後端技術與版本，方便挑選對應的已知弱點。	移除或隱藏 X-Powered-By（PHP：expose_php=Off；Express：app.disable("x-powered-by")）。
+http.server	Server	leak		2	Server 標頭洩漏軟體版本	精確版本號讓攻擊者可直接對照已知弱點。	隱藏版本（nginx：server_tokens off；Apache：ServerTokens Prod、ServerSignature Off）。
+http.aspnet	X-AspNet-Version	present		2	洩漏 X-AspNet-Version	洩漏 .NET 版本。	在 web.config 設 enableVersionHeader="false"。

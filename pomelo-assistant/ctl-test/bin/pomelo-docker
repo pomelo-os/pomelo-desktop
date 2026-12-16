@@ -1,0 +1,7 @@
+#!/bin/sh
+# 假的 pomelo-docker（測試用）：不碰真正的 Docker
+[ "$1" = --list ] || exit 1
+printf 'abc123def456\tweb\t執行中\tnginx:latest\n'
+printf 'bbb123def456\tdb\t已停止\tpostgres:16\n'
+printf 'ccc123def456\tx\033[31mevil\t執行中\timg\n'
+exit 0

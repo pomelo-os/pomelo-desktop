@@ -1,0 +1,10 @@
+# pomelo-netscan 外部檢測：已安裝套件 → 已公開 CVE（給 SSH 唯讀主機檢查用；樣本資料，保守）
+# 欄位：CVE ⇥ 套件名稱 ⇥ 發行版（ubuntu24.04、debian12…）⇥ 修正版本（已安裝版本「小於」它才算受影響；用 dpkg 版本比較）⇥ CVSS ⇥ 摘要
+# 這不是完整的弱點資料庫：只收錄少數影響大的項目。發行版會把修補回移到舊版號，所以這裡一律用「發行版自己的修正版本」比對。
+# 使用者可在 ~/.config/pomelo/netscan/ext/pkg-cve.tsv 追加。更完整的資料請以發行版官方安全公告為準。
+CVE-2024-6387	openssh-server	ubuntu24.04	1:9.6p1-3ubuntu13.3	8.1	sshd 訊號處理競爭條件（regreSSHion），未驗證遠端可能執行程式碼
+CVE-2024-6387	openssh-server	ubuntu22.04	1:8.9p1-3ubuntu0.10	8.1	sshd 訊號處理競爭條件（regreSSHion）
+CVE-2024-6387	openssh-server	debian12	1:9.2p1-2+deb12u3	8.1	sshd 訊號處理競爭條件（regreSSHion）
+CVE-2025-32463	sudo	ubuntu24.04	1.9.15p5-3ubuntu5.24.04.1	9.3	sudo --chroot 可讓本機使用者取得 root
+CVE-2025-32463	sudo	debian12	1.9.13p3-1+deb12u2	9.3	sudo --chroot 可讓本機使用者取得 root
+CVE-2021-3156	sudo	ubuntu20.04	1.8.31-1ubuntu1.2	7.8	sudoedit 堆積溢位（Baron Samedit），本機提權

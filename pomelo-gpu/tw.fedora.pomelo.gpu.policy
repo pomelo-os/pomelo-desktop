@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- 顯卡監視的唯讀輔助程式：只輸出每個處理程序的 GPU 編號、PID、名稱與顯示記憶體用量（沒有指令行、環境或使用者）。
+     經過 pkexec 執行 /usr/libexec/pomelo/pomelo-gpu-admin；不接受參數，不寫任何東西。 -->
+<policyconfig>
+  <vendor>Pomelo</vendor>
+  <vendor_url>https://fedora.tw</vendor_url>
+  <action id="tw.fedora.pomelo.gpu-admin">
+    <description>List every process that uses a GPU (PID, name, video memory only)</description>
+    <description xml:lang="zh_TW">列出所有使用顯卡的處理程序（只有 PID、名稱與顯示記憶體）</description>
+    <description xml:lang="zh_CN">列出所有使用显卡的进程（只有 PID、名称与显存）</description>
+    <message>Pomelo GPU Monitor needs administrator permission to see processes of other users that use the GPU (read only; shows PID, name and video memory only).</message>
+    <message xml:lang="zh_TW">顯卡監視需要管理員權限，才能看到其他使用者使用顯卡的處理程序（只讀取，只顯示 PID、名稱與顯示記憶體）。</message>
+    <message xml:lang="zh_CN">显卡监视需要管理员权限，才能看到其他用户使用显卡的进程（只读取，只显示 PID、名称与显存）。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/pomelo/pomelo-gpu-admin</annotate>
+  </action>
+</policyconfig>

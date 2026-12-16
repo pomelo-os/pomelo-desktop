@@ -1,0 +1,342 @@
+1|Température trop élevée
+2|Actuellement %.0f °C, au moins %d °C atteints
+3|Une carte graphique trop chaude se bride d'elle-même, peut planter dans le pire des cas, et une chaleur prolongée réduit sa durée de vie.
+4|Réduisez d'abord la charge (arrêtez les calculs inutiles). Dépoussiérez le boîtier et les ventilateurs, vérifiez qu'ils tournent et que l'aération est bonne ; surélevez un ordinateur portable.
+5|Température élevée
+6|Actuellement %.0f °C, au-dessus de %d °C
+7|Quand la température est élevée, la carte peut commencer à se brider et les performances baissent.
+8|Vérifiez l'aération du boîtier et les ventilateurs, enlevez la poussière ; pour de longs travaux à pleine charge, limitez la puissance ou améliorez le refroidissement.
+9|Mémoire vidéo presque pleine
+10|%.0f %% utilisés, au-dessus de %d %%
+11|Quand la mémoire vidéo est épuisée, les programmes affichent des erreurs « out of memory » ou sont fermés de force, et l'écran peut se figer.
+12|Ouvrez la page « Processus », trouvez le programme le plus gourmand et quittez-le ; ou déchargez les modèles inutiles dans la page « Modèles IA » ; utilisez un modèle plus petit, une résolution ou une taille de lot plus faible.
+13|Utilisation élevée de la mémoire vidéo
+14|Un modèle ou un gros travail de plus pourrait ne plus tenir.
+15|Surveillez quels programmes et modèles l'utilisent (pages « Processus » et « Modèles IA ») et fermez ce dont vous n'avez pas besoin.
+16|Bridée à cause de la surchauffe
+17|Le pilote signale : %s
+18|La carte baisse elle-même ses fréquences pour refroidir, ce qui réduit nettement les performances de calcul et de jeu.
+19|Améliorez le refroidissement (poussière, ventilateurs, circulation d'air) ; si cela persiste, ajustez la courbe des ventilateurs ou baissez la limite de puissance (cet outil ne fait que lire, il ne modifie rien).
+20|Bridée par la limite de puissance
+21|La consommation a atteint sa limite et les fréquences sont maintenues ; c'est courant en plein calcul, mais si ce n'est pas voulu, vérifiez l'alimentation et les réglages.
+22|Vérifiez que l'alimentation et les câbles sont bien branchés ; si la limite n'est pas voulue, contrôlez-la avec les outils officiels de NVIDIA (cet outil ne la modifie jamais).
+23|Ventilateur à l'arrêt mais température élevée
+24|Ventilateur 0 tr/min, température %.0f °C
+25|Un ventilateur arrêté avec beaucoup de chaleur signifie que la carte peut surchauffer très vite.
+26|Vérifiez que le ventilateur n'est pas bloqué et que le connecteur n'est pas desserré ; s'il est en panne, arrêtez immédiatement les fortes charges et faites-le réparer ou remplacer.
+27|Erreurs ECC dans la mémoire vidéo
+28|Erreurs non corrigibles jusqu'ici : %.0f
+29|Des erreurs ECC indiquent que la mémoire vidéo est peut-être défectueuse et que les résultats de calcul peuvent être peu fiables.
+30|Redémarrez et observez si le nombre continue d'augmenter ; si oui, contactez le fournisseur pour un test matériel ou un remplacement.
+31|Largeur PCIe réduite
+32|Actuellement x%.0f, maximum x%d
+33|Une liaison PCIe plus étroite ralentit les transferts ; causes fréquentes : carte mal enfoncée ou problème de slot.
+34|Éteignez, réenfichez la carte et vérifiez qu'elle est dans un slot relié directement au processeur ; si le problème persiste, consultez le manuel de la carte mère.
+35|Carte NVIDIA présente mais aucun pilote chargé
+36|%s
+37|Sans pilote, la carte ne peut pas servir au calcul ni à l'accélération 3D complète, et l'utilisation et la température sont illisibles.
+38|La page « Aide pilote » donne la méthode d'installation officielle de chaque distribution (le pilote propriétaire NVIDIA n'est pas un logiciel libre ; l'installer ou non est votre choix).
+39|Utilisation du pilote libre nouveau
+40|nouveau n'affiche pas toutes les informations d'utilisation, est moins performant et ne peut pas exécuter CUDA.
+41|Pour toutes les fonctions, la page « Aide pilote » explique comment installer le pilote officiel NVIDIA (logiciel propriétaire, à votre choix).
+42|Impossible de communiquer avec le pilote NVIDIA
+43|Le pilote ne fonctionne pas correctement : l'utilisation et l'état ne sont pas lisibles et les programmes de calcul ne peuvent pas s'exécuter.
+44|Causes fréquentes : le module du pilote n'a pas été reconstruit après une mise à jour du noyau, Secure Boot bloque le module non signé, ou les versions du pilote et de la bibliothèque diffèrent (redémarrez après une mise à jour). Voir les commandes de vérification dans la page « Aide pilote ».
+45|Carte graphique perdue
+46|La carte a disparu du système (GPU has fallen off the bus), en général un problème matériel ou d'alimentation.
+47|Redémarrez ; si cela continue, vérifiez les câbles d'alimentation, le slot et le refroidissement, et cherchez des erreurs Xid dans dmesg.
+48|%s détectée, mais aucun pilote NVIDIA n'est chargé
+49|%s utilise nouveau
+50|nvidia-smi ne peut pas communiquer avec le pilote
+51|(Aucune carte NVIDIA détectée ; il s'agit peut-être seulement de paquets de pilote restants)
+52|Aucune carte graphique détectée
+53|%d cartes graphiques fonctionnent normalement
+54|%s (GPU %d)
+55|Problème : %s
+56|À surveiller : %s
+57|Graphique intégré
+58|Graphique virtuel
+59|Carte graphique dédiée
+60|Signalé par le service
+61|Depuis la ligne de commande
+62|Déduit
+63|Tient probablement
+64|Ne tient pas sur une carte, peut-être réparti sur plusieurs
+65|Ne tient probablement pas (déchargement sur le CPU nécessaire)
+66|Inconnu
+67|Utilisation du pilote libre nouveau : informations d'utilisation incomplètes et performances plus faibles
+68|Aucun pilote chargé, seul le modèle peut être affiché
+69|Seulement le nom et les fréquences ; utilisation estimée via RC6/fdinfo ; mémoire vidéo partagée avec le système
+70|Carte graphique d'une machine virtuelle, pas de données d'utilisation
+71|Seulement le nom et le pilote, pas de données d'utilisation
+72|Partagée avec le système
+73|Source des données
+74|Pilote NVIDIA
+75|%d cartes, mémoire vidéo %s / %s, puissance totale %.0f W
+76|Impossible de communiquer avec le pilote
+77|Utilisation
+78|Mémoire vidéo
+79|Température
+80|Ventilateur
+81|Puissance
+82|Fréquence
+83|Mémoire
+84|État de performance
+85|Cause du bridage
+86|Écrans connectés
+87|Alertes :
+88|Chargés actuellement : %d modèles, occupant %s de mémoire vidéo
+89|Inconnu
+90|Les droits d'administrateur sont nécessaires pour voir tous les processus
+91|Nom
+92|Utilisateur
+93|Type
+94|Conteneur / service
+95|Calcul + graphique
+96|Graphique
+97|Calcul
+98|Aucun processus n'utilise une carte graphique
+99|Chargés :
+100|Aucun modèle chargé détecté
+101|Installés :
+102|Aucun modèle installé trouvé
+103|pomelo-gpu — moniteur GPU (lecture seule)
+104|Codes de sortie : 0 normal, 1 alertes, 2 problèmes, 3 aucune carte
+105|Option inconnue
+106|Utilisation du GPU
+107|Contrôleur mémoire
+108|Fréquence graphique
+109|Vue d'ensemble
+110|Processus
+111|Modèles IA
+112|Aide pilote
+113|Réglages
+114|Copié
+115|Intégrée
+116|Virtuelle
+117|Dédiée
+118|Moniteur GPU
+119|Utilisation · température · modèles IA
+120|En pause
+121|Actualisation…
+122|Problème
+123|Attention
+124|OK
+125|Ouvrir l'aide pilote
+126|Pas de données
+127|Bridée
+128|Copier le résumé
+129|Voir les détails
+130|Actualiser
+131|Reprendre l'échantillonnage
+132|Suspendre l'échantillonnage
+133|Réglages…
+134|Lecture des données GPU…
+135|Puissance totale
+136|Modèles chargés
+137|Vérification du pilote NVIDIA (nvidia-smi)…
+138|Voir les processus
+139|Voir les modèles IA
+140|Voir les détails et la tendance
+141|Recommandations
+142|Pourquoi c'est important
+143|Que faire
+144|Chargement…
+145|nvidia-smi est installé mais ne peut pas communiquer avec le pilote, et aucune autre carte n'a été détectée.
+146|Aucune carte graphique détectée. Dans une machine virtuelle, il se peut qu'aucune ne soit fournie.
+147|Les droits d'administrateur sont nécessaires pour voir tous les processus (dans la page « Processus », vous pouvez les voir avec les droits d'administrateur)
+148|il y a 60 s
+149|il y a 10 min
+150|Maintenant
+151|Collecte des données…
+152|Rien à tracer (choisissez une mesure ci-dessous)
+153|il y a %d min
+154|il y a %d s
+155|Exporter en CSV
+156|Exporté vers %s
+157|Échec de l'export
+158|Exporter l'image
+159|‹ Vue d'ensemble
+160|60 dernières secondes
+161|10 dernières minutes
+162|Exporter en PNG
+163|Reprendre
+164|Pause
+165|Moyenne
+166|Max
+167|Tous les champs
+168|Modèle
+169|Fabricant
+170|Pilote
+171|CUDA (pris en charge par le pilote)
+172|Capacité de calcul
+173|Adresse PCI
+174|Version du VBIOS
+175|Périphérique DRM
+176|libre
+177|GTT (mémoire système)
+178|Utilisation de l'encodeur
+179|Utilisation du décodeur
+180|Vitesse du ventilateur
+181|Limite de puissance
+182|Limite de fréquence graphique
+183|Fréquence SM
+184|Fréquence mémoire
+185|Limite de fréquence mémoire
+186|Débit PCIe
+187|Activé
+188|Désactivé
+189|Erreurs ECC non corrigibles
+190|Aucune
+191|Remarque
+192|Instances MIG
+193|Processus utilisant cette carte
+194|Aucun processus n'utilise cette carte
+195|Annuler
+196|Quitter %s (PID %d) ?\n\nLe programme reçoit une demande de fermeture (SIGTERM) et peut enregistrer ses données avant de partir.
+197|Forcer la fermeture de %s (PID %d) ?\n\nCela l'arrête immédiatement (SIGKILL) ; les données non enregistrées seront perdues.
+198|Quitter
+199|Forcer
+200|Confirmez encore une fois : forcer la fermeture peut faire perdre des données. Êtes-vous sûr ?
+201|Oui, forcer
+202|Envoyé
+203|Ce processus appartient à quelqu'un d'autre (ou au système). Les droits d'administrateur sont nécessaires ; il ne sera arrêté qu'après authentification. Continuer ?
+204|Utiliser les droits d'administrateur
+205|Envoyé (en attente de l'authentification administrateur)
+206|Processus qui utilisent une carte graphique (NVIDIA via le pilote, AMD/Intel via /proc fdinfo)
+207|Afficher seulement
+208|Lu avec les droits d'administrateur (PID, nom et mémoire vidéo uniquement)
+209|En attente d'authentification…
+210|Voir avec les droits d'administrateur
+211|Part
+212|Copier le PID
+213|Copier la ligne de commande
+214|Quitter le processus…
+215|Forcer la fermeture…
+216|Voir dans le moniteur système
+217|Voir son conteneur
+218|Effacer le filtre
+219|Afficher seulement ce processus
+220|Aucun processus correspondant
+221|Aucun processus n'utilise de carte graphique pour le moment
+222|Vue administrateur (PID, nom et mémoire vidéo uniquement)
+223|Chargés actuellement : %d modèles (utilisation de la mémoire vidéo inconnue)
+224|Ollama : en cours d'exécution
+225|Ollama : service démarré mais ne répond pas
+226|Ollama : installé, non démarré
+227|Aucun service Ollama détecté ; seul cet ordinateur est interrogé (127.0.0.1 et sockets UNIX), le réseau n'est jamais scanné
+228|Détection…
+229|Sur la carte
+230|Résident
+231|Déchargé dans %ld min
+232|Déchargé dans %ld s
+233|Décharger
+234|Décharger %s ?\n\nCela demande à Ollama de le retirer de la mémoire vidéo (keep_alive=0) ; les fichiers du modèle ne sont pas supprimés.
+235|Déchargé
+236|Copier le chemin
+237|Copier le nom
+238|Afficher dans le gestionnaire de fichiers
+239|Installés (non chargés) : %d
+240|Aucun modèle installé trouvé (Ollama, Hugging Face, dossiers .gguf, LM Studio)
+241|L'estimation est approximative : taille du modèle plus environ 10 %  et 512 Mio de marge pour le cache KV, comparée à la mémoire vidéo libre actuelle ; le besoin réel dépend aussi de la longueur de contexte et de la taille de lot.
+242|Tout est en lecture seule : seuls les noms et tailles de fichiers sont lus, jamais le contenu des modèles, et les modèles ne sont jamais chargés ni supprimés. La détection ne contacte que cet ordinateur (127.0.0.1 et sockets UNIX) avec un délai de 1 seconde.
+243|Copier les commandes
+244|Le pilote NVIDIA ne pose pas de problème, ou cet ordinateur n'a pas de carte NVIDIA. Voici des commandes de vérification pour le cas où vous en auriez besoin.
+245|Cet ordinateur
+246|Méthodes d'installation officielles par distribution
+247|Secure Boot : %s
+248|Activé
+249|Désactivé
+250|Commandes de vérification (texte seulement, jamais exécutées automatiquement)
+251|Le pilote propriétaire NVIDIA n'est pas un logiciel libre : Pomelo ne le fournit pas, ne le package pas, ne le télécharge pas et ne l'installe jamais automatiquement ; l'installer ou non est votre choix. Les commandes sont à copier seulement et ne sont jamais exécutées par ce programme.
+252|Échantillonnage
+253|Intervalle d'échantillonnage
+254|Auto : NVML d'abord (efficace), nvidia-smi s'il est absent ou échoue
+255|Auto
+256|NVML uniquement
+257|nvidia-smi uniquement
+258|Seuils d'alerte
+259|Température : attention (orange)
+260|Température : critique (rouge)
+261|Mémoire vidéo : attention (orange)
+262|Mémoire vidéo : critique (rouge)
+263|Éléments à signaler
+264|Notifications
+265|Notifier par notification de bureau en cas d'alerte
+266|La même alerte n'est notifiée qu'une fois par 30 minutes ; vérification seulement quand la fenêtre est ouverte
+267|Vérifier aussi périodiquement quand la fenêtre est fermée (facultatif)
+268|Scanner les ports courants des services IA locaux
+269|8000, 8080, 1234, 5000, 7860 ; par défaut seuls Ollama et les ports des processus connus sont interrogés
+270|Autoriser la gestion des modèles Ollama
+271|Le bouton « Décharger » n'apparaît que si cette option est activée (avec confirmation ; la suppression n'est jamais proposée)
+272|Dossiers de modèles supplémentaires
+273|Séparez-les par deux-points
+274|Ce programme est entièrement en lecture seule : il ne modifie jamais la vitesse des ventilateurs, la limite de puissance ni les fréquences, et toutes les données restent sur cet ordinateur sans jamais être envoyées.
+275|Aucune carte graphique détectée.
+276|Dans une machine virtuelle, il se peut qu'aucune carte ne soit fournie ; sur une machine physique, vérifiez que la carte est bien enfoncée et exécutez lspci | grep -i vga.
+277|Utilisation du pilote libre nouveau : informations d'utilisation incomplètes et performances plus faibles.
+278|%s détectée, mais le pilote NVIDIA n'est pas encore installé (le pilote apporte nvidia-smi).
+279|Causes possibles :
+280|Le pilote NVIDIA n'est pas installé
+281|Utilisation du pilote libre nouveau (pas d'informations d'utilisation complètes)
+282|DKMS n'a pas reconstruit le module du pilote après une mise à jour du noyau
+283|Secure Boot bloque le module noyau non signé
+284|Le pilote propriétaire NVIDIA n'est pas un logiciel libre ; Pomelo ne le fournit pas, ne le télécharge pas et ne l'installe pas automatiquement, et l'installer ou non est votre choix. Voici les méthodes d'installation officielles par distribution, listées seulement comme commandes à copier ; rien n'est exécuté automatiquement.
+285|Un redémarrage est nécessaire après l'installation.
+286|ou choisir une version
+287|version
+288|Dépôt officiel d'Ubuntu (restricted)
+289|Activez d'abord contrib / non-free / non-free-firmware dans les sources de logiciels
+290|Dépôt non-free de Debian (à activer d'abord)
+291|RPM Fusion est un dépôt tiers
+292|RPM Fusion nonfree (dépôt tiers)
+293|Dépôt CUDA officiel de NVIDIA (dépôt tiers ; kmod-nvidia d'ELRepo convient aussi)
+294|Dépôt CUDA officiel de NVIDIA ou ELRepo (dépôt tiers)
+295|Installez le pilote NVIDIA en suivant la documentation officielle de votre distribution
+296|Secure Boot est activé : l'installation demande de définir un mot de passe ; au prochain redémarrage, choisissez « Enroll MOK » sur l'écran bleu et saisissez ce mot de passe pour que le module du pilote puisse se charger.
+297|%s et nvidia-smi (%s) détectés, mais il ne peut pas communiquer avec le pilote.
+298|nvidia-smi (%s) est installé mais ne peut pas communiquer avec le pilote ; aucune carte NVIDIA n'a été trouvée parmi les périphériques PCI de cet ordinateur, il s'agit peut-être de paquets de pilote restants.
+299|Message de nvidia-smi :
+300|Le module du pilote n'est pas chargé (essayez d'abord de redémarrer)
+301|Secure Boot bloque le module noyau non signé (enregistrement MOK nécessaire)
+302|Les versions du pilote et du noyau ou de la bibliothèque diffèrent (pas de redémarrage depuis la mise à jour)
+303|Le pilote libre nouveau entre en conflit avec le pilote propriétaire
+304|Secure Boot est activé ; le module n'est probablement pas signé ou le MOK n'est pas enregistré.
+305|Le service ne répond pas, déterminé d'après la ligne de commande
+306|Déterminé d'après le nom du processus, aucun fichier de modèle trouvé
+307|Dossier
+308|NVML_ERROR_DRIVER_NOT_LOADED : le pilote NVIDIA n'est pas chargé
+309|NVML_ERROR_LIB_RM_VERSION_MISMATCH : les versions du pilote et de la bibliothèque diffèrent (généralement pas de redémarrage après une mise à jour)
+310|Échec de l'initialisation de NVML
+311|libnvidia-ml.so.1 introuvable
+312|Il manque nvmlInit à la bibliothèque
+313|Trop de cartes graphiques
+314|Ce processus ne peut pas être terminé
+315|Pas d'autorisation (les processus des autres utilisateurs nécessitent les droits d'administrateur)
+316|Le processus n'existe plus
+317|nvidia-smi introuvable
+318|nvidia-smi n'a renvoyé aucune donnée GPU
+319|nvidia-smi : délai dépassé (pas de réponse)
+320|nvidia-smi a été interrompu
+321|Bridage thermique matériel
+322|Bridage thermique logiciel
+323|Bridage par frein de puissance
+324|Bridage matériel
+325|Fréquences d'application imposées
+326|Sync boost
+327|Réglage de fréquence d'affichage
+328|GPU
+329|Utilisation du GPU, mémoire vidéo, température et modèles IA
+330|Ouvrir le moniteur GPU
+331|%s : mémoire vidéo utilisée à %.0f %%
+332|%s : utilisation du GPU %.0f %%
+333|Température du GPU %.0f °C
+334|%s : le pilote signale un bridage dû à %s
+335|la surchauffe
+336|La mémoire vidéo du GPU est presque pleine (%2$.0f %% utilisés)
+337|Quand la mémoire vidéo manque, les programmes qui utilisent le GPU (affichage, jeux, modèles IA) ralentissent ou plantent. Ouvrez le moniteur GPU pour voir quels programmes ou modèles IA l'occupent et fermez ce dont vous n'avez pas besoin.
+338|Ouvrir le moniteur GPU
+339|Le GPU est à pleine charge (utilisation %2$.0f %%)
+340|Un programme utilise pleinement le GPU, l'affichage et les autres programmes GPU peuvent donc ralentir. Ouvrez le moniteur GPU pour voir lequel.
+341|Le GPU est bridé à cause de la surchauffe ou de la limite de puissance
+342|Le GPU baisse ses fréquences pour refroidir ou limiter la puissance, ce qui réduit nettement les performances de calcul et graphiques. Vérifiez le refroidissement (poussière, ventilateurs, circulation d'air) ; la limite de puissance est fixée par le pilote ou les réglages.

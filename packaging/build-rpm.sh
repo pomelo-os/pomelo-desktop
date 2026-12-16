@@ -8,7 +8,7 @@
 # 執行檔需要的函式庫由 rpmbuild 自動算出。PAM 設定用 Red Hat 的寫法（PAMSTYLE=redhat）。
 set -e
 
-VERSION=${VERSION:-0.42}
+VERSION=${VERSION:-0.43}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
 # 在暫存的副本裡編譯：同時建好幾個發行版的套件也不會互相干擾

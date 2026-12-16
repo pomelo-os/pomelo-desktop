@@ -1,0 +1,105 @@
+ → 	 → 
+10 分鐘	10 minutes
+10 秒	10 seconds
+12 像素	12 pixels
+15 分鐘	15 minutes
+1 分鐘	1 minute
+24 小時制	24-hour clock
+2 分鐘	2 minutes
+30 像素	30 pixels
+30 分鐘	30 minutes
+30 秒	30 seconds
+5 像素	5 pixels
+5 分鐘	5 minutes
+5 秒	5 seconds
+60 像素	60 pixels
+pomelo-screensaver: 不認得的選項「%s」（--help 看說明）\n	pomelo-screensaver: unknown option "%s" (see --help)\n
+pomelo-screensaver: 沒有「%s」這種螢幕保護程式（--list 看清單）\n	pomelo-screensaver: no screensaver named "%s" (see --list)\n
+pomelo-screensaver: 無法建立全螢幕視窗\n	pomelo-screensaver: cannot create the full-screen windows\n
+pomelo-screensaver: 無法連上 X 或 Wayland 顯示\n	pomelo-screensaver: cannot connect to X or Wayland\n
+%Y年%-m月%-d日	%b %-d, %Y
+一句你想說的話，漂浮在夜空裡	A message of your choice, floating in the night sky
+一律要密碼	Always ask for password
+上午	AM
+下午	PM
+不啟動	Do not start
+不容許（一動就離開）	None (any movement wakes)
+不用密碼	No password
+休眠（%d 分鐘）	Sleep (%d min)
+使用電池時	On battery
+依鎖定時間	Follow lock time
+依鎖定時間：保護程式出現後，到閒置 %d 分鐘就會自動鎖定，之後喚醒才需要密碼。	Follow lock time: the screen locks automatically after %d minutes of idling; you need the password to wake only after that.
+全螢幕預覽（按任意鍵離開）	Full-screen preview (press any key to exit)
+前往設定	Open Settings
+參加隨機的種類	Kinds used by Random
+哈～欠	Haaah~
+啟用螢幕保護程式	Enable screensaver
+喚醒時要求密碼	Require password on wake
+喚醒與例外	Waking and exceptions
+大字時間與日期，慢慢移動避免燒屏	Large time and date that drift slowly to avoid burn-in
+小柚	Xiaoyou
+從不	Never
+恢復成「圖片」資料夾	Use the Pictures folder
+恢復預設	Restore default
+找到 %d 張圖片。損壞的圖片會自動跳過；資料夾留空就用「圖片」資料夾。	Found %d pictures. Damaged pictures are skipped automatically; leave the folder empty to use the Pictures folder.
+按任意鍵或移動滑鼠離開預覽	Press any key or move the mouse to exit the preview
+播放影片或全螢幕程式時不啟動	Do not start while a video plays or an app is full screen
+改成純黑	Switch to plain black
+整個畫面全黑，最省電	All black, saves the most power
+文字	Text
+文字訊息	Text message
+星期一	Monday
+星期三	Wednesday
+星期二	Tuesday
+星期五	Friday
+星期六	Saturday
+星期四	Thursday
+星期日	Sunday
+星空	Starry sky
+時鐘	Clock
+時鐘會慢慢地在畫面上移動，避免螢幕燒屏。	The clock drifts slowly around the screen to avoid burn-in.
+柔和的色塊與光暈緩慢飄動	Soft patches of color and glow drifting slowly
+桌寵小柚在夜晚的房間裡散步、打哈欠、睡覺	Xiaoyou strolls, yawns and sleeps in a room at night
+每張顯示	Show each picture for
+每次啟動隨機挑一種（在下面勾選要參加的）	Picks one at random each time (choose which below)
+氣泡	Bubbles
+注意：休眠設在 %d 分鐘，比螢幕保護程式早（或同時），保護程式不會出現。	Note: sleep is set to %d minutes, earlier than (or the same as) the screensaver, so the screensaver will not appear.
+注意：鎖定螢幕設在 %d 分鐘，比螢幕保護程式早（或同時），畫面會先鎖起來，看不到保護程式。	Note: screen lock is set to %d minutes, earlier than (or the same as) the screensaver, so the screen locks first and the screensaver is not shown.
+注意：關閉螢幕設在 %d 分鐘，比螢幕保護程式早（或同時），保護程式不會出現。請到「電源與鎖定」把關閉螢幕設晚一點。	Note: turning off the screen is set to %d minutes, earlier than (or the same as) the screensaver, so it will not appear. Set a later time in Power & Lock.
+流動色彩	Flowing colors
+淡入淡出播放你的照片，緩慢推近	Your photos with cross-fades and a slow zoom
+滑鼠抖動容許量	Mouse jitter tolerance
+漂浮移動	Floating motion
+照常顯示	Show as usual
+照片幻燈片	Photo slideshow
+目前沒有任何自動動作。	There are no automatic actions right now.
+省電模式（降到每秒 10 格）	Power saving (10 frames per second)
+純黑	Plain black
+緩緩轉動、閃爍的星星，偶爾劃過流星	Slowly turning, twinkling stars with an occasional shooting star
+螢幕保護程式	Screensaver
+螢幕保護程式（%d 分鐘）	Screensaver (%d min)
+資料夾（用冒號分隔多個）	Folders (separate with colons)
+農曆%s%s	Lunar calendar: %s %s
+透明的氣泡在深藍色的水裡慢慢升起	Translucent bubbles rising slowly through deep blue water
+這一種	This one
+這個資料夾裡沒有圖片（支援 JPEG、PNG、WebP、GIF），目前改用內建桌布。	There are no pictures in this folder (JPEG, PNG, WebP and GIF are supported); the built-in wallpaper is used instead.
+鎖定螢幕（%d 分鐘）	Lock screen (%d min)
+鎖定螢幕目前設成「從不」，所以喚醒不需要密碼。	Screen lock is set to Never, so waking does not need a password.
+鎖定、關閉螢幕與休眠的時間在「電源與鎖定」	Lock, screen-off and sleep times are in Power & Lock
+閒置一段時間後，用畫面蓋住螢幕，保護隱私也省電	After a while of inactivity, cover the screen to protect privacy and save power
+閒置多久後啟動	Start after idle for
+閒置後依序：%s	After idling, in order: %s
+關閉螢幕（%d 分鐘）	Turn off screen (%d min)
+隨機	Random
+隨機順序	Shuffle order
+離開螢幕保護程式不需要密碼（鎖定時間到了仍然會鎖定）。	No password is needed to leave the screensaver (the screen still locks when the lock time comes).
+離開螢幕保護程式時，一定會先出現鎖定畫面要你輸入密碼。	Leaving the screensaver always shows the lock screen and asks for your password.
+預覽	Preview
+顏色	Color
+顯示檔名	Show file names
+顯示秒	Show seconds
+顯示農曆	Show lunar date
+選擇螢幕保護程式、預覽與設定啟動時間	Choose a screensaver, preview it and set when it starts
+螢幕保護程式…	Screensaver…
+注意：關閉螢幕設在 %d 分鐘，比螢幕保護程式早（或同時），保護程式不會出現。	Note: turning off the screen is set to %d minutes, earlier than (or the same as) the screensaver, so it will not appear.
+用法：pomelo-screensaver [選項]\n  --preview        預覽目前選的螢幕保護程式（按任意鍵離開）\n  --kind 名稱      指定種類（搭配 --preview；名稱見 --list）\n  --settings       開啟設定視窗\n  --list           列出所有種類\n  --lock-now       立刻啟動螢幕保護程式；離開時要輸入密碼（先蓋住畫面、再鎖定，桌面不會露出來）\n  --help           顯示這段說明\n平常由 pomelo-power 在閒置時自動啟動（內部用 --auto）。	Usage: pomelo-screensaver [options]\n  --preview        Preview the selected screensaver (press any key to exit)\n  --kind NAME      Choose a kind (with --preview; see --list)\n  --settings       Open the settings window\n  --list           List all kinds\n  --lock-now       Start the screensaver now; leaving it asks for the password (covers first, then locks, so the desktop never shows)\n  --help           Show this help\nNormally pomelo-power starts it when the computer is idle (internally with --auto).

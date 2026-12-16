@@ -1,0 +1,797 @@
+不認得的參數	Tham số không nhận ra
+找不到 easy-rsa，請先安裝	Không tìm thấy easy-rsa, hãy cài đặt trước
+找不到 openvpn，請先安裝	Không tìm thấy openvpn, hãy cài đặt trước
+已經有 PKI 了；要重建請先解除安裝並刪除全部資料	Đã có PKI; muốn tạo lại hãy gỡ cài đặt và xóa toàn bộ dữ liệu trước
+CA 密碼至少 8 個字元	Mật khẩu CA phải có ít nhất 8 ký tự
+無法建立 PKI 目錄	Không thể tạo thư mục PKI
+easy-rsa 初始化失敗	Khởi tạo easy-rsa thất bại
+建立 CA 失敗	Tạo CA thất bại
+建立伺服器憑證失敗	Tạo chứng chỉ máy chủ thất bại
+建立撤銷清單失敗	Tạo danh sách thu hồi thất bại
+無法產生 tls-crypt 金鑰	Không thể tạo khóa tls-crypt
+無法產生設定檔	Không thể tạo tệp cấu hình
+無法建立設定目錄	Không thể tạo thư mục cấu hình
+無法寫入設定檔	Không thể ghi tệp cấu hình
+無法寫入公開資訊	Không thể ghi thông tin công khai
+還沒有設定伺服器	Chưa thiết lập máy chủ
+讀不到 CA 憑證	Không đọc được chứng chỉ CA
+找不到這個客戶端的憑證	Không tìm thấy chứng chỉ của máy khách này
+找不到這個客戶端的私鑰（可能已刪除）	Không tìm thấy khóa riêng của máy khách này (có thể đã bị xóa)
+讀不到 tls-crypt 金鑰	Không đọc được khóa tls-crypt
+無法產生客戶端設定檔	Không thể tạo tệp cấu hình cho máy khách
+客戶端名稱不合法（只能用字母數字與 - _ .）	Tên máy khách không hợp lệ (chỉ dùng chữ cái, chữ số và - _ .)
+需要 CA 密碼	Cần mật khẩu CA
+這個 CA 有密碼，需要輸入 CA 密碼	CA này có mật khẩu, cần nhập mật khẩu CA
+已經有同名的客戶端	Đã có máy khách trùng tên
+簽發憑證失敗（CA 密碼不對？）	Cấp chứng chỉ thất bại (sai mật khẩu CA?)
+沒有這個客戶端	Không có máy khách này
+這個客戶端已經撤銷	Máy khách này đã bị thu hồi
+續期失敗	Gia hạn thất bại
+撤銷舊憑證失敗	Thu hồi chứng chỉ cũ thất bại
+更新撤銷清單失敗	Cập nhật danh sách thu hồi thất bại
+撤銷失敗（CA 密碼不對？）	Thu hồi thất bại (sai mật khẩu CA?)
+systemctl 執行失敗	Chạy systemctl thất bại
+無法寫入 sysctl 設定	Không thể ghi cấu hình sysctl
+無法寫入 systemd 單元	Không thể ghi unit systemd
+套用防火牆設定失敗；已備份原本的設定	Áp dụng cấu hình tường lửa thất bại; đã sao lưu cấu hình cũ
+無法設定 SELinux 連接埠標籤	Không thể đặt nhãn cổng SELinux
+需要輸入伺服器名稱確認	Cần nhập tên máy chủ để xác nhận
+需要完整路徑與 gpg	Cần đường dẫn đầy đủ và gpg
+封存密碼至少 8 個字元	Mật khẩu tệp lưu trữ phải có ít nhất 8 ký tự
+無法切換身分	Không thể chuyển người dùng
+無法建立輸出檔（已存在或沒有權限）	Không thể tạo tệp đầu ra (đã tồn tại hoặc không có quyền)
+加密封存失敗	Mã hóa tệp lưu trữ thất bại
+不認得的軟體庫代號	Không nhận ra mã kho phần mềm
+需要 gpg 才能核對金鑰指紋；請先安裝 gnupg（Debian／Ubuntu）或 gnupg2（Fedora／Rocky）	Cần gpg để đối chiếu dấu vân tay khóa; hãy cài gnupg (Debian/Ubuntu) hoặc gnupg2 (Fedora/Rocky) trước
+需要 curl 才能下載金鑰；請先安裝 curl	Cần curl để tải khóa; hãy cài curl trước
+無法建立暫存資料夾	Không thể tạo thư mục tạm
+下載簽章金鑰失敗（網路或 TLS 驗證失敗）；稍後重試	Tải khóa chữ ký thất bại (lỗi mạng hoặc xác thực TLS); thử lại sau
+金鑰指紋與預期不符，已中止，沒有新增軟體庫	Dấu vân tay khóa không khớp, đã dừng, không thêm kho phần mềm
+無法寫入軟體庫設定	Không thể ghi cấu hình kho phần mềm
+軟體庫已新增，但更新套件清單失敗	Đã thêm kho phần mềm nhưng cập nhật danh sách gói thất bại
+需要透過 pkexec 執行	Cần chạy qua pkexec
+無法判斷使用者	Không xác định được người dùng
+使用者名稱不合法	Tên người dùng không hợp lệ
+設定 Tailscale 操作者失敗	Thiết lập người vận hành Tailscale thất bại
+用法：pomelo-vpn-admin 子命令 …	Cách dùng: pomelo-vpn-admin lệnh-con …
+需要管理員權限	Cần quyền quản trị
+不認得的子命令	Không nhận ra lệnh con
+用法：pomelo-vpn [選項]\n  （沒有選項）           開啟圖形介面\n  --status [--json]      顯示 VPN 狀態（結束碼 0 正常、1 注意、2 問題、3 尚未設定）\n  --page 名稱            開啟指定頁面：overview、openvpn、tailscale、install\n  --clients              列出 OpenVPN 客戶端\n  --add-client 名稱 --out 檔   新增客戶端並存成 .ovpn（權限 0600，不覆蓋既有檔案）\n  --revoke 名稱          撤銷客戶端\n  --diagnose             為什麼連不上：逐項檢查\n  --help                 顯示這段說明\n	Cách dùng: pomelo-vpn [tùy chọn]\n  (không tùy chọn)       mở giao diện đồ họa\n  --status [--json]      hiện trạng thái VPN (mã thoát 0 bình thường, 1 cần chú ý, 2 có vấn đề, 3 chưa thiết lập)\n  --page tên             mở trang chỉ định: overview, openvpn, tailscale, install\n  --clients              liệt kê máy khách OpenVPN\n  --add-client tên --out tệp   thêm máy khách và lưu thành .ovpn (quyền 0600, không ghi đè tệp có sẵn)\n  --revoke tên           thu hồi máy khách\n  --diagnose             vì sao không kết nối được: kiểm tra từng mục\n  --help                 hiện hướng dẫn này\n
+正常	Bình thường
+注意	Cần chú ý
+問題	Có vấn đề
+未設定	Chưa thiết lập
+OpenVPN：%s，%s %d，子網路 %s，已連線 %d 台，客戶端 %d 個（已撤銷 %d）\n	OpenVPN: %s, %s %d, mạng con %s, đang kết nối %d máy, máy khách %d (đã thu hồi %d)\n
+運作中	Đang chạy
+已停止	Đã dừng
+對外位址：%s\n	Địa chỉ bên ngoài: %s\n
+OpenVPN：已安裝，尚未設定	OpenVPN: đã cài, chưa thiết lập
+OpenVPN：尚未安裝	OpenVPN: chưa cài
+Tailscale：%s %s %s，對等裝置 %d 台\n	Tailscale: %s %s %s, thiết bị ngang hàng %d máy\n
+狀態不明	Không rõ trạng thái
+Tailscale：尚未安裝	Tailscale: chưa cài
+尚未設定 OpenVPN 伺服器	Chưa thiết lập máy chủ OpenVPN
+已撤銷	Đã thu hồi
+已連線	Đã kết nối
+離線	Ngoại tuyến
+客戶端名稱不合法（只能用字母數字與 - _ .，最長 32 字元）	Tên máy khách không hợp lệ (chỉ dùng chữ cái, chữ số và - _ ., tối đa 32 ký tự)
+請用 --out 指定要存的檔案（內含私鑰，不會印在螢幕上）	Hãy dùng --out chỉ định tệp để lưu (chứa khóa riêng, sẽ không in ra màn hình)
+CA 密碼：	Mật khẩu CA:
+失敗：	Thất bại:
+輸出檔已經存在，沒有覆蓋	Tệp đầu ra đã tồn tại, không ghi đè
+無法寫入輸出檔	Không thể ghi tệp đầu ra
+已建立客戶端 %s，設定檔存到 %s（權限 0600）\n	Đã tạo máy khách %s, tệp cấu hình lưu tại %s (quyền 0600)\n
+客戶端名稱不合法	Tên máy khách không hợp lệ
+已撤銷 %s，連線中的也已中斷\n	Đã thu hồi %s, kết nối đang mở cũng đã bị ngắt\n
+監聽的連接埠	Cổng lắng nghe
+通訊協定：TCP（穿越嚴格網路比較容易，但速度與延遲較差）	Giao thức: TCP (dễ qua mạng khắt khe hơn nhưng chậm và trễ hơn)
+通訊協定：UDP（預設，速度最好）	Giao thức: UDP (mặc định, nhanh nhất)
+使用 tun（路由模式）虛擬網卡	Dùng card mạng ảo tun (chế độ định tuyến)
+每個客戶端各拿一個位址（現代做法）	Mỗi máy khách nhận một địa chỉ riêng (cách hiện đại)
+VPN 子網路；伺服器自己是第一個位址	Mạng con VPN; máy chủ dùng địa chỉ đầu tiên
+信任的 CA 憑證（只有這個 CA 簽的客戶端才能連）	CA tin cậy (chỉ máy khách do CA này ký mới kết nối được)
+伺服器憑證	Chứng chỉ máy chủ
+伺服器私鑰（權限只有 root 能讀）	Khóa riêng máy chủ (chỉ root đọc được)
+不使用 DH 參數檔，改用橢圓曲線金鑰交換	Không dùng tệp DH, thay bằng trao đổi khóa đường cong elliptic
+橢圓曲線金鑰交換使用的曲線	Đường cong dùng cho trao đổi khóa elliptic
+加密並驗證控制通道：沒有金鑰的人連握手都不行，能擋掃描與阻斷服務	Mã hóa và xác thực kênh điều khiển: không có khóa thì không thể bắt tay, chặn quét và tấn công từ chối dịch vụ
+撤銷清單：被撤銷的客戶端憑證不能再連線	Danh sách thu hồi: chứng chỉ máy khách bị thu hồi không thể kết nối nữa
+TLS 1.2 以上（支援 1.3），不接受更舊的版本	TLS 1.2 trở lên (hỗ trợ 1.3), không nhận phiên bản cũ hơn
+對方憑證必須是「客戶端」用途	Chứng chỉ phía bên kia phải có mục đích "máy khách"
+一定要出示有效的客戶端憑證	Bắt buộc xuất trình chứng chỉ máy khách hợp lệ
+TLS 1.2 只允許橢圓曲線加上 AEAD 加密套件	TLS 1.2 chỉ cho phép đường cong elliptic cùng bộ mã hóa AEAD
+資料通道只用 AES-256-GCM（沒有硬體加速的手機用 ChaCha20）	Kênh dữ liệu chỉ dùng AES-256-GCM (điện thoại không có tăng tốc phần cứng dùng ChaCha20)
+相容模式：額外允許 AES-256-CBC（舊客戶端用；較不安全）	Chế độ tương thích: cho phép thêm AES-256-CBC (cho máy khách cũ; kém an toàn hơn)
+相容模式：沒有協商能力的舊客戶端回退到 AES-256-CBC	Chế độ tương thích: máy khách cũ không thương lượng được sẽ lùi về AES-256-CBC
+封包驗證用 SHA-256	Xác thực gói bằng SHA-256
+每小時更換一次資料通道金鑰	Đổi khóa kênh dữ liệu mỗi giờ
+每 10 秒確認一次，60 秒沒回應視為斷線	Kiểm tra mỗi 10 giây, 60 giây không phản hồi coi như mất kết nối
+客戶端離開時通知伺服器，立即釋放連線	Khi máy khách thoát sẽ báo máy chủ, giải phóng kết nối ngay
+允許客戶端之間互相通訊（你選了這個）	Cho phép các máy khách liên lạc với nhau (bạn đã chọn mục này)
+讓客戶端經由 VPN 存取這個區網網段	Cho máy khách truy cập dải mạng cục bộ này qua VPN
+客戶端所有網路流量都走 VPN（需要 NAT 與 DNS）	Toàn bộ lưu lượng mạng của máy khách đi qua VPN (cần NAT và DNS)
+推送 DNS 伺服器給客戶端	Gửi máy chủ DNS cho máy khách
+啟動後降權：不再以 root 身分執行	Sau khi khởi động sẽ hạ quyền: không chạy bằng root nữa
+降權使用的群組	Nhóm dùng khi hạ quyền
+降權後仍保有金鑰	Vẫn giữ khóa sau khi hạ quyền
+重新啟動時保留虛擬網卡	Giữ card mạng ảo khi khởi động lại
+每 5 秒寫出連線狀態（管理畫面用這個檔案顯示誰在線上）	Ghi trạng thái kết nối mỗi 5 giây (trang quản lý dùng tệp này để hiện ai đang trực tuyến)
+狀態檔格式（以 Tab 分隔，方便解析）	Định dạng tệp trạng thái (phân tách bằng Tab, dễ phân tích)
+只在本機的 UNIX 通訊端（不開網路埠），撤銷客戶端時用來立即中斷連線	Chỉ UNIX socket trên máy (không mở cổng mạng), dùng để ngắt kết nối ngay khi thu hồi máy khách
+日誌詳細程度（一般）	Mức chi tiết nhật ký (bình thường)
+重複的日誌訊息最多連續顯示 20 次	Thông báo nhật ký lặp lại hiển thị liên tiếp tối đa 20 lần
+沒有收到任何輸出。	Không nhận được đầu ra nào.
+無法連到網路或軟體庫。請確認網路連線（可以先打開瀏覽器試試），再按一次「下載並安裝」重試。	Không kết nối được mạng hoặc kho phần mềm. Hãy kiểm tra kết nối mạng (thử mở trình duyệt), rồi bấm "Tải và cài đặt" lần nữa.
+找不到這個套件。Rocky Linux／RHEL 的 openvpn、easy-rsa、qrencode 在 EPEL 軟體庫裡，請先按「啟用 EPEL 與 CRB」。	Không tìm thấy gói này. openvpn, easy-rsa, qrencode của Rocky Linux/RHEL nằm trong kho EPEL, hãy bấm "Bật EPEL và CRB" trước.
+找不到這個套件。請先更新套件清單（apt update／dnf makecache），或確認軟體庫設定沒有被停用。	Không tìm thấy gói này. Hãy cập nhật danh sách gói trước (apt update/dnf makecache), hoặc kiểm tra kho phần mềm chưa bị tắt.
+另一個安裝程式正在使用套件系統（例如系統更新）。等它結束後再試一次。	Một trình cài đặt khác đang dùng hệ thống gói (ví dụ cập nhật hệ thống). Đợi nó xong rồi thử lại.
+沒有取得管理員授權（密碼視窗被取消）。	Chưa có quyền quản trị (cửa sổ mật khẩu đã bị hủy).
+安裝沒有成功。下面是輸出的最後幾行，可以複製給懂的人看。	Cài đặt không thành công. Dưới đây là vài dòng cuối của đầu ra, có thể sao chép cho người rành xem.
+為了安全，已經中止，沒有新增這個軟體庫。可能是網路被竄改或軟體庫換了金鑰；請不要手動繼續。	Vì an toàn, đã dừng và không thêm kho phần mềm này. Có thể mạng bị can thiệp hoặc kho đã đổi khóa; đừng tiếp tục thủ công.
+%s 完成	%s xong
+安裝沒有成功	Cài đặt không thành công
+目前有其他工作在進行，或這個系統無法安裝這個套件	Đang có việc khác chạy, hoặc hệ thống này không cài được gói này
+要下載並安裝「%s」。\n來源：%s\n授權：%s\n只會安裝這個套件與它必要的相依套件，不裝建議套件。需要管理員密碼。\n\n將執行的指令（等同）：	Sẽ tải và cài "%s".\nNguồn: %s\nGiấy phép: %s\nChỉ cài gói này và các gói phụ thuộc bắt buộc, không cài gói đề xuất. Cần mật khẩu quản trị.\n\nLệnh sẽ chạy (tương đương):
+下載並安裝	Tải và cài đặt
+這個系統的套件管理員無法安裝這個套件	Trình quản lý gói của hệ thống này không cài được gói này
+目前有其他工作在進行	Đang có việc khác chạy
+解除安裝	Gỡ cài đặt
+要解除安裝這個軟體嗎？已經設定好的伺服器與憑證不會被刪除（它們在 /etc 與 /var/lib，要刪除請用「OpenVPN」頁的解除安裝）。	Gỡ phần mềm này? Máy chủ và chứng chỉ đã thiết lập sẽ không bị xóa (nằm trong /etc và /var/lib; muốn xóa hãy dùng mục gỡ cài đặt ở trang "OpenVPN").
+正在啟用 EPEL…	Đang bật EPEL…
+EPEL 與 CRB 已啟用	Đã bật EPEL và CRB
+啟用沒有成功	Bật không thành công
+啟用 EPEL 沒有成功	Bật EPEL không thành công
+正在啟用 CRB…	Đang bật CRB…
+啟用 EPEL 與 CRB	Bật EPEL và CRB
+Rocky Linux 9 的預設軟體庫沒有 openvpn、easy-rsa、qrencode，它們在 EPEL（Fedora 社群維護的額外套件庫，免費開源）。\n要先安裝 epel-release，再啟用 CRB（開發工具庫，EPEL 的相依需要）。需要管理員密碼。\n\n將執行的指令（等同）：	Kho mặc định của Rocky Linux 9 không có openvpn, easy-rsa, qrencode; chúng nằm trong EPEL (kho gói bổ sung do cộng đồng Fedora duy trì, miễn phí, mã nguồn mở).\nCần cài epel-release trước, rồi bật CRB (kho công cụ phát triển mà EPEL cần). Cần mật khẩu quản trị.\n\nLệnh sẽ chạy (tương đương):
+啟用	Bật
+正在新增 Tailscale 官方軟體庫…	Đang thêm kho phần mềm chính thức của Tailscale…
+新增軟體庫沒有成功	Thêm kho phần mềm không thành công
+正在安裝 Tailscale…	Đang cài Tailscale…
+這個系統沒有官方軟體庫資料	Hệ thống này chưa có dữ liệu kho chính thức
+Tailscale 官方沒有提供這個發行版版本的軟體庫，或我們還沒收錄。請到 tailscale.com/download 依照官方說明安裝；裝好後回到這裡就能設定。	Tailscale không cung cấp kho chính thức cho phiên bản bản phân phối này, hoặc chúng tôi chưa thu thập. Hãy vào tailscale.com/download cài theo hướng dẫn chính thức; cài xong quay lại đây để thiết lập.
+這是第三方軟體庫（%s）：由 Tailscale 公司維護，不是你的發行版官方庫。\n下載簽章金鑰時一律使用 HTTPS，並核對指紋必須是：\n%s\n不符就中止，什麼都不會新增。（指紋核對日期 2026-11-18，來源 pkgs.tailscale.com）\n\n將新增的檔案：	Đây là kho phần mềm bên thứ ba (%s): do công ty Tailscale duy trì, không phải kho chính thức của bản phân phối bạn.\nKhóa chữ ký luôn được tải qua HTTPS, và dấu vân tay phải là:\n%s\nKhông khớp thì dừng, không thêm gì cả. (Đối chiếu dấu vân tay ngày 2026-11-18, nguồn pkgs.tailscale.com)\n\nTệp sẽ thêm:
+新增 Tailscale 官方軟體庫並安裝	Thêm kho chính thức của Tailscale và cài đặt
+我了解這是第三方軟體庫	Tôi hiểu đây là kho phần mềm bên thứ ba
+新增並安裝	Thêm và cài đặt
+已移除 Tailscale 軟體庫	Đã gỡ kho phần mềm Tailscale
+移除沒有成功	Gỡ không thành công
+正在移除軟體庫…	Đang gỡ kho phần mềm…
+移除 Tailscale 軟體庫	Gỡ kho phần mềm Tailscale
+會刪除 Tailscale 的軟體庫設定與簽章金鑰；已安裝的 Tailscale 不受影響，但之後不會再從這個軟體庫收到更新。	Sẽ xóa cấu hình kho và khóa chữ ký của Tailscale; Tailscale đã cài không bị ảnh hưởng nhưng sau này sẽ không nhận cập nhật từ kho này nữa.
+移除軟體庫	Gỡ kho phần mềm
+Fedora 軟體庫（版本可能比官方舊）	Kho Fedora (phiên bản có thể cũ hơn bản chính thức)
+Tailscale 官方軟體庫（pkgs.tailscale.com，第三方）	Kho chính thức của Tailscale (pkgs.tailscale.com, bên thứ ba)
+EPEL 軟體庫（需先啟用）	Kho EPEL (cần bật trước)
+Fedora 軟體庫	Kho Fedora
+發行版官方軟體庫	Kho chính thức của bản phân phối
+下載與安裝	Tải và cài đặt
+OpenVPN 伺服器需要的軟體都在這裡：按「下載並安裝」就會從你的發行版軟體庫取回，需要管理員密碼。每一項都會先顯示來源與將執行的指令，由你確認。	Mọi phần mềm máy chủ OpenVPN cần đều ở đây: bấm "Tải và cài đặt" sẽ lấy từ kho phần mềm của bản phân phối bạn, cần mật khẩu quản trị. Mỗi mục đều hiện nguồn và lệnh sẽ chạy trước để bạn xác nhận.
+Rocky Linux：先啟用 EPEL 與 CRB	Rocky Linux: bật EPEL và CRB trước
+openvpn、easy-rsa、qrencode 在 EPEL 軟體庫裡；沒有啟用的話安裝會找不到套件。	openvpn, easy-rsa, qrencode nằm trong kho EPEL; nếu không bật, khi cài sẽ không tìm thấy gói.
+正在檢查已安裝的軟體…	Đang kiểm tra phần mềm đã cài…
+已安裝	Đã cài
+未安裝	Chưa cài
+選用	Tùy chọn
+來源：%s　授權：%s　大小：%s	Nguồn: %s  Giấy phép: %s  Dung lượng: %s
+Tailscale 的用戶端（tailscale、tailscaled）是開源軟體（BSD-3-Clause），但它要靠 Tailscale 公司的協調伺服器才能運作：需要登入帳號（有免費方案），這是第三方雲端服務。不想用雲端的話，可以在 Tailscale 設定裡改用自架的開源登入伺服器 Headscale（這裡只提供輸入欄位，不會幫你安裝 Headscale）。	Ứng dụng khách của Tailscale (tailscale, tailscaled) là phần mềm mã nguồn mở (BSD-3-Clause), nhưng cần máy chủ điều phối của công ty Tailscale mới hoạt động: phải đăng nhập tài khoản (có gói miễn phí), đây là dịch vụ đám mây của bên thứ ba. Nếu không muốn dùng đám mây, có thể chuyển sang máy chủ đăng nhập mã nguồn mở tự dựng là Headscale trong phần thiết lập Tailscale (ở đây chỉ có ô nhập, không cài Headscale giúp bạn).
+關於 Tailscale 與它的服務	Về Tailscale và dịch vụ của nó
+開啟 Tailscale 官網	Mở trang web Tailscale
+目前還沒有圖形化的離線包匯入。可以先在有網路的電腦下載套件檔，放到資料夾後在終端機用 sudo apt install ./*.deb 或 sudo dnf install ./*.rpm 安裝；裝好後回到這裡就會顯示「已安裝」。	Hiện chưa có chức năng nhập gói ngoại tuyến bằng giao diện. Có thể tải tệp gói trên máy có mạng, để vào một thư mục, rồi dùng terminal chạy sudo apt install ./*.deb hoặc sudo dnf install ./*.rpm; cài xong quay lại đây sẽ hiện "Đã cài".
+沒有網路時（離線安裝）	Khi không có mạng (cài ngoại tuyến)
+客戶端	Máy khách
+憑證健檢	Kiểm tra chứng chỉ
+診斷	Chẩn đoán
+日誌	Nhật ký
+伺服器	Máy chủ
+完成	Xong
+操作沒有成功	Thao tác không thành công
+正在執行…	Đang chạy…
+OpenVPN 伺服器	Máy chủ OpenVPN
+尚未安裝	Chưa cài
+尚未設定	Chưa thiết lập
+啟動失敗	Khởi động thất bại
+還沒有建立伺服器。用精靈幾個步驟就能設好：憑證、設定檔、防火牆、第一個客戶端。	Chưa tạo máy chủ. Dùng trình hướng dẫn vài bước là xong: chứng chỉ, tệp cấu hình, tường lửa, máy khách đầu tiên.
+需要先安裝 OpenVPN 與 easy-rsa，精靈的第一步會幫你下載。	Cần cài OpenVPN và easy-rsa trước; bước đầu của trình hướng dẫn sẽ tải giúp bạn.
+設定 OpenVPN 伺服器	Thiết lập máy chủ OpenVPN
+客戶端憑證	Chứng chỉ máy khách
+已過期	Đã hết hạn
+%.0f 天	%.0f ngày
+憑證剩餘	Chứng chỉ còn
+子網路 %s　防火牆：%s	Mạng con %s  Tường lửa: %s
+已放行	Đã mở cổng
+尚未確認	Chưa xác nhận
+管理	Quản lý
+新增客戶端	Thêm máy khách
+名稱只能用字母、數字與 - _ .（例如 my-phone）。	Tên chỉ dùng chữ cái, chữ số và - _ . (ví dụ my-phone).
+客戶端名稱	Tên máy khách
+CA 密碼	Mật khẩu CA
+簽發	Cấp chứng chỉ
+服務未啟動	Dịch vụ chưa chạy
+需要登入	Cần đăng nhập
+等待核准	Chờ phê duyệt
+已斷線	Đã ngắt
+不用開連接埠、不用公網 IP，適合自己的裝置互連。需要登入 Tailscale 帳號（第三方雲端服務，有免費方案）。	Không cần mở cổng, không cần IP công cộng, hợp để nối các thiết bị của chính bạn. Cần đăng nhập tài khoản Tailscale (dịch vụ đám mây của bên thứ ba, có gói miễn phí).
+下載並安裝 Tailscale	Tải và cài Tailscale
+還沒登入。按下面的按鈕用精靈登入，並選擇要不要通告子網路由或當出口節點。	Chưa đăng nhập. Bấm nút bên dưới để đăng nhập bằng trình hướng dẫn, và chọn có quảng bá tuyến mạng con hay làm nút thoát.
+Tailscale 目前沒有連線。	Tailscale hiện không kết nối.
+登入與設定	Đăng nhập và thiết lập
+這台的 Tailscale IP	IP Tailscale của máy này
+對等裝置	Thiết bị ngang hàng
+通告中	Đang quảng bá
+出口節點	Nút thoát
+無	Không
+子網路由／出口	Tuyến mạng con/nút thoát
+正在使用出口節點：	Đang dùng nút thoát:
+版本：	Phiên bản:
+VPN 總覽	Tổng quan VPN
+正在讀取狀態…	Đang đọc trạng thái…
+該選哪一種？	Nên chọn loại nào?
+OpenVPN 伺服器：你自己架、自己管理憑證，適合讓外面的人連回你的網路；需要有固定網址與連接埠轉發。	Máy chủ OpenVPN: bạn tự dựng và tự quản lý chứng chỉ, hợp để người bên ngoài kết nối về mạng của bạn; cần địa chỉ cố định và chuyển tiếp cổng.
+Tailscale：不用開連接埠、不用公網 IP，適合自己的裝置互連；但依賴 Tailscale 的服務（需登入帳號）。	Tailscale: không cần mở cổng, không cần IP công cộng, hợp để nối các thiết bị của chính bạn; nhưng phụ thuộc dịch vụ của Tailscale (cần đăng nhập tài khoản).
+注意事項	Lưu ý
+建議：	Đề xuất:
+正在續期…	Đang gia hạn…
+正在撤銷並更新撤銷清單…	Đang thu hồi và cập nhật danh sách thu hồi…
+正在刪除…	Đang xóa…
+輸入 CA 密碼	Nhập mật khẩu CA
+這個 CA 有密碼；簽發、撤銷都需要它。密碼不會存放。	CA này có mật khẩu; cấp và thu hồi chứng chỉ đều cần nó. Mật khẩu không được lưu.
+確定	OK
+要撤銷「%s」嗎？\n撤銷後這個客戶端永遠不能再連線（憑證進入撤銷清單），目前的連線會立刻中斷。想再用要重新建立新的客戶端。	Thu hồi "%s"?\nSau khi thu hồi, máy khách này không bao giờ kết nối lại được (chứng chỉ vào danh sách thu hồi), kết nối hiện tại bị ngắt ngay. Muốn dùng lại phải tạo máy khách mới.
+撤銷客戶端	Thu hồi máy khách
+撤銷	Thu hồi
+要刪除「%s」嗎？\n等於撤銷，並刪除伺服器上保存的私鑰（之後無法重新匯出它的設定檔）。	Xóa "%s"?\nTương đương thu hồi, và xóa khóa riêng lưu trên máy chủ (sau đó không xuất lại tệp cấu hình được).
+刪除客戶端	Xóa máy khách
+刪除	Xóa
+要為「%s」續期嗎？\n會簽發新憑證並撤銷舊的；新的設定檔需要重新發給使用者。	Gia hạn cho "%s"?\nSẽ cấp chứng chỉ mới và thu hồi cái cũ; cần gửi lại tệp cấu hình mới cho người dùng.
+續期	Gia hạn
+匯出沒有成功	Xuất không thành công
+正在匯出…	Đang xuất…
+顯示 QR 碼	Hiện mã QR
+警告：這個 QR 碼包含你的私鑰，任何人掃到就等於拿到你的 VPN 帳號。\n只在沒有別人看得到螢幕的地方顯示；60 秒後自動隱藏。	Cảnh báo: mã QR này chứa khóa riêng của bạn, ai quét được là có tài khoản VPN của bạn.\nChỉ hiện ở nơi không ai nhìn thấy màn hình; tự ẩn sau 60 giây.
+我了解，四周沒有別人	Tôi hiểu, xung quanh không có ai
+顯示	Hiện
+這個客戶端目前沒有連線	Máy khách này hiện không kết nối
+名稱只能用字母、數字與 - _ .（例如 my-phone）。每個人、每台裝置各用一個，遺失時才能只撤銷它。	Tên chỉ dùng chữ cái, chữ số và - _ . (ví dụ my-phone). Mỗi người, mỗi thiết bị dùng một tên riêng để khi mất chỉ thu hồi riêng nó.
+連線狀態檔讀不到：只顯示憑證資料	Không đọc được tệp trạng thái kết nối: chỉ hiện dữ liệu chứng chỉ
+還沒有客戶端。按「新增客戶端」建立第一個。	Chưa có máy khách. Bấm "Thêm máy khách" để tạo cái đầu tiên.
+撤銷於 %s	Thu hồi lúc %s
+虛擬 IP %s　來源 %s　連線 %s　↓%s ↑%s	IP ảo %s  từ %s  kết nối %s  ↓%s ↑%s
+憑證到期 %s	Chứng chỉ hết hạn %s
+憑證已過期	Chứng chỉ đã hết hạn
+匯出設定檔	Xuất tệp cấu hình
+重新匯出設定檔	Xuất lại tệp cấu hình
+顯示 QR 碼…	Hiện mã QR…
+複製虛擬 IP	Sao chép IP ảo
+續期…	Gia hạn…
+撤銷…	Thu hồi…
+刪除…	Xóa…
+提示：在客戶端上按右鍵可以重新匯出、顯示 QR、複製虛擬 IP、續期、撤銷或刪除。	Mẹo: bấm chuột phải vào máy khách để xuất lại, hiện QR, sao chép IP ảo, gia hạn, thu hồi hoặc xóa.
+續期沒有成功	Gia hạn không thành công
+正在續期伺服器憑證…	Đang gia hạn chứng chỉ máy chủ…
+正在更新撤銷清單…	Đang cập nhật danh sách thu hồi…
+續期需要用 CA 簽發。	Gia hạn cần ký bằng CA.
+更新撤銷清單需要用 CA 簽發。	Cập nhật danh sách thu hồi cần ký bằng CA.
+最早到期的客戶端憑證：%s（%s）	Chứng chỉ máy khách hết hạn sớm nhất: %s (%s)
+還有幾天	Còn bao nhiêu ngày
+讀不到憑證資訊（需要管理員建立過伺服器）。	Không đọc được thông tin chứng chỉ (quản trị viên cần tạo máy chủ trước).
+建議做法	Cách làm đề xuất
+憑證都在有效期內	Mọi chứng chỉ còn hạn
+有憑證需要處理	Có chứng chỉ cần xử lý
+到期前 30 天會在總覽以橘色提醒。CA 憑證預設 10 年、伺服器與客戶端憑證預設 3 年。	Trước khi hết hạn 30 ngày sẽ nhắc bằng màu cam ở trang tổng quan. Chứng chỉ CA mặc định 10 năm, chứng chỉ máy chủ và máy khách mặc định 3 năm.
+憑證過期後，客戶端會連不上。伺服器憑證與撤銷清單可以直接續期（客戶端不用更新）；CA 過期必須重建並重新發給所有客戶端。	Chứng chỉ hết hạn thì máy khách không kết nối được. Chứng chỉ máy chủ và danh sách thu hồi gia hạn thẳng được (máy khách không cần cập nhật); CA hết hạn phải tạo lại và cấp lại cho mọi máy khách.
+續期伺服器憑證	Gia hạn chứng chỉ máy chủ
+更新撤銷清單	Cập nhật danh sách thu hồi
+看起來都正常	Mọi thứ có vẻ bình thường
+有幾項需要注意	Có vài mục cần chú ý
+有問題需要處理	Có vấn đề cần xử lý
+重新檢查	Kiểm tra lại
+你的帳號沒有權限讀取系統日誌。請把你加入 systemd-journal 群組，或在終端機執行：\nsudo journalctl -r -n 500 -u openvpn-server@pomelo	Tài khoản của bạn không có quyền đọc nhật ký hệ thống. Hãy thêm mình vào nhóm systemd-journal, hoặc chạy trong terminal:\nsudo journalctl -r -n 500 -u openvpn-server@pomelo
+正在讀取日誌…	Đang đọc nhật ký…
+重新整理	Làm mới
+複製	Sao chép
+最近 500 行（新的在上面），錯誤以紅色標示	500 dòng gần nhất (mới ở trên), lỗi tô màu đỏ
+已匯出加密封存	Đã xuất tệp lưu trữ mã hóa
+兩次密碼不一致，或少於 8 個字元	Hai lần nhập mật khẩu không khớp, hoặc ngắn hơn 8 ký tự
+正在加密並匯出…	Đang mã hóa và xuất…
+儲存加密備份	Lưu bản sao lưu mã hóa
+設定封存密碼	Đặt mật khẩu tệp lưu trữ
+備份包含 CA 私鑰與所有客戶端私鑰，會用 gpg（AES-256）加密。密碼不會存放在任何地方，忘記就無法還原。	Bản sao lưu chứa khóa riêng của CA và mọi máy khách, được mã hóa bằng gpg (AES-256). Mật khẩu không lưu ở đâu cả, quên là không khôi phục được.
+密碼（至少 8 個字元）	Mật khẩu (ít nhất 8 ký tự)
+再輸入一次	Nhập lại
+加密並匯出	Mã hóa và xuất
+已解除安裝伺服器	Đã gỡ cài đặt máy chủ
+解除安裝沒有成功	Gỡ cài đặt không thành công
+正在解除安裝…	Đang gỡ cài đặt…
+正在刪除全部…	Đang xóa tất cả…
+名稱不符，沒有刪除	Tên không khớp, chưa xóa
+刪除全部資料	Xóa toàn bộ dữ liệu
+這會刪除 CA 與所有客戶端憑證、私鑰與伺服器設定，無法復原；所有客戶端都會失效。請輸入伺服器名稱「pomelo」確認。	Thao tác này xóa CA, mọi chứng chỉ máy khách, khóa riêng và cấu hình máy chủ, không thể hoàn tác; mọi máy khách sẽ mất hiệu lực. Hãy nhập tên máy chủ "pomelo" để xác nhận.
+伺服器名稱	Tên máy chủ
+全部刪除	Xóa tất cả
+設定開機自動啟動…	Đang đặt tự khởi động khi bật máy…
+取消開機自動啟動…	Đang hủy tự khởi động khi bật máy…
+服務	Dịch vụ
+狀態：%s　%s:%d／%s　子網路 %s	Trạng thái: %s  %s:%d/%s  mạng con %s
+啟動	Khởi động
+停止	Dừng
+重新啟動	Khởi động lại
+重新載入	Tải lại
+開機自動啟動	Tự khởi động khi bật máy
+設定與備份	Thiết lập và sao lưu
+編輯網路設定…	Sửa cấu hình mạng…
+備份 PKI 與設定…	Sao lưu PKI và cấu hình…
+編輯網路設定會重新產生設定檔並重新啟動服務；如果對外位址、連接埠或通訊協定改了，要重新匯出客戶端的設定檔。備份是用 gpg 密碼加密的單一檔案；也可以改用「備份」程式把 /etc/openvpn/pomelo-pki 與 /var/lib/pomelo-vpn 納入備份（需要管理員）。	Sửa cấu hình mạng sẽ tạo lại tệp cấu hình và khởi động lại dịch vụ; nếu địa chỉ bên ngoài, cổng hoặc giao thức đổi, cần xuất lại tệp cấu hình máy khách. Bản sao lưu là một tệp duy nhất mã hóa bằng mật khẩu gpg; cũng có thể dùng chương trình "Sao lưu" để đưa /etc/openvpn/pomelo-pki và /var/lib/pomelo-vpn vào sao lưu (cần quyền quản trị).
+會停止服務，並還原由 pomelo-vpn 做的防火牆、NAT 與轉送設定。	Sẽ dừng dịch vụ và khôi phục cấu hình tường lửa, NAT và chuyển tiếp do pomelo-vpn thiết lập.
+解除安裝（保留憑證與客戶端紀錄）	Gỡ cài đặt (giữ chứng chỉ và hồ sơ máy khách)
+解除安裝伺服器	Gỡ cài đặt máy chủ
+會停止並關閉服務、還原防火牆與 NAT 設定、刪除伺服器設定檔。CA 與客戶端憑證會保留，之後重新設定就能繼續用。	Sẽ dừng và tắt dịch vụ, khôi phục tường lửa và NAT, xóa tệp cấu hình máy chủ. CA và chứng chỉ máy khách được giữ lại, thiết lập lại sau là dùng tiếp được.
+解除安裝並刪除全部…	Gỡ cài đặt và xóa tất cả…
+用精靈幾個步驟建立憑證、設定檔、防火牆與第一個客戶端。	Dùng trình hướng dẫn vài bước để tạo chứng chỉ, tệp cấu hình, tường lửa và máy khách đầu tiên.
+先安裝 OpenVPN 與 easy-rsa；精靈的第一步會幫你下載。	Cài OpenVPN và easy-rsa trước; bước đầu của trình hướng dẫn sẽ tải giúp bạn.
+開始設定	Bắt đầu thiết lập
+設定	Thiết lập
+偵測公網 IP 用的服務	Dịch vụ dò IP công cộng
+只有在精靈裡按「偵測公網 IP」並確認後才會連線，只用 HTTPS，對方只看得到連線來源位址。要改用自己信任的服務可以在這裡修改（必須是 https:// 開頭）。	Chỉ kết nối khi bạn bấm "Dò IP công cộng" trong trình hướng dẫn và xác nhận, chỉ dùng HTTPS, bên kia chỉ thấy địa chỉ nguồn của kết nối. Muốn dùng dịch vụ bạn tin cậy, hãy sửa ở đây (phải bắt đầu bằng https://).
+儲存	Lưu
+已儲存	Đã lưu
+關於安全與隱私	Về bảo mật và quyền riêng tư
+這個程式不常駐、不自己連到外部網站（除非你按了偵測或下載）。所有會改變系統的動作都經由管理員驗證（polkit）的輔助程式 pomelo-vpn-admin，它只接受固定的子命令與驗證過的參數。CA 密碼、auth key 只經管道傳遞，不上命令列、不寫檔、不進日誌。	Chương trình này không chạy nền, không tự kết nối trang web bên ngoài (trừ khi bạn bấm dò hoặc tải). Mọi thao tác thay đổi hệ thống đều qua trình trợ giúp pomelo-vpn-admin có xác thực quản trị (polkit), chỉ nhận lệnh con cố định và tham số đã kiểm tra. Mật khẩu CA và auth key chỉ truyền qua đường ống, không đưa lên dòng lệnh, không ghi tệp, không vào nhật ký.
+版本與授權	Phiên bản và giấy phép
+Pomelo VPN %s　GPL-3.0-or-later　OpenVPN（GPL-2.0 加 OpenSSL 例外）、easy-rsa（GPL-2.0）、Tailscale 用戶端（BSD-3-Clause）	Pomelo VPN %s  GPL-3.0-or-later  OpenVPN (GPL-2.0 kèm ngoại lệ OpenSSL), easy-rsa (GPL-2.0), ứng dụng khách Tailscale (BSD-3-Clause)
+裝置	Thiết bị
+網路檢查	Kiểm tra mạng
+選項	Tùy chọn
+登入完成	Đăng nhập xong
+需要管理員權限。按「允許我操作 Tailscale（只需要一次）」後再試一次。	Cần quyền quản trị. Bấm "Cho phép tôi điều khiển Tailscale (chỉ một lần)" rồi thử lại.
+連不到 tailscaled 服務。按「啟動 Tailscale 服務」。	Không kết nối được dịch vụ tailscaled. Bấm "Khởi động dịch vụ Tailscale".
+登入沒有完成：	Đăng nhập chưa xong:
+設定不合法	Cấu hình không hợp lệ
+等待登入完成…	Đang chờ đăng nhập xong…
+套用失敗：	Áp dụng thất bại:
+設定不合法（主機名稱只能用小寫字母、數字與 -）	Cấu hình không hợp lệ (tên máy chỉ dùng chữ thường, chữ số và -)
+正在套用 Tailscale 設定…	Đang áp dụng cấu hình Tailscale…
+開啟 IP 轉送沒有成功	Bật chuyển tiếp IP không thành công
+正在開啟 IP 轉送…	Đang bật chuyển tiếp IP…
+已允許你操作 Tailscale	Đã cho phép bạn điều khiển Tailscale
+設定沒有成功	Thiết lập không thành công
+正在設定…	Đang thiết lập…
+Tailscale 服務已啟動	Đã khởi động dịch vụ Tailscale
+啟動沒有成功	Khởi động không thành công
+正在啟動 Tailscale 服務…	Đang khởi động dịch vụ Tailscale…
+正在登出…	Đang đăng xuất…
+正在做網路檢查（約 10 秒）…	Đang kiểm tra mạng (khoảng 10 giây)…
+正在切換出口節點…	Đang chuyển nút thoát…
+正在取消出口節點…	Đang hủy nút thoát…
+登出 Tailscale	Đăng xuất Tailscale
+登出後這台電腦會離開你的 Tailscale 網路，需要重新登入才能再連線。	Sau khi đăng xuất, máy này rời mạng Tailscale của bạn, cần đăng nhập lại mới kết nối được.
+登出	Đăng xuất
+Tailscale 服務沒有運作	Dịch vụ Tailscale không chạy
+tailscaled 沒有在跑，Tailscale 無法連線。	tailscaled không chạy, Tailscale không thể kết nối.
+讀不到 Tailscale 狀態	Không đọc được trạng thái Tailscale
+tailscale status 沒有回應。	tailscale status không phản hồi.
+有注意事項：%s	Có lưu ý: %s
+已連線，這台的 Tailscale IP 是 %s。	Đã kết nối, IP Tailscale của máy này là %s.
+Tailscale 已連線	Tailscale đã kết nối
+這台電腦在你的 Tailscale 網路裡，有 %d 台對等裝置。	Máy này nằm trong mạng Tailscale của bạn, có %d thiết bị ngang hàng.
+還沒登入，請用下面的精靈登入。	Chưa đăng nhập, hãy đăng nhập bằng trình hướng dẫn bên dưới.
+等待管理員核准這台裝置	Chờ quản trị viên phê duyệt thiết bị này
+到 Tailscale 管理後台核准後就會連線。	Phê duyệt trong trang quản trị Tailscale là sẽ kết nối.
+Tailscale 已斷線	Tailscale đã ngắt
+你按過斷線。按「連線」就會重新加入。	Bạn đã bấm ngắt. Bấm "Kết nối" để tham gia lại.
+Tailscale 正在啟動	Tailscale đang khởi động
+稍等幾秒。	Chờ vài giây.
+步驟 1：登入	Bước 1: Đăng nhập
+按「登入」後會產生一個登入網址，用瀏覽器打開並登入 Tailscale 帳號即可。這個帳號與協調服務由 Tailscale 公司提供（有免費方案）；這台電腦會把裝置資訊註冊在它的伺服器上。	Sau khi bấm "Đăng nhập" sẽ có một địa chỉ đăng nhập; mở bằng trình duyệt và đăng nhập tài khoản Tailscale. Tài khoản và dịch vụ điều phối này do công ty Tailscale cung cấp (có gói miễn phí); máy này sẽ đăng ký thông tin thiết bị lên máy chủ của họ.
+如實說明	Nói thẳng
+Tailscale 用戶端是開源的，但登入與裝置協調依賴 Tailscale 公司的雲端服務。想完全自己掌控，可以在下面的進階選項填入自架的登入伺服器（Headscale，開源）；本程式不會幫你安裝 Headscale。	Ứng dụng khách Tailscale là mã nguồn mở, nhưng đăng nhập và điều phối thiết bị phụ thuộc dịch vụ đám mây của công ty Tailscale. Muốn tự chủ hoàn toàn, có thể nhập máy chủ đăng nhập tự dựng (Headscale, mã nguồn mở) ở mục nâng cao bên dưới; chương trình này không cài Headscale giúp bạn.
+請在瀏覽器打開這個網址登入	Hãy mở địa chỉ này trong trình duyệt để đăng nhập
+正在取得登入網址…	Đang lấy địa chỉ đăng nhập…
+在瀏覽器開啟	Mở trong trình duyệt
+等待登入完成…（%ld 秒後逾時）	Đang chờ đăng nhập xong… (hết hạn sau %ld giây)
+取消	Hủy
+等了 5 分鐘沒有登入，已取消。可以再按一次登入。	Chờ 5 phút không đăng nhập, đã hủy. Có thể bấm đăng nhập lại.
+允許我操作 Tailscale（只需要一次）	Cho phép tôi điều khiển Tailscale (chỉ một lần)
+啟動 Tailscale 服務	Khởi động dịch vụ Tailscale
+改用 auth key 登入（進階，不用開瀏覽器）	Đăng nhập bằng auth key (nâng cao, không cần mở trình duyệt)
+auth key 只經管道交給 tailscale，不放在命令列、不寫入檔案；用完立刻清除。注意：auth key 等於登入權限，外洩的人可以把裝置加到你的網路，請用「一次性」且有時效的 key。	auth key chỉ truyền cho tailscale qua đường ống, không đưa lên dòng lệnh, không ghi tệp; dùng xong xóa ngay. Lưu ý: auth key tương đương quyền đăng nhập, ai lấy được có thể thêm thiết bị vào mạng của bạn; hãy dùng key "dùng một lần" và có thời hạn.
+進階：使用自架的登入伺服器（Headscale）	Nâng cao: dùng máy chủ đăng nhập tự dựng (Headscale)
+登入	Đăng nhập
+步驟 2：選項	Bước 2: Tùy chọn
+每一項都有白話說明；不確定就維持預設。可以隨時回到這裡修改。	Mỗi mục đều có giải thích dễ hiểu; không chắc thì giữ mặc định. Có thể quay lại sửa bất cứ lúc nào.
+接受其他裝置通告的子網路由	Chấp nhận tuyến mạng con do thiết bị khác quảng bá
+讓這台電腦能直接存取別的裝置分享出來的網段（例如家裡的區網）。風險：網路裡的其他管理員可以影響你的路由。	Cho máy này truy cập trực tiếp dải mạng mà thiết bị khác chia sẻ (ví dụ mạng LAN ở nhà). Rủi ro: quản trị viên khác trong mạng có thể tác động đến định tuyến của bạn.
+使用 Tailscale 的 DNS（MagicDNS）	Dùng DNS của Tailscale (MagicDNS)
+可以用裝置名稱連線，但會改變這台電腦的 DNS 設定。	Có thể kết nối bằng tên thiết bị, nhưng sẽ đổi cấu hình DNS của máy này.
+啟用 Tailscale SSH	Bật Tailscale SSH
+讓 Tailscale 代為驗證 SSH 連線，不用管理金鑰。風險：能連到這台的人可以依 ACL 規則登入；請確認 ACL。	Để Tailscale xác thực hộ kết nối SSH, không cần quản lý khóa. Rủi ro: ai kết nối được đến máy này có thể đăng nhập theo quy tắc ACL; hãy kiểm tra ACL.
+當作出口節點	Làm nút thoát
+讓其他裝置的所有上網流量經由這台電腦出去。需要 IP 轉送與管理後台核准；風險：別人的流量會從你家的網路出去。	Cho toàn bộ lưu lượng Internet của thiết bị khác đi ra qua máy này. Cần chuyển tiếp IP và phê duyệt trong trang quản trị; rủi ro: lưu lượng của người khác sẽ đi ra từ mạng nhà bạn.
+通告子網路由：讓你的 Tailscale 裝置能存取這台電腦所在的區網	Quảng bá tuyến mạng con: cho thiết bị Tailscale của bạn truy cập mạng LAN nơi máy này đang ở
+沒有偵測到私有區網網段	Không phát hiện dải mạng LAN riêng
+需要兩件事	Cần hai việc
+通告路由與出口節點都要在 Tailscale 管理後台核准才會生效（Machines → 該裝置 → Edit route settings）。	Quảng bá tuyến và nút thoát đều phải được phê duyệt trong trang quản trị Tailscale mới có hiệu lực (Machines → thiết bị đó → Edit route settings).
+① 要開啟 IP 轉送（按「套用」時會一併幫你寫入 /etc/sysctl.d/99-pomelo-tailscale.conf）。② 路由與出口節點要在 Tailscale 管理後台核准才會生效。	① Phải bật chuyển tiếp IP (khi bấm "Áp dụng" sẽ ghi luôn vào /etc/sysctl.d/99-pomelo-tailscale.conf). ② Tuyến và nút thoát phải được phê duyệt trong trang quản trị Tailscale mới có hiệu lực.
+本機主機名稱（可留空）	Tên máy cục bộ (có thể để trống)
+套用	Áp dụng
+略過	Bỏ qua
+步驟 3：完成	Bước 3: Hoàn tất
+這台電腦已加入 Tailscale 網路	Máy này đã vào mạng Tailscale
+IPv4：%s\nIPv6：%s\nMagicDNS 名稱：%s\n版本：%s　狀態：%s	IPv4: %s\nIPv6: %s\nTên MagicDNS: %s\nPhiên bản: %s  Trạng thái: %s
+下一步：到管理後台核准	Tiếp theo: vào trang quản trị để phê duyệt
+你通告的子網路由或出口節點要到 Tailscale 管理後台（Machines 頁面）核准才會生效。也建議檢查 ACL（存取控制），決定哪些裝置可以互相連線。	Tuyến mạng con hoặc nút thoát bạn quảng bá phải được phê duyệt trong trang quản trị Tailscale (trang Machines) mới có hiệu lực. Cũng nên kiểm tra ACL (kiểm soát truy cập) để quyết định thiết bị nào được kết nối với nhau.
+提示	Mẹo
+建議到 Tailscale 管理後台檢查 ACL（存取控制），決定哪些裝置可以互相連線；也可以在後台設定金鑰到期時間。	Nên vào trang quản trị Tailscale kiểm tra ACL (kiểm soát truy cập) để quyết định thiết bị nào được kết nối với nhau; cũng có thể đặt thời hạn khóa trong trang quản trị.
+前往管理頁	Đến trang quản trị
+IPv4 %s　IPv6 %s　版本 %s%s%s	IPv4 %s  IPv6 %s  phiên bản %s%s%s
+　網路 	  mạng 
+出口節點：已通告　	Nút thoát: đã quảng bá  
+已核准的子網路由：	Tuyến mạng con đã phê duyệt:
+斷線	Ngắt kết nối
+正在斷線…	Đang ngắt kết nối…
+連線	Kết nối
+正在連線…	Đang kết nối…
+重新驗證	Xác thực lại
+網路裡還沒有其他裝置。	Chưa có thiết bị nào khác trong mạng.
+直連	Trực tiếp
+中繼	Chuyển tiếp
+使用中的出口節點	Nút thoát đang dùng
+可當出口節點	Có thể làm nút thoát
+線上	Trực tuyến
+最後看到 	Thấy lần cuối 
+不再使用出口	Ngừng dùng nút thoát
+使用這個出口	Dùng nút thoát này
+複製 IP	Sao chép IP
+複製名稱	Sao chép tên
+不再使用這個出口節點	Ngừng dùng nút thoát này
+使用這個出口節點	Dùng nút thoát này
+MTU 提示：若網頁能開但大檔案卡住，可能是路徑 MTU 太小；Tailscale 預設 1280，一般不用調整。	Mẹo MTU: nếu mở được web nhưng tệp lớn bị kẹt, có thể MTU của đường truyền quá nhỏ; Tailscale mặc định 1280, thường không cần chỉnh.
+執行網路檢查	Chạy kiểm tra mạng
+網路檢查會測試 UDP 是否通、有沒有 IPv4／IPv6、到最近中繼伺服器（DERP）的延遲。需要連到 Tailscale 的伺服器。	Kiểm tra mạng thử xem UDP có thông không, có IPv4/IPv6 không, và độ trễ đến máy chủ chuyển tiếp gần nhất (DERP). Cần kết nối đến máy chủ của Tailscale.
+可用	Dùng được
+不可用	Không dùng được
+最近的中繼：%s（%d ms）	Máy chuyển tiếp gần nhất: %s (%d ms)
+UDP 不通	UDP không thông
+沒有 UDP 就只能走中繼，速度會慢。請確認防火牆沒有擋 UDP（尤其 41641），或路由器沒有封鎖。	Không có UDP thì chỉ đi qua chuyển tiếp, sẽ chậm. Hãy kiểm tra tường lửa không chặn UDP (nhất là 41641), hoặc router không chặn.
+tailscaled 最近 300 行（新的在上面）	300 dòng gần nhất của tailscaled (mới ở trên)
+還沒有安裝 Tailscale	Chưa cài Tailscale
+按「下載並安裝」取得軟體；之後回到這裡登入與設定。	Bấm "Tải và cài đặt" để lấy phần mềm; sau đó quay lại đây đăng nhập và thiết lập.
+先了解	Cần biết trước
+Tailscale 不用開連接埠、不用公網 IP，適合自己的裝置互連。但它依賴 Tailscale 公司的協調伺服器（免費方案，第三方雲端服務，需要登入帳號）；用戶端本身是開源的。也可以改用自架的 Headscale。	Tailscale không cần mở cổng, không cần IP công cộng, hợp để nối các thiết bị của chính bạn. Nhưng nó phụ thuộc máy chủ điều phối của công ty Tailscale (gói miễn phí, dịch vụ đám mây của bên thứ ba, cần đăng nhập tài khoản); bản thân ứng dụng khách là mã nguồn mở. Cũng có thể chuyển sang Headscale tự dựng.
+前往下載與安裝	Đến Tải và cài đặt
+按下面的按鈕啟動 tailscaled 並設成開機自動啟動。	Bấm nút bên dưới để khởi động tailscaled và đặt tự khởi động khi bật máy.
+確認軟體	Xác nhận phần mềm
+網路設定	Thiết lập mạng
+安全等級	Mức an toàn
+建立憑證與設定	Tạo chứng chỉ và cấu hình
+防火牆與轉送	Tường lửa và chuyển tiếp
+啟動服務	Khởi động dịch vụ
+建立客戶端	Tạo máy khách
+上一步	Quay lại
+離開精靈	Thoát trình hướng dẫn
+偵測到公網位址 %s（若它每隔一陣子會變，建議改用固定網域名稱或 DDNS）	Phát hiện địa chỉ công cộng %s (nếu nó hay thay đổi, nên dùng tên miền cố định hoặc DDNS)
+偵測失敗：連不到偵測服務。你可以自己輸入位址，或到瀏覽器搜尋「我的 IP」。	Dò thất bại: không kết nối được dịch vụ dò. Bạn có thể tự nhập địa chỉ, hoặc tìm "my IP" trên trình duyệt.
+正在偵測公網位址…	Đang dò địa chỉ công cộng…
+會用 HTTPS 連到這個公開服務查詢你的公網位址：\n%s\n\n對方只會看到你的連線來源位址（本來就會被看到的那個位址），不會傳出任何個人資料或這台電腦的資訊。服務網址可以在「設定」頁修改。	Sẽ kết nối đến dịch vụ công cộng này bằng HTTPS để hỏi địa chỉ công cộng của bạn:\n%s\n\nBên kia chỉ thấy địa chỉ nguồn của kết nối (địa chỉ vốn đã bị thấy), không có dữ liệu cá nhân hay thông tin máy này bị gửi đi. Địa chỉ dịch vụ có thể sửa ở trang "Thiết lập".
+偵測公網 IP	Dò IP công cộng
+連線並偵測	Kết nối và dò
+決定客戶端要連到哪裡、用什麼方式連，以及連進來後能存取什麼。預設值都是安全的，通常只要填對外位址。	Quyết định máy khách kết nối đến đâu, bằng cách nào, và sau khi vào được thì truy cập được gì. Giá trị mặc định đều an toàn, thường chỉ cần điền địa chỉ bên ngoài.
+對外位址	Địa chỉ bên ngoài
+例如 vpn.example.com 或 203.0.113.5	Ví dụ vpn.example.com hoặc 203.0.113.5
+偵測公網 IP…	Dò IP công cộng…
+客戶端會連到這個位址。建議用固定的網域名稱（DDNS 也可以）。我們不會自動連到外部網站查詢你的位址。	Máy khách sẽ kết nối đến địa chỉ này. Nên dùng tên miền cố định (DDNS cũng được). Chúng tôi không tự kết nối trang web bên ngoài để tra địa chỉ của bạn.
+這台電腦的位址	Địa chỉ của máy này
+找不到網路介面	Không tìm thấy card mạng
+這台電腦用的是私有位址（%s），應該是在路由器後面。外面的客戶端要連進來，必須在路由器設定「連接埠轉發」：把 %s %s 轉發到 %s。設定好後，可以請朋友或用手機行動網路（不要用家裡 Wi-Fi）測試連線。	Máy này dùng địa chỉ riêng (%s), có lẽ đang ở sau router. Để máy khách bên ngoài kết nối vào, phải đặt "chuyển tiếp cổng" trên router: chuyển %s %s đến %s. Đặt xong, nhờ bạn bè hoặc dùng mạng di động của điện thoại (không dùng Wi-Fi nhà) để thử kết nối.
+在路由器後面（NAT）	Ở sau router (NAT)
+通訊協定與連接埠	Giao thức và cổng
+UDP（建議）	UDP (khuyên dùng)
+TCP 443（穿越嚴格網路）	TCP 443 (qua mạng khắt khe)
+連接埠	Cổng
+TCP 比 UDP 慢、延遲較高（TCP 包 TCP 會互相干擾重送），只在 UDP 被擋時才建議使用。	TCP chậm hơn UDP, độ trễ cao hơn (TCP trong TCP gây nhiễu và gửi lại), chỉ nên dùng khi UDP bị chặn.
+這個連接埠已經被占用	Cổng này đang được dùng
+本機有別的程式正在使用這個連接埠，OpenVPN 會啟動失敗。換一個連接埠，或先停掉那個程式。	Có chương trình khác trên máy đang dùng cổng này, OpenVPN sẽ không khởi động được. Hãy đổi cổng, hoặc dừng chương trình đó trước.
+VPN 子網路	Mạng con VPN
+VPN 客戶端會從這個網段拿到位址（私有網段，/16 到 /29）	Máy khách VPN sẽ nhận địa chỉ từ dải mạng này (dải riêng, /16 đến /29)
+這個網段與本機的 %s 重疊，客戶端會分不清封包該往哪走。建議改用 %s。	Dải mạng này trùng với %s của máy, máy khách sẽ không biết gói tin đi hướng nào. Nên đổi sang %s.
+VPN 子網路衝突	Mạng con VPN xung đột
+改用建議的網段	Dùng dải mạng đề xuất
+客戶端連進來後可以存取	Máy khách vào được có thể truy cập
+只有這台電腦	Chỉ máy này
+整個區網	Toàn bộ LAN
+所有流量走 VPN	Mọi lưu lượng qua VPN
+最安全：客戶端只能存取這台電腦上的服務，到不了你的區網。	An toàn nhất: máy khách chỉ truy cập được dịch vụ trên máy này, không vào được mạng LAN của bạn.
+客戶端可以存取你選的區網網段（需要 IP 轉送與 NAT，下一步幫你設定）。	Máy khách truy cập được dải LAN bạn chọn (cần chuyển tiếp IP và NAT, bước sau sẽ thiết lập giúp).
+找不到私有區網網段；請改選其他模式	Không tìm thấy dải LAN riêng; hãy chọn chế độ khác
+客戶端的所有網路流量（包含上網）都會經過這台電腦。需要 IP 轉送與 NAT，也建議設定 DNS，並確認這台電腦的頻寬夠用。	Toàn bộ lưu lượng mạng của máy khách (kể cả lướt web) sẽ đi qua máy này. Cần chuyển tiếp IP và NAT, cũng nên đặt DNS, và đảm bảo băng thông máy này đủ dùng.
+DNS	DNS
+本機路由器	Router cục bộ
+自己輸入	Tự nhập
+不推送	Không gửi
+所有流量走 VPN 卻不推送 DNS，客戶端的網域查詢可能還是走原本的網路，有洩漏的風險。建議推送 DNS。	Nếu mọi lưu lượng đi qua VPN mà không gửi DNS, truy vấn tên miền của máy khách có thể vẫn đi qua mạng cũ, có nguy cơ rò rỉ. Nên gửi DNS.
+允許客戶端互相通訊	Cho phép máy khách liên lạc với nhau
+開啟後，任何一個客戶端都能存取其他客戶端。預設關閉比較安全。	Khi bật, máy khách nào cũng truy cập được máy khách khác. Mặc định tắt sẽ an toàn hơn.
+需要修正	Cần sửa
+下一步	Tiếp theo
+建立 VPN 伺服器需要 OpenVPN 與 easy-rsa（憑證工具）。缺少的話，在這裡按一下就會下載並安裝。	Tạo máy chủ VPN cần OpenVPN và easy-rsa (công cụ chứng chỉ). Nếu thiếu, bấm ở đây sẽ tải và cài đặt.
+openvpn、easy-rsa、qrencode 在 EPEL 軟體庫裡。	openvpn, easy-rsa, qrencode nằm trong kho EPEL.
+沒有網路也可以先把套件檔放在資料夾裡自己安裝（見「下載與安裝」頁最下方的說明）。	Không có mạng cũng có thể để sẵn tệp gói trong một thư mục rồi tự cài (xem hướng dẫn ở cuối trang "Tải và cài đặt").
+預設的「現代」等級已經是目前建議的做法，大多數人不用改。下面可以看到將產生的設定檔，每一行都有白話說明。	Mức "Hiện đại" mặc định đã là cách được khuyên dùng hiện nay, đa số người dùng không cần đổi. Bên dưới xem được tệp cấu hình sẽ tạo, mỗi dòng đều có giải thích dễ hiểu.
+現代（建議）	Hiện đại (khuyên dùng)
+相容舊客戶端	Tương thích máy khách cũ
+TLS 1.2 以上（支援 1.3）、tls-crypt 控制通道加密、AES-256-GCM 與 ChaCha20-Poly1305、橢圓曲線憑證、客戶端憑證必備、撤銷清單、降權執行。	TLS 1.2 trở lên (hỗ trợ 1.3), mã hóa kênh điều khiển bằng tls-crypt, AES-256-GCM và ChaCha20-Poly1305, chứng chỉ đường cong elliptic, bắt buộc có chứng chỉ máy khách, danh sách thu hồi, chạy hạ quyền.
+不安全：相容舊客戶端	Không an toàn: tương thích máy khách cũ
+額外允許 AES-256-CBC（舊版 OpenVPN 或某些路由器的用戶端才需要）。CBC 沒有內建驗證，安全性比 GCM 低。只有在確定有舊客戶端連不上時才選，並計畫之後升級。	Cho phép thêm AES-256-CBC (chỉ cần với OpenVPN bản cũ hoặc ứng dụng khách của một số router). CBC không có xác thực tích hợp, kém an toàn hơn GCM. Chỉ chọn khi chắc chắn có máy khách cũ không kết nối được, và nên có kế hoạch nâng cấp sau.
+憑證曲線	Đường cong chứng chỉ
+secp384r1（建議）	secp384r1 (khuyên dùng)
+prime256v1（較快）	prime256v1 (nhanh hơn)
+替 CA 私鑰加上密碼（進階）	Đặt mật khẩu cho khóa riêng của CA (nâng cao)
+好處：就算有人拿到伺服器上的檔案，也不能擅自簽發憑證。代價：之後每次新增或撤銷客戶端都要輸入這個密碼。密碼不會存放在任何地方，忘記就無法再簽發。最安全的做法是把 CA 私鑰離線保存。	Lợi ích: dù ai lấy được tệp trên máy chủ cũng không tự cấp chứng chỉ được. Đánh đổi: sau này mỗi lần thêm hoặc thu hồi máy khách đều phải nhập mật khẩu này. Mật khẩu không lưu ở đâu cả, quên là không cấp được nữa. Cách an toàn nhất là cất khóa riêng của CA ngoại tuyến.
+CA 密碼（至少 8 個字元）	Mật khẩu CA (ít nhất 8 ký tự)
+預設不加密 CA 私鑰，方便之後新增客戶端。私鑰只有 root 讀得到（權限 0600，目錄 0700）。	Mặc định không mã hóa khóa riêng của CA, để thêm máy khách sau này cho tiện. Khóa riêng chỉ root đọc được (quyền 0600, thư mục 0700).
+將產生的設定檔（/etc/openvpn/server/pomelo.conf）	Tệp cấu hình sẽ tạo (/etc/openvpn/server/pomelo.conf)
+請先回上一步完成網路設定	Hãy quay lại bước trước hoàn tất thiết lập mạng
+憑證與設定檔都建立好了。	Đã tạo xong chứng chỉ và tệp cấu hình.
+正在寫入伺服器設定…	Đang ghi cấu hình máy chủ…
+正在建立 CA 與憑證（需要幾秒鐘）…	Đang tạo CA và chứng chỉ (mất vài giây)…
+會用新的設定重新產生伺服器設定檔。已經發出去的客戶端憑證不受影響；如果對外位址、連接埠或通訊協定改了，客戶端的 .ovpn 需要重新匯出。	Sẽ tạo lại tệp cấu hình máy chủ bằng cấu hình mới. Chứng chỉ máy khách đã phát không bị ảnh hưởng; nếu địa chỉ bên ngoài, cổng hoặc giao thức đổi, cần xuất lại .ovpn của máy khách.
+接下來會在受保護的資料夾（/etc/openvpn/pomelo-pki，只有管理員讀得到）建立你自己的 CA、伺服器憑證、tls-crypt 金鑰與撤銷清單，再寫出伺服器設定檔。	Tiếp theo sẽ tạo CA riêng của bạn, chứng chỉ máy chủ, khóa tls-crypt và danh sách thu hồi trong thư mục được bảo vệ (/etc/openvpn/pomelo-pki, chỉ quản trị viên đọc được), rồi ghi tệp cấu hình máy chủ.
+對外位址：%s\n連接埠：%d／%s　子網路：%s\n客戶端可存取：%s\n安全等級：%s　曲線：%s　CA 密碼：%s	Địa chỉ bên ngoài: %s\nCổng: %d/%s  Mạng con: %s\nMáy khách truy cập: %s\nMức an toàn: %s  Đường cong: %s  Mật khẩu CA: %s
+現代	Hiện đại
+有	Có
+沒有	Không
+建議	Đề xuất
+CA 私鑰等於整個 VPN 的鑰匙，外洩就全盤失守。建立完成後，請用「備份 PKI」做一份加密備份，放在這台電腦以外的地方；更安全的做法是把 CA 私鑰離線保存。	Khóa riêng của CA là chìa khóa của cả VPN, lộ là mất hết. Tạo xong, hãy dùng "Sao lưu PKI" làm một bản sao lưu mã hóa, cất ở nơi ngoài máy này; an toàn hơn nữa là cất khóa riêng của CA ngoại tuyến.
+套用並重新產生設定檔	Áp dụng và tạo lại tệp cấu hình
+建立憑證與設定檔	Tạo chứng chỉ và tệp cấu hình
+建立中…	Đang tạo…
+沒有成功	Không thành công
+重試	Thử lại
+正在重新啟動服務…	Đang khởi động lại dịch vụ…
+設定已更新；若位址或連接埠改了，請重新匯出客戶端設定檔	Đã cập nhật cấu hình; nếu đổi địa chỉ hoặc cổng, hãy xuất lại tệp cấu hình máy khách
+防火牆與轉送已設定好（改動前已自動備份）。	Đã thiết lập tường lửa và chuyển tiếp (tự sao lưu trước khi thay đổi).
+正在設定防火牆與轉送…	Đang thiết lập tường lửa và chuyển tiếp…
+建議指令	Lệnh đề xuất
+如果你想自己設定，可以照下面的指令做（不會自動執行）。按「複製」放到剪貼簿。	Nếu muốn tự thiết lập, có thể làm theo các lệnh dưới đây (sẽ không tự chạy). Bấm "Sao chép" để đưa vào bộ nhớ tạm.
+要讓外面的人連進來，防火牆要放行 VPN 連接埠；要讓客戶端存取區網或走 VPN 上網，還需要開啟 IP 轉送與 NAT。這一步可以一鍵設定。	Để người bên ngoài kết nối vào, tường lửa phải mở cổng VPN; để máy khách truy cập LAN hoặc lướt web qua VPN, còn cần bật chuyển tiếp IP và NAT. Bước này thiết lập được bằng một cú bấm.
+沒有偵測到啟用中的防火牆管理員（將使用 iptables 自己的規則）	Không phát hiện trình quản lý tường lửa đang bật (sẽ dùng quy tắc iptables riêng)
+偵測到的防火牆：%s	Tường lửa phát hiện: %s
+① 開放 %d/%s（讓客戶端連進來）	① Mở %d/%s (cho máy khách kết nối vào)
+② 開啟 IP 轉送（寫入 /etc/sysctl.d/99-pomelo-vpn.conf）	② Bật chuyển tiếp IP (ghi vào /etc/sysctl.d/99-pomelo-vpn.conf)
+③ NAT 與轉送規則：只加在自己的鏈（POMELO_VPN_*）或標記區塊，可隨時還原	③ Quy tắc NAT và chuyển tiếp: chỉ thêm vào chain riêng (POMELO_VPN_*) hoặc khối có đánh dấu, khôi phục được bất cứ lúc nào
+安全與並存	An toàn và cùng tồn tại
+改動前會自動備份（iptables-save、ufw 與 firewalld 設定）。規則由 pomelo-vpn 管理，會在防火牆管理員（pomelo-firewall）的 NAT 表顯示為「由 pomelo-vpn 管理（唯讀）」，不會和它衝突。不確定時可以改成只顯示指令自己做。	Trước khi thay đổi sẽ tự sao lưu (cấu hình iptables-save, ufw và firewalld). Quy tắc do pomelo-vpn quản lý, sẽ hiện trong bảng NAT của trình quản lý tường lửa (pomelo-firewall) là "do pomelo-vpn quản lý (chỉ đọc)", không xung đột. Không chắc thì chuyển sang chỉ hiện lệnh để tự làm.
+你用的是非標準連接埠；在 Fedora／Rocky 的 SELinux 下，下一步啟動前會先替它加上 openvpn_port_t 標籤。	Bạn dùng cổng không chuẩn; với SELinux trên Fedora/Rocky, trước khi khởi động ở bước sau sẽ gán nhãn openvpn_port_t cho nó.
+一鍵設定	Thiết lập bằng một cú bấm
+顯示建議指令	Hiện lệnh đề xuất
+設定中…	Đang thiết lập…
+略過，下一步	Bỏ qua, tiếp theo
+服務沒有啟動。	Dịch vụ chưa khởi động.
+無法設定開機自動啟動。	Không thể đặt tự khởi động khi bật máy.
+正在啟動 OpenVPN 伺服器…	Đang khởi động máy chủ OpenVPN…
+正在設定開機自動啟動…	Đang đặt tự khởi động khi bật máy…
+正在檢查 SELinux 標籤…	Đang kiểm tra nhãn SELinux…
+啟動 OpenVPN 伺服器，並設成開機自動啟動。啟動後會自動檢查：服務、連接埠、虛擬網卡。	Khởi động máy chủ OpenVPN và đặt tự khởi động khi bật máy. Sau khi khởi động sẽ tự kiểm tra: dịch vụ, cổng, card mạng ảo.
+啟動伺服器	Khởi động máy chủ
+啟動中…	Đang khởi động…
+服務正在運作	Dịch vụ đang chạy
+連接埠正在監聽	Cổng đang lắng nghe
+虛擬網卡 tun 已建立	Đã tạo card mạng ảo tun
+服務沒有成功啟動	Dịch vụ khởi động không thành công
+看一下下面的日誌。常見原因：連接埠被占用、設定語法錯誤、tun 裝置不可用、SELinux 擋住。	Hãy xem nhật ký bên dưới. Nguyên nhân thường gặp: cổng bị chiếm, lỗi cú pháp cấu hình, thiết bị tun không dùng được, bị SELinux chặn.
+需要 qrencode	Cần qrencode
+產生 QR 碼需要先安裝 qrencode（到「下載與安裝」頁）。	Tạo mã QR cần cài qrencode trước (vào trang "Tải và cài đặt").
+設定檔太大，無法用 QR 碼	Tệp cấu hình quá lớn, không dùng mã QR được
+這份設定檔含有憑證與金鑰，超過 QR 碼能容納的大小。請改用「存成檔案」再傳到手機（用 USB、AirDrop 類的近距離傳輸或加密的通訊軟體）。	Tệp cấu hình này chứa chứng chỉ và khóa, vượt quá dung lượng mã QR chứa được. Hãy dùng "Lưu thành tệp" rồi chuyển sang điện thoại (qua USB, truyền gần hoặc ứng dụng nhắn tin có mã hóa).
+用手機掃描	Quét bằng điện thoại
+建立客戶端失敗	Tạo máy khách thất bại
+正在簽發客戶端憑證…	Đang cấp chứng chỉ máy khách…
+儲存客戶端設定檔	Lưu tệp cấu hình máy khách
+覆蓋	Ghi đè
+檔案已經存在	Tệp đã tồn tại
+這個檔案已經存在，要覆蓋嗎？	Tệp này đã tồn tại, ghi đè không?
+已存到 %s（權限 0600）	Đã lưu tại %s (quyền 0600)
+無法存檔（路徑不可寫入或是特殊檔案）	Không thể lưu tệp (đường dẫn không ghi được hoặc là tệp đặc biệt)
+已匯入到這台電腦的 VPN 客戶端（網路設定的 VPN 區）	Đã nhập vào ứng dụng khách VPN của máy này (mục VPN trong cài đặt mạng)
+匯入沒有成功	Nhập không thành công
+無法建立暫存檔	Không thể tạo tệp tạm
+正在匯入…	Đang nhập…
+警告：這個 QR 碼包含你的私鑰，任何人掃到就等於拿到你的 VPN 帳號。\n只在沒有別人看得到螢幕、也沒有攝影機拍到的地方顯示；60 秒後會自動隱藏。	Cảnh báo: mã QR này chứa khóa riêng của bạn, ai quét được là có tài khoản VPN của bạn.\nChỉ hiện ở nơi không ai nhìn thấy màn hình và không có camera quay; tự ẩn sau 60 giây.
+每個人、每台裝置各用一個客戶端，這樣某一台遺失時可以只撤銷它。名稱只能用字母、數字與 - _ .。	Mỗi người, mỗi thiết bị dùng một máy khách riêng, để khi một cái bị mất chỉ thu hồi riêng nó. Tên chỉ dùng chữ cái, chữ số và - _ .
+例如 my-phone	Ví dụ my-phone
+名稱不合法	Tên không hợp lệ
+簽發憑證需要 CA 密碼	Cấp chứng chỉ cần mật khẩu CA
+簽發憑證並產生設定檔	Cấp chứng chỉ và tạo tệp cấu hình
+客戶端「%s」已建立	Đã tạo máy khách "%s"
+下面的設定檔是單一檔案，內含 CA、憑證、私鑰與 tls-crypt 金鑰。它等於這個客戶端的 VPN 帳號：請妥善保管，不要貼在聊天室或寄給不信任的人。	Tệp cấu hình dưới đây là một tệp duy nhất, chứa CA, chứng chỉ, khóa riêng và khóa tls-crypt. Nó tương đương tài khoản VPN của máy khách này: hãy giữ cẩn thận, đừng dán vào phòng chat hay gửi cho người không tin cậy.
+存成檔案…	Lưu thành tệp…
+匯入到這台電腦的 VPN 客戶端	Nhập vào ứng dụng khách VPN của máy này
+手機：安裝 OpenVPN Connect（iOS／Android）或 OpenVPN for Android，匯入這個 .ovpn。電腦：安裝 OpenVPN 客戶端（Linux 用 NetworkManager 的 VPN 匯入；Windows 與 macOS 用 OpenVPN Connect）。	Điện thoại: cài OpenVPN Connect (iOS/Android) hoặc OpenVPN for Android, nhập tệp .ovpn này. Máy tính: cài ứng dụng khách OpenVPN (Linux dùng chức năng nhập VPN của NetworkManager; Windows và macOS dùng OpenVPN Connect).
+略過，稍後再建立	Bỏ qua, tạo sau
+OpenVPN 伺服器設定好了。下面是摘要與建議的下一步。	Máy chủ OpenVPN đã thiết lập xong. Dưới đây là tóm tắt và các bước tiếp theo nên làm.
+對外位址：%s　連接埠：%d／%s\n子網路：%s　安全等級：%s\n客戶端：%d 個	Địa chỉ bên ngoài: %s  Cổng: %d/%s\nMạng con: %s  Mức an toàn: %s\nMáy khách: %d
+OpenVPN 伺服器運作中	Máy chủ OpenVPN đang chạy
+伺服器尚未運作	Máy chủ chưa chạy
+建議的下一步	Các bước tiếp theo nên làm
+備份 CA 與伺服器設定（OpenVPN 頁 → 伺服器 → 備份 PKI）。CA 私鑰只存在這台電腦上，壞了就得重發所有客戶端。	Sao lưu CA và cấu hình máy chủ (trang OpenVPN → Máy chủ → Sao lưu PKI). Khóa riêng của CA chỉ có trên máy này, hỏng là phải phát lại cho mọi máy khách.
+1　備份 CA	1  Sao lưu CA
+在路由器把 %s %d 轉發到 %s，然後用手機行動網路測試連線。	Trên router chuyển tiếp %s %d đến %s, rồi thử kết nối bằng mạng di động của điện thoại.
+2　在路由器設定連接埠轉發	2  Đặt chuyển tiếp cổng trên router
+3　定期撤銷不用的客戶端	3  Định kỳ thu hồi máy khách không dùng
+2　定期撤銷不用的客戶端	2  Định kỳ thu hồi máy khách không dùng
+人離開或裝置遺失時，到「OpenVPN → 客戶端」撤銷對應的客戶端，連線中的也會立刻中斷。	Khi có người rời đi hoặc thiết bị bị mất, vào "OpenVPN → Máy khách" thu hồi máy khách tương ứng; kết nối đang mở cũng bị ngắt ngay.
+前往 OpenVPN 管理頁	Đến trang quản lý OpenVPN
+總覽	Tổng quan
+OpenVPN	OpenVPN
+Tailscale	Tailscale
+%ld 秒前	%ld giây trước
+%ld 分鐘前	%ld phút trước
+%ld 小時前	%ld giờ trước
+%ld 天前	%ld ngày trước
+已複製	Đã sao chép
+找不到可用的剪貼簿工具	Không tìm thấy công cụ bộ nhớ tạm khả dụng
+用手機掃描這個 QR 碼，會開啟登入頁面。	Quét mã QR này bằng điện thoại, sẽ mở trang đăng nhập.
+警告：這個 QR 碼包含你的私鑰，任何人掃到就等於拿到你的 VPN 帳號。請只在沒有別人看得到的地方使用。	Cảnh báo: mã QR này chứa khóa riêng của bạn, ai quét được là có tài khoản VPN của bạn. Chỉ dùng ở nơi không ai nhìn thấy.
+%ld 秒後自動隱藏	Tự ẩn sau %ld giây
+關閉	Đóng
+伺服器精靈	Trình hướng dẫn máy chủ
+工作進行中…	Đang xử lý…
+不常駐、不自己連網	Không chạy nền, không tự kết nối mạng
+只在需要時才執行	Chỉ chạy khi cần
+載入中…	Đang tải…
+VPN	VPN
+OpenVPN 伺服器與客戶端程式（建立 VPN 伺服器必要）	Máy chủ và ứng dụng khách OpenVPN (bắt buộc để tạo máy chủ VPN)
+憑證工具：建立 CA、伺服器與客戶端憑證（必要）	Công cụ chứng chỉ: tạo CA, chứng chỉ máy chủ và máy khách (bắt buộc)
+產生手機掃描用的 QR 碼（選用）	Tạo mã QR để điện thoại quét (tùy chọn)
+Tailscale 用戶端（tailscale 與 tailscaled）	Ứng dụng khách Tailscale (tailscale và tailscaled)
+OpenVPN 服務啟動失敗	Dịch vụ OpenVPN khởi động thất bại
+伺服器沒有跑起來，客戶端現在連不上。看一下日誌找原因。	Máy chủ không chạy, máy khách hiện không kết nối được. Hãy xem nhật ký để tìm nguyên nhân.
+服務啟動失敗	Dịch vụ khởi động thất bại
+openvpn 沒有成功啟動，常見原因是連接埠被占用、設定語法錯誤或 tun 裝置不可用。	openvpn khởi động không thành công, nguyên nhân thường gặp là cổng bị chiếm, lỗi cú pháp cấu hình hoặc thiết bị tun không dùng được.
+到「OpenVPN」頁看日誌；或按「診斷」。	Vào trang "OpenVPN" xem nhật ký; hoặc bấm "Chẩn đoán".
+OpenVPN 伺服器已停止	Máy chủ OpenVPN đã dừng
+伺服器已經設定好，但目前沒有在跑，客戶端連不上。	Máy chủ đã thiết lập xong nhưng hiện không chạy, máy khách không kết nối được.
+服務已停止	Dịch vụ đã dừng
+伺服器沒有在運作，所以沒有人能連進來。	Máy chủ không hoạt động nên không ai kết nối vào được.
+按「啟動」讓它運作。	Bấm "Khởi động" để chạy.
+OpenVPN 伺服器運作中，%d 台已連線	Máy chủ OpenVPN đang chạy, %d máy đang kết nối
+一切正常，客戶端可以連進來。	Mọi thứ bình thường, máy khách kết nối vào được.
+CA 憑證已過期	Chứng chỉ CA đã hết hạn
+CA 過期後所有客戶端都連不上。	CA hết hạn thì mọi máy khách đều không kết nối được.
+需要重建 CA 並重新發給所有客戶端。	Cần tạo lại CA và cấp lại cho mọi máy khách.
+CA 憑證將在 %ld 天內到期	Chứng chỉ CA sẽ hết hạn trong %ld ngày
+到期前重建 CA 並重新發給所有客戶端。	Hãy tạo lại CA và cấp lại cho mọi máy khách trước khi hết hạn.
+伺服器憑證已過期	Chứng chỉ máy chủ đã hết hạn
+客戶端會因為伺服器憑證過期而拒絕連線。	Máy khách sẽ từ chối kết nối vì chứng chỉ máy chủ hết hạn.
+到「OpenVPN」頁的憑證健檢，續期伺服器憑證。	Vào mục kiểm tra chứng chỉ ở trang "OpenVPN", gia hạn chứng chỉ máy chủ.
+伺服器憑證將在 %ld 天內到期	Chứng chỉ máy chủ sẽ hết hạn trong %ld ngày
+憑證過期後客戶端會拒絕連線。	Chứng chỉ hết hạn thì máy khách sẽ từ chối kết nối.
+到期前到憑證健檢續期伺服器憑證。	Gia hạn chứng chỉ máy chủ ở mục kiểm tra chứng chỉ trước khi hết hạn.
+撤銷清單（CRL）已過期	Danh sách thu hồi (CRL) đã hết hạn
+撤銷清單過期後，伺服器會拒絕所有客戶端。	Danh sách thu hồi hết hạn thì máy chủ sẽ từ chối mọi máy khách.
+到憑證健檢更新撤銷清單。	Vào kiểm tra chứng chỉ để cập nhật danh sách thu hồi.
+撤銷清單將在 %ld 天內到期	Danh sách thu hồi sẽ hết hạn trong %ld ngày
+有客戶端憑證將在 %ld 天內到期	Có chứng chỉ máy khách sẽ hết hạn trong %ld ngày
+憑證過期的客戶端會連不上。	Máy khách hết hạn chứng chỉ sẽ không kết nối được.
+到客戶端清單，替它續期並重新匯出設定檔。	Vào danh sách máy khách, gia hạn cho nó và xuất lại tệp cấu hình.
+防火牆沒有開放 %d/%s	Tường lửa chưa mở %d/%s
+這台電腦的防火牆還沒放行 VPN 連接埠，外面的客戶端連不進來。	Tường lửa của máy này chưa mở cổng VPN, máy khách bên ngoài không kết nối vào được.
+到精靈的「防火牆與轉送」一頁，一鍵放行。	Vào trang "Tường lửa và chuyển tiếp" của trình hướng dẫn, mở bằng một cú bấm.
+這台電腦在路由器後面，需要在路由器設定連接埠轉發	Máy này ở sau router, cần đặt chuyển tiếp cổng trên router
+在路由器把 %s %d 轉發到這台電腦（%s）。	Trên router chuyển tiếp %s %d đến máy này (%s).
+這台電腦用的是私有位址，網際網路上的客戶端要靠路由器轉發才找得到它。	Máy này dùng địa chỉ riêng, máy khách trên Internet phải nhờ chuyển tiếp của router mới tìm thấy nó.
+IP 轉送沒有開啟	Chưa bật chuyển tiếp IP
+客戶端要存取區網或走 VPN 上網，這台電腦必須開啟 IP 轉送。	Để máy khách truy cập LAN hoặc lướt web qua VPN, máy này phải bật chuyển tiếp IP.
+到精靈的「防火牆與轉送」一頁，一鍵開啟。	Vào trang "Tường lửa và chuyển tiếp" của trình hướng dẫn, bật bằng một cú bấm.
+系統時間沒有校準	Giờ hệ thống chưa chuẩn
+憑證驗證依賴時間，時間不對會讓客戶端連不上。	Xác thực chứng chỉ phụ thuộc vào thời gian, giờ sai sẽ khiến máy khách không kết nối được.
+開啟網路校時（timedatectl set-ntp true）。	Bật đồng bộ giờ qua mạng (timedatectl set-ntp true).
+使用「相容舊客戶端」安全等級	Đang dùng mức an toàn "Tương thích máy khách cũ"
+允許 AES-256-CBC 這類較舊的加密，安全性較低。	Cho phép mã hóa cũ hơn như AES-256-CBC, kém an toàn hơn.
+所有客戶端都更新後，改回「現代」。	Khi mọi máy khách đã cập nhật, hãy đổi lại "Hiện đại".
+伺服器運作中，%d 台已連線；但下面的事項建議處理，否則客戶端可能連不上。	Máy chủ đang chạy, %d máy đang kết nối; nhưng nên xử lý các mục bên dưới, nếu không máy khách có thể không kết nối được.
+Tailscale 運作中	Tailscale đang chạy
+這台電腦已加入你的 Tailscale 網路，有 %d 台對等裝置。	Máy này đã vào mạng Tailscale của bạn, có %d thiết bị ngang hàng.
+尚未設定 VPN	Chưa thiết lập VPN
+想讓外面的人連回你的網路，或讓自己的裝置互連？從下面開始設定。	Muốn cho người bên ngoài kết nối về mạng của bạn, hoặc nối các thiết bị của chính mình? Bắt đầu thiết lập từ bên dưới.
+Tailscale 需要登入	Tailscale cần đăng nhập
+Tailscale 已安裝但還沒登入，不會連線。	Tailscale đã cài nhưng chưa đăng nhập, sẽ không kết nối.
+到「Tailscale」頁登入。	Vào trang "Tailscale" để đăng nhập.
+Tailscale 裝置等待核准	Thiết bị Tailscale chờ phê duyệt
+管理員還沒在 Tailscale 後台核准這台裝置。	Quản trị viên chưa phê duyệt thiết bị này trong trang quản trị Tailscale.
+到 Tailscale 管理後台核准。	Vào trang quản trị Tailscale để phê duyệt.
+還沒有設定 OpenVPN 伺服器	Chưa thiết lập máy chủ OpenVPN
+沒有可以診斷的伺服器。	Không có máy chủ nào để chẩn đoán.
+用精靈建立一個。	Dùng trình hướng dẫn để tạo một cái.
+openvpn 伺服器的 systemd 單元是 active。	Unit systemd của máy chủ openvpn đang active.
+systemd 回報這個服務失敗。	systemd báo dịch vụ này thất bại.
+看日誌找原因：埠被占用、設定錯誤或 tun 不可用。	Xem nhật ký tìm nguyên nhân: cổng bị chiếm, cấu hình sai hoặc tun không dùng được.
+服務沒有運作	Dịch vụ không chạy
+伺服器沒有在跑，沒有人連得進來。	Máy chủ không chạy, không ai kết nối vào được.
+按「啟動」。	Bấm "Khởi động".
+連接埠 %d/%s 正在監聽	Cổng %d/%s đang lắng nghe
+有程式在這個埠等客戶端。	Có chương trình đang chờ máy khách ở cổng này.
+沒有程式在監聽 %d/%s	Không có chương trình nào lắng nghe %d/%s
+伺服器沒有開啟這個埠。	Máy chủ chưa mở cổng này.
+先啟動服務；若已啟動仍沒有，看日誌（可能被別的程式占用）。	Hãy khởi động dịch vụ trước; nếu đã khởi động mà vẫn không có, xem nhật ký (có thể bị chương trình khác chiếm).
+防火牆已放行 VPN 連接埠	Tường lửa đã mở cổng VPN
+沒有防火牆擋住，或已由 Pomelo 放行。	Không có tường lửa chặn, hoặc Pomelo đã mở sẵn.
+防火牆沒有放行 %d/%s	Tường lửa chưa mở %d/%s
+偵測到的防火牆尚未放行 VPN 連接埠。	Tường lửa phát hiện được chưa mở cổng VPN.
+到精靈的「防火牆與轉送」一頁一鍵放行。	Vào trang "Tường lửa và chuyển tiếp" của trình hướng dẫn, mở bằng một cú bấm.
+在路由器把 %s %d 轉發到 %s。	Trên router chuyển tiếp %s %d đến %s.
+這台電腦在路由器後面（NAT）	Máy này ở sau router (NAT)
+外面的客戶端要經過路由器的連接埠轉發才找得到這台電腦。	Máy khách bên ngoài phải qua chuyển tiếp cổng của router mới tìm thấy máy này.
+這台電腦有直接的對外位址（或已確認不在 NAT 後面）	Máy này có địa chỉ bên ngoài trực tiếp (hoặc đã xác nhận không ở sau NAT)
+不需要路由器的連接埠轉發。	Không cần chuyển tiếp cổng trên router.
+不需要 IP 轉送	Không cần chuyển tiếp IP
+客戶端只存取這台電腦。	Máy khách chỉ truy cập máy này.
+IP 轉送已開啟	Đã bật chuyển tiếp IP
+封包可以在 VPN 與區網之間轉送。	Gói tin có thể được chuyển giữa VPN và LAN.
+客戶端能連上但上不了網或到不了區網。	Máy khách kết nối được nhưng không lướt web hoặc không vào được LAN.
+到精靈的「防火牆與轉送」一頁一鍵開啟。	Vào trang "Tường lửa và chuyển tiếp" của trình hướng dẫn, bật bằng một cú bấm.
+NAT 與轉送規則已設定	Đã thiết lập quy tắc NAT và chuyển tiếp
+來自 VPN 子網路的封包會偽裝成這台電腦的位址送出。	Gói tin từ mạng con VPN sẽ được giả dạng thành địa chỉ của máy này khi gửi ra.
+NAT 規則沒有確認	Chưa xác nhận quy tắc NAT
+沒有看到由 Pomelo 設定的 NAT 規則。	Không thấy quy tắc NAT do Pomelo thiết lập.
+到精靈的「防火牆與轉送」一頁設定。	Vào trang "Tường lửa và chuyển tiếp" của trình hướng dẫn để thiết lập.
+有憑證快到期	Có chứng chỉ sắp hết hạn
+有憑證已過期	Có chứng chỉ đã hết hạn
+憑證過期後客戶端會連不上。	Chứng chỉ hết hạn thì máy khách không kết nối được.
+到憑證健檢處理。	Vào kiểm tra chứng chỉ để xử lý.
+系統時間正確	Giờ hệ thống đúng
+憑證驗證依賴時間，時間差太多會連不上。	Xác thực chứng chỉ phụ thuộc vào thời gian, lệch nhiều sẽ không kết nối được.
+開啟網路校時。	Bật đồng bộ giờ qua mạng.
+tun 虛擬網卡存在	Card mạng ảo tun tồn tại
+伺服器已建立 VPN 網卡。	Máy chủ đã tạo card mạng VPN.
+找不到 tun 虛擬網卡	Không tìm thấy card mạng ảo tun
+服務沒有建立 VPN 網卡（可能沒跑起來，或這個環境沒有 /dev/net/tun）。	Dịch vụ chưa tạo card mạng VPN (có thể chưa chạy, hoặc môi trường này không có /dev/net/tun).
+看日誌；在虛擬機或容器內要允許 tun 裝置。	Xem nhật ký; trong máy ảo hoặc container phải cho phép thiết bị tun.
+CA 憑證	Chứng chỉ CA
+重建 CA，並重新發給所有客戶端。	Tạo lại CA và cấp lại cho mọi máy khách.
+續期伺服器憑證（客戶端不用更新）。	Gia hạn chứng chỉ máy chủ (máy khách không cần cập nhật).
+撤銷清單（CRL）	Danh sách thu hồi (CRL)
+更新撤銷清單。	Cập nhật danh sách thu hồi.
+已在 %s 過期	Đã hết hạn lúc %s
+%s 到期（還有 %ld 天）	Hết hạn %s (còn %ld ngày)
+沒有可以診斷的對象。	Không có đối tượng nào để chẩn đoán.
+到「下載與安裝」安裝。	Vào "Tải và cài đặt" để cài.
+tailscaled 正在運作	tailscaled đang chạy
+tailscaled 沒有運作	tailscaled không chạy
+tailscaled 是 Tailscale 的背景服務。	tailscaled là dịch vụ nền của Tailscale.
+啟動 tailscaled 服務（systemctl enable --now tailscaled）。	Khởi động dịch vụ tailscaled (systemctl enable --now tailscaled).
+確認 tailscaled 有在跑。	Hãy chắc tailscaled đang chạy.
+已登入並連線	Đã đăng nhập và kết nối
+這台電腦在你的 Tailscale 網路裡。	Máy này nằm trong mạng Tailscale của bạn.
+還沒登入 Tailscale 帳號（或登入用的 Headscale 登入伺服器）。	Chưa đăng nhập tài khoản Tailscale (hoặc máy chủ đăng nhập Headscale dùng để đăng nhập).
+按「登入」。	Bấm "Đăng nhập".
+網路設定了裝置核准，管理員還沒核准。	Mạng đã bật phê duyệt thiết bị, quản trị viên chưa phê duyệt.
+你按過斷線，或登出了。	Bạn đã bấm ngắt, hoặc đã đăng xuất.
+按「連線」。	Bấm "Kết nối".
+狀態是 Starting 或未知。	Trạng thái là Starting hoặc không rõ.
+Tailscale 回報警告	Tailscale báo cảnh báo
+依警告內容處理；多數是網路或 DNS 問題。	Xử lý theo nội dung cảnh báo; phần lớn là vấn đề mạng hoặc DNS.
+對等裝置都靠中繼（relay）連線	Các thiết bị ngang hàng đều kết nối qua chuyển tiếp (relay)
+沒有直連時速度較慢；常見原因是防火牆擋住 UDP 41641 或雙方都在嚴格的 NAT 後面。	Không có kết nối trực tiếp thì chậm hơn; nguyên nhân thường gặp là tường lửa chặn UDP 41641 hoặc hai bên đều ở sau NAT khắt khe.
+在防火牆放行 UDP 41641，並執行網路檢查。	Mở UDP 41641 trên tường lửa và chạy kiểm tra mạng.
+有對等裝置直連	Có thiết bị ngang hàng kết nối trực tiếp
+UDP 打洞成功，速度最好。	Xuyên UDP thành công, nhanh nhất.
+通告了子網路由但 IP 轉送沒有開啟	Đã quảng bá tuyến mạng con nhưng chưa bật chuyển tiếp IP
+其他裝置經由這台電腦存取區網時封包不會被轉送。	Khi thiết bị khác truy cập LAN qua máy này, gói tin sẽ không được chuyển tiếp.
+到選項頁一鍵開啟 IP 轉送。	Vào trang tùy chọn bật chuyển tiếp IP bằng một cú bấm.
+對外位址不是合法的網域名稱或 IP	Địa chỉ bên ngoài không phải tên miền hoặc IP hợp lệ
+連接埠必須在 1 到 65535 之間	Cổng phải nằm trong khoảng 1 đến 65535
+VPN 子網路必須是私有網段（10／172.16／192.168），大小在 /16 到 /29 之間	Mạng con VPN phải là dải riêng (10/172.16/192.168), kích thước từ /16 đến /29
+區網網段必須是私有網段	Dải LAN phải là dải mạng riêng
+要讓客戶端存取區網，請至少選一個區網網段	Để máy khách truy cập LAN, hãy chọn ít nhất một dải LAN
+DNS 必須是 IPv4 位址	DNS phải là địa chỉ IPv4
+VPN 子網路與區網網段重疊	Mạng con VPN trùng với dải LAN
+只允許 root 連到上面的通訊端（其他本機使用者不能操作伺服器）	Chỉ root mới dùng được socket ở trên (người dùng cục bộ khác không điều khiển được máy chủ)
+CA 私鑰或 PKI 目錄的權限不安全	Quyền của khóa riêng CA hoặc thư mục PKI không an toàn
+CA 私鑰外洩等於整個 VPN 失守；它必須是 root 擁有、權限 0600，PKI 目錄 0700。	Nếu khóa riêng CA bị lộ, toàn bộ VPN sẽ bị xâm phạm; nó phải thuộc root với quyền 0600 (thư mục 0700).
+在終端機執行：sudo chmod 700 /etc/openvpn/pomelo-pki && sudo chmod 600 /etc/openvpn/pomelo-pki/pki/private/*.key	Trong terminal chạy: sudo chmod 700 /etc/openvpn/pomelo-pki && sudo chmod 600 /etc/openvpn/pomelo-pki/pki/private/*.key
+開啟 VPN 伺服器	Mở máy chủ VPN
+開啟「VPN 伺服器」的診斷頁，照建議處理；憑證過期、CA 私鑰權限不對都會讓客戶端連不上或讓 VPN 失守。	Mở trang chẩn đoán của “Máy chủ VPN” và làm theo gợi ý; chứng chỉ hết hạn hoặc quyền CA sai sẽ khiến máy khách không kết nối được hoặc đặt VPN vào rủi ro.
+VPN 連接埠對外開放是預期的。建議確認已經撤銷不用的客戶端，並備份 CA。	Mở cổng VPN ra Internet là bình thường. Hãy thu hồi các máy khách không dùng và sao lưu CA.
+想讓外面的人連回來？用精靈建立自己的 VPN 伺服器	Muốn người bên ngoài kết nối về? Tạo máy chủ VPN riêng bằng trình hướng dẫn
+建立 VPN 伺服器…	Tạo máy chủ VPN…

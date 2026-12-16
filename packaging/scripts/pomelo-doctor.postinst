@@ -1,0 +1,9 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# 安全強化第一層：把 /etc/sysctl.d/90-pomelo-hardening.conf 立刻套用（以後開機由 systemd-sysctl 套用）。
+# 失敗（容器、沒有權限、核心沒有某個參數）一律不影響安裝；刪掉那個檔案就等於還原。
+set -e
+if [ "$1" = configure ] && [ -f /etc/sysctl.d/90-pomelo-hardening.conf ] && command -v sysctl >/dev/null 2>&1; then
+	sysctl -q -p /etc/sysctl.d/90-pomelo-hardening.conf >/dev/null 2>&1 || true
+fi
+exit 0

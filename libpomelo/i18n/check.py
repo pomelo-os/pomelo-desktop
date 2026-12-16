@@ -17,7 +17,7 @@ def unc(s):
     return s.encode('utf-8').decode('unicode_escape').encode('latin-1').decode('utf-8')
 
 ids = []
-for f in sorted(glob.glob(root + '/libpomelo/*.c') + glob.glob(root + '/pomelo-*/*.[ch]') + glob.glob(root + '/pomelo-doctor/intrusion/*.[ch]')):
+for f in sorted(glob.glob(root + '/libpomelo/*.c') + glob.glob(root + '/pomelo-*/*.[ch]') + glob.glob(root + '/pomelo-doctor/intrusion/*.[ch]') + glob.glob(root + '/pomelo-doctor/hardening/*.[ch]')):
     for m in pat.finditer(open(f, encoding='utf-8').read()):
         mid = unc(''.join(re.findall(lit, m.group(1))))
         if mid not in ids:

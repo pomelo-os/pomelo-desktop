@@ -80,24 +80,32 @@ for t in $TARGETS; do
 	# （Ubuntu 上多 60 個套件、70 MB，一般使用者用不到；0.40 起）
 	mkdir "$W/$name/開發用"
 	mv "$W/$name"/libpomelo-dev* "$W/$name/開發用/" 2>/dev/null || rmdir "$W/$name/開發用"
-	python3 "$ROOT/packaging/make-manual.py" "$fam" "$VERSION" "$arch" >"$W/$name/使用手冊.md"
 	cp -r "$ROOT/docs/圖" "$W/$name/"
 	cp "$ROOT/LICENSE" "$W/$name/LICENSE"
 	cp "$ROOT/CHANGELOG.txt" "$W/$name/CHANGELOG.txt"
-	if command -v pandoc >/dev/null; then
-		(cd "$W/$name" && pandoc 使用手冊.md -f markdown+lists_without_preceding_blankline+east_asian_line_breaks -t html5 \
+	# 使用手冊多語系：docs/使用手冊.md.in 是繁體中文（輸出 使用手冊.md／.html／.pdf，檔名不變），
+	# docs/使用手冊.<語言碼>.md.in 是翻譯（輸出 使用手冊.<語言碼>.md／.html／.pdf）；每個語言都各產生一份
+	for tpl in "$ROOT/docs/使用手冊.md.in" "$ROOT"/docs/使用手冊.*.md.in; do
+		[ -f "$tpl" ] || continue
+		lc=$(basename "$tpl" .md.in); lc=${lc#使用手冊}; lc=${lc#.}   # 空的＝繁中
+		sfx=${lc:+.$lc}; mlang=${lc:-zh-TW}
+		python3 "$ROOT/packaging/make-manual.py" "$fam" "$VERSION" "$arch" "$mlang" >"$W/$name/使用手冊$sfx.md" || exit 1
+		command -v pandoc >/dev/null || continue
+		# 繁中要 east_asian_line_breaks（中文換行不插空白）；其他語言不要
+		ext=markdown+lists_without_preceding_blankline; [ -z "$lc" ] && ext=$ext+east_asian_line_breaks
+		(cd "$W/$name" && pandoc "使用手冊$sfx.md" -f $ext -t html5 \
 			--standalone --embed-resources --shift-heading-level-by=-1 --toc --toc-depth=2 \
-			--css "$ROOT/packaging/manual.css" --metadata lang=zh-Hant -o 使用手冊.html)
+			--css "$ROOT/packaging/manual.css" --metadata lang=$mlang -o "使用手冊$sfx.html")
 		# PDF：同一份內容再加 manual-pdf.css（A4、頁碼、目錄附頁碼、每章換頁），用 weasyprint 轉；
 		# 樣式要嵌進 HTML（weasyprint 另外傳的樣式優先順序比較低，蓋不過 manual.css）
 		if python3 -c "import weasyprint" 2>/dev/null; then
-			(cd "$W/$name" && pandoc 使用手冊.md -f markdown+lists_without_preceding_blankline+east_asian_line_breaks -t html5 \
+			(cd "$W/$name" && pandoc "使用手冊$sfx.md" -f $ext -t html5 \
 				--standalone --embed-resources --shift-heading-level-by=-1 --toc --toc-depth=2 \
-				--css "$ROOT/packaging/manual.css" --css "$ROOT/packaging/manual-pdf.css" --metadata lang=zh-Hant -o .pdf.html &&
-			 python3 -c "import sys, weasyprint; weasyprint.HTML(sys.argv[1]).write_pdf(sys.argv[2])" .pdf.html 使用手冊.pdf 2>/dev/null;
+				--css "$ROOT/packaging/manual.css" --css "$ROOT/packaging/manual-pdf.css" --metadata lang=$mlang -o .pdf.html &&
+			 python3 -c "import sys, weasyprint; weasyprint.HTML(sys.argv[1]).write_pdf(sys.argv[2])" .pdf.html "使用手冊$sfx.pdf" 2>/dev/null;
 			 rm -f .pdf.html)
 		fi
-	fi
+	done
 	cp "$ROOT/docs/AI小幫手.md" "$ROOT/docs/登入管理員.md" "$ROOT/docs/輸入法.md" "$ROOT/docs/鑰匙圈.md" "$W/$name/"
 	[ "$fam" = ubuntu ] && cp "$ROOT/packaging/清理GNOME套件.sh" "$W/$name/"
 	[ "$fam" = rocky ] || cp "$ROOT/docs/小柚瀏覽器效能比較.pdf" "$W/$name/"   # Rocky 9 沒有小柚瀏覽器
@@ -143,6 +151,9 @@ for t in $TARGETS; do
 		else
 			echo "完整的說明（快速鍵、輸入法、小幫手、疑難排解、移除）請看「使用手冊.md」。"
 		fi
+		# 其他語言的手冊（使用手冊.<語言碼>.md／.html／.pdf，例如 使用手冊.en.html）
+		others=$(cd "$W/$name" && ls 使用手冊.*.md 2>/dev/null | sed 's/^使用手冊\.\(.*\)\.md$/\1/' | tr '\n' ' ')
+		[ -n "$others" ] && echo "其他語言的手冊：檔名是「使用手冊.<語言碼>.html」（.pdf、.md 也有）；目前有：$others（Other languages: 使用手冊.<code>.html — available: $others）。翻譯尚未經母語人士校閱，內容有出入時以繁體中文為準。"
 		echo
 		if [ "$fam" = ubuntu ]; then
 			echo "裝過舊版（0.7 以前）、想移除當時順便裝上的 GNOME 元件：sh 清理GNOME套件.sh"
@@ -170,29 +181,23 @@ for t in $TARGETS; do
 	echo "  $OUTDIR/$name-$arch.tar.gz（$(du -h "$OUTDIR/$name-$arch.tar.gz" | cut -f1)）"
 done
 
-# 4. 原始碼包：專案裡的原始檔（不含 dist、build、編譯出來的程式與 .o、舊的安裝包），
+# 4. 原始碼包：專案裡建置、測試、翻譯、文件需要的檔案（不含 dist、build、編譯出來的程式與 .o、舊的安裝包，
+#    也不含測試截圖 shots/、備份與暫存檔、開發記錄、已套用的補丁；規則在 packaging/make-source.py），
 #    含 Rocky／RHEL 9 跟著 pomelo-input 一起裝的 xcb-imdkit 原始碼（packaging/third-party）
 src="pomelo-$VERSION-source"
 W=$(mktemp -d)
-python3 - "$ROOT" "$W/$src" <<'PY'
-import os, shutil, sys
-root, out = sys.argv[1], sys.argv[2]
-for dp, dns, fns in os.walk(root):
-    rel = os.path.relpath(dp, root)
-    if rel == '.':
-        dns[:] = [d for d in dns if d not in ('dist', 'build', '.git')]
-    dns.sort()
-    for fn in sorted(fns):
-        f = os.path.join(dp, fn)
-        if os.path.islink(f) or fn.endswith(('.o', '.so')) or '.so.' in fn: continue
-        # 最上層只收這幾個（不收安裝包、另外產生的手冊、放在這裡的紀錄檔之類）
-        if rel == '.' and fn not in ('CHANGELOG.txt', 'LICENSE', 'README.md', 'Makefile'): continue
-        with open(f, 'rb') as h:
-            if h.read(4) == b'\x7fELF': continue
-        d = os.path.join(out, rel)
-        os.makedirs(d, exist_ok=True)
-        shutil.copy2(f, d)
-PY
+python3 "$ROOT/packaging/make-source.py" "$ROOT" "$W/$src"   # 過濾規則與排除清單見這支程式
 tar -C "$W" -czf "$OUTDIR/$src.tar.gz" "$src"
 rm -rf "$W"
 echo "  $OUTDIR/$src.tar.gz（$(du -h "$OUTDIR/$src.tar.gz" | cut -f1)）"
+
+# 5. 原始碼 RPM（SRPM）與 pomelo.spec：使用者用 rpmbuild --rebuild 自己重建 .rpm（docs/用SRPM重建.md）。
+#    用這次建好的 Fedora／Rocky 映像執行 build-srpm.sh（需要 rpmbuild），輸出放 dist/srpm/；這次沒有選到 rpm 系發行版就略過
+for t in $TARGETS; do
+	case "$t" in fedora*-arm64) continue ;; fedora*|rocky*) ;; *) continue ;; esac
+	set -- $(spec "$t")
+	mkdir -p "$ROOT/dist/srpm"
+	docker run --rm -v "$ROOT":/src -v "$OUTDIR":/out:ro -w /src -u "$(id -u):$(id -g)" -e HOME=/tmp -e VERSION="$VERSION" \
+		-e SRC_TARBALL="/out/$src.tar.gz" "$1" ./packaging/build-srpm.sh
+	break
+done

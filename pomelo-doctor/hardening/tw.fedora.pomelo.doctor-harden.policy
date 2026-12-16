@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- 主機醫生「安全強化」的管理員那一份（會寫設定檔）：經過 pkexec 執行 /usr/libexec/pomelo/pomelo-doctor-harden-admin。
+     跟只讀的 tw.fedora.pomelo.doctor-admin／-intr-admin 分開；auth_admin（每次都要輸入密碼，不用 _keep 記住），
+     所以程式或小柚不能代替使用者同意：使用者先在畫面上按「同意處理」，系統再問一次管理員密碼，逾時或取消就是拒絕。 -->
+<policyconfig>
+  <vendor>Pomelo</vendor>
+  <vendor_url>https://fedora.tw</vendor_url>
+  <action id="tw.fedora.pomelo.doctor-harden">
+    <description>Apply or undo Host Doctor security hardening settings</description>
+    <description xml:lang="zh_TW">套用或還原主機醫生的安全強化設定</description>
+    <description xml:lang="zh_CN">应用或还原主机医生的安全强化设置</description>
+    <message>Host Doctor needs administrator permission to change system security settings (kernel network settings, SSH, firewall, automatic updates, file permissions). It backs up what it changes and can undo it.</message>
+    <message xml:lang="zh_TW">主機醫生需要管理員權限，才能修改系統的安全設定（核心網路設定、SSH、防火牆、自動更新、檔案權限）。修改前會先備份，之後可以還原。</message>
+    <message xml:lang="zh_CN">主机医生需要管理员权限，才能修改系统的安全设置（内核网络设置、SSH、防火墙、自动更新、文件权限）。修改前会先备份，之后可以还原。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/pomelo/pomelo-doctor-harden-admin</annotate>
+  </action>
+</policyconfig>

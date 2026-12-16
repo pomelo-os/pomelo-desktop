@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- VPN 伺服器精靈的特權輔助程式：經過 pkexec 執行 /usr/libexec/pomelo/pomelo-vpn-admin。
+     只接受固定的子命令（建立 PKI、簽發與撤銷客戶端憑證、寫入 OpenVPN 設定、服務啟停、防火牆／NAT／sysctl、Tailscale 軟體庫）
+     與驗證過的結構化參數；設定檔由輔助程式自己產生，不接受任意設定文字，不執行任意指令。
+     CA 密碼只從標準輸入讀取。每次動作都要管理員驗證（auth_admin_keep：約 5 分鐘內不重複詢問）。 -->
+<policyconfig>
+  <vendor>Pomelo</vendor>
+  <vendor_url>https://fedora.tw</vendor_url>
+  <action id="tw.fedora.pomelo.vpn-admin">
+    <description>Manage the VPN server (OpenVPN certificates, configuration, firewall rules, Tailscale repository)</description>
+    <description xml:lang="zh_TW">管理 VPN 伺服器（OpenVPN 憑證、設定、防火牆規則、Tailscale 軟體庫）</description>
+    <description xml:lang="zh_CN">管理 VPN 服务器（OpenVPN 证书、配置、防火墙规则、Tailscale 软件库）</description>
+    <message>Pomelo VPN needs administrator permission to create certificates, write the OpenVPN configuration, change firewall rules and manage the VPN service.</message>
+    <message xml:lang="zh_TW">Pomelo VPN 需要管理員權限，才能建立憑證、寫入 OpenVPN 設定、修改防火牆規則與管理 VPN 服務。</message>
+    <message xml:lang="zh_CN">Pomelo VPN 需要管理员权限，才能创建证书、写入 OpenVPN 配置、修改防火墙规则并管理 VPN 服务。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/pomelo/pomelo-vpn-admin</annotate>
+  </action>
+  <!-- 唯讀：只印出 OpenVPN 的連線狀態檔（誰在線上、虛擬 IP、流量），不接受任何參數，本機登入中的使用者不用密碼。 -->
+  <action id="tw.fedora.pomelo.vpn-status">
+    <description>Read the OpenVPN connection status</description>
+    <description xml:lang="zh_TW">讀取 OpenVPN 連線狀態</description>
+    <description xml:lang="zh_CN">读取 OpenVPN 连接状态</description>
+    <message>Pomelo VPN needs to read the OpenVPN connection status file.</message>
+    <message xml:lang="zh_TW">Pomelo VPN 需要讀取 OpenVPN 的連線狀態檔。</message>
+    <message xml:lang="zh_CN">Pomelo VPN 需要读取 OpenVPN 的连接状态文件。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/pomelo/pomelo-vpn-status</annotate>
+  </action>
+</policyconfig>

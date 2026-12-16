@@ -1,0 +1,5 @@
+#!/bin/sh
+# 假的 udisksctl（測試用）：dump 印假資料，其他動作只記錄
+[ "$1" = dump ] && { cat "$CTL_FIX/udisks-dump.txt"; exit 0; }
+echo "udisksctl $*" >> "$CTL_LOG"
+exit 0

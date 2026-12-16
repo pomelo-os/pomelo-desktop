@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=Pomelo Network Discovery: weekly low-speed security assessment (read only)
+ConditionPathExists=%h/.config/pomelo/netscan.conf
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+# 溫和速度；沒有進階權限（--no-helper）；只在使用者同意使用須知後才會真的掃描（沒同意時命令列會拒絕並結束）
+ExecStart=/usr/bin/pomelo-netscan --assess --format json --out %h/.local/share/pomelo/netscan/weekly.json --speed gentle --no-helper --notify

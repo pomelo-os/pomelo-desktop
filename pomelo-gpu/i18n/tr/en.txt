@@ -1,0 +1,342 @@
+1|Temperature too high
+2|Now %.0f °C, at or above %d °C
+3|A GPU that is too hot slows itself down, may crash in bad cases, and long-term heat shortens its life.
+4|Lower the load first (stop compute jobs you do not need). Clean dust from the case and fans, check that the fans spin and the case has good airflow; raise a laptop for better cooling.
+5|Temperature high
+6|Now %.0f °C, above %d °C
+7|When the temperature is high the GPU may start to slow down and performance gets worse.
+8|Check case airflow and fans and clean the dust; for long full-load jobs consider limiting power or adding cooling.
+9|Video memory almost full
+10|%.0f%% used, above %d%%
+11|When video memory runs out, programs fail with "out of memory" errors or are forced to quit, and the screen can freeze.
+12|Open the "Processes" page, find the program using the most and quit it; or unload models you do not need on the "AI models" page; use a smaller model or a lower resolution or batch size.
+13|Video memory usage high
+14|Loading one more model or starting a large job may no longer fit.
+15|Watch which programs and models are using it (the "Processes" and "AI models" pages) and close what you do not need.
+16|Slowed down by overheating
+17|Driver reports: %s
+18|The GPU lowers its clocks by itself to cool down, so compute and gaming performance drop noticeably.
+19|Improve cooling (clean dust, fans, airflow); if this keeps happening consider adjusting the fan curve or lowering the power limit (this tool only reads, it never changes anything for you).
+20|Slowed down by the power limit
+21|Power reached its limit and the clocks are held down; this is common under full compute load, but if it is not expected, check the power supply and settings.
+22|Make sure the power supply and power cables are connected properly; if the limit is not deliberate, check the power limit setting with NVIDIA's official tools (this tool never changes it).
+23|Fan not spinning but temperature high
+24|Fan 0 RPM, temperature %.0f °C
+25|A stopped fan together with high heat means the GPU can overheat very quickly.
+26|Check that the fan is not blocked and the connector is not loose; if the fan is broken, stop heavy loads at once and have it repaired or replaced.
+27|ECC errors in video memory
+28|Uncorrectable errors so far: %.0f
+29|ECC errors mean the video memory may be faulty and compute results may be unreliable.
+30|Restart and watch whether the count keeps growing; if it does, contact the vendor for a hardware test or replacement.
+31|PCIe width reduced
+32|Now x%.0f, maximum x%d
+33|A narrower PCIe link slows data transfers; common causes are a card that is not fully seated or a slot problem.
+34|Power off, reseat the card and make sure it is in a slot wired directly to the CPU; if it persists, check the motherboard manual.
+35|NVIDIA GPU present but no driver loaded
+36|%s
+37|Without a driver the GPU cannot be used for compute or full 3D acceleration, and usage and temperature cannot be read.
+38|Open the "Driver help" page for each distribution's official install method (the NVIDIA proprietary driver is not free software; whether to install it is up to you).
+39|Using the open-source nouveau driver
+40|nouveau cannot show full usage information, performs worse, and cannot run CUDA.
+41|If you need the full feature set, see the "Driver help" page for how to install NVIDIA's official driver (proprietary software, your choice).
+42|Cannot communicate with the NVIDIA driver
+43|The driver is not working properly, so GPU usage and status cannot be read and compute programs cannot run.
+44|Common causes: the driver module was not rebuilt after a kernel update, Secure Boot blocks the unsigned module, or driver and library versions differ (restart after upgrading). See the check commands on the "Driver help" page.
+45|GPU lost
+46|The GPU has dropped off the system (GPU has fallen off the bus), usually a hardware or power problem.
+47|Restart; if it keeps happening check the power cables, the slot and cooling, and look for Xid errors in dmesg.
+48|Detected %s, but no NVIDIA driver is loaded
+49|%s uses nouveau
+50|nvidia-smi cannot communicate with the driver
+51|(No NVIDIA GPU was detected; this may only be leftover driver packages)
+52|No GPU detected
+53|%d GPUs working normally
+54|%s (GPU %d)
+55|Problem: %s
+56|Needs attention: %s
+57|Integrated GPU
+58|Virtual GPU
+59|Discrete GPU
+60|Reported by service
+61|From command line
+62|Inferred
+63|Probably fits
+64|Does not fit on one GPU, may be split across several
+65|Probably does not fit (needs CPU offload)
+66|Unknown
+67|Using the open-source nouveau driver: full usage information is not available and performance is lower
+68|No driver loaded, only the model name can be shown
+69|Only name and clocks; usage is estimated from RC6/fdinfo; video memory is shared with the system
+70|GPU of a virtual machine, no usage data
+71|Only name and driver, no usage data
+72|Shared with system
+73|Data source
+74|NVIDIA driver
+75|%d GPUs, video memory %s / %s, total power %.0f W
+76|Cannot communicate with the driver
+77|Usage
+78|Video memory
+79|Temperature
+80|Fan
+81|Power
+82|Clock
+83|Memory
+84|Performance state
+85|Throttle reason
+86|Connected displays
+87|Alerts:
+88|Loaded now: %d models, using %s of video memory
+89|Unknown
+90|Administrator permission is needed to see all processes
+91|Name
+92|User
+93|Type
+94|Container / service
+95|Compute + graphics
+96|Graphics
+97|Compute
+98|No process is using a GPU
+99|Loaded:
+100|No loaded models detected
+101|Installed:
+102|No installed models found
+103|pomelo-gpu — GPU monitor (read-only)
+104|Exit codes: 0 OK, 1 alerts, 2 problems, 3 no GPU
+105|Unknown option
+106|GPU usage
+107|Memory controller
+108|Graphics clock
+109|Overview
+110|Processes
+111|AI models
+112|Driver help
+113|Settings
+114|Copied
+115|Integrated
+116|Virtual
+117|Discrete
+118|GPU Monitor
+119|Usage · temperature · AI models
+120|Paused
+121|Refreshing…
+122|Problem
+123|Attention
+124|OK
+125|Open driver help
+126|No data
+127|Throttled
+128|Copy summary
+129|View details
+130|Refresh
+131|Resume sampling
+132|Pause sampling
+133|Settings…
+134|Reading GPU data…
+135|Total power
+136|Loaded models
+137|Checking the NVIDIA driver (nvidia-smi)…
+138|View processes
+139|View AI models
+140|View details and trend
+141|Recommendations
+142|Why it matters
+143|What to do
+144|Loading…
+145|nvidia-smi is installed but cannot communicate with the driver, and no other GPU was detected.
+146|No GPU was detected. If this is a virtual machine, it may not provide a GPU.
+147|Administrator permission is needed to see all processes (on the "Processes" page you can view them with administrator permission)
+148|60 s ago
+149|10 min ago
+150|Now
+151|Collecting data…
+152|Nothing to draw (choose a metric below)
+153|%d min ago
+154|%d s ago
+155|Export CSV
+156|Exported to %s
+157|Export failed
+158|Export image
+159|‹ Overview
+160|Last 60 seconds
+161|Last 10 minutes
+162|Export PNG
+163|Resume
+164|Pause
+165|Average
+166|Max
+167|All fields
+168|Model
+169|Vendor
+170|Driver
+171|CUDA (driver support)
+172|Compute capability
+173|PCI address
+174|VBIOS version
+175|DRM device
+176|free
+177|GTT (system memory)
+178|Encoder usage
+179|Decoder usage
+180|Fan speed
+181|Power limit
+182|Graphics clock limit
+183|SM clock
+184|Memory clock
+185|Memory clock limit
+186|PCIe throughput
+187|Enabled
+188|Disabled
+189|Uncorrectable ECC errors
+190|None
+191|Note
+192|MIG instances
+193|Processes using this GPU
+194|No process is using this GPU
+195|Cancel
+196|Quit %s (PID %d)?\n\nThe program receives a quit request (SIGTERM) and can save its data before leaving.
+197|Force quit %s (PID %d)?\n\nThis stops it immediately (SIGKILL); unsaved data will be lost.
+198|Quit
+199|Force quit
+200|Please confirm once more: force quitting may lose data. Are you sure?
+201|Yes, force quit
+202|Sent
+203|This process belongs to someone else (or the system). Administrator permission is needed and it will only be ended after you authenticate. Continue?
+204|Use administrator permission
+205|Sent (waiting for administrator authentication)
+206|Processes that are using a GPU (NVIDIA from the driver, AMD/Intel from /proc fdinfo)
+207|Showing only
+208|Read with administrator permission (PID, name and video memory only)
+209|Waiting for authentication…
+210|View with administrator permission
+211|Share
+212|Copy PID
+213|Copy command line
+214|Quit process…
+215|Force quit…
+216|View in System Monitor
+217|View its container
+218|Clear filter
+219|Show only this process
+220|No matching process
+221|No process is using a GPU right now
+222|Administrator view (PID, name and video memory only)
+223|Loaded now: %d models (video memory usage unknown)
+224|Ollama: running
+225|Ollama: service started but not responding
+226|Ollama: installed, not running
+227|No Ollama service detected; only this machine is checked (127.0.0.1 and UNIX sockets), the network is never scanned
+228|Detecting…
+229|On GPU
+230|Resident
+231|Unloads in %ld min
+232|Unloads in %ld s
+233|Unload
+234|Unload %s?\n\nThis asks Ollama to remove it from video memory (keep_alive=0); the model files are not deleted.
+235|Unloaded
+236|Copy path
+237|Copy name
+238|Show in file manager
+239|Installed (not loaded): %d
+240|No installed models found (Ollama, Hugging Face, .gguf folders, LM Studio)
+241|The estimate is rough: model size plus about 10%  and 512 MiB of KV cache headroom, compared with the video memory currently free; the real need also depends on context length and batch size.
+242|Everything is read-only: only file names and sizes are read, never model contents, and models are never loaded or deleted. Detection only talks to this machine (127.0.0.1 and UNIX sockets) with a 1 second timeout.
+243|Copy commands
+244|The NVIDIA driver has no problem, or this computer has no NVIDIA GPU. Below are check commands for when you need them.
+245|This computer
+246|Official install methods per distribution
+247|Secure Boot: %s
+248|On
+249|Off
+250|Check commands (text only, never run automatically)
+251|The NVIDIA proprietary driver is not free software: Pomelo does not bundle, package or download it and never installs it automatically; whether to install it is up to you. The commands are for copying only and are never run by this program.
+252|Sampling
+253|Sampling interval
+254|Auto: try NVML first (efficient), use nvidia-smi if it is missing or fails
+255|Auto
+256|NVML only
+257|nvidia-smi only
+258|Alert thresholds
+259|Temperature: attention (orange)
+260|Temperature: critical (red)
+261|Video memory: attention (orange)
+262|Video memory: critical (red)
+263|Items to alert on
+264|Notifications
+265|Notify with a desktop notification on alerts
+266|The same alert is notified once per 30 minutes; checked only while the window is open
+267|Also check periodically while the window is closed (optional)
+268|Scan common local AI service ports
+269|8000, 8080, 1234, 5000, 7860; by default only Ollama and ports of known processes are queried
+270|Allow managing Ollama models
+271|The "Unload" button only appears when this is on (with confirmation; deleting is never offered)
+272|Extra model folders
+273|Separate several with a colon
+274|This program is entirely read-only: it never changes fan speed, power limit or clocks, and all data stays on this machine and is never uploaded.
+275|No GPU detected.
+276|If this is a virtual machine it may not provide a GPU; on a physical machine make sure the card is seated and check lspci | grep -i vga.
+277|Using the open-source nouveau driver: full usage information is not available and performance is lower.
+278|Detected %s, but the NVIDIA driver is not installed yet (the driver comes with nvidia-smi).
+279|Possible causes:
+280|The NVIDIA driver is not installed
+281|Using the open-source nouveau driver (no full usage information)
+282|DKMS did not rebuild the driver module after a kernel update
+283|Secure Boot blocks the unsigned kernel module
+284|The NVIDIA proprietary driver is not free software; Pomelo does not bundle, download or automatically install it, and whether to install it is up to you. Below are the official install methods per distribution, listed only as commands for you to copy; nothing is run automatically.
+285|A restart is needed after installing.
+286|or pick a version
+287|version
+288|Ubuntu official repository (restricted)
+289|First enable contrib / non-free / non-free-firmware in the software sources
+290|Debian non-free repository (must be enabled first)
+291|RPM Fusion is a third-party repository
+292|RPM Fusion nonfree (third-party repository)
+293|NVIDIA's official CUDA repository (third-party repository; ELRepo's kmod-nvidia also works)
+294|NVIDIA's official CUDA repository or ELRepo (third-party repository)
+295|Please follow your distribution's official documentation to install the NVIDIA driver
+296|Secure Boot is on: the installer asks you to set a password; on the next restart choose "Enroll MOK" on the blue screen and enter that password so the driver module can load.
+297|Detected %s and nvidia-smi (%s), but it cannot communicate with the driver.
+298|nvidia-smi (%s) is installed but cannot communicate with the driver; no NVIDIA GPU was found among this computer's PCI devices, so these may be leftover driver packages.
+299|Message from nvidia-smi:
+300|The driver module is not loaded (try restarting first)
+301|Secure Boot blocks the unsigned kernel module (MOK enrollment needed)
+302|Driver and kernel or library versions differ (not restarted since upgrading)
+303|The open-source nouveau driver conflicts with the proprietary one
+304|Secure Boot is on; most likely the module is unsigned or the MOK is not enrolled.
+305|Service not responding, determined from the command line
+306|Determined from the process name, no model file found
+307|Folder
+308|NVML_ERROR_DRIVER_NOT_LOADED: the NVIDIA driver is not loaded
+309|NVML_ERROR_LIB_RM_VERSION_MISMATCH: driver and library versions differ (usually not restarted since upgrading)
+310|NVML initialization failed
+311|libnvidia-ml.so.1 not found
+312|The library lacks nvmlInit
+313|Too many GPUs
+314|This process cannot be ended
+315|No permission (processes of other users need administrator permission)
+316|The process no longer exists
+317|nvidia-smi not found
+318|nvidia-smi returned no GPU data
+319|nvidia-smi timed out (no response)
+320|nvidia-smi was killed
+321|Hardware thermal slowdown
+322|Software thermal slowdown
+323|Power brake slowdown
+324|Hardware slowdown
+325|Application clocks setting
+326|Sync boost
+327|Display clock setting
+328|GPU
+329|GPU usage, video memory, temperature and AI models
+330|Open GPU Monitor
+331|%s: video memory %.0f%% used
+332|%s: GPU usage %.0f%%
+333|GPU temperature %.0f °C
+334|%s: the driver reports slowdown due to %s
+335|overheating
+336|The GPU's video memory is almost full (%2$.0f%% used)
+337|When video memory runs low, programs that use the GPU (the screen, games, AI models) get slow or crash. Open GPU Monitor to see which programs or AI models use it and close what you do not need.
+338|Open GPU Monitor
+339|The GPU is at full load (usage %2$.0f%%)
+340|A program is using the GPU fully, so the screen and other GPU programs may slow down. Open GPU Monitor to see which program it is.
+341|The GPU slowed down because of overheating or the power limit
+342|The GPU lowers its clocks to cool down or to limit power, so compute and graphics performance drop noticeably. Check cooling (dust, fans, airflow); the power limit is set by the driver or settings.

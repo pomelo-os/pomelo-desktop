@@ -1,0 +1,1 @@
+{"ok":true,"active":1,"configured":1,"conf":"on=1\nlevel=1\ninvalid=1\nbadflags=1\nsyn_on=1\nsyn_rate=50\nsyn_burst=100\nicmp_on=1\nicmp_rate=5\nconn_on=1\nconn_max=100\nconn_ports=\nnewrate_on=0\nnewrate=0\nab_on=1\nab_ports=22\nab_count=6\nab_window=60\nab_ban=3600\nab_escalate=1\nscan_on=1\nscan_rate=120\nexempt_private=1\nspoof_on=1\nlog_on=1\nv6=1\n"}

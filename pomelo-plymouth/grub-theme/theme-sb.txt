@@ -1,0 +1,53 @@
+# Pomelo 的 GRUB 主題（Secure Boot 版）：Ubuntu 簽章的 GRUB 在 Secure Boot 時只肯載入它內建的字型（GNU Unifont 16），
+# 我們的字型載入失敗時改用這份：版面跟 theme.txt 一樣，只是項目、膠囊、圖示配合 16 點的字縮小。
+# 以下是 theme.txt 的說明：
+# Pomelo 的 GRUB 主題：雙系統的開機選單、安裝光碟的開機選單。
+# 背景跟開機畫面、登入畫面同一張漸層，左邊小柚；右邊半透明的選單，選到的那一項是白色膠囊；
+# 倒數用進度條、按鍵提示用圖（↑ ↓ Enter），畫面上不放文字，什麼語言都看得懂（GRUB 要顯示中文得載入整套中日韓字型，開機會變慢）。
+# 版面以 1920×1080 設計，位置都用百分比；圖由 mkassets --grub 產生（圖示在 icons/<class>.png），字型由 grub-mkfont 產生（只有英文字母和箭頭）。
+# 注意：選到時的白色膠囊只有 select_w／c／e 三塊、高度＝item_height（56）。GRUB 會把選到的那一項的文字往下推「上邊框」那麼多，
+# 有 n／s 那幾塊的話選到的字會跟其他行對不齊。
+title-text: ""
+desktop-image: "background.png"
+desktop-image-scale-method: "crop"
+desktop-color: "#5b6bb3"
+terminal-font: "GNU Unifont Regular 16"
+
++ boot_menu {
+	left = 47%
+	top = 28%
+	width = 47%
+	height = 48%
+	menu_pixmap_style = "menu_*.png"
+	item_font = "GNU Unifont Regular 16"
+	item_color = "#ffffff"
+	selected_item_font = "GNU Unifont Regular 16"
+	selected_item_color = "#1d1d1f"
+	selected_item_pixmap_style = "selsb_*.png"
+	icon_width = 26
+	icon_height = 26
+	item_icon_space = 12
+	item_height = 40
+	item_padding = 12
+	item_spacing = 8
+	scrollbar = false
+}
+
++ progress_bar {
+	id = "__timeout__"
+	left = 52%
+	top = 80%
+	width = 37%
+	height = 8
+	show_text = false
+	bar_style = "bar_*.png"
+	highlight_style = "hl_*.png"
+}
+
++ image {
+	left = 70%-150
+	top = 84%
+	width = 300
+	height = 48
+	file = "keys.png"
+}

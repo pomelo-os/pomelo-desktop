@@ -101,12 +101,46 @@ void pm_rgba(cairo_t *cr, unsigned int c, double a);
 void pm_rrect(cairo_t *cr, double x, double y, double w, double h, double rt, double rb);
 void pm_font(cairo_t *cr, double size, int bold);
 double pm_textw(cairo_t *cr, const char *s);
-/* 文字繪製與量測的字型後援（泰文：Noto Sans CJK 沒有泰文字形，cairo 的 toy API 又不會自己換字型；見 textfb.c）。
- * 含有泰文的字串會自動換用泰文字型畫，其他字串照舊；程式照常呼叫 cairo_show_text／cairo_text_extents 即可。 */
+/* 文字排版（shape.c）：字串含阿拉伯文、希伯來文、天城文、孟加拉文、泰文等需要排版的文字時，自動走
+ * FriBidi（雙向）＋HarfBuzz（連寫、連字、疊字符號）＋字型後援；其他字串（拉丁、中日韓…）照舊走 cairo。
+ * 程式照常呼叫 cairo_show_text／cairo_text_extents 即可（下面的巨集轉過來）；文字照視覺順序從目前點往右畫。 */
 void pm_show_text(cairo_t *cr, const char *s);
 void pm_text_extents(cairo_t *cr, const char *s, cairo_text_extents_t *e);
+/* 字串需要完整排版嗎（含需要排版的文字） */
+int pm_text_complex(const char *s);
+/* 介面是不是由右到左（ar、he、fa、ur…，或環境變數 POMELO_FORCE_RTL=1）；pm_set_rtl 可在執行中改 */
+int pm_is_rtl(void);
+int pm_arabic_digits(void);   /* 阿拉伯文介面顯示東阿拉伯數字（設定 language.arabic_digits 或 POMELO_ARABIC_INDIC_DIGITS=1） */
+void pm_set_rtl(int on);
+/* 編輯器／輸入框用的索引（位元組位移 idx 都在字元邊界；x 相對文字起點）：
+ * pm_text_caret_x＝邊界的 x 座標（連字中間平均分配；由右到左的字元，邊界在字的右側）；
+ * pm_text_index_at＝x 最接近的邊界；pm_text_move＝視覺上往左（dir<0）或往右（dir>0）一格；
+ * pm_text_is_rtl_at＝這個字元是不是由右到左 */
+double pm_text_caret_x(cairo_t *cr, const char *s, size_t idx);
+size_t pm_text_index_at(cairo_t *cr, const char *s, double x);
+size_t pm_text_move(cairo_t *cr, const char *s, size_t idx, int dir);
+int pm_text_is_rtl_at(cairo_t *cr, const char *s, size_t idx);
+/* 鏡射：座標系左右翻轉時（整個視窗鏡射），pm_show_text 會把字翻回來（版面鏡射、字不翻）；
+ * 圖片要自己用 pm_unmirror_begin 翻回來（回傳 1 要 cairo_save 在前、cairo_restore 在後，圖畫在 x＝0）；
+ * pm_icon_mirrors＝RTL 時這個圖示（依名稱）要不要左右翻（方向性圖示） */
+int pm_ctm_mirrored(cairo_t *cr);
+int pm_unmirror_begin(cairo_t *cr, double x, double w);
+int pm_icon_mirrors(const char *name);
+int pm_rtl_begin(cairo_t *cr, double w);
+double pm_rtl_x(double w, double x);
+void pm_set_source_surface(cairo_t *cr, cairo_surface_t *s, double x, double y);
+/* 編輯器內文用：pm_text_set_base(3)＝段落基本方向看第一個強方向字元（不跟介面方向），1＝LTR，2＝RTL，0＝恢復（跟介面）；
+ * pm_text_has_rtl／pm_text_para_rtl 看一段文字有沒有由右到左的字元、段落方向；pm_text_char_box＝一個字元在畫面上的範圍 */
+void pm_text_set_base(int mode);
+int pm_text_has_rtl(const char *s, size_t n);
+int pm_text_para_rtl(const char *s, size_t n);
+int pm_text_char_box(cairo_t *cr, const char *s, size_t idx, double *l, double *r);
+int pm_text_glyph_ids(cairo_t *cr, const char *s, unsigned long *out, int max);   /* 測試用 */
 #ifndef POMELO_NO_TEXT_FALLBACK
 #define cairo_show_text(cr, s) pm_show_text((cr), (s))
+#ifndef POMELO_NO_SURFACE_REDIRECT
+#define cairo_set_source_surface(cr, s, x, y) pm_set_source_surface((cr), (s), (x), (y))
+#endif
 #define cairo_text_extents(cr, s, e) pm_text_extents((cr), (s), (e))
 #endif
 void pm_ellipsize(cairo_t *cr, const char *s, double maxw, char *out, size_t n);

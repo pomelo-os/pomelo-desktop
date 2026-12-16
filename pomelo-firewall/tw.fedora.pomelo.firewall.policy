@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- 防火牆管理員的特權輔助程式：經過 pkexec 執行 /usr/libexec/pomelo/pomelo-firewall-helper。
+     helper 只接受固定的子命令與已驗證的結構化參數，不接受任意 iptables 指令；每次寫回前自動備份，30 秒內沒有確認就還原。
+     圖形介面啟動時只授權一次（helper serve），授權在 auth_admin_keep 的時效內（約 5 分鐘）不會再問。 -->
+<policyconfig>
+  <vendor>Pomelo</vendor>
+  <vendor_url>https://fedora.tw</vendor_url>
+  <action id="tw.fedora.pomelo.firewall-helper">
+    <description>Read and change the iptables firewall rules</description>
+    <description xml:lang="zh_TW">讀取與修改 iptables 防火牆規則</description>
+    <description xml:lang="zh_CN">读取与修改 iptables 防火墙规则</description>
+    <message>Firewall Manager needs administrator permission to read and change the system's iptables rules (it backs up first and reverts automatically if you do not confirm).</message>
+    <message xml:lang="zh_TW">防火牆管理員需要管理員權限，才能讀取與修改系統的 iptables 規則（修改前會先備份，沒有確認就會自動還原）。</message>
+    <message xml:lang="zh_CN">防火墙管理员需要管理员权限，才能读取与修改系统的 iptables 规则（修改前会先备份，没有确认就会自动还原）。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/pomelo/pomelo-firewall-helper</annotate>
+  </action>
+</policyconfig>

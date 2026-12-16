@@ -1,0 +1,1189 @@
+# pomelo-netscan Vietnamese translation (original	translation)
+設備與服務	Thiết bị và dịch vụ
+加密與憑證	Mã hóa và chứng chỉ
+無線網路	Mạng không dây
+網路設計與分段	Thiết kế và phân đoạn mạng
+管理介面與預設設定	Quản trị và cấu hình mặc định
+衝突與異常	Xung đột và bất thường
+封包行為	Hành vi gói tin
+評分方法：\n1. 每個發現項目依嚴重度有基本扣分：注意 3、警告 8、問題 18、嚴重 30（資訊 0），再乘以可信度（例如可信度 60% 就只扣 60%）。\n2. 每一類從 100 分開始，各項以連乘方式扣分（分數 = 100 × Π(1 − 扣分/100)），所以多個問題不會扣成負數。\n3. 防止「很多小事壓過一件大事」：每一類中，注意級合計最多扣 10 分、警告級合計最多扣 25 分；問題與嚴重級不設上限。\n4. 總分 = 各類分數依權重平均（設備與服務 20、加密與憑證 15、無線 10、設計與分段 15、管理與預設 15、衝突與異常 15、封包行為 10）；沒有資料的類別（例如沒有無線網卡、沒有監聽封包）不計入並重新分配權重。\n5. 上限：有任何「嚴重」項目，總分最高 59（F）；有任何「問題」項目，最高 79（B 以下）；有 3 個以上「警告」項目，最高 89（A 以下）。\n6. 等級：A ≥ 90、B ≥ 80、C ≥ 70、D ≥ 60、F < 60。被忽略（寫了理由）的項目不計分，但報告會列出。\n7. 這是被動與標準握手式的盤點，不等於滲透測試或合規稽核。	Cách tính điểm:\n1. Mỗi phát hiện bị trừ điểm cơ bản theo mức độ: lưu ý 3, cảnh báo 8, vấn đề 18, nghiêm trọng 30 (thông tin 0), nhân với độ tin cậy (độ tin cậy 60 phần trăm thì chỉ trừ 60 phần trăm).\n2. Mỗi nhóm bắt đầu từ 100 điểm; các mức trừ được nhân liên tiếp (điểm = 100 × Π(1 − điểm trừ/100)) nên nhiều vấn đề cũng không làm điểm xuống dưới 0.\n3. Để "nhiều việc nhỏ" không lấn át một việc lớn: trong mỗi nhóm, mục lưu ý tổng cộng trừ tối đa 10 điểm và mục cảnh báo tối đa 25 điểm; mục vấn đề và nghiêm trọng không bị giới hạn.\n4. Điểm tổng = trung bình có trọng số của các nhóm (thiết bị và dịch vụ 20, mã hóa và chứng chỉ 15, không dây 10, thiết kế và phân đoạn 15, quản trị và mặc định 15, xung đột và bất thường 15, hành vi gói tin 10); nhóm không có dữ liệu (ví dụ không có card không dây, không theo dõi gói tin) được bỏ qua và trọng số được chia lại.\n5. Mức trần: có bất kỳ mục nghiêm trọng nào thì điểm tổng tối đa 59 (F); có mục vấn đề thì tối đa 79 (dưới B); từ 3 cảnh báo trở lên thì tối đa 89 (dưới A).\n6. Xếp hạng: A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, F < 60. Mục bị bỏ qua (có ghi lý do) không tính điểm nhưng vẫn được liệt kê trong báo cáo.\n7. Đây là bản kiểm kê thụ động, dùng bắt tay chuẩn; không phải kiểm thử xâm nhập hay kiểm toán tuân thủ.
+整體 %c（%d 分）：有 %d 個嚴重問題需要立刻處理	Tổng thể %c (%d): có %d vấn đề nghiêm trọng cần xử lý ngay
+整體 %c（%d 分）：有 %d 個高風險項目需要處理	Tổng thể %c (%d): có %d mục rủi ro cao cần xử lý
+整體 %c（%d 分）：有 %d 件需要注意	Tổng thể %c (%d): có %d mục cần chú ý
+整體 %c（%d 分）：沒有發現需要處理的問題	Tổng thể %c (%d): không có mục nào cần xử lý
+非常舊（2000 年代）	Rất cũ (thập niên 2000)
+已終止支援，有已知漏洞	Đã hết hỗ trợ, có lỗ hổng đã biết
+已終止支援	Đã hết hỗ trợ
+已終止支援（Ubuntu 16.04 有套件修補，仍建議升級）	Đã hết hỗ trợ (Ubuntu 16.04 có vá gói, vẫn nên nâng cấp)
+SSHv1 有根本性弱點，請停用	SSHv1 có điểm yếu cơ bản, hãy tắt nó
+可能過舊	Có thể đã lỗi thời
+2020-01 終止支援	Hết hỗ trợ từ 2020-01
+2014 終止支援	Hết hỗ trợ từ 2014
+2015 終止支援	Hết hỗ trợ từ 2015
+Windows 8 於 2016、Server 2012 於 2023-10 終止支援	Windows 8 hết hỗ trợ năm 2016, Server 2012 hết hỗ trợ 2023-10
+2023 年起終止支援	Hết hỗ trợ từ 2023
+2017 終止服務	Hết bảo trì từ 2017
+Windows 10 1607 已終止；Server 2016 延伸支援至 2027	Windows 10 1607 đã hết hỗ trợ; Server 2016 hỗ trợ mở rộng đến 2027
+Windows Server 2003，已終止支援	Windows Server 2003, đã hết hỗ trợ
+Windows Server 2008／R2，已終止支援	Windows Server 2008 / R2, đã hết hỗ trợ
+Windows Server 2012／R2，已終止支援	Windows Server 2012 / R2, đã hết hỗ trợ
+早已終止支援	Đã hết hỗ trợ từ lâu
+2017 終止支援	Hết hỗ trợ từ 2017
+非常舊	Rất cũ
+2018 終止支援	Hết hỗ trợ từ 2018
+2019 終止支援	Hết hỗ trợ từ 2019
+2020 終止支援	Hết hỗ trợ từ 2020
+2021 終止支援	Hết hỗ trợ từ 2021
+早已無人維護（攝影機韌體常見）	Nhiều năm không được bảo trì (thường gặp ở firmware camera)
+舊版有嚴重漏洞，嵌入式韌體常見，請確認韌體是否更新	Phiên bản cũ có lỗ hổng nghiêm trọng, thường gặp ở firmware nhúng; hãy kiểm tra firmware đã được cập nhật chưa
+明文 FTP；可能是舊版 Windows	FTP không mã hóa; có thể là Windows đời cũ
+終止支援	Hết hỗ trợ
+已終止支援（部分廠商韌體仍用）	Đã hết hỗ trợ (một số firmware của hãng vẫn dùng)
+可能已終止支援	Có thể đã hết hỗ trợ
+%s 可能使用過舊或已終止支援的軟體：%s	%s có thể đang chạy phần mềm lỗi thời hoặc đã hết hỗ trợ: %s
+從服務回報的版本字串看，這台設備有 %d 項軟體可能過舊：\n%s\n這是依 banner／標頭推斷的「可能過舊」，不代表一定有漏洞，也可能是廠商已回補安全修補但沒改版本號。	Dựa vào chuỗi phiên bản mà các dịch vụ báo về, thiết bị này có %d phần mềm có thể đã lỗi thời:\n%s\nĐây là kết luận "có thể lỗi thời" suy ra từ banner và header. Điều đó không có nghĩa chắc chắn có lỗ hổng; nhà sản xuất có thể đã backport bản vá mà không đổi số phiên bản.
+確認實際版本並規劃升級；無法升級的設備請隔離到獨立網段並限制連線。	Hãy kiểm tra phiên bản thực tế và lên kế hoạch nâng cấp; thiết bị không nâng cấp được nên được tách sang đoạn mạng riêng và hạn chế truy cập.
+banner 版本	phiên bản banner
+；有發行版標記，修補可能已回移	; có dấu hiệu của bản phân phối, bản vá có thể đã được backport
+；條件：	; điều kiện: 
+%s：依 banner 版本推斷，可能受影響於 %d 項已公開弱點（未驗證）	%s: có thể bị ảnh hưởng bởi %d lỗ hổng đã công bố, suy ra từ phiên bản banner (chưa xác minh)
+可能受影響（依 banner 版本推斷，未驗證）：%s。\n這是用服務 banner 裡的版本字串，對照一份手工整理的公開 CVE 表推斷出來的，沒有送任何攻擊封包、也沒有驗證漏洞真的存在。Ubuntu、Debian、RHEL 等發行版常把修補回移到舊版號（版本字串不變但已修補），所以可能是誤判；信心 %d%%。	Có thể bị ảnh hưởng (suy ra từ phiên bản banner, chưa xác minh): %s.\nKết quả này được suy ra bằng cách so chuỗi phiên bản trong banner dịch vụ với một bảng CVE công khai được tổng hợp thủ công. Không có gói tấn công nào được gửi và lỗ hổng chưa được xác minh là có thật. Các bản phân phối như Ubuntu, Debian, RHEL thường backport bản vá vào số phiên bản cũ (chuỗi phiên bản giữ nguyên nhưng đã được vá), nên đây có thể là báo động giả; độ tin cậy %d%%.
+先到設備或發行版的安全公告查這個 CVE 在你的實際版本是否已修補（例如 apt changelog、rpm -q --changelog、廠商公告）；確認受影響再升級，不需要的服務請關閉。確認沒問題可按「不再提示」。	Trước tiên hãy xem thông báo bảo mật của thiết bị hoặc bản phân phối để biết CVE này đã được vá trong phiên bản thực tế của bạn chưa (ví dụ apt changelog, rpm -q --changelog hoặc thông báo của nhà sản xuất). Chỉ nâng cấp sau khi xác nhận bị ảnh hưởng, và hãy tắt các dịch vụ không cần. Nếu hóa ra không sao, hãy bấm "Không nhắc lại".
+%d 台設備的管理網頁只有明文 HTTP（沒有 HTTPS）	%d thiết bị có trang quản trị web chỉ dùng HTTP thuần (không có HTTPS)
+這些網路設備或 IoT 的管理頁面沒有加密，在同一網段的人可以看到登入時送出的密碼。	Trang quản trị của các thiết bị mạng hoặc IoT này không được mã hóa; ai cùng đoạn mạng cũng có thể thấy mật khẩu gửi đi khi đăng nhập.
+在設備設定中啟用 HTTPS 並關閉 HTTP；舊設備若不支援，請限制只有管理員電腦能連到它。	Bật HTTPS trong cài đặt thiết bị và tắt HTTP; nếu thiết bị cũ không hỗ trợ, chỉ cho máy của quản trị viên truy cập.
+%d 台設備開放 Telnet（明文遠端登入）	%d thiết bị mở Telnet (đăng nhập từ xa không mã hóa)
+Telnet 以明文傳送帳號密碼，任何人在網路上都看得到；攝影機與路由器的 Telnet 常是入侵入口。	Telnet gửi tên người dùng và mật khẩu dạng văn bản thuần cho bất kỳ ai trên mạng xem được; Telnet trên camera và router là lối xâm nhập phổ biến.
+關閉 Telnet，改用 SSH；不能關的設備請隔離。	Tắt Telnet và dùng SSH; hãy cô lập các thiết bị không tắt được.
+%d 台設備開放 FTP（明文）	%d thiết bị mở FTP (không mã hóa)
+FTP 明文傳送帳號與檔案內容。	FTP gửi tài khoản và nội dung tệp dạng văn bản thuần.
+改用 SFTP／FTPS，或關閉。	Dùng SFTP/FTPS hoặc tắt nó đi.
+%d 台設備的信箱服務可能沒有加密（POP3／IMAP）	%d thiết bị có thể cung cấp thư không mã hóa (POP3/IMAP)
+有開 110／143 卻沒開對應的加密埠 995／993。	Cổng 110/143 đang mở nhưng không có cổng mã hóa tương ứng 995/993.
+啟用 TLS 並關閉明文埠。	Bật TLS và đóng các cổng không mã hóa.
+%d 台設備回應 SNMP v1/v2c（明文團體字串）	%d thiết bị trả lời SNMP v1/v2c (community string không mã hóa)
+SNMP v1/v2c 的團體字串以明文傳送。本工具只用你輸入的字串讀取，不會嘗試預設字串，所以無法判斷是否為預設值。	Community string của SNMP v1/v2c được truyền dạng văn bản thuần. Công cụ này chỉ đọc bằng chuỗi bạn nhập và không bao giờ thử chuỗi mặc định, nên không thể biết đó có phải giá trị mặc định hay không.
+改用 SNMP v3；必須用 v2c 時請把團體字串改成難猜的值，並限制只有管理主機能查詢。	Dùng SNMP v3; nếu bắt buộc dùng v2c, hãy đổi community string thành giá trị khó đoán và chỉ cho máy quản trị truy vấn.
+%d 台設備的 TLS 憑證已過期	%d thiết bị có chứng chỉ TLS đã hết hạn
+憑證過期會讓瀏覽器警告，使用者養成忽略警告的習慣，就看不出真正的攔截。	Chứng chỉ hết hạn khiến trình duyệt cảnh báo, và người dùng quen bỏ qua cảnh báo sẽ không nhận ra một vụ nghe lén thật sự.
+更新憑證（或用自己的內部 CA 簽發）。	Gia hạn chứng chỉ (hoặc cấp chứng chỉ từ CA nội bộ của bạn).
+%d 台設備的 TLS 憑證 30 天內到期	%d thiết bị có chứng chỉ TLS sẽ hết hạn trong 30 ngày
+在到期前更新憑證。	Hãy gia hạn chứng chỉ trước khi hết hạn.
+快到期的憑證常被忘記。	Chứng chỉ sắp hết hạn thường bị quên.
+%d 台設備使用自簽憑證（提示）	%d thiết bị dùng chứng chỉ tự ký (gợi ý)
+自簽憑證在 IoT、攝影機、路由器很常見，不一定是問題；但使用者無法確認自己連到的是真的設備。	Chứng chỉ tự ký rất phổ biến trên IoT, camera và router, không nhất thiết là vấn đề; nhưng người dùng không thể chắc mình đang kết nối với đúng thiết bị.
+重要設備可改用內部 CA 簽發的憑證。	Với thiết bị quan trọng, hãy dùng chứng chỉ do CA nội bộ cấp.
+%d 台設備的憑證金鑰太短（RSA < 2048 位元）	%d thiết bị có khóa chứng chỉ quá ngắn (RSA < 2048 bit)
+RSA 1024 位元以下已被認為不安全。	Khóa RSA từ 1024 bit trở xuống bị coi là không an toàn.
+重新產生 2048 位元以上的金鑰與憑證。	Tạo khóa và chứng chỉ mới từ 2048 bit trở lên.
+%d 台設備的憑證使用 SHA-1／MD5 簽章	%d thiết bị có chứng chỉ ký bằng SHA-1/MD5
+SHA-1 簽章已不被瀏覽器信任。	Chữ ký SHA-1 không còn được trình duyệt tin cậy.
+重新簽發使用 SHA-256 的憑證。	Cấp lại chứng chỉ dùng SHA-256.
+%d 台設備仍接受 TLS 1.0／1.1	%d thiết bị vẫn chấp nhận TLS 1.0/1.1
+這是進階探測（只送一個 ClientHello）得到的結果：舊版 TLS 有已知弱點。	Kết quả này đến từ thăm dò nâng cao (chỉ gửi một ClientHello): các phiên bản TLS cũ có điểm yếu đã biết.
+在設備設定中把最低 TLS 版本設為 1.2。	Đặt phiên bản TLS tối thiểu là 1.2 trong cài đặt thiết bị.
+%d 台閘道公開 UPnP（IGD）描述	%d cổng kết nối (gateway) công khai mô tả UPnP (IGD)
+UPnP 讓區網內的程式可以自己在路由器上開放連入埠，惡意軟體也能用。這裡只讀取描述，沒有測試是否真的開放給外部。	UPnP cho phép các chương trình trong mạng LAN tự mở cổng đi vào trên router, và phần mềm độc hại cũng làm được như vậy. Công cụ chỉ đọc phần mô tả, không kiểm tra xem cổng có thật sự mở ra bên ngoài hay không.
+不需要時在路由器關閉 UPnP。	Nếu không cần, hãy tắt UPnP trên router.
+%d 台設備的管理頁像是預設或登入頁	%d thiết bị có trang quản trị giống trang mặc định hoặc trang đăng nhập
+只讀網頁標題，不嘗試登入。預設或通用的登入頁常表示設備還在用出廠設定。	Chỉ đọc tiêu đề trang, không thử đăng nhập. Trang đăng nhập mặc định hoặc chung chung thường cho thấy thiết bị vẫn dùng cài đặt gốc.
+確認管理密碼已更改，並限制管理介面只能從管理網段連。	Hãy chắc chắn mật khẩu quản trị đã được đổi và chỉ cho phép quản trị từ mạng quản trị.
+IoT／攝影機／印表機與伺服器、電腦在同一個網段（建議分段）	IoT / camera / máy in dùng chung đoạn mạng với máy chủ và máy tính (nên phân đoạn)
+網段 %s/24 同時有 %d 台伺服器／NAS、%d 台電腦與 %d 台 IoT／攝影機／印表機。IoT 設備通常更新少、較易被入侵，被攻陷後可以直接連到伺服器與電腦。這是從設備類別分布推論的。	Mạng %s/24 có %d máy chủ/NAS, %d máy tính và %d thiết bị IoT/camera/máy in. Thiết bị IoT thường ít được cập nhật và dễ bị xâm nhập hơn; khi bị chiếm quyền, chúng có thể truy cập thẳng máy chủ và máy tính. Kết luận này suy ra từ sự phân bố loại thiết bị.
+把 IoT／攝影機放到獨立 VLAN，並用防火牆只允許它們連到需要的伺服器。	Đặt IoT/camera vào VLAN riêng và dùng tường lửa chỉ cho phép chúng truy cập các máy chủ cần thiết.
+有線網路上出現消費級路由器／分享器（可能是未管理的設備）	Một router/bộ chia mạng dân dụng xuất hiện trên mạng có dây (có thể là thiết bị không được quản lý)
+消費級分享器常被員工自己接進網路，可能開出第二個 DHCP 或無線網路，繞過公司的管理與防火牆。這是由 MAC 廠商與設備類型推論的。	Router dân dụng thường do nhân viên tự cắm vào mạng; chúng có thể mở DHCP hoặc mạng Wi-Fi thứ hai và vượt qua sự quản lý cũng như tường lửa của công ty. Kết luận này suy ra từ nhà sản xuất MAC và loại thiết bị.
+確認它是誰接的、有沒有開 DHCP／無線；沒有核准就移除，或改成 AP 模式。	Tìm ai đã cắm nó và DHCP/Wi-Fi có đang bật không; nếu chưa được duyệt hãy gỡ bỏ, hoặc chuyển sang chế độ AP.
+網段只有一台 DHCP 伺服器，而且不是預設閘道	Đoạn mạng chỉ có một máy chủ DHCP và nó không phải cổng mặc định
+唯一回應 Offer 的 DHCP 是 %s，不是閘道 %s。若這是你預期的獨立 DHCP 伺服器就沒問題；若它是不明設備，單點故障或被替換都會影響全網段。	Máy chủ DHCP duy nhất trả lời là %s, không phải cổng %s. Nếu đó đúng là máy chủ DHCP riêng bạn dự kiến thì không sao; nếu là thiết bị lạ, sự cố điểm đơn hoặc việc bị thay thế sẽ ảnh hưởng toàn đoạn mạng.
+確認這台 DHCP 的身分，重要網段建議有備援。	Xác nhận máy chủ DHCP này là thiết bị nào; các đoạn mạng quan trọng nên có dự phòng.
+開放的無線網路（沒有加密）：%s	Mạng không dây mở (không mã hóa): %s
+（隱藏）	(ẩn)
+附近的基地台 %s（%s）沒有任何加密，連上它的設備流量可被旁人讀取。這是本機無線網卡被動看到的廣播，訊號 %d%%。若是訪客網路，請確認它與內部網路隔離。	Điểm truy cập lân cận %s (%s) hoàn toàn không mã hóa; lưu lượng của các thiết bị kết nối vào nó có thể bị người khác đọc. Đây là gói quảng bá mà card không dây của máy này nhìn thấy một cách thụ động, tín hiệu %d%%. Nếu là mạng khách, hãy chắc chắn nó được cô lập khỏi mạng nội bộ.
+啟用 WPA2／WPA3；訪客網路用 captive portal 並隔離。	Bật WPA2/WPA3; với mạng khách hãy dùng captive portal và cô lập.
+使用 WEP 的無線網路：%s	Mạng không dây dùng WEP: %s
+WEP 幾分鐘內就能被破解，等於沒有加密。	WEP có thể bị bẻ khóa trong vài phút; coi như không mã hóa.
+改用 WPA2／WPA3。	Dùng WPA2/WPA3.
+僅 WPA（TKIP）的無線網路：%s	Mạng không dây chỉ dùng WPA (TKIP): %s
+WPA1／TKIP 已被淘汰，有已知弱點。	WPA1/TKIP đã lỗi thời và có điểm yếu đã biết.
+改用 WPA2-AES 或 WPA3。	Dùng WPA2-AES hoặc WPA3.
+同名無線網路「%s」使用不同的加密方式（可能的偽造基地台）	Mạng không dây "%s" dùng các cài đặt mã hóa khác nhau (có thể là điểm truy cập giả mạo)
+看到同一個 SSID 有 %s（%s）與 %s（%s）兩種加密設定。可能是同一個網路的不同基地台設定不一致，也可能是有人架設同名的偽造基地台（evil twin）。	Cùng một SSID được thấy với %s (%s) và %s (%s), hai cài đặt mã hóa khác nhau. Có thể các điểm truy cập của cùng một mạng chỉ được cấu hình không đồng nhất, hoặc có người dựng điểm truy cập trùng tên (evil twin).
+對照你自己的基地台清單，確認每個 BSSID 都是你的；不認得的請找出它的位置。	Đối chiếu với danh sách điểm truy cập của bạn và chắc chắn mọi BSSID đều là của bạn; tìm vị trí của những cái bạn không nhận ra.
+網路設備在這個網段廣播 LLDP／CDP（設備資訊可被同網段看到）	Thiết bị mạng quảng bá LLDP/CDP trên đoạn mạng này (thông tin thiết bị lộ ra cho cả đoạn mạng)
+LLDP／CDP 會公布交換器的型號、軟體版本與埠名稱，對攻擊者很有用。	LLDP/CDP công bố kiểu máy, phiên bản phần mềm và tên cổng của switch, rất hữu ích cho kẻ tấn công.
+在連接使用者的埠上關閉 LLDP／CDP。	Tắt LLDP/CDP trên các cổng hướng tới người dùng.
+DHCP snooping／動態 ARP 檢測：無法從網路上直接判斷	DHCP snooping / kiểm tra ARP động: không thể xác định từ mạng
+這些是交換器上的防護，從一般電腦看不到。本工具無法判斷是否啟用。	Đây là các biện pháp bảo vệ trên switch và không thấy được từ máy tính thông thường. Công cụ này không thể biết chúng có được bật hay không.
+登入交換器查看：show ip dhcp snooping、show ip arp inspection（Cisco 類指令，其他廠牌請查對應設定）。	Đăng nhập vào switch và kiểm tra: show ip dhcp snooping, show ip arp inspection (lệnh kiểu Cisco; với hãng khác hãy tra lệnh tương đương).
+本機的 DNS 直接指向外部伺服器（沒有經過內部 DNS／閘道）	DNS của máy này trỏ thẳng tới máy chủ bên ngoài (không qua DNS nội bộ / cổng kết nối)
+本機從 DHCP 或手動設定拿到公共 DNS。若網路有內部 DNS 或過濾服務，這會繞過它們；若是被導向不明 DNS，可能是 DHCP 被竄改。	Máy này nhận DNS công cộng từ DHCP hoặc cài đặt thủ công. Nếu mạng có DNS nội bộ hoặc bộ lọc, cách này sẽ vượt qua chúng; nếu bị chuyển hướng tới DNS lạ, DHCP có thể đã bị can thiệp.
+確認這個 DNS 是你預期的。	Xác nhận DNS này đúng như bạn dự kiến.
+已併入埠政策違規（不重複計分）	Đã gộp vào vi phạm chính sách cổng (không tính hai lần)
+%s/24：已用 %d、靜態或範圍外 %d、DHCP 範圍內 %d、空閒 %d	%s/24: %d đã dùng, %d tĩnh hoặc ngoài dải, %d trong dải DHCP, %d còn trống
+（DHCP 範圍 %s）	 (dải DHCP %s)
+沒有資料（請先掃描）	Chưa có dữ liệu (hãy quét trước)
+位址檢查	Kiểm tra địa chỉ
+只能檢查私有網段內的位址	Chỉ kiểm tra được địa chỉ thuộc mạng riêng
+同網段檢查	Kiểm tra cùng đoạn mạng
+這個 IP 和本機在同一個網段，可以直接用 ARP 找到	IP này cùng đoạn mạng với máy này nên có thể tìm trực tiếp bằng ARP
+這個 IP 不在本機任何網卡的網段內：要經過閘道，請確認閘道設定；若設備本身的遮罩或網段設錯（例如 192.168.0.x 接到 192.168.1.x 網路）也會這樣	IP này không nằm trong đoạn mạng của card mạng nào trên máy này: nó đi qua cổng kết nối, hãy kiểm tra cài đặt cổng kết nối; cũng xảy ra khi mặt nạ hoặc đoạn mạng của chính thiết bị bị đặt sai (ví dụ thiết bị 192.168.0.x cắm vào mạng 192.168.1.x)
+閘道可達	Cổng kết nối truy cập được
+預設閘道 %s 有回應	Cổng kết nối mặc định %s đã trả lời
+預設閘道 %s 沒有回應（可能擋 ping，或閘道本身有問題）	Cổng kết nối mặc định %s không trả lời (có thể chặn ping, hoặc bản thân cổng có sự cố)
+本機沒有預設閘道	Máy này không có cổng kết nối mặc định
+ARP（二層）	ARP (lớp 2)
+找到 MAC 位址，設備在網路上而且回應 ARP	Tìm thấy địa chỉ MAC; thiết bị có trên mạng và trả lời ARP
+沒有 ARP 回應：設備可能關機、拔線、接錯網路孔、被交換器埠安全封鎖，或 IP 設錯	Không có phản hồi ARP: thiết bị có thể đã tắt, rút dây, cắm nhầm cổng mạng, bị port security của switch chặn, hoặc đặt sai IP
+ICMP ping	ICMP ping
+ping 有回應	Ping có phản hồi
+ARP 有但 ping 沒回應：設備或防火牆擋掉 ping（正常的防護，不代表壞了）	ARP có phản hồi nhưng ping thì không: thiết bị hoặc tường lửa chặn ping (một biện pháp bảo vệ bình thường, không có nghĩa là hỏng)
+ping 沒回應	Ping không phản hồi
+TCP 埠	Cổng TCP
+有開放的埠，服務正常	Có cổng đang mở; dịch vụ hoạt động
+有埠回應「拒絕」：設備活著，只是那些服務沒開	Một số cổng trả lời "từ chối": thiết bị đang hoạt động, chỉ là các dịch vụ đó không chạy
+全部逾時、沒有拒絕：防火牆丟棄封包的跡象（過濾而非關閉）	Tất cả hết thời gian chờ mà không bị từ chối: dấu hiệu tường lửa loại bỏ gói tin (bị lọc chứ không phải đóng)
+沒有任何回應	Không có phản hồi nào
+IP 衝突	Xung đột IP
+這個 IP 有衝突紀錄（兩個 MAC 搶用），請看衝突頁	IP này có ghi nhận xung đột (hai MAC tranh nhau); xem trang xung đột
+最近一次掃描沒有發現衝突	Lần quét gần nhất không phát hiện xung đột
+找不到使用中的網路連線（沒有 NetworkManager？）	Không tìm thấy kết nối mạng đang dùng (đã cài NetworkManager chưa?)
+將會執行：\n  nmcli device reapply %s\n（重新套用連線設定，等於重新向 DHCP 要一個 IP；只改變本機，不碰其他設備）	Sẽ chạy:\n  nmcli device reapply %s\n(Áp dụng lại cài đặt kết nối, giống như xin DHCP cấp IP lại; chỉ thay đổi máy này, không động đến thiết bị khác)
+要改成的 IP 不合法或不是私有位址	IP muốn đổi sang không hợp lệ hoặc không phải địa chỉ riêng
+將會先用 ARP／ping 確認 %s 沒有人在用，然後執行：\n  nmcli connection modify "%s" ipv4.method manual ipv4.addresses %s/24\n  nmcli connection up "%s"\n（只改變本機的連線設定；網路會短暫中斷）	Trước hết sẽ xác nhận bằng ARP/ping rằng không ai dùng %s, sau đó chạy:\n  nmcli connection modify "%s" ipv4.method manual ipv4.addresses %s/24\n  nmcli connection up "%s"\n(Chỉ đổi cài đặt kết nối của máy này; mạng sẽ gián đoạn trong chốc lát)
+修改本機網路的功能預設關閉（設定 POMELO_NETSCAN_FIX_WRITE=1 才會啟用）；目前只顯示建議。	Việc thay đổi mạng cục bộ bị tắt theo mặc định (đặt POMELO_NETSCAN_FIX_WRITE=1 để bật); hiện chỉ hiển thị gợi ý.
+找不到使用中的網路連線	Không tìm thấy kết nối mạng đang dùng
+IP 不合法	IP không hợp lệ
+%s 已經有人在用，不套用	%s đã có người dùng; không áp dụng
+還沒有衝突紀錄	Chưa có ghi nhận xung đột nào
+已解除	Đã giải quyết
+進行中	Đang diễn ra
+至今	đến nay
+使用須知\n\n這是給網路管理者在「自己有權管理的網路」上做資產盤點與診斷的工具。它會對你選定的私有網段送出探測封包（ARP、ping、TCP 連線、mDNS／SSDP 詢問等），並讀取設備自己公開的資訊。\n\n它不會：猜密碼、嘗試預設帳密、利用漏洞、癱瘓設備、欺騙 ARP、竄改任何設備的設定，也不會掃描公網位址。\n\n請確認這是你有權限掃描的網路。結果只存放在你的電腦上，不會上傳。	Lưu ý\n\nĐây là công cụ để quản trị viên mạng kiểm kê và chẩn đoán các mạng mà họ được phép quản lý. Nó gửi các gói thăm dò (ARP, ping, kết nối TCP, truy vấn mDNS/SSDP, v.v.) tới dải mạng riêng bạn chọn và đọc thông tin mà các thiết bị tự công bố.\n\nNó sẽ không: đoán mật khẩu, thử thông tin đăng nhập mặc định, khai thác lỗ hổng, làm sập thiết bị, giả mạo ARP hay thay đổi cài đặt của bất kỳ thiết bị nào; nó cũng không bao giờ quét địa chỉ công cộng.\n\nHãy chắc chắn đây là mạng bạn được phép quét. Kết quả chỉ được lưu trên máy của bạn và không bao giờ được tải lên.
+同意並繼續？[y/N]	Đồng ý và tiếp tục? [y/N]
+第一次使用請先閱讀使用須知並加上 --accept-notice 表示同意（pomelo-netscan --help）。	Lần đầu sử dụng, hãy đọc lưu ý và thêm --accept-notice để đồng ý (pomelo-netscan --help).
+嚴重	Nghiêm trọng
+問題	Vấn đề
+警告	Cảnh báo
+注意	Lưu ý
+原因：	Lý do: 
+怎麼找到它：	Cách tìm ra:
+建議：	Gợi ý: 
+證據：	Bằng chứng:
+可信度：	Độ tin cậy:
+沒有發現。	Không tìm thấy gì.
+--show-device 需要一個 IP 或 MAC	--show-device cần một địa chỉ IP hoặc MAC
+無效的設備：請給 IP 位址或 MAC（aa:bb:cc:dd:ee:ff）	Thiết bị không hợp lệ: hãy nhập địa chỉ IP hoặc MAC (aa:bb:cc:dd:ee:ff)
+--show-findings 需要類別：conflicts、anomalies、packets、policy、assess	--show-findings cần một nhóm: conflicts, anomalies, packets, policy, assess
+無效的類別：只接受 conflicts、anomalies、packets、policy、assess	Nhóm không hợp lệ: chỉ chấp nhận conflicts, anomalies, packets, policy và assess
+範本名稱：office printer camera strict loose	Tên mẫu: office printer camera strict loose
+讀不到檔案	Không đọc được tệp
+拒絕匯入	Từ chối nhập
+已匯入 %d 條規則：%s\n	Đã nhập %d quy tắc: %s\n\n
+目前沒有政策	Hiện chưa có chính sách nào
+找不到網卡	Không tìm thấy card mạng
+封包監聽需要輔助程式權限	Theo dõi gói tin cần quyền của chương trình hỗ trợ
+被動監聽中（只看標頭與統計，不儲存封包內容）。在交換式網路上預設只看得到進出本機的流量與廣播／多播；要看整個網段需要鏡像埠（SPAN）或混雜模式搭配。	Đang theo dõi thụ động (chỉ xem header và thống kê; nội dung gói tin không được lưu). Trên mạng dùng switch, thường chỉ thấy lưu lượng đi và đến máy này cùng broadcast/multicast; muốn thấy cả đoạn mạng cần cổng mirror (SPAN) hoặc chế độ promiscuous.
+結束：共 %llu 個封包，%d 個異常%s\n	Hoàn tất: %llu gói tin, %d bất thường%s\n\n
+（流量很大，抽樣分析中）	(lưu lượng lớn, đang phân tích theo mẫu lấy ngẫu nhiên)
+沒有封包異常紀錄。	Không có ghi nhận bất thường về gói tin.
+--traffic-top 尚未實作（輔助程式目前只輸出異常事件與總量統計）。	--traffic-top chưa được triển khai (chương trình hỗ trợ hiện chỉ xuất sự kiện bất thường và thống kê tổng).
+本機沒有私有網段的網路介面	Máy này không có giao diện mạng nào thuộc mạng riêng
+讀不到 SNMP 檔案	Không đọc được tệp SNMP
+SNMPv3 請用 --snmp-v3-file 提供帳密（不接受命令列密碼）	Với SNMPv3, hãy dùng --snmp-v3-file để cung cấp thông tin đăng nhập (không chấp nhận mật khẩu trên dòng lệnh)
+讀不到 SNMPv3 帳密檔	Không đọc được tệp thông tin đăng nhập SNMPv3
+SNMPv3 帳密檔的 auth／priv 值不合法（priv 不支援 DES）	Giá trị auth/priv trong tệp thông tin đăng nhập SNMPv3 không hợp lệ (priv không hỗ trợ DES)
+SNMPv3 帳密檔缺少 user	Tệp thông tin đăng nhập SNMPv3 thiếu user
+警告：HMAC-MD5 已不安全，只為相容舊設備；請改用 SHA 系列。	Cảnh báo: HMAC-MD5 không còn an toàn và chỉ được giữ lại cho thiết bị cũ; hãy dùng họ SHA.
+請先提供 SNMP 團體字串或 --snmp-v3-file	Hãy cung cấp SNMP community string hoặc --snmp-v3-file trước
+失敗	Thất bại
+失敗：這台沒有回應 SNMP	Thất bại: thiết bị này không trả lời SNMP
+這個廠商不支援讀取無線用戶端清單（目前只支援 MikroTik）	Hãng này chưa được hỗ trợ đọc danh sách máy khách không dây (hiện chỉ có MikroTik)
+範圍格式不對	Định dạng dải không đúng
+拒絕：這不是私有網段。本工具不掃描公網位址。	Từ chối: đây không phải mạng riêng. Công cụ này không quét địa chỉ công cộng.
+拒絕：範圍太大（最大 /22）。	Từ chối: dải quá lớn (tối đa /22).
+這個範圍超過 /24（最多 /22）。請確認這是你有權限掃描的網路，並加上 --confirm-range。	Dải này lớn hơn /24 (tối đa /22). Hãy chắc chắn đây là mạng bạn được phép quét, rồi thêm --confirm-range.
+注意：以降級模式掃描。	Lưu ý: đang quét ở chế độ hạn chế.
+還沒有掃描結果：請先執行一次掃描。	Chưa có kết quả quét: hãy quét trước.
+已把目前的 %d 台設備設為已知基準。\n	Đã đặt %d thiết bị hiện tại làm đường cơ sở đã biết.\n\n
+找不到這台設備（可能沒有回應）。	Không tìm thấy thiết bị này (có thể nó không trả lời).
+埠	cổng
+服務	Dịch vụ
+用途	Mục đích
+政策	Chính sách
+資訊	Thông tin
+匯出失敗	Xuất thất bại
+無法寫入輸出檔	Không ghi được tệp đầu ra
+網路安全評估	Đánh giá bảo mật mạng
+政策檔案讀不到或格式不對	Không đọc được tệp chính sách hoặc định dạng sai
+沒有政策可檢查：先用 --policy-template 取得範本並 --policy-import 匯入。	Không có chính sách để kiểm tra: hãy lấy mẫu bằng --policy-template và nhập bằng --policy-import.
+  （已用 ARP／ping 確認沒人使用）	  (đã xác nhận không ai dùng bằng ARP/ping)
+找不到空的 IP	Không tìm được IP trống
+名稱	Tên
+類別	Nhóm
+OS（可信度）	HĐH (độ tin cậy)
+開放埠	Cổng đang mở
+位置（你標註）：%s	Vị trí (do bạn đánh dấu): %s
+大概位置（推論，%d%%）：%s	Vị trí gần đúng (suy luận, %d%%): %s
+設備自述位置：%s	Vị trí do thiết bị báo: %s
+上游	Uplink
+位置未知（沒有交換器或標註資訊）	Không rõ vị trí (không có thông tin switch hoặc nhãn)
+IP 衝突：%s 同時被兩個 MAC 使用	Xung đột IP: %s đang được hai MAC dùng cùng lúc
+兩台設備（MAC %s 與 %s）都在回應 IP %s 的 ARP 詢問。網路只能擇一送達，所以兩台都會時好時壞、連線被中斷、或把資料送到錯的設備。%s	Hai thiết bị (MAC %s và %s) cùng trả lời yêu cầu ARP cho IP %s. Mạng chỉ chuyển được tới một trong hai, nên cả hai đều chập chờn, mất kết nối hoặc dữ liệu bị gửi nhầm thiết bị. %s
+而且這個 IP 是預設閘道，影響整個網段（也可能是 ARP 欺騙，請優先處理）。	Hơn nữa IP này là cổng kết nối mặc định, ảnh hưởng cả đoạn mạng (cũng có thể là giả mạo ARP, hãy xử lý trước tiên).
+常見原因：有人手動設了固定 IP，剛好和 DHCP 發出去的重複。	Nguyên nhân thường gặp: có người tự đặt IP cố định trùng với IP do DHCP cấp.
+1. 到交換器查 MAC 位址表找出兩個 MAC 各在哪個埠；2. 把其中一台改成 DHCP，或換一個沒人用的固定 IP（可用「找空 IP」）；3. 在路由器為重要設備做 DHCP 保留；4. 確認不是惡意的 ARP 欺騙（若閘道的 MAC 變了要更小心）。	1. Xem bảng địa chỉ MAC của switch để biết mỗi MAC nằm ở cổng nào; 2. đổi một trong hai sang DHCP hoặc sang IP cố định không ai dùng (dùng "Tìm IP trống"); 3. đặt DHCP reservation trên router cho các thiết bị quan trọng; 4. chắc chắn đó không phải giả mạo ARP độc hại (đặc biệt cẩn thận nếu MAC của cổng kết nối thay đổi).
+可能的 IP 衝突：%s 的 ARP 位址與 NetBIOS 回報不同	Có thể xung đột IP: địa chỉ ARP và báo cáo NetBIOS của %s khác nhau
+ARP 回應的 MAC 是 %s，但同一個 IP 的 NetBIOS 回應說自己是 %s。可能是兩台設備搶同一個 IP，也可能是這台設備有多張網卡或經過代理 ARP（誤判可能）。	Phản hồi ARP cho biết MAC là %s, nhưng phản hồi NetBIOS từ cùng IP lại nói là %s. Có thể hai thiết bị đang tranh nhau IP, hoặc thiết bị này có nhiều card mạng hay nằm sau proxy ARP (có thể là báo động giả).
+在兩個 MAC 各自找到設備（交換器 MAC 位址表），確認是否真的用同一個 IP；若是多網卡就沒問題。	Tìm thiết bị đứng sau mỗi MAC (bảng MAC của switch) và xác nhận chúng có thật sự dùng cùng một IP không; nếu là thiết bị nhiều card mạng thì không sao.
+同一個 MAC 使用了 %d 個 IP：%s	Cùng một MAC dùng %d IP: %s
+MAC %s 同時對應到 %s。常見原因：一台設備設了多個 IP（多網卡、虛擬機橋接、DHCP 租約更換還沒過期）；也可能是 MAC 被複製或偽造。	MAC %s cùng lúc ứng với %s. Nguyên nhân thường gặp: một thiết bị có nhiều IP (nhiều card, cầu nối máy ảo, hợp đồng thuê DHCP cũ chưa hết hạn); MAC cũng có thể đã bị sao chép hoặc giả mạo.
+確認這台設備是否有設多個 IP；若是 DHCP 換租約，等舊租約過期即可。若 MAC 屬於一般電腦卻有很多 IP，可能是橋接器、NAT 分享器或偽造，請查它所在的交換器埠。	Kiểm tra xem thiết bị có đặt nhiều IP không; nếu chỉ là đổi hợp đồng thuê DHCP, hãy chờ hợp đồng cũ hết hạn. Nếu MAC của một máy tính thường mà có nhiều IP, đó có thể là bridge, bộ NAT hoặc giả mạo; hãy xem cổng switch nơi nó nằm.
+主機名稱重複：%s	Tên máy bị trùng: %s
+%s 與 %s 使用同一個主機名稱「%s」。名稱解析（mDNS、NetBIOS、DNS）會不穩定，用名稱連線時可能連到錯的那台。	%s và %s dùng cùng tên máy "%s". Việc phân giải tên (mDNS, NetBIOS, DNS) trở nên không ổn định và kết nối theo tên có thể tới nhầm máy.
+把其中一台改名（作業系統的主機名稱設定）；DHCP／DNS 若自動登錄，等舊紀錄過期。	Hãy đổi tên một trong hai máy (cài đặt tên máy của hệ điều hành); nếu DHCP/DNS tự đăng ký tên, hãy chờ bản ghi cũ hết hạn.
+有 %d 台 DHCP 伺服器同時回應	%d máy chủ DHCP trả lời cùng lúc
+網路上不只一台 DHCP 伺服器在發放 IP。用戶端會隨機拿到其中一台給的設定（可能是錯的網段、錯的閘道或 DNS），造成部分電腦連不上網。常見原因：有人把有 DHCP 功能的分享器接錯口（用 LAN 口接到公司網路）。	Có nhiều hơn một máy chủ DHCP đang cấp IP. Máy khách nhận cài đặt ngẫu nhiên từ một trong số đó (có thể sai mạng, cổng kết nối hoặc DNS) và một số máy không vào được mạng. Nguyên nhân thường gặp: có người cắm router có DHCP vào mạng công ty (qua cổng LAN).
+1. 比對上面每台 Offer 的伺服器 IP，找出哪一台不是你預期的；2. 到交換器查它的 MAC 在哪個埠，把該設備拔掉或關閉它的 DHCP；3. 在交換器啟用 DHCP snooping，只信任連到正牌 DHCP 的埠。	1. So sánh IP máy chủ của từng offer ở trên và tìm cái bạn không ngờ tới; 2. tìm MAC của nó trên switch, rút thiết bị ra hoặc tắt DHCP của nó; 3. bật DHCP snooping trên switch và chỉ tin cậy cổng của máy chủ DHCP thật.
+DHCP %s 配發的網段與本網段不一致	Mạng do DHCP %s cấp không khớp với đoạn mạng này
+這台 DHCP 想配發 %s（遮罩 %s），但本機在 %s。拿到它的設備會被放到另一個網段，連不到本網段的設備。	DHCP này muốn cấp %s (mặt nạ %s), nhưng máy này đang ở %s. Các thiết bị nhận được sẽ rơi vào mạng khác và không truy cập được các thiết bị trong mạng này.
+找出這台 DHCP 伺服器並修正它的網段設定，或把它移出本網段。	Hãy tìm máy chủ DHCP này và sửa cài đặt mạng của nó, hoặc chuyển nó ra khỏi đoạn mạng này.
+預設閘道 %s 的 MAC 改變了	MAC của cổng kết nối mặc định %s đã thay đổi
+閘道 %s 上次是 %s，這次是 %s。可能是換了路由器、主備切換（VRRP），也可能是有人在做 ARP 欺騙想攔截流量。	Cổng %s lần trước là %s, nay là %s. Có thể router đã được thay, đã xảy ra chuyển đổi chính/dự phòng (VRRP), hoặc có người giả mạo ARP để chặn lưu lượng.
+確認是否換過路由器；若沒有，立刻查新 MAC 在交換器的哪個埠，並在交換器啟用動態 ARP 檢測。	Kiểm tra xem router có được thay không; nếu không, hãy lập tức tìm cổng switch của MAC mới và bật kiểm tra ARP động trên switch.
+同網段有兩個以上的網際網路閘道（分享器）	Hai hoặc nhiều cổng internet (router) trong cùng đoạn mạng
+有 2 台以上的設備自稱是網際網路閘道。其中一台可能是被誤接的分享器（NAT 後面又一層網路），會造成設備拿到不同網段、互相連不到。	Hai hoặc nhiều thiết bị tự nhận là cổng internet. Một trong số đó có thể là router cắm nhầm (thêm một lớp NAT phía sau), khiến các thiết bị ở các mạng khác nhau và không truy cập được nhau.
+確認哪一台是正牌閘道；其餘的若是無線分享器，請改成 AP 模式（關閉 DHCP／NAT，用 LAN 口接）。	Tìm ra đâu là cổng thật; nếu các thiết bị còn lại là router không dây, hãy chuyển sang chế độ AP (tắt DHCP/NAT và nối qua cổng LAN).
+鄰居宣告的 VLAN %d 與預期的 VLAN %d 不同	VLAN %d mà thiết bị lân cận thông báo khác với VLAN %d dự kiến
+LLDP／CDP 顯示接在這個埠的設備認為自己在別的 VLAN，可能是接入埠設錯 VLAN 或 trunk 混接。	LLDP/CDP cho thấy thiết bị ở cổng này tưởng nó thuộc VLAN khác; cổng access có thể sai VLAN hoặc lẫn một đường trunk.
+檢查交換器該埠的 access VLAN 設定與鄰居的 VLAN 設定是否一致。	Kiểm tra cài đặt VLAN access của cổng switch có khớp với cài đặt VLAN của thiết bị lân cận.
+%s 可能是靜態 IP，卻落在 DHCP 範圍 %s 內	%s có thể là IP tĩnh nằm trong dải DHCP %s
+這個 IP 在 DHCP 發放範圍內，卻沒有租約紀錄，可能是手動設的固定 IP。DHCP 之後可能把同一個 IP 發給別台，造成未來的 IP 衝突。	IP này nằm trong dải cấp phát DHCP nhưng không có bản ghi thuê, nên có thể là IP cố định đặt thủ công. Sau này DHCP có thể cấp cùng IP cho thiết bị khác, gây xung đột IP.
+把它改成範圍外的固定 IP，或在路由器為它做 DHCP 保留。	Đổi sang IP cố định ngoài dải, hoặc đặt DHCP reservation cho nó trên router.
+新出現且不在已知清單／基準內	Mới và không có trong danh sách đã biết / đường cơ sở
+確認是誰的設備；是自己人的就按「加入已知」，不認得就查它在交換器的哪個埠。	Tìm xem đó là thiết bị của ai; nếu của bạn, bấm "Thêm vào đã biết"; nếu không nhận ra, hãy tìm cổng của nó trên switch.
+新出現、不在已知清單內，而且使用隨機 MAC 卻開了服務	Mới, không có trong danh sách đã biết, dùng MAC ngẫu nhiên nhưng cung cấp dịch vụ
+確認是誰的設備；訪客手機不會開服務，開服務的請查它在交換器的哪個埠。	Tìm xem đó là thiết bị của ai; điện thoại của khách không cung cấp dịch vụ, nên hãy tra cổng switch của những thiết bị có cung cấp.
+使用隨機 MAC 卻開了服務（手機通常不開服務）	Dùng MAC ngẫu nhiên nhưng cung cấp dịch vụ (điện thoại thường không)
+隨機 MAC 常見於手機，但開服務的設備一般用固定 MAC。查它是什麼設備。	MAC ngẫu nhiên phổ biến trên điện thoại, nhưng thiết bị cung cấp dịch vụ thường dùng MAC cố định. Hãy tìm hiểu nó là gì.
+MAC 廠商是 Apple，但 SSH 是 Ubuntu（可能偽造 MAC）	Nhà sản xuất MAC là Apple nhưng SSH lại là Ubuntu (có thể MAC bị giả)
+MAC 與軟體特徵不一致，可能是仿冒；查它的實際位置。	MAC và phần mềm không khớp nhau; có thể là kẻ mạo danh. Hãy tìm vị trí thật của nó.
+MAC 廠商是 Apple，但 SMB 回報是 Windows（可能偽造 MAC）	Nhà sản xuất MAC là Apple nhưng SMB báo Windows (có thể MAC bị giả)
+MAC 與軟體特徵不一致，可能是仿冒。	MAC và phần mềm không khớp nhau; có thể là kẻ mạo danh.
+MAC 廠商是 Cisco，但跑的是 Ubuntu（可能偽造 MAC）	Nhà sản xuất MAC là Cisco nhưng chạy Ubuntu (có thể MAC bị giả)
+MAC 與軟體特徵不一致。	MAC và phần mềm không khớp nhau.
+IoT 晶片廠商的 MAC 卻開了 SSH（不尋常）	MAC của nhà sản xuất chip IoT mà mở SSH (bất thường)
+ESP 系列通常不跑 SSH，確認是不是被改造或偽造。	Chip ESP thường không chạy SSH; hãy kiểm tra xem nó có bị sửa đổi hoặc giả mạo không.
+樹莓派 MAC 出現在印表機／攝影機類別	MAC Raspberry Pi nằm trong nhóm máy in/camera
+確認是不是有人在印表機網段放了小電腦。	Kiểm tra xem có ai gắn một máy tính nhỏ vào mạng máy in không.
+虛擬機 MAC 卻自稱是實體網路設備	MAC máy ảo tự nhận là thiết bị mạng vật lý
+可能是仿冒。	Có thể là kẻ mạo danh.
+SMB 說是 Windows，但 TTL 是 64（Windows 通常 128）	SMB báo Windows nhưng TTL là 64 (Windows thường là 128)
+可能經過 NAT／代理，或 OS 特徵被偽造，確認設備身分。	Có thể đi qua NAT/proxy, hoặc dấu vân tay HĐH bị giả; hãy xác nhận danh tính thiết bị.
+Apple 的 MAC 卻有 Windows 的 TTL	MAC Apple nhưng TTL của Windows
+MAC 與 TTL 不一致，可能偽造。	MAC và TTL không khớp; có thể bị giả mạo.
+開放 Telnet（明文登入）	Telnet đang mở (đăng nhập không mã hóa)
+關閉 Telnet，改用 SSH。	Tắt Telnet và dùng SSH.
+開放 FTP（明文）	FTP đang mở (không mã hóa)
+改用 SFTP 或關閉。	Dùng SFTP hoặc tắt nó đi.
+非伺服器卻開放資料庫埠	Cổng cơ sở dữ liệu mở trên thiết bị không phải máy chủ
+資料庫不該在一般設備上對全網段開放；確認用途並綁定到本機或加防火牆。	Cơ sở dữ liệu không nên mở cho cả đoạn mạng trên các thiết bị thông thường; hãy xác nhận mục đích rồi gắn với localhost hoặc thêm tường lửa.
+Docker API 未加密開放（等同 root 權限）	Docker API mở không mã hóa (tương đương quyền root)
+立即關閉或改用 TLS 加驗證。	Đóng ngay hoặc dùng TLS có xác thực.
+Android 偵錯橋（ADB）對網路開放	Android debug bridge (ADB) mở ra mạng
+關閉 ADB 網路偵錯。	Tắt ADB qua mạng.
+遠端桌面／VNC 出現在不該有的設備	Màn hình từ xa / VNC trên thiết bị không nên có
+確認是否被人裝了遠端控制。	Kiểm tra xem có ai cài phần mềm điều khiển từ xa không.
+攝影機／印表機開了 Telnet／FTP	Telnet/FTP mở trên camera/máy in
+IoT 設備的明文管理埠常是入侵入口，請關閉。	Cổng quản trị không mã hóa trên thiết bị IoT là lối vào phổ biến; hãy đóng chúng.
+非預期的路由器／分享器（不是預設閘道）	Router/bộ chia mạng ngoài dự kiến (không phải cổng kết nối mặc định)
+確認它是不是被誤接的分享器，可能造成雙重 NAT 或流氓 DHCP。	Kiểm tra xem có phải router cắm nhầm không; nó có thể gây NAT kép hoặc DHCP giả.
+有 SNMP 管理介面但不在已知設備內（未管理設備）	Có giao diện quản trị SNMP nhưng không phải thiết bị đã biết (thiết bị chưa được quản lý)
+確認是否納入管理並改掉預設團體字串。	Quyết định có quản lý nó hay không, và đổi community string mặc định.
+網頁標題像預設安裝頁	Tiêu đề trang web giống trang cài đặt mặc định
+設備可能使用預設設定。	Thiết bị có thể đang dùng cài đặt mặc định.
+消費級路由器的管理頁面	Trang quản trị của router dân dụng
+確認管理密碼不是預設，並關閉對一般網段的管理。	Hãy chắc chắn mật khẩu quản trị không phải mặc định và tắt quản trị từ mạng thông thường.
+MAC 沒變但 IP 換了（未核准的設備）	MAC không đổi nhưng IP đã đổi (thiết bị chưa được duyệt)
+確認是否 DHCP 變動。	Kiểm tra xem có phải chỉ là DHCP đổi IP không.
+沒有基準時只能用規則偵測；按「把目前網路設為已知基準」可以偵測更多異常（新設備、行為變化）。	Khi chưa có đường cơ sở chỉ có thể phát hiện bằng quy tắc; hãy bấm "Đặt mạng hiện tại làm đường cơ sở đã biết" để phát hiện thêm bất thường (thiết bị mới, thay đổi hành vi).
+新開了埠 %d（%s）	Cổng mở mới %d (%s)
+確認是不是有人安裝了新服務。	Kiểm tra xem có ai cài dịch vụ mới không.
+換了交換器埠：%s → %s（位置變動）	Đổi cổng switch: %s → %s (thay đổi vị trí)
+確認設備是否被搬動。	Kiểm tra xem thiết bị có bị di chuyển không.
+原本使用固定 MAC，現在改用隨機 MAC	Trước dùng MAC cố định, nay dùng MAC ngẫu nhiên
+固定設備不會突然改用隨機 MAC，可能是別台設備佔用同一個 IP。	Thiết bị cố định không tự nhiên chuyển sang MAC ngẫu nhiên; có thể thiết bị khác đang chiếm cùng IP.
+設備類型由「%s」變成「%s」（可能被替換或偽造）	Loại thiết bị đổi từ "%s" sang "%s" (có thể bị thay hoặc giả mạo)
+確認是否換了設備。	Kiểm tra xem thiết bị có bị thay không.
+可疑設備：%s（異常分數 %d）	Thiết bị khả nghi: %s (điểm bất thường %d)
+這是「可疑」不是「確定」：請查證後可按「標為正常」，系統會記住。	Đây là "khả nghi" chứ không phải "chắc chắn": sau khi kiểm tra bạn có thể bấm "Đánh dấu bình thường" và hệ thống sẽ ghi nhớ.
+埠政策違規：%s 開了 %d 個不允許的埠（%s）	Vi phạm chính sách cổng: %s đang mở %d cổng không được phép (%s)
+關閉該服務、改用加密版本、在防火牆封鎖；確屬必要就新增例外並寫明理由與到期日。	Tắt dịch vụ, dùng phiên bản có mã hóa, hoặc chặn trên tường lửa; nếu thật sự cần, hãy thêm ngoại lệ kèm lý do và ngày hết hạn.
+ 【新增違規】	 [vi phạm mới]
+%s 開了常見高風險埠（建議建立埠政策）	%s đang mở các cổng thường có rủi ro (nên có chính sách cổng)
+到「埠政策」套用建議範本，定義哪些埠允許；確認這些服務是否必要。	Vào "Chính sách cổng", áp dụng một mẫu gợi ý và xác định cổng nào được phép; kiểm tra xem các dịch vụ này có cần không.
+（流量很大，目前是抽樣分析）	(lưu lượng lớn, đang phân tích theo mẫu lấy ngẫu nhiên)
+有嚴重問題需要處理	Có vấn đề nghiêm trọng cần xử lý
+有問題需要處理	Có vấn đề cần xử lý
+有事情需要注意	Có một số điều cần xem
+一切正常	Mọi thứ đều ổn
+設備 %d 台｜新出現 %d｜消失 %d｜換 IP %d｜衝突 %d｜不明設備 %d｜危險埠 %d｜DHCP 伺服器 %d｜埠政策違規 %d｜封包異常 %d\n	%d thiết bị | %d mới | %d mất | %d đổi IP | %d xung đột | %d không rõ | %d cổng rủi ro | %d máy chủ DHCP | %d vi phạm chính sách | %d bất thường gói tin\n\n
+分類：	Nhóm:
+位置：	Vị trí:
+沒有待處理項目	Không có gì cần sửa
+網路狀態與安全評估報告	Báo cáo trạng thái và đánh giá bảo mật mạng
+　（已去識別化）	　(đã ẩn danh)
+設備	Thiết bị
+新出現	Mới
+消失	Mất
+衝突	Xung đột
+不明設備	Thiết bị lạ
+危險埠	Cổng rủi ro
+DHCP 伺服器	Máy chủ DHCP
+埠政策違規	Vi phạm chính sách cổng
+封包異常	Bất thường gói tin
+換 IP	Đổi IP
+分類分數	Điểm theo nhóm
+無資料	Không có dữ liệu
+待處理項目	Mục cần xử lý
+嚴重度	Mức độ
+項目	Mục
+建議	Gợi ý
+被忽略的項目（不計分）	Mục bị bỏ qua (không tính điểm)
+設備清單	Danh sách thiết bị
+廠商	Nhà sản xuất
+類別／型號	Loại / kiểu máy
+附錄：評分方法與免責聲明	Phụ lục: cách tính điểm và tuyên bố miễn trừ
+本報告由 pomelo-netscan 產生：被動與標準握手式的網路盤點，不等於滲透測試或合規稽核；結果只存在本機。	Báo cáo này do pomelo-netscan tạo ra: bản kiểm kê mạng thụ động bằng bắt tay chuẩn; không phải kiểm thử xâm nhập hay kiểm toán tuân thủ; kết quả chỉ nằm trên máy này.
+設備 %d｜新出現 %d｜消失 %d｜衝突 %d｜不明設備 %d｜危險埠 %d｜DHCP %d｜政策違規 %d｜封包異常 %d%s	Thiết bị %d | Mới %d | Mất %d | Xung đột %d | Không rõ %d | Cổng rủi ro %d | DHCP %d | Chính sách %d | Bất thường gói tin %d%s
+｜已去識別化	 | đã ẩn danh
+pomelo-netscan：被動與標準握手式盤點，不等於滲透測試或合規稽核。	pomelo-netscan: kiểm kê thụ động bằng bắt tay chuẩn; không phải kiểm thử xâm nhập hay kiểm toán tuân thủ.
+異常設備	Thiết bị khả nghi
+埠政策	Chính sách cổng
+安全評估	Đánh giá
+請先到「設定」同意使用須知	Trước hết hãy đồng ý với lưu ý trong "Cài đặt"
+拒絕：這不是私有網段，本工具不掃描公網位址	Từ chối: đây không phải mạng riêng; công cụ này không quét địa chỉ công cộng
+拒絕：範圍太大（最大 /22）	Từ chối: dải quá lớn (tối đa /22)
+取消	Huỷ
+我有權限，開始掃描	Tôi được phép, bắt đầu quét
+確認掃描範圍	Xác nhận dải quét
+這個範圍超過 /24。請確認這是你有權限掃描的網路。	Dải này lớn hơn /24. Hãy chắc chắn đây là mạng bạn được phép quét.
+無法開始掃描	Không thể bắt đầu quét
+已重新掃描這台設備	Đã quét lại thiết bị này
+掃描完成：%d 台設備，%d 個待處理項目	Quét xong: %d thiết bị, %d mục cần xử lý
+這是一台 %s（%s）	Đây là %s (%s)
+這是一台%s	Đây là %s
+有 %d 項問題需要處理	%d vấn đề cần chú ý
+沒有發現問題	Không phát hiện vấn đề nào
+%s，%s。作業系統 %s（可信度 %d%%）%s%s，%s。	%s, %s. Hệ điều hành %s (độ tin cậy %d%%)%s%s, %s.
+，開放 	, đang mở: 
+網路總覽	Tổng quan
+拓樸圖	Sơ đồ mạng
+待處理	Cần sửa
+網路工具	Công cụ mạng
+掃描	Quét
+設定	Đặt
+網路探索	Khám phá mạng
+盤點 · 診斷 · 安全	Kiểm kê · Chẩn đoán · Bảo mật
+圖例	Chú giải
+上次掃描 %d/%d %02d:%02d	Lần quét cuối %d/%d %02d:%02d
+掃描中…	Đang quét…
+還沒有掃描過這個網路	Mạng này chưa được quét
+按下「開始掃描」，會盤點你目前網段的設備、開放的埠、作業系統與型號，並檢查衝突與安全問題。只做唯讀探測，結果只存在這台電腦。	Bấm “Bắt đầu quét” để kiểm kê các thiết bị trên mạng, cổng đang mở, hệ điều hành và kiểu máy, đồng thời kiểm tra xung đột và vấn đề bảo mật. Chỉ thăm dò đọc, kết quả chỉ nằm trên máy này.
+開始掃描	Bắt đầu quét
+有 %d 個問題需要處理	%d vấn đề cần chú ý
+有 %d 件需要注意	%d mục cần xem
+沒有發現衝突、異常設備或需要處理的安全問題。	Không phát hiện xung đột, thiết bị khả nghi hay vấn đề bảo mật nào cần xử lý.
+/ 100	/ 100
+比上次：多 %d 台、少 %d 台、%d 台換了 IP	Từ lần quét trước: +%d, -%d, %d đổi IP
+這是第一次掃描：下次掃描會顯示與這次的差異。建立基準可以偵測更多異常。	Đây là lần quét đầu tiên: lần quét sau sẽ cho thấy khác biệt so với lần này. Đặt đường cơ sở giúp phát hiện thêm bất thường.
+尚未建立埠政策	Chưa có chính sách cổng
+問題節點與它們的上游（點待處理項目會標出路徑）	Các nút có vấn đề và tuyến lên của chúng (bấm một mục để làm nổi đường đi)
+開啟拓樸圖	Mở sơ đồ mạng
+待處理清單	Việc cần làm
+查看全部	Hiện tất cả
+這台設備沒有 MAC，無法標註	Thiết bị này không có MAC nên không thể gắn nhãn
+1 樓大廳	Sảnh tầng trệt
+2 樓辦公室	Văn phòng tầng 2
+3 樓機房	Phòng máy chủ tầng 3
+櫃台	Lễ tân
+清除標註	Xóa nhãn
+標註位置	Gắn nhãn vị trí
+這台設備放在哪裡？（標註只存在這台電腦；同一個交換器埠或同一個 AP 下的設備會被推論在附近）	Thiết bị này ở đâu? (Nhãn chỉ lưu trên máy này; các thiết bị cùng cổng switch hoặc cùng AP được suy ra là ở gần nhau)
+已清除標註	Đã xóa nhãn
+已標註位置	Đã gắn nhãn vị trí
+已加入已知設備	Đã thêm vào thiết bị đã biết
+已移除已知設備	Đã xóa khỏi thiết bị đã biết
+已隱藏（設定頁可顯示隱藏的設備）	Đã ẩn (Cài đặt có thể hiện lại các thiết bị đã ẩn)
+已標為正常並加入已知設備	Đã đánh dấu bình thường và thêm vào thiết bị đã biết
+已複製 IP	Đã chép IP
+已複製 MAC	Đã chép MAC
+已匯出：%s	Đã xuất: %s
+已刪除這台的紀錄	Đã xóa bản ghi của thiết bị này
+這會開啟封包分析器，需要你自己確認後才開始擷取	Thao tác này mở trình phân tích gói tin; chỉ bắt gói sau khi chính bạn xác nhận ở đó
+已開啟封包分析器（%s）：請在該視窗內確認使用須知，才會開始擷取	Đã mở trình phân tích gói tin (%s): hãy xác nhận lưu ý sử dụng trong cửa sổ đó trước khi bắt đầu bắt gói
+無法開啟封包分析器（找不到對應的網卡或程式）	Không mở được trình phân tích gói tin (không có card mạng hoặc chương trình phù hợp)
+複製 IP	Chép IP
+複製 MAC	Chép MAC
+重新掃描這台	Quét lại thiết bị này
+標註位置…	Gắn nhãn vị trí…
+從已知設備移除	Xóa khỏi đã biết
+加入已知設備	Thêm vào đã biết
+標為正常（學習）	Đánh dấu bình thường (học)
+開啟網頁介面	Mở giao diện web
+在終端機 ping／traceroute	ping / traceroute trong terminal
+擷取這台的封包…	Bắt gói tin của thiết bị này…
+匯出這台	Xuất mục này
+隱藏	Ẩn
+刪除紀錄	Xóa bản ghi
+重新掃描全部	Quét lại tất cả
+匯出設備清單（CSV）	Xuất danh sách thiết bị (CSV)
+匯出報告（HTML）	Xuất báo cáo (HTML)
+匯出報告（HTML，去識別化）	Xuất báo cáo (HTML, ẩn danh)
+顯示隱藏的設備	Hiện thiết bị đã ẩn
+尚未掃描到這台設備	Thiết bị này chưa được quét
+掃描歷史裡沒有 %s。你可以現在掃描這一台（只對它做唯讀探測），或回到設備清單。	%s không có trong lịch sử quét. Bạn có thể quét riêng thiết bị này ngay bây giờ (chỉ thăm dò đọc), hoặc quay lại danh sách thiết bị.
+現在掃描這台	Quét thiết bị này ngay
+只能掃描私有網段的 IP；MAC 位址請先掃描整個網段。	Chỉ quét được IP thuộc dải riêng; với địa chỉ MAC hãy quét cả mạng trước.
+還沒有資料：到「掃描」頁掃描一次。	Chưa có dữ liệu: hãy quét ở trang Quét.
+全部	Tất cả
+違規埠	Vi phạm chính sách
+搜尋 IP／名稱／廠商／類別	Tìm IP / tên / nhà sản xuất / loại
+全部類別	Mọi loại
+路由器	Bộ định tuyến
+交換器	Switch
+基地台	Điểm truy cập
+印表機	Máy in
+攝影機	Camera
+NAS	NAS
+電腦	Máy tính
+‹ 返回	‹ Quay lại
+加入已知	Thêm vào đã biết
+標為正常	Đánh dấu bình thường
+匯出	Xuất
+基本資料與證據來源	Chi tiết và nguồn bằng chứng
+IP／MAC	IP / MAC
+型號	Kiểu máy
+作業系統	Hệ điều hành
+位置	Vị trí
+TTL／跳數	TTL / số hop
+未知	Không rõ
+TTL／埠／banner	TTL / cổng / banner
+證據（來源／欄位）	Bằng chứng (nguồn / trường)
+開放的埠與政策判定	Cổng đang mở và chính sách
+埠／協定	Cổng / giao thức
+風險	Rủi ro
+高	cao
+中	Vừa
+低	Thấp
+不允許	Không cho phép
+允許	Cho phép
+未規範	Chưa chỉ định
+沒有偵測到開放的 TCP 埠（可能是防火牆擋住，或這台沒有提供服務）	Không phát hiện cổng TCP nào đang mở (tường lửa có thể đang chặn, hoặc thiết bị này không cung cấp dịch vụ)
+OS	HĐH
+位置推斷	Vị trí
+已為 %d 台標註位置	Đã đặt vị trí cho %d thiết bị
+已清除 %d 台的位置標註	Đã xóa nhãn vị trí của %d thiết bị
+已把 %d 台加入已知設備	Đã thêm %d thiết bị vào thiết bị đã biết
+已把 %d 台移出已知設備	Đã xóa %d thiết bị khỏi thiết bị đã biết
+已隱藏 %d 台（設定頁可顯示隱藏的設備）	Đã ẩn %d thiết bị (Cài đặt có thể hiện lại các thiết bị đã ẩn)
+已匯出選取的 %d 個節點：%s	Đã xuất %d nút đã chọn: %s
+已重新排列（自訂位置已清除）	Đã đặt lại bố cục (xóa vị trí tùy chỉnh)
+已取消這個節點的自訂位置	Đã bỏ vị trí tùy chỉnh của nút này
+聚焦這台的上游路徑	Làm nổi tuyến lên của mục này
+標為已知設備（切換）	Đánh dấu là thiết bị đã biết (bật/tắt)
+從多選移除	Bỏ khỏi vùng chọn
+加入多選	Thêm vào vùng chọn
+取消自訂位置（回到自動排列）	Bỏ vị trí tùy chỉnh (về bố cục tự động)
+批次：標註位置…	Hàng loạt: đặt vị trí…
+批次：標為已知設備	Hàng loạt: đánh dấu đã biết
+批次：隱藏	Hàng loạt: ẩn
+批次：匯出選取的節點	Hàng loạt: xuất các nút đã chọn
+適應視窗	Vừa khung hình
+重新排列（清除自訂位置）	Đặt lại bố cục (xóa vị trí tùy chỉnh)
+顯示／隱藏圖例	Hiện / ẩn chú giải
+網路階層視圖	Xem theo mạng
+位置視圖	Xem theo vị trí
+切換成平移模式	Chuyển sang chế độ kéo
+切換成框選模式	Chuyển sang chế độ chọn khung
+全選設備	Chọn tất cả thiết bị
+取消選取	Bỏ chọn
+搜尋（/）	Tìm kiếm (/)
+匯出 PNG	Xuất PNG
+匯出 SVG	Xuất SVG
+匯出 PDF（A3）	Xuất PDF (A3)
+匯出 PNG（去識別化）	Xuất PNG (ẩn danh)
+網路階層	Mạng
+有問題	Có vấn đề
+新設備	Mới
+平移	Kéo
+框選	Chọn
+適應	Vừa
+重新排列	Đặt lại
+與上一份掃描比較	So với lần quét trước
+%s（第 %d 份／共 %d 份，唯讀）	%s (bản chụp %d trên %d, chỉ đọc)
+%s（最近一次）	%s (mới nhất)
+未知位置	Không rõ vị trí
+已記住 %d 個節點的位置（右鍵「重新排列」可還原）	Đã nhớ vị trí của %d nút (nhấp chuột phải "Đặt lại bố cục" để hoàn tác)
+已記住位置（右鍵「重新排列」可還原）	Đã nhớ vị trí (nhấp chuột phải "Đặt lại bố cục" để hoàn tác)
+已選取 %d 個設備	Đã chọn %d thiết bị
+（拖曳其中一個可整批移動）	(kéo một trong số đó để di chuyển cả nhóm)
+清除選取	Bỏ chọn
+位置，例如 3 樓機房	Vị trí, ví dụ phòng máy chủ tầng 3
+套用位置	Áp dụng vị trí
+標為已知	Đánh dấu đã biết
+匯出選取	Xuất vùng chọn
+可疑原因	Vì sao khả nghi
+開啟設備詳情	Mở chi tiết thiết bị
+這是推論出來的節點：交換器的這個埠下學到多個 MAC，表示後面接了集線器或無線基地台。純集線器沒有 MAC 與 IP，無法直接掃描。	Đây là nút được suy ra: nhiều MAC được học phía sau cổng switch này, nghĩa là phía sau có hub hoặc điểm truy cập không dây. Hub thường không có MAC hay IP nên không quét trực tiếp được.
+沒有 SNMP／LLDP 資訊，不知道這些設備接在哪個交換器。	Không có thông tin SNMP/LLDP nên không biết các thiết bị này nối vào switch nào.
+使用者忽略 30 天	Người dùng đã bỏ qua trong 30 ngày
+已忽略 30 天（不計分，報告仍會列出）	Bỏ qua 30 ngày (không tính điểm; báo cáo vẫn liệt kê)
+使用者選擇不再提示	Người dùng chọn không nhắc lại
+已設為不再提示（不計分，報告仍會列出）	Đã đặt không nhắc lại (không tính điểm; báo cáo vẫn liệt kê)
+還沒有資料。	Chưa có dữ liệu.
+共 %d 項待處理（紅 %d、橘 %d）；已忽略 %d 項，報告仍會列出	%d mục cần xử lý (đỏ %d, cam %d); %d bị bỏ qua, báo cáo vẫn liệt kê
+ · 已忽略	 · đã bỏ qua
+這一類沒有項目。	Không có mục nào trong nhóm này.
+可信度	Độ tin cậy
+為什麼會這樣	Vì sao xảy ra
+怎麼找到它	Cách tìm ra
+建議的處理步驟	Các bước đề xuất
+證據	Bằng chứng
+進階探測的結果	Kết quả thăm dò nâng cao
+忽略 30 天	Bỏ qua 30 ngày
+不再提示	Không nhắc lại
+看設備	Hiện thiết bị
+在封包分析器中查看	Xem trong trình phân tích gói tin
+本機：重新取得 IP	Máy này: xin lại IP
+點左邊的項目，看原因、怎麼找到它與建議步驟。	Bấm một mục bên trái để xem vì sao, cách tìm ra và cần làm gì.
+整個網路的安全狀態（本機的主機安全請看主機醫生）	Bảo mật của cả mạng (với máy này, xem Bác sĩ máy)
+%d 分	%d điểm
+嚴重 %d · 問題 %d · 警告 %d · 注意 %d　（分數公式在下方，每項扣分都看得到）	Nghiêm trọng %d · Vấn đề %d · Cảnh báo %d · Lưu ý %d  (công thức tính điểm ở bên dưới; có thể xem từng mức trừ)
+分數走勢	Xu hướng điểm
+分類分數與最重要的一件事	Điểm theo nhóm và vấn đề hàng đầu
+沒有資料（例如沒有無線網卡、沒有監聽封包）	Không có dữ liệu (ví dụ không có card không dây, không theo dõi gói tin)
+前五大風險	5 rủi ro hàng đầu
+沒有待處理的風險。	Không có rủi ro cần xử lý.
+匯出 HTML	Xuất HTML
+匯出 PDF	Xuất PDF
+去識別化 PDF	PDF ẩn danh
+已套用範本：%s	Đã áp dụng mẫu: %s
+定義哪些埠「允許」、哪些「不允許」。範本只是建議，不是預設強制；沒有政策時只提示常見高風險埠。評估規則：範圍越具體越優先（設備 > 標籤 > 類別 > 網段 > 全部），同層「禁止」贏過「允許」；較具體範圍的允許清單可蓋掉較不具體範圍的禁止。	Xác định cổng nào "được phép" và cổng nào "không được phép". Mẫu chỉ là gợi ý, mặc định không bắt buộc; khi chưa có chính sách chỉ chỉ ra các cổng thường có rủi ro. Cách đánh giá: phạm vi càng cụ thể thì ưu tiên càng cao (thiết bị > nhãn > nhóm > mạng > tất cả); ở cùng mức thì "chặn" thắng "cho phép"; danh sách cho phép ở phạm vi cụ thể hơn có thể ghi đè lệnh chặn ở phạm vi chung hơn.
+建議範本	Mẫu đề xuất
+編輯政策檔	Sửa tệp chính sách
+依規則	Theo quy tắc
+依埠看違規	Theo cổng
+依設備看違規	Theo thiết bị
+目前沒有政策。套用上面的範本開始，或用命令列 --policy-import。	Chưa có chính sách. Hãy áp dụng một mẫu ở trên để bắt đầu, hoặc dùng --policy-import trên dòng lệnh.
+政策：%s（%d 條規則）	Chính sách: %s (%d quy tắc)
+只允許	Chỉ cho phép
+禁止	Chặn
+沒有設備違反政策。	Không thiết bị nào vi phạm chính sách.
+還沒有政策。	Chưa có chính sách.
+%d 埠（%s）：%d 台設備開放	Cổng %d (%s): mở trên %d thiết bị
+%s（%s）：%d 個不允許的埠%s	%s (%s): %d cổng không được phép%s
+，其中有新增違規	, có vi phạm mới
+無法開始	Không thể bắt đầu
+都是唯讀：不會改動任何設備	Mọi thao tác ở đây chỉ đọc: không thiết bị nào bị thay đổi
+還沒有資料：先到「掃描」頁掃描一次。	Chưa có dữ liệu: hãy quét ở trang "Quét" trước.
+找一個沒人用的 IP	Tìm IP chưa dùng
+避開已知設備與 DHCP 範圍（設定 netscan.dhcp_range），再用 ping、TCP 與 ARP 確認沒人回應。	Tránh các thiết bị đã biết và dải DHCP (đặt netscan.dhcp_range), sau đó xác nhận bằng ping, TCP và ARP rằng không ai trả lời.
+找找看…	Đang tìm…
+找 3 個	Tìm 3
+找不到（這個範圍已經很滿，或探測被擋）	Không tìm thấy (dải này rất đầy, hoặc việc thăm dò bị chặn)
+已確認沒人使用	Đã xác nhận chưa dùng
+未確認	Chưa xác nhận
+複製	Sao chép
+已複製	Đã sao chép
+IP 規劃表	Quy hoạch IP
+匯出 CSV	Xuất CSV
+為什麼連不上這台？	Vì sao không truy cập được thiết bị này?
+檢查中…	Đang kiểm tra…
+檢查	Kiểm tra
+衝突歷史	Lịch sử xung đột
+沒有進階權限：以降級模式掃描	Không có quyền nâng cao: đang quét ở chế độ hạn chế
+受限：沒有精確的 ARP 探測（看不到 IP 衝突的兩個 MAC）、沒有 LLDP／CDP 聆聽、沒有 DHCP 伺服器探測與封包監聽。提升：勾選下方「使用 pkexec 取得權限」，或請管理員 setcap cap_net_raw+ep。	Bị hạn chế: không thăm dò ARP chính xác (không thấy hai MAC của xung đột IP), không nghe LLDP/CDP, không thăm dò máy chủ DHCP và không theo dõi gói tin. Để cải thiện: bật "Dùng pkexec để lấy quyền" bên dưới, hoặc nhờ quản trị viên chạy setcap cap_net_raw+ep.
+範圍	Phạm vi
+只掃描私有網段；最大 /22，超過 /24 會要你確認	Chỉ quét mạng riêng; tối đa /22, và trên /24 sẽ yêu cầu bạn xác nhận
+速度	Tốc độ
+溫和	Nhẹ nhàng
+標準	Chuẩn
+快速	Nhanh
+每秒最多 40 個探測，同時 2 條連線／台	Tối đa 40 lượt thăm dò mỗi giây, mỗi thiết bị 2 kết nối cùng lúc
+每秒最多 150 個探測	Tối đa 150 lượt thăm dò mỗi giây
+每秒最多 400 個探測（仍有上限，不是洪水）	Tối đa 400 lượt thăm dò mỗi giây (vẫn có giới hạn, không phải tràn ngập)
+埠清單	Cổng
+common（約 100 個）、top1000，或 1-1024,8080；政策提到的埠會一併探測	phổ biến (khoảng 100), top1000, hoặc 1-1024,8080; các cổng nêu trong chính sách cũng được thăm dò
+SNMP	SNMP
+使用者名稱	Tên người dùng
+唯讀帳號；不會猜帳密	Tài khoản chỉ đọc; không bao giờ đoán thông tin đăng nhập
+無	Không
+MD5（不安全）	MD5 (không an toàn)
+驗證	Xác thực
+驗證密碼（至少 8 字元）	Mật khẩu xác thực (ít nhất 8 ký tự)
+不加密	Không mã hóa
+加密	Mã hóa
+加密密碼（至少 8 字元）	Mật khẩu riêng tư (ít nhất 8 ký tự)
+MD5 已不安全，只為相容舊設備	MD5 không an toàn; chỉ giữ lại cho thiết bị cũ
+你的團體字串（v2c）	Community string của bạn (v2c)
+只在你輸入時才送；不會嘗試預設字串	Chỉ gửi khi bạn nhập; không bao giờ thử chuỗi mặc định
+進階	Nâng cao
+使用 pkexec 取得進階權限	Dùng pkexec để lấy quyền nâng cao
+測試 TLS 1.0／1.1（進階探測，會多送握手）	Kiểm tra TLS 1.0/1.1 (thăm dò nâng cao, gửi thêm các lần bắt tay)
+因為埠政策，這次會額外探測 %d 個埠	Do chính sách cổng, lần này sẽ thăm dò thêm %d cổng
+停止	Dừng
+已發現 %d 台，已掃 %d／%d，經過 %ld 秒%s	Tìm thấy %d thiết bị, đã quét %d/%d, đã chạy %ld giây%s
+預估剩餘約 %ld 秒	Còn khoảng %ld giây
+上次掃描：%s，%d 台設備；%s	Lần quét cuối: %s, %d thiết bị; %s
+使用了進階權限（ARP 探測、LLDP）	đã dùng quyền nâng cao (thăm dò ARP, LLDP)
+降級模式	chế độ hạn chế
+探測方法：ARP 探測／鄰居表、ICMP、TCP 連線、mDNS、SSDP、NetBIOS、IPP、SNMP（你提供團體字串時）、被動 LLDP／CDP。UDP 只對少數知名服務做，沒有回應不代表關閉。	Phương pháp thăm dò: thăm dò ARP / bảng láng giềng, ICMP, kết nối TCP, mDNS, SSDP, NetBIOS, IPP, SNMP (khi bạn cung cấp community string), LLDP/CDP thụ động. UDP chỉ dùng cho một vài dịch vụ phổ biến; không trả lời không có nghĩa là đã đóng.
+還沒有掃描過。	Chưa quét.
+附近的無線基地台（本機無線網卡）	Các điểm truy cập không dây lân cận (card không dây của máy này)
+距離是依訊號強度的粗估（牆壁、天線都會影響），只估本機到基地台	Khoảng cách chỉ là ước lượng thô theo cường độ tín hiệu (tường và ăng-ten có ảnh hưởng); chỉ ước lượng từ máy này đến điểm truy cập
+沒有加密	Không mã hóa
+約 %.0f 公尺（粗估）	Khoảng %.0f m (ước lượng thô)
+設定與使用須知	Cài đặt và lưu ý
+使用須知	Lưu ý
+你已同意使用須知	Bạn đã đồng ý với lưu ý
+同意使用須知，才能掃描	Hãy đồng ý với lưu ý để có thể quét
+掃描完成後自動顯示總覽（拓樸圖）	Tự động hiện tổng quan (sơ đồ mạng) sau khi quét
+新的問題用通知提醒（節流：同一件事 24 小時一次）	Nhắc tôi về vấn đề mới bằng thông báo (có giới hạn: một lần mỗi 24 giờ cho cùng một việc)
+每週自動做一次低速的安全評估（預設關閉）	Tự động chạy đánh giá bảo mật tốc độ thấp mỗi tuần (mặc định tắt)
+已開啟每週評估	Đã bật đánh giá hằng tuần
+已關閉每週評估	Đã tắt đánh giá hằng tuần
+開啟後每週一次、溫和速度，對你目前的網段做 ARP（需要輔助程式權限，沒有就略過）、ping、約 100 個常見埠的 TCP 連線、mDNS 與 SSDP 詢問，不使用 SNMP、不做進階探測；有 C 以下的結果會發通知。只有你同意使用須知才會執行。	Khi bật, mỗi tuần một lần ở tốc độ nhẹ nhàng, nó thực hiện trên mạng hiện tại của bạn: ARP (cần quyền của chương trình hỗ trợ, bỏ qua nếu không có), ping, kết nối TCP đến khoảng 100 cổng phổ biến, truy vấn mDNS và SSDP; không dùng SNMP và không thăm dò nâng cao; kết quả hạng C trở xuống sẽ gửi thông báo. Chỉ chạy khi bạn đã đồng ý với lưu ý.
+廠商資料（OUI）	Dữ liệu nhà sản xuất (OUI)
+封包監聽的觀察範圍	Theo dõi gói tin thấy được gì
+在交換式網路上，預設只看得到進出本機的流量與廣播／多播；要看整個網段需要鏡像埠（SPAN）或混雜模式搭配。只分析標頭與統計，不儲存封包內容；命令列 pomelo-netscan --watch 啟動，需要輔助程式權限。	Trên mạng dùng switch, thường chỉ thấy lưu lượng đi và đến máy này cùng broadcast/multicast; muốn thấy cả đoạn mạng cần cổng mirror (SPAN) hoặc chế độ promiscuous. Chỉ phân tích header và thống kê, nội dung gói tin không được lưu; bắt đầu bằng pomelo-netscan --watch trên dòng lệnh, cần quyền của chương trình hỗ trợ.
+資料位置	Vị trí dữ liệu
+所有結果只存在本機；沒有任何上傳。	Mọi kết quả đều nằm trên máy này; không có gì được tải lên.
+同意並繼續	Đồng ý và tiếp tục
+先看看	Chỉ xem
+本機側處理：確認	Máy này: xác nhận
+修改本機網路的功能預設關閉（POMELO_NETSCAN_FIX_WRITE=1 才會啟用），目前只顯示建議。	Việc thay đổi mạng cục bộ bị tắt theo mặc định (POMELO_NETSCAN_FIX_WRITE=1 để bật); hiện chỉ hiển thị gợi ý.
+確認套用	Áp dụng
+載入中…	Đang tải…
+我有權限，開始	Tôi được phép, bắt đầu
+將掃描你目前的網段	Đoạn mạng hiện tại của bạn sẽ được quét
+請確認這是你有權限掃描的網路。只做唯讀探測：ARP、ping、TCP 連線、mDNS／SSDP 詢問，不會改動任何設備。	Hãy chắc chắn đây là mạng bạn được phép quét. Chỉ thăm dò đọc: ARP, ping, kết nối TCP, truy vấn mDNS/SSDP; không thiết bị nào bị thay đổi.
+小柚想掃描網路	Pomelo muốn quét mạng
+系統的 IEEE 登記表 %s（%d 筆），找不到時用內附的精簡表（%d 筆）	Danh bạ IEEE của hệ thống %s (%d mục), dùng bảng ngắn tích hợp làm dự phòng (%d mục)
+系統沒有 IEEE 登記表（ieee-data），使用內附的精簡常見廠商表（%d 筆，來源：IEEE MA-L 公開登記表）	Không có danh bạ IEEE của hệ thống (ieee-data); dùng bảng ngắn tích hợp gồm các nhà sản xuất phổ biến (%d mục, nguồn: danh bạ công khai IEEE MA-L)
+第 %d 條規則（範圍：%s）只允許 %s，這個埠不在清單內。%s	Quy tắc %d (phạm vi: %s) chỉ cho phép %s, và cổng này không có trong danh sách. %s
+第 %d 條規則（範圍：%s）禁止 %s。%s	Quy tắc %d (phạm vi: %s) chặn %s. %s
+第 %d 條規則（範圍：%s）允許這個埠。	Quy tắc %d (phạm vi: %s) cho phép cổng này.
+處理：關閉該服務、改用加密版本、在防火牆封鎖；確屬必要就新增例外並寫明理由與到期日。	Cần làm gì: tắt dịch vụ, dùng phiên bản có mã hóa, chặn trên tường lửa; nếu thật sự cần, hãy thêm ngoại lệ kèm lý do và ngày hết hạn.
+Telnet：明文傳送帳號密碼	Telnet: gửi mật khẩu dạng văn bản thuần
+FTP：明文傳送帳號密碼	FTP: gửi mật khẩu dạng văn bản thuần
+TFTP：沒有驗證	TFTP: không xác thực
+rexec：明文遠端執行	rexec: thực thi từ xa không mã hóa
+rlogin：明文遠端登入	rlogin: đăng nhập từ xa không mã hóa
+rsh：明文遠端執行	rsh: thực thi từ xa không mã hóa
+Windows RPC：不該對一般網段開放	Windows RPC: không nên mở trên mạng thông thường
+NetBIOS：舊式檔案分享	NetBIOS: chia sẻ tệp kiểu cũ
+SMB：檔案分享，常是勒索軟體橫向移動的路徑	SMB: chia sẻ tệp, đường lây lan phổ biến của ransomware
+遠端桌面：常被暴力破解	Màn hình từ xa: thường bị dò mật khẩu
+VNC：弱驗證的遠端桌面	VNC: màn hình từ xa với xác thực yếu
+MySQL 資料庫埠	Cổng cơ sở dữ liệu MySQL
+PostgreSQL 資料庫埠	Cổng cơ sở dữ liệu PostgreSQL
+SQL Server 資料庫埠	Cổng cơ sở dữ liệu SQL Server
+Oracle 資料庫埠	Cổng cơ sở dữ liệu Oracle
+MongoDB（舊版預設無驗證）	MongoDB (phiên bản cũ mặc định không có xác thực)
+Redis（預設無驗證）	Redis (mặc định không có xác thực)
+Elasticsearch（預設無驗證）	Elasticsearch (mặc định không có xác thực)
+Memcached（無驗證，可被放大攻擊）	Memcached (không xác thực, có thể bị lợi dụng để khuếch đại tấn công)
+Docker API 未加密：等同 root	Docker API không mã hóa: tương đương quyền root
+Android 偵錯橋：可被直接控制	Android debug bridge: có thể bị điều khiển trực tiếp
+SNMP：v1/v2c 為明文團體字串	SNMP: community string v1/v2c là văn bản thuần
+RPC portmapper	RPC portmapper
+NFS 檔案分享	Chia sẻ tệp NFS
+WinRM 遠端管理	Quản trị từ xa WinRM
+MQTT 未加密	MQTT không mã hóa
+HTTP：網頁未加密（管理介面請改用 HTTPS）	HTTP: web không mã hóa (trang quản trị nên dùng HTTPS)
+HTTP 替代埠	Cổng HTTP phụ
+SSH：加密遠端登入	SSH: đăng nhập từ xa có mã hóa
+TR-069：ISP 遠端管理	TR-069: quản trị từ xa của nhà mạng
+MikroTik Winbox 管理	Quản trị MikroTik Winbox
+UPnP：不該對外	UPnP: không nên để lộ ra ngoài
+檔案太大（上限 64 KB）	Tệp quá lớn (giới hạn 64 KB)
+第 %d 行太長	Dòng %d quá dài
+第 %d 行不認得	Không nhận ra dòng %d
+規則太多（上限 128 條）	Quá nhiều quy tắc (giới hạn 128)
+第 %d 行：網段不合法	Dòng %d: mạng không hợp lệ
+第 %d 行：未知的設備類別	Dòng %d: nhóm thiết bị không rõ
+第 %d 行：MAC 不合法	Dòng %d: MAC không hợp lệ
+第 %d 行：標籤是空的	Dòng %d: nhãn trống
+第 %d 行：不認得的範圍	Dòng %d: phạm vi không rõ
+第 %d 行：埠規格不合法	Dòng %d: chỉ định cổng không hợp lệ
+第 %d 行：例外格式是 MAC;理由;到期日	Dòng %d: định dạng ngoại lệ là MAC;lý do;ngày hết hạn
+第 %d 行：例外的 MAC 不合法	Dòng %d: MAC trong ngoại lệ không hợp lệ
+第 %d 行：到期日格式是 YYYY-MM-DD	Dòng %d: định dạng ngày hết hạn là YYYY-MM-DD
+第 %d 行：不認得的欄位 %.20s	Dòng %d: trường không rõ %.20s
+第 %d 行：缺少 scope 或 deny／allow	Dòng %d: thiếu phạm vi hoặc chặn/cho phép
+一般辦公網路	Mạng văn phòng
+攝影機／IoT	Camera / IoT
+嚴格	Nghiêm ngặt
+寬鬆	Thoáng
+網域主瀏覽器	Domain master browser
+網域控制站	Bộ điều khiển miền
+檔案伺服器	Máy chủ tệp
+檔案傳輸	Truyền tệp
+遠端登入（加密）	Đăng nhập từ xa (mã hóa)
+遠端登入（明文，不建議）	Đăng nhập từ xa (không mã hóa, không khuyến nghị)
+寄信	Gửi thư
+網域名稱	Tên miền
+簡易檔案傳輸	Truyền tệp đơn giản
+網頁	Web
+網頁（替代埠）	Web (cổng phụ)
+Kerberos 驗證	Xác thực Kerberos
+收信	Nhận thư
+遠端程序呼叫（NFS 用）	Gọi thủ tục từ xa (dùng cho NFS)
+校時	Đồng bộ giờ
+Windows 遠端程序呼叫	Gọi thủ tục từ xa của Windows
+NetBIOS 名稱	Tên NetBIOS
+NetBIOS 工作階段	Phiên NetBIOS
+收信（IMAP）	Nhận thư (IMAP)
+網路管理（SNMP）	Quản lý mạng (SNMP)
+BGP 路由	Định tuyến BGP
+目錄服務	Dịch vụ thư mục
+服務定位	Định vị dịch vụ
+網頁（加密）	Web (mã hóa)
+檔案分享（SMB）	Chia sẻ tệp (SMB)
+寄信（加密）	Gửi thư (mã hóa)
+VPN（IKE）	VPN (IKE)
+工業控制（Modbus）	Điều khiển công nghiệp (Modbus)
+系統日誌／rsh	Nhật ký hệ thống / rsh
+列印（LPD）	In ấn (LPD)
+檔案分享（AFP）	Chia sẻ tệp (AFP)
+串流（攝影機）	Truyền phát (camera)
+寄信（提交）	Gửi thư (submission)
+網路列印（IPP／CUPS）	In qua mạng (IPP/CUPS)
+目錄服務（加密）	Dịch vụ thư mục (mã hóa)
+MPLS	MPLS
+檔案同步	Đồng bộ tệp
+VMware 管理	Quản trị VMware
+FTPS 資料	Dữ liệu FTPS
+FTPS	FTPS
+收信（IMAP 加密）	Nhận thư (IMAP, mã hóa)
+收信（POP3 加密）	Nhận thư (POP3, mã hóa)
+SOCKS 代理	Proxy SOCKS
+OpenVPN	OpenVPN
+Microsoft SQL Server	Microsoft SQL Server
+Oracle 資料庫	Cơ sở dữ liệu Oracle
+L2TP	L2TP
+PPTP VPN	VPN PPTP
+MQTT（物聯網）	MQTT (IoT)
+UPnP 裝置探索	Khám phá thiết bị UPnP
+cPanel	cPanel
+Docker API（未加密）	Docker API (không mã hóa)
+Docker API（加密）	Docker API (mã hóa)
+開發用網頁	Máy chủ web phát triển
+網頁代理	Proxy web
+iSCSI 儲存	Lưu trữ iSCSI
+MySQL／MariaDB	MySQL / MariaDB
+Windows 遠端桌面	Màn hình từ xa Windows
+STUN／語音	STUN / thoại
+iTunes 分享	Chia sẻ iTunes
+WS-Discovery	WS-Discovery
+網頁（加密，替代埠）	Web (mã hóa, cổng phụ)
+IPsec NAT-T	IPsec NAT-T
+網頁／NAS／UPnP	Web / NAS / UPnP
+NAS 管理（加密）	Quản trị NAS (mã hóa)
+網路電話（SIP）	Điện thoại internet (SIP)
+網路電話（加密）	Điện thoại internet (mã hóa)
+即時通訊	Nhắn tin tức thời
+mDNS 名稱探索	Khám phá tên mDNS
+Windows 網路裝置探索	Khám phá thiết bị mạng Windows
+PostgreSQL	PostgreSQL
+Android 偵錯橋（不建議對外）	Android debug bridge (không nên để lộ ra ngoài)
+Kibana	Kibana
+RabbitMQ	RabbitMQ
+VNC 遠端桌面	Màn hình từ xa VNC
+Windows 遠端管理	Quản trị từ xa Windows
+Windows 遠端管理（加密）	Quản trị từ xa Windows (mã hóa)
+Redis	Redis
+Kubernetes API	Kubernetes API
+路由器遠端管理（TR-069）	Quản trị router từ xa (TR-069)
+Chromecast／網頁	Chromecast / web
+Google Cast	Google Cast
+InfluxDB	InfluxDB
+Home Assistant	Home Assistant
+DLNA 媒體伺服器	Máy chủ media DLNA
+MikroTik Winbox	MikroTik Winbox
+VXLAN	VXLAN
+MikroTik API	MikroTik API
+MQTT（加密）	MQTT (mã hóa)
+網頁／管理（替代埠）	Web / quản trị (cổng phụ)
+印表機直接列印（JetDirect）	In trực tiếp (JetDirect)
+Elasticsearch	Elasticsearch
+Webmin	Webmin
+Ubiquiti 探索	Khám phá Ubiquiti
+Memcached	Memcached
+Dropbox 區網同步	Đồng bộ LAN của Dropbox
+MongoDB	MongoDB
+Plex 媒體伺服器	Máy chủ media Plex
+攝影機（XMEye 類）	Camera (loại XMEye)
+攝影機／錄影機（Dahua）	Camera / đầu ghi (Dahua)
+UPnP 裝置描述	Mô tả thiết bị UPnP
+DB2／網頁管理	DB2 / quản trị web
+RTP 串流	Truyền phát RTP
+IRC	IRC
+AirPlay	AirPlay
+串流伺服器	Máy chủ truyền phát
+TTL 初始值 128（Windows 常見）	TTL ban đầu 128 (thường gặp ở Windows)
+TTL 初始值 64（Linux、Android、macOS、多數嵌入式）	TTL ban đầu 64 (Linux, Android, macOS, đa số thiết bị nhúng)
+TTL 初始值 64	TTL ban đầu 64
+TTL 初始值 255（交換器、路由器、印表機等網路設備常見）	TTL ban đầu 255 (thường gặp ở switch, router, máy in và thiết bị mạng khác)
+TTL 初始值 255	TTL ban đầu 255
+同時開放 135 與 445（Windows RPC＋SMB）	Cổng 135 và 445 cùng mở (Windows RPC + SMB)
+開放 3389（遠端桌面）	Cổng 3389 đang mở (màn hình từ xa)
+開放 5985（WinRM）	Cổng 5985 đang mở (WinRM)
+有 SMB 但沒有 135（較像 Samba）	SMB không có 135 (giống Samba hơn)
+開放 135（Windows RPC）	Cổng 135 đang mở (Windows RPC)
+同時開放 22 與 631（Linux＋CUPS）	Cổng 22 và 631 cùng mở (Linux + CUPS)
+開放 548（AFP，常見於 Mac／舊 NAS）	Cổng 548 đang mở (AFP, thường gặp trên Mac / NAS cũ)
+開放 62078（iOS 裝置同步服務）	Cổng 62078 đang mở (dịch vụ đồng bộ thiết bị iOS)
+開放 5555（Android 偵錯橋）	Cổng 5555 đang mở (Android debug bridge)
+開放 8291（Winbox）	Cổng 8291 đang mở (Winbox)
+開放 8728（RouterOS API）	Cổng 8728 đang mở (RouterOS API)
+SSH banner 含 Ubuntu	Banner SSH chứa Ubuntu
+SSH banner 含 Debian	Banner SSH chứa Debian
+SSH banner 含 Raspbian	Banner SSH chứa Raspbian
+SSH banner 含 FreeBSD	Banner SSH chứa FreeBSD
+SSH banner 含 OpenBSD	Banner SSH chứa OpenBSD
+SSH banner 含 for_Windows	Banner SSH chứa for_Windows
+SSH 是 Dropbear（路由器、嵌入式 Linux 常見）	SSH là Dropbear (thường gặp ở router và Linux nhúng)
+SSH 是 OpenSSH	SSH là OpenSSH
+SSH banner 含 Cisco	Banner SSH chứa Cisco
+SSH banner 是 ROSSSH	Banner SSH là ROSSSH
+HTTP Server 標頭是 IIS	Header HTTP Server là IIS
+HTTP Server 標頭是 Microsoft-HTTPAPI	Header HTTP Server là Microsoft-HTTPAPI
+HTTP Server 標頭含 Ubuntu	Header HTTP Server chứa Ubuntu
+HTTP Server 標頭含 Debian	Header HTTP Server chứa Debian
+HTTP Server 標頭含 CentOS	Header HTTP Server chứa CentOS
+HTTP Server 標頭含 Fedora	Header HTTP Server chứa Fedora
+HTTP Server 標頭含 Rocky	Header HTTP Server chứa Rocky
+HTTP Server 標頭含 Win	Header HTTP Server chứa Win
+HTTP 是 lighttpd（嵌入式常見）	HTTP là lighttpd (thường gặp trên thiết bị nhúng)
+HTTP 是 GoAhead（嵌入式韌體）	HTTP là GoAhead (firmware nhúng)
+HTTP 是 mini_httpd（嵌入式韌體）	HTTP là mini_httpd (firmware nhúng)
+HTTP Server 標頭含 RouterOS	Header HTTP Server chứa RouterOS
+HTTP 是 CUPS（Linux／macOS 的列印服務）	HTTP là CUPS (dịch vụ in của Linux/macOS)
+UPnP Server 字串含 Windows	Chuỗi UPnP Server chứa Windows
+UPnP Server 字串含 Linux（路由器、電視、NAS 常見）	Chuỗi UPnP Server chứa Linux (thường gặp ở router, TV, NAS)
+UPnP Server 字串含 Darwin	Chuỗi UPnP Server chứa Darwin
+UPnP Server 字串含 Android	Chuỗi UPnP Server chứa Android
+SMB／NTLM 回報的作業系統版本是 Windows	Phiên bản hệ điều hành do SMB/NTLM báo là Windows
+SMB 回報是 Samba	SMB báo là Samba
+SMB 方言 3.1.1（Windows 10／Server 2016 以後；Samba 4.x 也支援）	SMB dialect 3.1.1 (Windows 10 / Server 2016 trở lên; Samba 4.x cũng hỗ trợ)
+NetBIOS 有檔案伺服器名稱（Windows 或 Samba）	NetBIOS có tên máy chủ tệp (Windows hoặc Samba)
+DHCP 廠商類別 MSFT	DHCP vendor class MSFT
+DHCP 廠商類別 android-dhcp	DHCP vendor class android-dhcp
+廣播 AirPlay 服務	Công bố dịch vụ AirPlay
+廣播 companion-link（Apple 裝置）	Công bố companion-link (thiết bị Apple)
+廣播 apple-mobdev（Apple 裝置）	Công bố apple-mobdev (thiết bị Apple)
+廣播 Google Cast	Công bố Google Cast
+廣播 _workstation（Avahi，Linux 桌面）	Công bố _workstation (Avahi, desktop Linux)
+Telnet banner 含 Cisco	Banner Telnet chứa Cisco
+Telnet banner 含 Linux	Banner Telnet chứa Linux
+Telnet banner 含 BusyBox	Banner Telnet chứa BusyBox
+FTP banner 是 Microsoft FTP Service	Banner FTP là Microsoft FTP Service
+FTP 是 vsftpd（Linux）	FTP là vsftpd (Linux)
+SMTP 是 Postfix	SMTP là Postfix
+SMTP 是 Microsoft ESMTP	SMTP là Microsoft ESMTP
+SNMP sysDescr 含 Linux	SNMP sysDescr chứa Linux
+SNMP sysDescr 含 Windows	SNMP sysDescr chứa Windows
+SNMP sysDescr 含 Darwin	SNMP sysDescr chứa Darwin
+SNMP sysDescr 含 Cisco IOS	SNMP sysDescr chứa Cisco IOS
+SNMP sysDescr 含 RouterOS	SNMP sysDescr chứa RouterOS
+SNMP sysDescr 含 FreeBSD	SNMP sysDescr chứa FreeBSD
+LLDP 系統描述含 Linux	Mô tả hệ thống LLDP chứa Linux
+LLDP 系統描述含 Cisco IOS	Mô tả hệ thống LLDP chứa Cisco IOS
+CDP 軟體版本含 Cisco IOS	Phiên bản phần mềm CDP chứa Cisco IOS
+網頁標題含 Synology（DSM 是 Linux）	Tiêu đề web chứa Synology (DSM là Linux)
+網頁標題含 QNAP	Tiêu đề web chứa QNAP
+網頁標題含 OpenWrt	Tiêu đề web chứa OpenWrt
+網頁標題含 LuCI（OpenWrt）	Tiêu đề web chứa LuCI (OpenWrt)
+TCP 視窗縮放 8（Windows 常見）	Hệ số co giãn cửa sổ TCP 8 (thường gặp ở Windows)
+TCP 視窗縮放 7（Linux 常見）	Hệ số co giãn cửa sổ TCP 7 (thường gặp ở Linux)
+TCP 視窗縮放 6 加時間戳（Apple 常見）	Hệ số co giãn cửa sổ TCP 6 kèm timestamp (thường gặp ở Apple)
+MAC 廠商是 Apple 且 TTL 64	Nhà sản xuất MAC là Apple và TTL là 64
+MAC 廠商是 Microsoft	Nhà sản xuất MAC là Microsoft
+MAC 廠商是 Raspberry Pi	Nhà sản xuất MAC là Raspberry Pi
+MAC 廠商是 Espressif（ESP 系列 IoT 晶片）	Nhà sản xuất MAC là Espressif (chip IoT ESP)
+三星 MAC 且使用隨機 MAC（手機常見）	MAC Samsung dùng MAC ngẫu nhiên (thường gặp ở điện thoại)
+隨機 MAC、TTL 64 且沒有開放服務（手機常見）	MAC ngẫu nhiên, TTL 64 và không có dịch vụ mở (thường gặp ở điện thoại)
+無法判斷	Không xác định được
+開放 9100（JetDirect 列印）	Cổng 9100 đang mở (in JetDirect)
+開放 515（LPD 列印）	Cổng 515 đang mở (in LPD)
+同時有 631 與 9100	Có cả 631 và 9100
+IPP 回報印表機型號	IPP báo kiểu máy in
+廣播 _printer 服務	Công bố dịch vụ _printer
+廣播 _ipp 服務	Công bố dịch vụ _ipp
+廣播 _pdl-datastream 服務	Công bố dịch vụ _pdl-datastream
+UPnP 裝置類型是 Printer	Loại thiết bị UPnP là Printer
+SNMP 裝置描述含 Printer	Mô tả thiết bị SNMP chứa Printer
+網頁標題含 LaserJet	Tiêu đề web chứa LaserJet
+網頁標題含 printer	Tiêu đề web chứa printer
+HTTP 伺服器是 HP 印表機內嵌網頁	Máy chủ HTTP là máy chủ web nhúng của máy in HP
+HTTP 伺服器是 EmWeb（印表機常見）	Máy chủ HTTP là EmWeb (thường gặp ở máy in)
+廠商是 Epson（印表機大廠）	Nhà sản xuất là Epson (hãng máy in lớn)
+廠商是 Brother	Nhà sản xuất là Brother
+廠商是 Canon 且沒有電腦常見服務	Nhà sản xuất là Canon và không có dịch vụ thường gặp trên máy tính
+廠商是 Ricoh	Nhà sản xuất là Ricoh
+廠商是 Kyocera	Nhà sản xuất là Kyocera
+廠商是 Lexmark	Nhà sản xuất là Lexmark
+廠商是 Xerox	Nhà sản xuất là Xerox
+廠商是 Konica Minolta	Nhà sản xuất là Konica Minolta
+開放 554（RTSP 串流）	Cổng 554 đang mở (truyền phát RTSP)
+開放 37777（Dahua 攝影機）	Cổng 37777 đang mở (camera Dahua)
+開放 34567（XMEye 類攝影機）	Cổng 34567 đang mở (camera loại XMEye)
+RTSP 伺服器有回應	Máy chủ RTSP đã trả lời
+廠商是 Hikvision	Nhà sản xuất là Hikvision
+廠商是 Dahua	Nhà sản xuất là Dahua
+廠商是 Axis	Nhà sản xuất là Axis
+廠商是 Vivotek	Nhà sản xuất là Vivotek
+廠商是 Reolink	Nhà sản xuất là Reolink
+網頁標題含 Network Camera	Tiêu đề web chứa Network Camera
+網頁標題含 NVR	Tiêu đề web chứa NVR
+HTTP 伺服器是 App-webs（攝影機韌體常見）	Máy chủ HTTP là App-webs (thường gặp trong firmware camera)
+HTTP 伺服器含 Hikvision	Máy chủ HTTP chứa Hikvision
+HTTP 伺服器是 DNVRS-Webs（Dahua 類錄影機）	Máy chủ HTTP là DNVRS-Webs (đầu ghi kiểu Dahua)
+UPnP 裝置類型是網路攝影機	Loại thiết bị UPnP là camera mạng
+廠商是 Synology	Nhà sản xuất là Synology
+廠商是 QNAP	Nhà sản xuất là QNAP
+廠商是 WD 且有網頁	Nhà sản xuất là WD và có trang web
+網頁標題含 Synology	Tiêu đề web chứa Synology
+網頁標題含 NAS	Tiêu đề web chứa NAS
+廣播 AFP 服務	Công bố dịch vụ AFP
+廣播 Time Machine 磁碟服務	Công bố dịch vụ đĩa Time Machine
+UPnP 媒體伺服器	Máy chủ media UPnP
+5000／5001 加 445（NAS 管理介面常見組合）	5000/5001 cùng với 445 (tổ hợp thường gặp để quản trị NAS)
+NFS 加 SMB（檔案伺服器）	NFS cùng với SMB (máy chủ tệp)
+UPnP 裝置類型是網際網路閘道	Loại thiết bị UPnP là cổng internet
+是這個網段的預設閘道	Là cổng kết nối mặc định của đoạn mạng này
+網頁標題含 Router	Tiêu đề web chứa Router
+網頁標題含 Gateway	Tiêu đề web chứa Gateway
+SNMP sysDescr 含 router	SNMP sysDescr chứa router
+開放 7547（TR-069，ISP 路由器）	Cổng 7547 đang mở (TR-069, router của nhà mạng)
+DNS＋網頁（路由器常見）	DNS cùng với web (thường gặp ở router)
+HTTP 伺服器含 RouterOS	Máy chủ HTTP chứa RouterOS
+開放 8291（MikroTik Winbox）	Cổng 8291 đang mở (MikroTik Winbox)
+廠商是 MikroTik	Nhà sản xuất là MikroTik
+廠商是 DrayTek	Nhà sản xuất là DrayTek
+廠商是 Fortinet（防火牆）	Nhà sản xuất là Fortinet (tường lửa)
+廠商是 SonicWall（防火牆）	Nhà sản xuất là SonicWall (tường lửa)
+廠商是 ARRIS（數據機）	Nhà sản xuất là ARRIS (modem)
+廠商是 Sagemcom（閘道器）	Nhà sản xuất là Sagemcom (cổng kết nối)
+廠商是 AVM（Fritz!Box）	Nhà sản xuất là AVM (Fritz!Box)
+LLDP 能力宣告含路由器	Khả năng LLDP gồm router
+CDP 能力宣告含路由器	Khả năng CDP gồm router
+LLDP 能力宣告是無線基地台	Khả năng LLDP cho biết là điểm truy cập không dây
+LLDP 能力宣告含交換器（橋接）	Khả năng LLDP gồm switch (bridge)
+CDP 能力宣告含交換器	Khả năng CDP gồm switch
+LLDP 能力宣告含中繼器（集線器）	Khả năng LLDP gồm repeater (hub)
+SNMP sysDescr 含 switch	SNMP sysDescr chứa switch
+SNMP sysDescr 含 Switch	SNMP sysDescr chứa Switch
+SNMP 讀得到 LLDP 鄰居表（管理型交換器或路由器）	SNMP đọc được bảng láng giềng LLDP (switch hoặc router có quản lý)
+SNMP 有多個乙太網路埠	SNMP cho thấy nhiều cổng Ethernet
+網頁標題含 Switch	Tiêu đề web chứa Switch
+網頁標題含 Smart Managed Switch	Tiêu đề web chứa Smart Managed Switch
+HTTP 驗證領域含 Switch	HTTP authentication realm chứa Switch
+Cisco 網路設備（SSH、TTL 255）	Thiết bị mạng Cisco (SSH, TTL 255)
+廠商是 Accton（交換器代工）	Nhà sản xuất là Accton (hãng switch)
+廠商是 Allied Telesis	Nhà sản xuất là Allied Telesis
+廠商是 Planet	Nhà sản xuất là Planet
+廠商是 Moxa（工業交換器）	Nhà sản xuất là Moxa (switch công nghiệp)
+網頁標題含 Access Point	Tiêu đề web chứa Access Point
+網頁標題含 Wireless	Tiêu đề web chứa Wireless
+網頁標題含 UniFi	Tiêu đề web chứa UniFi
+網頁標題含 AP	Tiêu đề web chứa AP
+UPnP 裝置類型是 WLANAccessPoint	Loại thiết bị UPnP là WLANAccessPoint
+這個 MAC 是本機看得到的 Wi-Fi 基地台（BSSID 相符）	MAC này là điểm truy cập Wi-Fi mà máy này nhìn thấy (BSSID khớp)
+SNMP sysDescr 含 Access Point	SNMP sysDescr chứa Access Point
+廠商是 Ubiquiti（交換器、基地台、路由器都有）	Nhà sản xuất là Ubiquiti (làm switch, điểm truy cập và router)
+廠商是 Ruckus	Nhà sản xuất là Ruckus
+廠商是 Aruba	Nhà sản xuất là Aruba
+廠商是 Meraki	Nhà sản xuất là Meraki
+廠商是 TP-Link（路由器、基地台、攝影機、燈泡都有）	Nhà sản xuất là TP-Link (router, điểm truy cập, camera và bóng đèn)
+MAC 前綴屬於 VMware	Tiền tố MAC thuộc VMware
+MAC 前綴屬於 QEMU／KVM	Tiền tố MAC thuộc QEMU/KVM
+MAC 前綴屬於 Parallels	Tiền tố MAC thuộc Parallels
+MAC 前綴屬於 Xen	Tiền tố MAC thuộc Xen
+Hyper-V 虛擬網卡	Card mạng ảo Hyper-V
+VirtualBox 虛擬網卡	Card mạng ảo VirtualBox
+SMB 回報作業系統是 Windows	SMB báo hệ điều hành là Windows
+135＋445（Windows）	135 + 445 (Windows)
+TTL 128	TTL 128
+有 NetBIOS 名稱	Có tên NetBIOS
+只有 SSH、TTL 64（Linux 主機）	Chỉ có SSH, TTL 64 (máy Linux)
+廠商是 Raspberry Pi	Nhà sản xuất là Raspberry Pi
+Apple 同伴連線服務（手機、平板、電腦、電視盒）	Dịch vụ companion link của Apple (điện thoại, máy tính bảng, máy tính, TV box)
+Apple 廠商加 _workstation	Nhà sản xuất Apple cùng _workstation
+Apple 廠商加 AFP	Nhà sản xuất Apple cùng AFP
+Apple 廠商加 SSH	Nhà sản xuất Apple cùng SSH
+Apple 廠商加螢幕分享	Nhà sản xuất Apple cùng chia sẻ màn hình
+Apple 廠商加 AirPlay（Apple TV／HomePod／Mac）	Nhà sản xuất Apple cùng AirPlay (Apple TV / HomePod / Mac)
+開放 62078（iPhone／iPad）	Cổng 62078 đang mở (iPhone / iPad)
+隨機 MAC 且沒有開放服務（手機常見）	MAC ngẫu nhiên và không có dịch vụ mở (thường gặp ở điện thoại)
+三星裝置（手機、電視、家電都有）	Thiết bị Samsung (có cả điện thoại, TV và đồ gia dụng)
+廠商是 Xiaomi	Nhà sản xuất là Xiaomi
+廠商是 OnePlus	Nhà sản xuất là OnePlus
+廠商是 OPPO	Nhà sản xuất là OPPO
+廠商是 vivo	Nhà sản xuất là vivo
+廣播 Google Cast（Chromecast、電視、喇叭）	Công bố Google Cast (Chromecast, TV, loa)
+開放 8008／8009（Chromecast）	Cổng 8008/8009 đang mở (Chromecast)
+UPnP MediaRenderer（電視、喇叭）	UPnP MediaRenderer (TV, loa)
+廠商是 Roku	Nhà sản xuất là Roku
+廠商是 Sonos（喇叭）	Nhà sản xuất là Sonos (loa)
+Sony 的 MediaRenderer	MediaRenderer của Sony
+LG 的 MediaRenderer	MediaRenderer của LG
+廠商是 Amazon（Echo、Fire TV、Kindle）	Nhà sản xuất là Amazon (Echo, Fire TV, Kindle)
+廠商是 Nintendo（遊戲機）	Nhà sản xuất là Nintendo (máy chơi game)
+廠商是 Sony PlayStation	Nhà sản xuất là Sony PlayStation
+廠商是 Espressif（IoT 晶片）	Nhà sản xuất là Espressif (chip IoT)
+廠商是 Tuya（智慧家電）	Nhà sản xuất là Tuya (nhà thông minh)
+廠商是 Philips／Signify	Nhà sản xuất là Philips/Signify
+廠商是 Nest	Nhà sản xuất là Nest
+廠商是 ecobee	Nhà sản xuất là ecobee
+廠商是 Wyze	Nhà sản xuất là Wyze
+廠商是 Honeywell	Nhà sản xuất là Honeywell
+廠商是 Siemens	Nhà sản xuất là Siemens
+開放 1883（MQTT）	Cổng 1883 đang mở (MQTT)
+開放 8883（MQTT 加密）	Cổng 8883 đang mở (MQTT mã hóa)
+開放 502（Modbus 工業控制）	Cổng 502 đang mở (điều khiển công nghiệp Modbus)
+開放 8123（Home Assistant）	Cổng 8123 đang mở (Home Assistant)
+廣播 HomeKit 附件服務	Công bố dịch vụ phụ kiện HomeKit
+廣播 Matter 服務	Công bố dịch vụ Matter
+廣播 HomeKit	Công bố HomeKit
+開放資料庫埠 3306	Cổng cơ sở dữ liệu 3306 đang mở
+開放資料庫埠 5432	Cổng cơ sở dữ liệu 5432 đang mở
+開放 Redis	Redis đang mở
+開放 MongoDB	MongoDB đang mở
+開放 SQL Server	SQL Server đang mở
+開放 Elasticsearch	Elasticsearch đang mở
+開放 Docker API	Docker API đang mở
+開放 Kubernetes API	Kubernetes API đang mở
+開放 SMTP	SMTP đang mở
+開放 LDAP	LDAP đang mở
+Kerberos＋LDAP（網域控制站）	Kerberos + LDAP (bộ điều khiển miền)
+nginx＋SSH（網頁伺服器）	nginx + SSH (máy chủ web)
+Apache＋SSH（網頁伺服器）	Apache + SSH (máy chủ web)
+IIS 網頁伺服器	Máy chủ web IIS
+開放 902（VMware 主機管理）	Cổng 902 đang mở (quản trị máy chủ VMware)
+開放 8006（Proxmox）	Cổng 8006 đang mở (Proxmox)
+隨機（本地管理）MAC，手機常用的隱私位址，查不到廠商	MAC ngẫu nhiên (do quản trị cục bộ), địa chỉ riêng tư mà điện thoại thường dùng; không tra được nhà sản xuất
+找不到輔助程式 pomelo-netscan-helper	Không tìm thấy chương trình hỗ trợ pomelo-netscan-helper
+輔助程式沒有 CAP_NET_RAW 權限（可用 pkexec 取得，或由管理員 setcap cap_net_raw+ep）	Chương trình hỗ trợ không có quyền CAP_NET_RAW (lấy bằng pkexec, hoặc nhờ quản trị viên chạy setcap cap_net_raw+ep)
+拒絕：這不是私有網段。本工具只掃描私有網段（10／172.16／192.168／100.64／169.254），公網位址完全不支援。	Từ chối: đây không phải mạng riêng. Công cụ này chỉ quét mạng riêng (10 / 172.16 / 192.168 / 100.64 / 169.254); hoàn toàn không hỗ trợ địa chỉ công cộng.
+拒絕：範圍太大（最大 /22，約 1000 台）。	Từ chối: dải quá lớn (tối đa /22, khoảng 1000 thiết bị).
+探索設備	Đang khám phá thiết bị
+ARP 探測…	Đang thăm dò ARP…
+沒有 raw socket 權限，已降級：改用 TCP 連線觸發 ARP 與 ping 探索，並讀 /proc/net/arp。精確的 ARP 探測、IP 衝突直接證據（兩個 MAC 同時回應）、LLDP／CDP 被動聆聽、DHCP 伺服器探測、封包監聽都不可用。要提升請用「取得進階權限」（pkexec）或請管理員執行 setcap cap_net_raw+ep 在輔助程式上。	Không có quyền raw socket nên chạy ở chế độ hạn chế: dùng kết nối TCP để kích hoạt ARP và khám phá bằng ping, đồng thời đọc /proc/net/arp. Không dùng được thăm dò ARP chính xác, bằng chứng trực tiếp về xung đột IP (hai MAC trả lời cùng lúc), nghe LLDP/CDP thụ động, thăm dò máy chủ DHCP và theo dõi gói tin. Để cải thiện, hãy dùng "Lấy quyền nâng cao" (pkexec) hoặc nhờ quản trị viên chạy setcap cap_net_raw+ep trên chương trình hỗ trợ.
+\n另外：偵測到本機啟用了 firewalld，它可能擋掉部分探測的回應（例如 ICMP 或 mDNS）；本工具只讀取、不會修改防火牆規則。	\nNgoài ra: firewalld đang hoạt động trên máy này và có thể chặn một số phản hồi thăm dò (ví dụ ICMP hoặc mDNS); công cụ này chỉ đọc và không bao giờ thay đổi quy tắc tường lửa.
+協定探索（mDNS／SSDP／LLDP）	Khám phá giao thức (mDNS / SSDP / LLDP)
+DHCP 伺服器探測	Thăm dò máy chủ DHCP
+掃描埠與辨識服務	Đang quét cổng và nhận diện dịch vụ
+分析	Phân tích
+這是執行掃描的本機	Đây là máy đang chạy việc quét
+agent 不支援這個安全等級（請檢查驗證與加密設定）	Agent không hỗ trợ mức bảo mật này (hãy kiểm tra cài đặt xác thực và riêng tư)
+agent 不認得這個使用者名稱	Agent không nhận ra tên người dùng này
+agent 的引擎編號不符	Engine ID của agent không khớp
+驗證失敗：密碼或驗證演算法不符	Xác thực thất bại: sai mật khẩu hoặc thuật toán xác thực
+解密失敗：加密密碼或演算法不符	Giải mã thất bại: sai mật khẩu hoặc thuật toán riêng tư
+agent 回了未知的報告	Agent gửi một báo cáo không rõ
+SNMPv3 需要使用者名稱	SNMPv3 cần tên người dùng
+SNMPv3 設定值不合法	Cài đặt SNMPv3 không hợp lệ
+SNMPv3 不允許只加密不驗證	SNMPv3 không cho phép riêng tư mà không có xác thực
+SNMPv3 缺少驗證密碼	Thiếu mật khẩu xác thực SNMPv3
+SNMPv3 缺少加密密碼	Thiếu mật khẩu riêng tư SNMPv3
+SNMPv3 密碼至少 8 個字元（RFC 3414）	Mật khẩu SNMPv3 phải có ít nhất 8 ký tự (RFC 3414)
+這個驗證演算法產生的金鑰不夠長，無法搭配此 AES 長度（請改用 SHA 系列或 AES-128）	Khóa từ thuật toán xác thực này quá ngắn cho độ dài AES này (hãy dùng họ SHA hoặc AES-128)
+agent 沒有回報引擎編號	Agent không báo engine ID
+回應的驗證欄位不符	Trường xác thực của phản hồi không khớp
+回應的驗證碼不符（可能被竄改或密碼錯誤）	Mã xác thực của phản hồi không khớp (bị can thiệp, hoặc sai mật khẩu)
+回應的加密欄位不符	Trường riêng tư của phản hồi không khớp
+解密後內容無法解析：加密密碼或演算法不符	Không phân tích được nội dung đã giải mã: sai mật khẩu hoặc thuật toán riêng tư
+回應格式錯誤	Phản hồi sai định dạng
+回應與請求不符	Phản hồi không khớp với yêu cầu
+正常	Vừa
+離線／消失	Ngoại tuyến / đã mất
+台（沒有二層資訊，推論連到上游）	thiết bị (không có thông tin lớp 2, suy ra là nối lên phía trên)
+台有問題	 có vấn đề
+台要注意	 cần theo dõi
+新增	Mới
+連線變更（換了上游或 AP）	Liên kết đã đổi (uplink hoặc AP mới)
+已確認連線	Liên kết đã xác nhận
+推論	Suy ra
+網路拓樸圖	Sơ đồ mạng
+  ·  已去識別化（MAC 後半與主機名稱遮蔽）	 · ẩn danh (nửa sau của MAC và tên máy bị che)
+主機名稱含樓層線索「%.*s」	Tên máy có gợi ý về tầng "%.*s"
+主機名稱含房間線索	Tên máy có gợi ý về phòng
+依據：和已標註設備在同一群組（%s），其中 %d／%d 台標了「%s」。這是推論，不是 GPS。	Căn cứ: cùng nhóm (%s) với các thiết bị đã gắn nhãn, trong đó %d/%d được gắn nhãn "%s". Đây là suy luận, không phải GPS.
+網際網路／上游	Internet / phía trên
+ 台（含推論）	 thiết bị (kể cả suy ra)
+ 台	 thiết bị
+閘道（沒有掃描到）	Cổng kết nối (không quét)
+未知上游	Uplink không rõ
+推斷有集線器或 AP（埠下 %d 台）	Hub hoặc AP suy ra (%d thiết bị phía sau cổng)
+其餘 %d 台正常	%d thiết bị khác bình thường
+（完整的圖在拓樸圖頁）	(bản đồ đầy đủ ở trang Sơ đồ mạng)
+路由器／閘道	Router / cổng kết nối
+交換器／集線器	Switch / hub
+無線基地台	Điểm truy cập
+印表機／複合機	Máy in / MFP
+攝影機／NVR	Camera / NVR
+電腦（Windows）	Máy tính (Windows)
+電腦（Linux）	Máy tính (Linux)
+電腦（Mac）	Máy tính (Mac)
+手機／平板	Điện thoại / máy tính bảng
+電視／串流盒	TV / bộ phát trực tuyến
+IoT／智慧家電	IoT / nhà thông minh
+伺服器	Máy chủ
+虛擬機	Máy ảo
+ARP 欺騙／中毒跡象	Dấu hiệu ARP spoofing / poisoning
+同一個 IP 出現了不同的 MAC。先確認是不是設備換網卡或換了網路孔；不是的話，找出新 MAC 在交換器的哪個埠，隔離該設備，並在交換器開啟動態 ARP 檢測（DAI）與 DHCP snooping。	Cùng một IP xuất hiện với MAC khác. Trước tiên hãy kiểm tra xem thiết bị có đổi card mạng hoặc đổi cổng mạng không; nếu không, hãy tìm xem MAC mới nằm ở cổng nào trên switch, cô lập thiết bị đó và bật Dynamic ARP Inspection (DAI) cùng DHCP snooping trên switch.
+免費 ARP 洪水	Gratuitous ARP tràn ngập
+有設備不停宣告自己的位址。檢查是否有設備軟體異常、雙網卡綁定錯誤，或有人在干擾 ARP 表；必要時在交換器啟用埠安全。	Có thiết bị liên tục thông báo địa chỉ của chính nó. Hãy kiểm tra xem phần mềm thiết bị có lỗi, cấu hình NIC bonding có sai, hoặc có ai đang can thiệp vào bảng ARP không; nếu cần, bật port security trên switch.
+ARP 請求風暴	Bão ARP request
+有設備短時間送出大量 ARP 請求，可能在掃描網段、網路迴圈或軟體異常。找出該 MAC 所在的埠。	Có thiết bị gửi rất nhiều ARP request trong thời gian ngắn, có thể đang quét mạng, có vòng lặp mạng hoặc phần mềm lỗi. Hãy tìm cổng chứa MAC đó.
+網段掃描行為（水平掃描）	Hành vi quét dải mạng (quét ngang)
+有設備在短時間內對大量不同主機送連線請求。若不是你的資產管理或監控系統，請找出這台設備並檢查是否中毒。可把已知的掃描器加入忽略清單。	Có thiết bị gửi yêu cầu kết nối tới rất nhiều máy khác nhau trong thời gian ngắn. Nếu đó không phải hệ thống quản lý tài sản hoặc giám sát của bạn, hãy tìm thiết bị này và kiểm tra xem có bị nhiễm mã độc không. Có thể thêm các trình quét đã biết vào danh sách bỏ qua.
+埠掃描行為（垂直掃描）	Hành vi quét cổng (quét dọc)
+有設備在短時間內對同一台主機嘗試大量不同埠。請找出來源設備；若是自己的弱點掃描器，加入忽略清單。	Có thiết bị thử rất nhiều cổng khác nhau trên cùng một máy trong thời gian ngắn. Hãy tìm thiết bị nguồn; nếu là trình quét lỗ hổng của bạn, hãy thêm vào danh sách bỏ qua.
+ICMP 掃頻	Quét ICMP
+有設備對大量位址送 ping。可能是掃描器或監控系統輪詢。	Có thiết bị gửi ping tới rất nhiều địa chỉ. Có thể là trình quét hoặc hệ thống giám sát đang thăm dò.
+廣播風暴	Bão broadcast
+廣播封包量異常高，通常是網路迴圈（兩個交換器接成圈）或故障網卡。檢查交換器是否啟用 STP，並找出流量最大的埠。	Lượng gói broadcast cao bất thường, thường do vòng lặp mạng (hai switch nối thành vòng) hoặc card mạng lỗi. Hãy kiểm tra switch đã bật STP chưa và tìm cổng có lưu lượng lớn nhất.
+多播風暴	Bão multicast
+多播封包量異常高。檢查 IPTV、串流設備或迴圈；交換器可啟用 IGMP snooping。	Lượng gói multicast cao bất thường. Hãy kiểm tra IPTV, thiết bị phát trực tuyến hoặc vòng lặp; switch có thể bật IGMP snooping.
+SYN 洪水跡象	Dấu hiệu SYN flood
+單一目標收到大量連線請求。確認目標是否在被攻擊或有設備重試失控；必要時在防火牆限制單一來源的連線速率。	Một mục tiêu nhận được rất nhiều yêu cầu kết nối. Hãy xác định xem mục tiêu có đang bị tấn công hoặc có thiết bị thử lại mất kiểm soát không; nếu cần, giới hạn tốc độ kết nối theo từng nguồn trên tường lửa.
+ICMP 洪水跡象	Dấu hiệu ICMP flood
+單一目標收到大量 ping。找出來源並檢查。	Một mục tiêu nhận được rất nhiều ping. Hãy tìm nguồn và kiểm tra.
+UDP 洪水跡象	Dấu hiệu UDP flood
+單一目標收到大量 UDP 封包。確認是否是串流、備份或攻擊；找出來源。	Một mục tiêu nhận được rất nhiều gói UDP. Hãy xác định đó là phát trực tuyến, sao lưu hay tấn công; tìm nguồn.
+DHCP 耗盡跡象	Dấu hiệu cạn kiệt DHCP
+短時間出現許多不同 MAC 的 DHCP 請求，可能想把位址池用光。在交換器啟用埠安全（限制每埠 MAC 數）與 DHCP snooping。	Trong thời gian ngắn xuất hiện nhiều yêu cầu DHCP từ các MAC khác nhau, có thể nhằm vét cạn dải địa chỉ. Hãy bật port security (giới hạn số MAC mỗi cổng) và DHCP snooping trên switch.
+畸形封包	Gói tin dị dạng
+封包標頭不合規範（常見於掃描工具、故障網卡或惡意流量）。找出來源設備並檢查。	Tiêu đề gói tin không đúng đặc tả (thường gặp ở công cụ quét, card mạng lỗi hoặc lưu lượng độc hại). Hãy tìm thiết bị nguồn và kiểm tra.
+非預期的 IPv6 路由器公告	IPv6 router advertisement bất thường
+出現第二個發送路由器公告（RA）的設備，可能是誤設定的電腦分享網路，或有人想攔截 IPv6 流量。在交換器啟用 RA Guard。	Xuất hiện thiết bị thứ hai gửi router advertisement (RA); có thể là máy tính chia sẻ mạng cấu hình sai, hoặc có người muốn chặn bắt lưu lượng IPv6. Hãy bật RA Guard trên switch.
+非預期的 STP BPDU	STP BPDU bất thường
+一般電腦不該送 STP。可能是接了未管理的交換器造成迴圈，或有人想當根橋。啟用 BPDU Guard。	Máy tính thông thường không nên gửi STP. Có thể do cắm switch không quản lý gây vòng lặp, hoặc có người muốn trở thành root bridge. Hãy bật BPDU Guard.
+雙重 VLAN 標籤（VLAN 跳躍特徵）	Thẻ VLAN kép (dấu hiệu VLAN hopping)
+封包帶兩層 VLAN 標籤。檢查接入埠是否設成 trunk、原生 VLAN 是否被使用。	Gói tin mang hai lớp thẻ VLAN. Hãy kiểm tra cổng access có bị đặt thành trunk không và native VLAN có đang được sử dụng không.
+有人在用明文協定	Có người dùng giao thức không mã hóa
+此設備使用不加密的協定（Telnet、FTP、POP3、IMAP、SNMP v1/v2c）。盡量改用加密版本。本工具只看埠號，不讀內容。	Thiết bị này dùng giao thức không mã hóa (Telnet, FTP, POP3, IMAP, SNMP v1/v2c). Nên chuyển sang phiên bản mã hóa nếu có thể. Công cụ này chỉ xem số cổng, không đọc nội dung.
+大量失敗連線	Nhiều kết nối thất bại
+某設備大量連線被拒絕，常見於掃描、設定錯誤或蠕蟲。	Nhiều kết nối của thiết bị bị từ chối, thường gặp khi bị quét, cấu hình sai hoặc có sâu mạng.
+週期性信標（可疑）	Beacon định kỳ (đáng ngờ)
+設備以非常固定的間隔連到同一個外部位址，可能是正常的心跳（IoT、更新檢查），也可能是被控制的跡象。確認這台設備該不該連那個位址。	Thiết bị kết nối tới cùng một địa chỉ bên ngoài theo chu kỳ rất đều đặn. Có thể là heartbeat bình thường (IoT, kiểm tra cập nhật) hoặc dấu hiệu bị điều khiển. Hãy xác nhận thiết bị này có nên kết nối tới địa chỉ đó không.
+流量突然暴增	Lưu lượng tăng vọt đột ngột
+該設備流量遠高於它自己的平常水準。確認是否在備份、更新或異常上傳。	Lưu lượng của thiết bị cao hơn nhiều so với mức bình thường của chính nó. Hãy kiểm tra xem có đang sao lưu, cập nhật hoặc tải lên bất thường không.
+大量對外上傳	Tải lên ra ngoài với dung lượng lớn
+該設備往私有網段外送出大量資料（只統計量，不看內容）。確認是否為備份或雲端同步。	Thiết bị gửi lượng lớn dữ liệu ra ngoài mạng riêng (chỉ thống kê dung lượng, không xem nội dung). Hãy kiểm tra xem đó có phải sao lưu hoặc đồng bộ đám mây không.
+來源位址偽造或 IP 衝突	Giả mạo địa chỉ nguồn hoặc xung đột IP
+有封包使用本機的 IP 位址，但來源 MAC 不是本機。可能是 IP 衝突或偽造。	Có gói tin dùng địa chỉ IP của máy này nhưng MAC nguồn không phải của máy này. Có thể là xung đột IP hoặc giả mạo.

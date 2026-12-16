@@ -130,7 +130,7 @@ static const char *os_icon(int os) { return os == OS_LINUX ? "@vm-linux" : os ==
 /* 背景工作：開機、快照、加大硬碟…（做完由 tick 收結果，介面不會卡住）       */
 /* ------------------------------------------------------------------ */
 
-enum { JOB_START, JOB_SNAP_TAKE, JOB_SNAP_RESTORE, JOB_SNAP_DELETE, JOB_RESIZE, JOB_FW };
+enum { JOB_START, JOB_SNAP_TAKE, JOB_SNAP_RESTORE, JOB_SNAP_DELETE, JOB_RESIZE, JOB_FW, JOB_MOVE };
 typedef struct {
 	int fd, kind;
 	char id[32], tag[64], name[128];
@@ -140,6 +140,9 @@ typedef struct {
 	int open_console;
 } Job;
 
+static Vm saved;                  /* PG_VM 上次存檔的設定（有改就存；下面 job_done 也要用，所以先宣告） */
+static ImgInfo disk_ii;
+static int disk_ii_ok;
 static Job jobs[16];
 static int njobs;
 static char status[600];          /* 最近一次的訊息（錯誤或完成） */
@@ -267,6 +270,31 @@ static int fn_resize(Vm *v, const char *add, char *err, size_t en)
 	return -1;
 }
 
+/* 搬移硬碟檔案：先複製到目的地（.part），確認格式與大小都對，才改名、才刪原檔；任何一步失敗原檔都還在 */
+static char move_dest[PATH_MAX];
+static int fn_move(Vm *v, const char *unused, char *err, size_t en)
+{
+	char src[PATH_MAX], part[PATH_MAX + 8], out[1024];
+	vm_disk(v, src, sizeof src);
+	snprintf(part, sizeof part, "%s.part", move_dest);
+	struct stat st;
+	if (!access(move_dest, F_OK)) { snprintf(err, en, "%s", _("目的地已經有同名的檔案")); return -1; }
+	if (stat(src, &st)) { snprintf(err, en, "%s", _("讀不到原本的硬碟檔")); return -1; }
+	unsigned long long need = (unsigned long long)st.st_blocks * 512 + (64ULL << 20);
+	if (path_free(move_dest) < need) { snprintf(err, en, "%s", _("目的地的空間不夠")); return -1; }
+	char *cp[] = { "cp", "--sparse=always", "--", src, part, NULL };
+	if (run_argv(cp, out, sizeof out)) { unlink(part); last_line(out); snprintf(err, en, "%s：%s", _("複製失敗"), out); return -1; }
+	ImgInfo a, b;
+	if (img_info(src, &a) || img_info(part, &b) || a.vsize != b.vsize || strcmp(a.fmt, b.fmt)) {
+		unlink(part);
+		snprintf(err, en, "%s", _("複製出來的檔案跟原檔對不起來，已經取消（原檔沒有動）"));
+		return -1;
+	}
+	if (rename(part, move_dest)) { unlink(part); snprintf(err, en, "%s：%s", _("無法放到目的地"), strerror(errno)); return -1; }
+	unlink(src);
+	return 0;
+}
+
 /* 換了安全開機：重做 UEFI 變數檔（開機選項會回到預設） */
 static int fn_fw(Vm *v, const char *tag, char *err, size_t en) { return vm_prepare_fw(v, 1, err, en); }
 
@@ -327,6 +355,15 @@ static void job_done(Job *j)
 	case JOB_FW:
 		if (ok) vm_save(v);
 		else say(v, 1, "%s", j->out);
+		break;
+	case JOB_MOVE:
+		if (ok) {
+			snprintf(v->disk, sizeof v->disk, "%s", move_dest);
+			vm_save(v);
+			saved = *v;
+			disk_ii_ok = !img_info(move_dest, &disk_ii);
+			say(v, 0, _("硬碟檔搬好了：%s（原本的檔案已經刪除）"), move_dest);
+		} else say(v, 1, "%s：%s（原本的硬碟檔沒有動）", _("無法搬移硬碟檔"), j->out);
 		break;
 	}
 }
@@ -806,6 +843,10 @@ static char cur_id[32];           /* PG_VM 顯示哪一台 */
 static Vm saved;                  /* PG_VM 上次存檔的設定（有改就存） */
 static int confirm_delete, confirm_kill, confirm_discard, snap_sel = -1, resize_choice;
 static char snap_name[128];
+static int pending_arch = -1, pending_fw = -1, pending_move;   /* 要二次確認的變更（換處理器架構、換韌體、搬移硬碟檔） */
+static char pending_move_dest[PATH_MAX];
+static char pd_id[32];            /* 已經送出「關機」、還在等客體關機的虛擬機器 */
+static long pd_since;
 static ImgInfo disk_ii;
 static int disk_ii_ok;
 static cairo_surface_t *preview;
@@ -846,6 +887,8 @@ static void open_vm(Vm *v)
 	snprintf(cur_id, sizeof cur_id, "%s", v->id);
 	saved = *v;
 	confirm_delete = confirm_kill = confirm_discard = 0;
+	pending_arch = pending_fw = -1;
+	pending_move = 0;
 	snap_sel = -1;
 	resize_choice = 0;
 	char disk[PATH_MAX];
@@ -1064,11 +1107,32 @@ buttons:;
 }
 
 /* 執行中：設定只能看不能改 */
+/* 執行中換光碟、退出光碟（QMP blockdev-change-medium／eject）；path＝NULL 是退出。回傳 0 = 成功 */
+static int cd_hot(Vm *v, const char *path, char *err, size_t en)
+{
+	char cmd[PATH_MAX + 300], q[PATH_MAX + 16];
+	if (path) {
+		js_quote(q, sizeof q, path);
+		snprintf(cmd, sizeof cmd, "{\"execute\":\"blockdev-change-medium\",\"arguments\":{\"id\":\"cd\",\"filename\":%s,\"format\":\"raw\",\"read-only-mode\":\"read-only\"}}", q);
+	} else snprintf(cmd, sizeof cmd, "{\"execute\":\"eject\",\"arguments\":{\"id\":\"cd\",\"force\":true}}");
+	char *r = qmp_call(v, cmd, 10000);
+	int ok = r && strstr(r, "\"return\"");
+	if (!ok) {
+		Js *j = r ? js_parse(r) : NULL;
+		snprintf(err, en, "%s", js_str(js_get(js_get(j, "error"), "desc"), _("跟虛擬機器的連線中斷了")));
+		js_free(j);
+	}
+	free(r);
+	return ok ? 0 : -1;
+}
+
+/* 執行中（或有儲存的狀態）：設定唯讀，除了光碟可以熱換；其他灰掉，寫明「關機後才能修改」 */
 static void info_settings(PmUI *u, Vm *v)
 {
 	char mem[24], cpus[16];
 	fmt_mb(mem, sizeof mem, v->mem);
 	snprintf(cpus, sizeof cpus, "%d", v->cpus);
+	int live = v->state == ST_RUNNING || v->state == ST_PAUSED;
 	pm_ui_group(u, _("{群組}設定"));
 	pm_ui_info(u, _("作業系統"), os_label(v->os));
 	pm_ui_info(u, _("處理器架構"), v->arch == ARCH_ARM ? "ARM64" : "x86_64");
@@ -1081,9 +1145,30 @@ static void info_settings(PmUI *u, Vm *v)
 	else snprintf(netinfo, sizeof netinfo, "%s", _("不接網路"));
 	pm_ui_info(u, _("網路"), netinfo);
 	pm_ui_info(u, _("開機韌體"), v->uefi ? (v->secboot ? _("UEFI（安全開機）") : "UEFI") : _("傳統 BIOS"));
+	char disk[PATH_MAX];
+	vm_disk(v, disk, sizeof disk);
+	pm_ui_info(u, _("硬碟"), disk);
+	pm_ui_info(u, _("光碟"), v->iso[0] ? v->iso : _("沒有光碟"));
 	pm_ui_end(u);
+	if (live) {
+		pm_ui_group(u, _("光碟機（執行中也能換）"));
+		if (pm_ui_button(u, v->iso[0] ? base_name(v->iso) : _("沒有光碟"), _("換光碟…"))) {
+			char path[PATH_MAX], err[300], warn[200];
+			if (pick_file(_("選擇光碟映像"), 1, v->iso, path, sizeof path)) {
+				if (vm_check_iso(path, err, sizeof err, warn, sizeof warn) || cd_hot(v, path, err, sizeof err)) say(v, 1, "%s：%s", _("無法放入光碟"), err);
+				else { snprintf(v->iso, sizeof v->iso, "%s", path); vm_save(v); saved = *v; say(v, 0, "%s", warn[0] ? warn : _("光碟換好了。")); }
+			}
+			u->again = 1;
+		}
+		if (v->iso[0] && pm_ui_button(u, NULL, _("退出光碟"))) {
+			char err[300];
+			if (cd_hot(v, NULL, err, sizeof err)) say(v, 1, "%s：%s", _("無法退出光碟"), err);
+			else { v->iso[0] = 0; vm_save(v); saved = *v; say(v, 0, "%s", _("光碟退出了。")); }
+		}
+		pm_ui_end(u);
+	}
 	pm_ui_note(u, v->state == ST_SAVED ? _("有儲存的狀態時不能改設定（硬體不一樣就繼續不了）。要改設定，先「繼續」再關機，或捨棄儲存的狀態。")
-	                                   : _("關機後才能修改設定。光碟可以在畫面視窗上面的「光碟」換。"));
+	                                   : _("上面的設定要關機後才能修改（光碟可以隨時換）。USB 裝置在畫面視窗上面的「USB」接上與拔掉。"));
 }
 
 /* 網路：NAT（預設，不用設定）、橋接（跟這台電腦在同一個區域網路，別台電腦也連得到）、不接網路 */
@@ -1154,20 +1239,50 @@ static void build_network(PmUI *u, Vm *v)
 	if (note) pm_ui_note(u, note);
 }
 
+/* 要二次確認的變更（換處理器架構、換韌體）：先記下想換成什麼，按「確定」才真的換 */
+
+/* 換處理器架構：硬體設定回到這個作業系統的建議值（ARM 一律 VirtIO；換回 x86 時 Windows 用 SATA／e1000e） */
+static void apply_arch(Vm *v, int arch)
+{
+	vm_set_arch(v, arch);
+	if (arch == ARCH_X86) {
+		v->uefi = 1;
+		v->display = v->os == OS_LINUX ? DISP_VIRTIO : DISP_STD;
+		v->bus = v->os == OS_WINDOWS ? BUS_SATA : BUS_VIRTIO;
+		v->nic = v->os == OS_WINDOWS ? NIC_E1000E : NIC_VIRTIO;
+		v->secboot = v->tpm = v->os == OS_WINDOWS;
+	}
+	v->fw_code[0] = 0;   /* 換了機型，韌體與 UEFI 變數檔重做 */
+	run_job(v, JOB_FW, NULL, NULL, 0, fn_fw);
+}
+
 static void edit_settings(PmUI *u, Vm *v)
 {
 	pm_ui_group(u, _("一般"));
 	pm_ui_entry(u, _("名稱"), v->name, sizeof v->name, 0);
 	if (ui_os(u, &v->os)) { /* 只改標籤與時區，硬體不動（已經裝好的系統換驅動會開不了機） */ }
-	pm_ui_info(u, _("處理器架構"), v->arch == ARCH_ARM ? (host_arch() == ARCH_ARM ? "ARM64" : _("ARM64（軟體模擬）")) : "x86_64");
+	int arch = v->arch;
+	const char *aopts[] = { "x86_64", host_arch() == ARCH_ARM ? "ARM64" : _("ARM64（軟體模擬）") };
+	if (pm_ui_segment(u, _("處理器架構"), aopts, 2, &arch) && arch != v->arch) pending_arch = arch;
+	if (pending_arch >= 0 && pending_arch != v->arch) {
+		pm_ui_info(u, _("⚠ 換處理器架構"), _("裝好的系統是給原本那種處理器的，換了通常開不了機"));
+		if (pm_ui_button(u, _("確定要換處理器架構嗎？"), _("確定要換"))) { vm_conf_backup(v, NULL, 1); apply_arch(v, pending_arch); pending_arch = -1; }
+		else if (pm_ui_button(u, NULL, _("取消"))) pending_arch = -1;
+	} else pending_arch = -1;
 	ui_mem(u, &v->mem);
 	ui_cpus(u, &v->cpus);
 	pm_ui_end(u);
+	pm_ui_note(u, _("這些設定下次開機才生效。處理器架構要換的話，硬碟裡的系統也要是同一種架構（x86_64 與 ARM64 的系統不能互換）。"));
 
 	pm_ui_group(u, _("光碟機"));
+	char ierr[300], iwarn[200];
+	if (v->iso[0] && vm_check_iso(v->iso, ierr, sizeof ierr, iwarn, sizeof iwarn)) pm_ui_info(u, _("⚠ 光碟檔案有問題"), ierr);
 	if (pm_ui_item(u, NULL, v->iso[0] ? base_name(v->iso) : _("沒有光碟"), v->iso[0] ? v->iso : NULL, _("選擇… ›"), 0)) {
 		char path[PATH_MAX];
-		if (pick_file(_("選擇光碟映像"), 1, v->iso, path, sizeof path)) snprintf(v->iso, sizeof v->iso, "%s", path);
+		if (pick_file(_("選擇光碟映像"), 1, v->iso, path, sizeof path)) {
+			if (vm_check_iso(path, ierr, sizeof ierr, iwarn, sizeof iwarn)) say(v, 1, "%s", ierr);
+			else { snprintf(v->iso, sizeof v->iso, "%s", path); say(v, iwarn[0] ? 1 : 0, "%s", iwarn[0] ? iwarn : _("光碟換好了，下次開機生效。")); }
+		}
 		u->again = 1;
 	}
 	if (v->iso[0] && pm_ui_button(u, NULL, _("退出光碟"))) v->iso[0] = 0;
@@ -1189,16 +1304,70 @@ static void edit_settings(PmUI *u, Vm *v)
 		pm_ui_info(u, _("格式"), disk_ii.fmt);
 	} else pm_ui_info(u, _("大小"), _("讀不到硬碟檔"));
 	pm_ui_info(u, _("位置"), disk);
+	if (access(disk, R_OK | W_OK)) pm_ui_info(u, _("⚠ 硬碟檔案有問題"), _("找不到，或沒有讀寫權限（開機前要先處理）"));
+	if (pm_ui_button(u, _("改用別的硬碟檔（只改設定，原本的檔案不會動）"), _("選擇…"))) {
+		char path[PATH_MAX], err[300];
+		ImgInfo ni;
+		if (pick_file(_("選擇虛擬硬碟"), 0, disk, path, sizeof path)) {
+			if (vm_check_disk(v, path, &ni, err, sizeof err)) say(v, 1, "%s", err);
+			else {
+				snprintf(v->disk, sizeof v->disk, "%s", path);
+				disk_ii = ni;
+				disk_ii_ok = 1;
+				say(v, 0, "%s", _("硬碟檔換好了，下次開機生效。原本的硬碟檔沒有動，也沒有刪。"));
+			}
+		}
+		u->again = 1;
+	}
+	char own[PATH_MAX];
+	vm_file(v, "disk.qcow2", own, sizeof own);
+	if (v->disk[0] == '/' && strcmp(v->disk, own) && !access(own, R_OK | W_OK) && pm_ui_button(u, _("改回這台虛擬機器自己的硬碟檔（disk.qcow2）"), _("改回"))) {
+		snprintf(v->disk, sizeof v->disk, "disk.qcow2");
+		disk_ii_ok = !img_info(own, &disk_ii);
+	}
+	if (!pending_move) {
+		if (disk_ii_ok && pm_ui_button(u, _("把硬碟檔搬到別的地方（先複製、確認沒問題才刪原檔）"), _("搬移…"))) {
+			static const PmFileType any[] = { { N_("虛擬硬碟"), "qcow2;img;raw;vmdk;vdi;vhdx" } };
+			int type = 0;
+			char dir[PATH_MAX];
+			snprintf(dir, sizeof dir, "%s", disk);
+			char *sl = strrchr(dir, '/');
+			if (sl) *sl = 0;
+			if (pm_file_dialog(_("搬到哪裡"), "pomelo-vm", icon, 1, dir, base_name(disk), any, 1, &type, pending_move_dest, sizeof pending_move_dest)) {
+				if (!strcmp(pending_move_dest, disk)) say(v, 1, "%s", _("目的地跟現在的位置一樣"));
+				else if (!access(pending_move_dest, F_OK)) say(v, 1, "%s", _("目的地已經有同名的檔案"));
+				else pending_move = 1;
+			}
+			u->again = 1;
+		}
+	} else {
+		struct stat st;
+		char need[32], have[32], msg[PATH_MAX + 200];
+		unsigned long long nb = !stat(disk, &st) ? (unsigned long long)st.st_blocks * 512 : 0, hb = path_free(pending_move_dest);
+		human_bytes(need, sizeof need, nb);
+		human_bytes(have, sizeof have, hb);
+		snprintf(msg, sizeof msg, _("搬到 %s（需要 %s，目的地還有 %s）"), pending_move_dest, need, have);
+		pm_ui_info(u, _("⚠ 要搬移硬碟檔嗎？"), msg);
+		if (pm_ui_button(u, NULL, _("取消"))) pending_move = 0;
+		else if (pm_ui_button(u, _("先複製、確認沒問題才刪原檔"), _("開始搬移"))) {
+			pending_move = 0;
+			if (hb < nb + (64ULL << 20)) say(v, 1, "%s：%s", _("無法搬移硬碟檔"), _("目的地的空間不夠"));
+			else { snprintf(move_dest, sizeof move_dest, "%s", pending_move_dest); run_job(v, JOB_MOVE, NULL, NULL, 0, fn_move); }
+		}
+	}
 	if (disk_ii_ok) {
 		const char *ropts[] = { _("不變"), "+8 GB", "+16 GB", "+32 GB", "+64 GB", "+128 GB" };
 		static const char *radd[] = { NULL, "+8G", "+16G", "+32G", "+64G", "+128G" };
+		static const unsigned long long rbytes[] = { 0, 8, 16, 32, 64, 128 };
 		pm_ui_choice(u, _("加大硬碟"), ropts, LEN(ropts), &resize_choice);
 		if (resize_choice && pm_ui_button(u, NULL, _("加大"))) {
-			run_job(v, JOB_RESIZE, radd[resize_choice], NULL, 0, fn_resize);
+			if (path_free(disk) < (rbytes[resize_choice] << 30) / 4) say(v, 1, "%s", _("磁碟剩下的空間太少，先清出空間再加大"));
+			else run_job(v, JOB_RESIZE, radd[resize_choice], NULL, 0, fn_resize);
 			resize_choice = 0;
 		}
 	}
 	pm_ui_end(u);
+	pm_ui_note(u, _("硬碟只能加大，不能縮小（縮小會讓裡面的資料毀損）。改用別的硬碟檔不會搬動或刪除任何檔案；快照記在硬碟檔裡，換了硬碟檔就看不到原本的快照。"));
 
 	pm_ui_group(u, _("顯示與聲音"));
 	const char *dopts[] = { _("標準 VGA（相容性最好）"), _("VirtIO（解析度可以跟著視窗）") };
@@ -1216,7 +1385,19 @@ static void edit_settings(PmUI *u, Vm *v)
 
 	if (v->arch == ARCH_ARM) return;
 	pm_ui_group(u, _("韌體與安全"));
-	pm_ui_info(u, _("開機韌體"), v->uefi ? "UEFI" : _("傳統 BIOS"));
+	int fw = v->uefi ? 0 : 1;
+	const char *fwopts[] = { "UEFI", _("傳統 BIOS") };
+	if (pm_ui_segment(u, _("開機韌體"), fwopts, 2, &fw) && fw != (v->uefi ? 0 : 1)) pending_fw = fw;
+	if (pending_fw >= 0 && pending_fw != (v->uefi ? 0 : 1)) {
+		pm_ui_info(u, _("⚠ 換開機韌體"), _("UEFI 與傳統 BIOS 的開機分割區不一樣，裝好的系統換了可能開不了機"));
+		if (pm_ui_button(u, _("確定要換開機韌體嗎？"), _("確定要換"))) {
+			vm_conf_backup(v, NULL, 1);
+			v->uefi = pending_fw == 0;
+			if (!v->uefi) v->secboot = 0;
+			pending_fw = -1;
+			run_job(v, JOB_FW, NULL, NULL, 0, fn_fw);
+		} else if (pm_ui_button(u, NULL, _("取消"))) pending_fw = -1;
+	} else pending_fw = -1;
 	if (v->uefi && pm_ui_switch(u, _("安全開機"), &v->secboot)) run_job(v, JOB_FW, NULL, NULL, 0, fn_fw);
 	pm_ui_switch(u, _("TPM 2.0"), &v->tpm);
 	if (v->tpm && !have_swtpm() && pm_ui_button(u, _("TPM 要另外安裝 swtpm"), _("安裝"))) install_pkgs("swtpm");
@@ -1322,7 +1503,7 @@ static void build_vm(PmUI *u)
 	if (!v) { go(PG_LIST); return; }
 	if (pm_ui_back(u, _("虛擬機器"))) { go(PG_LIST); return; }
 	char sub[200];
-	snprintf(sub, sizeof sub, "%s · %s", state_label(v->state), os_label(v->os));
+	snprintf(sub, sizeof sub, "%s · %s", pd_id[0] && !strcmp(pd_id, v->id) && v->state == ST_RUNNING ? _("關機中…") : state_label(v->state), os_label(v->os));
 	pm_ui_title(u, v->name, sub);
 	int running = v->state == ST_RUNNING || v->state == ST_PAUSED;
 	int can_start = env_notes(u);
@@ -1348,9 +1529,20 @@ static void build_vm(PmUI *u)
 			qmp_simple(v, v->state == ST_PAUSED ? "cont" : "stop");
 			vm_refresh(v);
 		}
-		if (pm_ui_button(u, _("請虛擬機器關機（像按一下電源鍵）"), _("關機"))) {
-			if (qmp_simple(v, "system_powerdown")) say(v, 1, "%s", _("跟虛擬機器的連線中斷了"));
-			else say(v, 0, "%s", _("已經送出關機訊號。沒反應的話可以用「強制關機」。"));
+		int waiting = pd_id[0] && !strcmp(pd_id, v->id);
+		long el = waiting ? (pm_now_ms() - pd_since) / 1000 : 0;
+		int timed_out = waiting && el >= v->shutdown_wait;
+		if (waiting) {
+			char m[300];
+			if (!timed_out) snprintf(m, sizeof m, _("等虛擬機器自己關機…（%ld／%d 秒）"), el, v->shutdown_wait);
+			else snprintf(m, sizeof m, _("%d 秒都沒有關機，可以再試一次或強制關機"), v->shutdown_wait);
+			pm_ui_info(u, timed_out ? _("⚠ 沒有回應") : _("關機中…"), m);
+		}
+		if (!waiting || timed_out) {
+			if (pm_ui_button(u, _("請虛擬機器關機（像按一下電源鍵）"), timed_out ? _("再試一次") : _("關機"))) {
+				if (qmp_powerdown(v)) say(v, 1, "%s", _("跟虛擬機器的連線中斷了"));
+				else { snprintf(pd_id, sizeof pd_id, "%s", v->id); pd_since = pm_now_ms(); status[0] = 0; vm_refresh(v); }
+			}
 		}
 		if (!confirm_kill) { if (pm_ui_button(u, _("強制關機（像拔掉電源，沒存的資料會不見）"), _("強制關機"))) confirm_kill = 1; }
 		else if (pm_ui_button(u, _("確定要強制關機嗎？"), _("強制關機"))) { qmp_simple(v, "quit"); confirm_kill = 0; usleep(200000); vm_refresh(v); }
@@ -1387,6 +1579,20 @@ static void build_vm(PmUI *u)
 		char cmd[PATH_MAX + 32];
 		snprintf(cmd, sizeof cmd, "exec pomelo-open '%s'", v->dir);
 		pm_spawn(cmd);
+	}
+	if (!running && v->state != ST_STARTING && v->state != ST_SAVED) {
+		char b1[PATH_MAX];
+		conf_bak_path(v, 1, b1, sizeof b1);
+		if (!access(b1, R_OK) && pm_ui_button(u, _("設定改壞了？還原成上一份設定"), _("還原"))) {
+			if (vm_conf_restore(v)) say(v, 1, "%s", _("無法還原設定"));
+			else {
+				saved = *v;
+				char dk[PATH_MAX];
+				vm_disk(v, dk, sizeof dk);
+				disk_ii_ok = !img_info(dk, &disk_ii);
+				say(v, 0, "%s", _("已經還原成上一份設定（再按一次可以換回來）"));
+			}
+		}
 	}
 	if (!running && v->state != ST_STARTING) {
 		if (!confirm_delete) { if (pm_ui_button(u, _("刪除這台虛擬機器（硬碟、快照都會刪掉）"), _("刪除"))) confirm_delete = 1; }
@@ -1432,6 +1638,11 @@ static void tick(PmUI *u)
 			vm_refresh(v);
 			stats_sample(v);
 			if (v->state == ST_RUNNING || v->state == ST_PAUSED) changed = 1;   /* 使用量每秒更新 */
+			if (pd_id[0] && !strcmp(pd_id, v->id) && v->state != ST_RUNNING && v->state != ST_PAUSED) {
+				pd_id[0] = 0;
+				say(v, 0, "%s", _("虛擬機器已經關機了。"));
+				changed = 1;
+			}
 			if (v->state == old) continue;
 			changed = 1;
 			/* 執行中畫面視窗可能改了設定（換光碟、儲存狀態）：重讀一次，免得等一下把舊的寫回去 */
@@ -1471,7 +1682,7 @@ static void tick(PmUI *u)
 
 static void usage(void)
 {
-	printf("%s:\n  pomelo-vm\n  pomelo-vm --show %s\n  pomelo-vm --start %s\n  pomelo-vm --console %s\n  pomelo-vm --stop %s\n  pomelo-vm --kill %s\n  pomelo-vm --list\n",
+	printf("%s:\n  pomelo-vm\n  pomelo-vm --show %s\n  pomelo-vm --start %s\n  pomelo-vm --console %s\n  pomelo-vm --stop %s [--wait [N]]\n  pomelo-vm --kill %s\n  pomelo-vm --list\n",
 	       _("用法"), _("名稱"), _("名稱"), _("名稱"), _("名稱"), _("名稱"));
 }
 
@@ -1533,7 +1744,20 @@ int main(int argc, char *argv[])
 		Vm *v = cli_vm(argv[2]);
 		if (!v) return 1;
 		if (!vm_pid(v)) return 0;
-		return qmp_simple(v, argv[1][2] == 's' ? "system_powerdown" : "quit") ? 1 : 0;
+		int stop = argv[1][2] == 's';
+		if ((stop ? qmp_powerdown(v) : qmp_simple(v, "quit"))) return 1;
+		/* --wait [秒]：等到虛擬機器真的結束（預設用這台設定的等待秒數）；逾時回傳 2 */
+		for (int i = 3; stop && i < argc; i++) {
+			if (strcmp(argv[i], "--wait")) continue;
+			int sec = i + 1 < argc && atoi(argv[i + 1]) > 0 ? atoi(argv[i + 1]) : v->shutdown_wait;
+			for (int t = 0; t < sec * 10; t++) {
+				if (!vm_pid(v)) { printf("%s\n", _("虛擬機器已經關機了。")); return 0; }
+				usleep(100000);
+			}
+			fprintf(stderr, "%s\n", _("虛擬機器沒有回應，可以再試一次或用 --kill 強制關機"));
+			return 2;
+		}
+		return 0;
 	}
 	if (argc > 2 && !strcmp(argv[1], "--start")) {
 		Vm *v = cli_vm(argv[2]);

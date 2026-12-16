@@ -1,0 +1,4 @@
+#!/bin/sh
+echo "sshd $*" >> "$FAKE_LOG"
+if [ -e "$FAKE_STATE/sshd_fail" ]; then echo "/etc/ssh/sshd_config.d/00-pomelo-hardening.conf line 4: Bad configuration option"; exit 255; fi
+exit 0

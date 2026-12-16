@@ -1,0 +1,1189 @@
+# pomelo-netscan Indonesian (Bahasa Indonesia) translation (original	translation)
+設備與服務	Perangkat & layanan
+加密與憑證	Enkripsi & sertifikat
+無線網路	Nirkabel
+網路設計與分段	Desain & segmentasi
+管理介面與預設設定	Manajemen & pengaturan bawaan
+衝突與異常	Konflik & anomali
+封包行為	Perilaku paket
+評分方法：\n1. 每個發現項目依嚴重度有基本扣分：注意 3、警告 8、問題 18、嚴重 30（資訊 0），再乘以可信度（例如可信度 60% 就只扣 60%）。\n2. 每一類從 100 分開始，各項以連乘方式扣分（分數 = 100 × Π(1 − 扣分/100)），所以多個問題不會扣成負數。\n3. 防止「很多小事壓過一件大事」：每一類中，注意級合計最多扣 10 分、警告級合計最多扣 25 分；問題與嚴重級不設上限。\n4. 總分 = 各類分數依權重平均（設備與服務 20、加密與憑證 15、無線 10、設計與分段 15、管理與預設 15、衝突與異常 15、封包行為 10）；沒有資料的類別（例如沒有無線網卡、沒有監聽封包）不計入並重新分配權重。\n5. 上限：有任何「嚴重」項目，總分最高 59（F）；有任何「問題」項目，最高 79（B 以下）；有 3 個以上「警告」項目，最高 89（A 以下）。\n6. 等級：A ≥ 90、B ≥ 80、C ≥ 70、D ≥ 60、F < 60。被忽略（寫了理由）的項目不計分，但報告會列出。\n7. 這是被動與標準握手式的盤點，不等於滲透測試或合規稽核。	Cara skor dihitung:\n1. Setiap temuan punya pengurangan dasar menurut tingkat keparahan: pemberitahuan 3, peringatan 8, masalah 18, kritis 30 (info 0), dikalikan tingkat keyakinannya (keyakinan 60 persen hanya mengurangi 60 persen).\n2. Setiap kategori dimulai dari 100; pengurangan dikalikan (skor = 100 × Π(1 − pengurangan/100)), sehingga banyaknya masalah tidak pernah membuat skor di bawah nol.\n3. Agar "banyak hal kecil" tidak melampaui satu hal besar: dalam setiap kategori, pemberitahuan mengurangi paling banyak 10 poin secara total dan peringatan paling banyak 25; masalah dan item kritis tidak dibatasi.\n4. Skor keseluruhan = rata-rata berbobot dari kategori (perangkat & layanan 20, enkripsi & sertifikat 15, nirkabel 10, desain & segmentasi 15, manajemen & pengaturan bawaan 15, konflik & anomali 15, perilaku paket 10); kategori tanpa data (misalnya tidak ada kartu nirkabel, tidak ada pemantauan paket) diabaikan dan bobotnya dibagi ulang.\n5. Batas: satu item kritis saja membatasi skor keseluruhan di 59 (F); satu item masalah membatasinya di 79 (di bawah A–B); tiga peringatan atau lebih membatasinya di 89 (di bawah A).\n6. Nilai: A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, F < 60. Item yang diabaikan (dengan alasan) tidak dinilai tetapi tetap dicantumkan di laporan.\n7. Ini adalah inventaris pasif dengan handshake standar; bukan uji penetrasi maupun audit kepatuhan.
+整體 %c（%d 分）：有 %d 個嚴重問題需要立刻處理	Keseluruhan %c (%d): %d masalah kritis perlu ditangani segera
+整體 %c（%d 分）：有 %d 個高風險項目需要處理	Keseluruhan %c (%d): %d item berisiko tinggi perlu ditangani
+整體 %c（%d 分）：有 %d 件需要注意	Keseluruhan %c (%d): %d hal perlu diperhatikan
+整體 %c（%d 分）：沒有發現需要處理的問題	Keseluruhan %c (%d): tidak ada yang perlu ditangani
+非常舊（2000 年代）	Sangat lama (era 2000-an)
+已終止支援，有已知漏洞	Akhir masa dukungan, ada kerentanan yang diketahui
+已終止支援	Akhir masa dukungan
+已終止支援（Ubuntu 16.04 有套件修補，仍建議升級）	Akhir masa dukungan (Ubuntu 16.04 menambal paket ini, tetapi tetap disarankan untuk meningkatkan versi)
+SSHv1 有根本性弱點，請停用	SSHv1 pada dasarnya lemah; nonaktifkan
+可能過舊	Mungkin sudah usang
+2020-01 終止支援	Dukungan berakhir 2020-01
+2014 終止支援	Dukungan berakhir 2014
+2015 終止支援	Dukungan berakhir 2015
+Windows 8 於 2016、Server 2012 於 2023-10 終止支援	Windows 8 berakhir 2016, Server 2012 berakhir 2023-10
+2023 年起終止支援	Dukungan berakhir sejak 2023
+2017 終止服務	Servis berakhir 2017
+Windows 10 1607 已終止；Server 2016 延伸支援至 2027	Windows 10 1607 sudah berakhir; dukungan lanjutan Server 2016 sampai 2027
+Windows Server 2003，已終止支援	Windows Server 2003, akhir masa dukungan
+Windows Server 2008／R2，已終止支援	Windows Server 2008 / R2, akhir masa dukungan
+Windows Server 2012／R2，已終止支援	Windows Server 2012 / R2, akhir masa dukungan
+早已終止支援	Sudah lama berakhir masa dukungannya
+2017 終止支援	Dukungan berakhir 2017
+非常舊	Sangat lama
+2018 終止支援	Dukungan berakhir 2018
+2019 終止支援	Dukungan berakhir 2019
+2020 終止支援	Dukungan berakhir 2020
+2021 終止支援	Dukungan berakhir 2021
+早已無人維護（攝影機韌體常見）	Tidak dipelihara selama bertahun-tahun (umum pada firmware kamera)
+舊版有嚴重漏洞，嵌入式韌體常見，請確認韌體是否更新	Versi lama punya kerentanan serius, umum pada firmware tertanam; periksa apakah firmware sudah diperbarui
+明文 FTP；可能是舊版 Windows	FTP teks biasa; mungkin Windows lama
+終止支援	Dukungan berakhir
+已終止支援（部分廠商韌體仍用）	Akhir masa dukungan (sebagian firmware vendor masih memakainya)
+可能已終止支援	Mungkin sudah akhir masa dukungan
+%s 可能使用過舊或已終止支援的軟體：%s	%s mungkin menjalankan perangkat lunak yang usang atau sudah berakhir masa dukungannya: %s
+從服務回報的版本字串看，這台設備有 %d 項軟體可能過舊：\n%s\n這是依 banner／標頭推斷的「可能過舊」，不代表一定有漏洞，也可能是廠商已回補安全修補但沒改版本號。	Dilihat dari string versi yang dilaporkan layanan, perangkat ini memiliki %d perangkat lunak yang mungkin usang:\n%s\nIni adalah "mungkin usang" yang disimpulkan dari banner dan header. Bukan berarti pasti ada kerentanan; vendor mungkin sudah membawa perbaikan ke versi lama tanpa mengubah nomor versi.
+確認實際版本並規劃升級；無法升級的設備請隔離到獨立網段並限制連線。	Periksa versi sebenarnya dan rencanakan peningkatan; perangkat yang tidak dapat ditingkatkan sebaiknya diisolasi di segmen jaringan tersendiri dengan akses terbatas.
+banner 版本	versi banner
+；有發行版標記，修補可能已回移	; ada penanda distro, perbaikan mungkin sudah di-backport
+；條件：	; syarat: 
+%s：依 banner 版本推斷，可能受影響於 %d 項已公開弱點（未驗證）	%s: mungkin terdampak %d kerentanan yang dipublikasikan, disimpulkan dari versi banner (belum diverifikasi)
+可能受影響（依 banner 版本推斷，未驗證）：%s。\n這是用服務 banner 裡的版本字串，對照一份手工整理的公開 CVE 表推斷出來的，沒有送任何攻擊封包、也沒有驗證漏洞真的存在。Ubuntu、Debian、RHEL 等發行版常把修補回移到舊版號（版本字串不變但已修補），所以可能是誤判；信心 %d%%。	Mungkin terdampak (disimpulkan dari versi banner, belum diverifikasi): %s.\nIni disimpulkan dengan membandingkan string versi pada banner layanan dengan tabel CVE publik yang disusun manual. Tidak ada paket serangan yang dikirim dan keberadaan kerentanan tidak diverifikasi. Distribusi seperti Ubuntu, Debian, dan RHEL sering mem-backport perbaikan ke nomor versi lama (string versi tetap sama tetapi perbaikannya sudah masuk), jadi ini bisa jadi positif palsu; keyakinan %d%%.
+先到設備或發行版的安全公告查這個 CVE 在你的實際版本是否已修補（例如 apt changelog、rpm -q --changelog、廠商公告）；確認受影響再升級，不需要的服務請關閉。確認沒問題可按「不再提示」。	Periksa dahulu pengumuman keamanan perangkat atau distribusi untuk melihat apakah CVE ini sudah diperbaiki di versi Anda yang sebenarnya (misalnya apt changelog, rpm -q --changelog, atau pengumuman vendor). Tingkatkan versi hanya setelah memastikan Anda terdampak, dan matikan layanan yang tidak diperlukan. Jika ternyata aman, tekan "Jangan tampilkan lagi".
+%d 台設備的管理網頁只有明文 HTTP（沒有 HTTPS）	%d perangkat memiliki halaman manajemen web hanya dengan HTTP biasa (tanpa HTTPS)
+這些網路設備或 IoT 的管理頁面沒有加密，在同一網段的人可以看到登入時送出的密碼。	Halaman manajemen perangkat jaringan atau IoT ini tidak dienkripsi; siapa pun di segmen jaringan yang sama dapat melihat kata sandi yang dikirim saat login.
+在設備設定中啟用 HTTPS 並關閉 HTTP；舊設備若不支援，請限制只有管理員電腦能連到它。	Aktifkan HTTPS di pengaturan perangkat dan matikan HTTP; jika perangkat lama tidak mampu, izinkan hanya komputer administrator yang mengaksesnya.
+%d 台設備開放 Telnet（明文遠端登入）	%d perangkat membuka Telnet (login jarak jauh teks biasa)
+Telnet 以明文傳送帳號密碼，任何人在網路上都看得到；攝影機與路由器的 Telnet 常是入侵入口。	Telnet mengirim nama pengguna dan kata sandi dalam teks biasa yang dapat dilihat siapa pun di jaringan; Telnet pada kamera dan router adalah jalan masuk yang umum.
+關閉 Telnet，改用 SSH；不能關的設備請隔離。	Matikan Telnet dan gunakan SSH; isolasi perangkat yang tidak bisa.
+%d 台設備開放 FTP（明文）	%d perangkat membuka FTP (teks biasa)
+FTP 明文傳送帳號與檔案內容。	FTP mengirim akun dan isi berkas dalam teks biasa.
+改用 SFTP／FTPS，或關閉。	Gunakan SFTP/FTPS, atau matikan.
+%d 台設備的信箱服務可能沒有加密（POP3／IMAP）	%d perangkat mungkin menyediakan surel tanpa enkripsi (POP3/IMAP)
+有開 110／143 卻沒開對應的加密埠 995／993。	Port 110/143 terbuka tanpa pasangan port terenkripsi 995/993.
+啟用 TLS 並關閉明文埠。	Aktifkan TLS dan tutup port biasa.
+%d 台設備回應 SNMP v1/v2c（明文團體字串）	%d perangkat menjawab SNMP v1/v2c (community string teks biasa)
+SNMP v1/v2c 的團體字串以明文傳送。本工具只用你輸入的字串讀取，不會嘗試預設字串，所以無法判斷是否為預設值。	Community string SNMP v1/v2c dikirim dalam teks biasa. Alat ini hanya membaca dengan string yang Anda masukkan dan tidak pernah mencoba string bawaan, sehingga tidak bisa mengetahui apakah itu string bawaan.
+改用 SNMP v3；必須用 v2c 時請把團體字串改成難猜的值，並限制只有管理主機能查詢。	Gunakan SNMP v3; jika v2c diperlukan, ganti community string dengan yang sulit ditebak dan izinkan hanya host manajemen yang melakukan query.
+%d 台設備的 TLS 憑證已過期	%d perangkat memiliki sertifikat TLS yang sudah kedaluwarsa
+憑證過期會讓瀏覽器警告，使用者養成忽略警告的習慣，就看不出真正的攔截。	Sertifikat kedaluwarsa membuat peramban menampilkan peringatan, dan pengguna yang terbiasa mengabaikan peringatan akan melewatkan penyadapan yang sebenarnya.
+更新憑證（或用自己的內部 CA 簽發）。	Perbarui sertifikat (atau terbitkan dari CA internal Anda sendiri).
+%d 台設備的 TLS 憑證 30 天內到期	%d perangkat memiliki sertifikat TLS yang kedaluwarsa dalam 30 hari
+在到期前更新憑證。	Perbarui sertifikat sebelum kedaluwarsa.
+快到期的憑證常被忘記。	Sertifikat yang hampir kedaluwarsa sering terlupakan.
+%d 台設備使用自簽憑證（提示）	%d perangkat memakai sertifikat yang ditandatangani sendiri (saran)
+自簽憑證在 IoT、攝影機、路由器很常見，不一定是問題；但使用者無法確認自己連到的是真的設備。	Sertifikat yang ditandatangani sendiri umum pada IoT, kamera, dan router dan belum tentu masalah; tetapi pengguna tidak dapat memastikan bahwa mereka berhubungan dengan perangkat yang asli.
+重要設備可改用內部 CA 簽發的憑證。	Untuk perangkat penting, gunakan sertifikat yang diterbitkan CA internal.
+%d 台設備的憑證金鑰太短（RSA < 2048 位元）	%d perangkat memiliki kunci sertifikat yang terlalu pendek (RSA < 2048 bit)
+RSA 1024 位元以下已被認為不安全。	Kunci RSA 1024 bit atau kurang dianggap tidak aman.
+重新產生 2048 位元以上的金鑰與憑證。	Buat kunci dan sertifikat baru dengan 2048 bit atau lebih.
+%d 台設備的憑證使用 SHA-1／MD5 簽章	%d perangkat memiliki sertifikat yang ditandatangani dengan SHA-1/MD5
+SHA-1 簽章已不被瀏覽器信任。	Tanda tangan SHA-1 tidak lagi dipercaya oleh peramban.
+重新簽發使用 SHA-256 的憑證。	Terbitkan ulang sertifikat dengan SHA-256.
+%d 台設備仍接受 TLS 1.0／1.1	%d perangkat masih menerima TLS 1.0/1.1
+這是進階探測（只送一個 ClientHello）得到的結果：舊版 TLS 有已知弱點。	Ini berasal dari pemeriksaan lanjutan (satu ClientHello): versi TLS lama punya kelemahan yang diketahui.
+在設備設定中把最低 TLS 版本設為 1.2。	Atur versi TLS minimum ke 1.2 di pengaturan perangkat.
+%d 台閘道公開 UPnP（IGD）描述	%d gateway menampilkan deskripsi UPnP (IGD)
+UPnP 讓區網內的程式可以自己在路由器上開放連入埠，惡意軟體也能用。這裡只讀取描述，沒有測試是否真的開放給外部。	UPnP memungkinkan program di LAN membuka port masuk pada router sendiri, dan malware dapat melakukan hal yang sama. Ini hanya membaca deskripsi; tidak menguji apakah port benar-benar terbuka ke luar.
+不需要時在路由器關閉 UPnP。	Matikan UPnP di router jika tidak diperlukan.
+%d 台設備的管理頁像是預設或登入頁	%d perangkat memiliki halaman manajemen yang tampak seperti halaman bawaan atau halaman login
+只讀網頁標題，不嘗試登入。預設或通用的登入頁常表示設備還在用出廠設定。	Hanya judul halaman yang dibaca; tidak ada upaya login. Halaman login bawaan atau generik sering berarti perangkat masih memakai pengaturan pabrik.
+確認管理密碼已更改，並限制管理介面只能從管理網段連。	Pastikan kata sandi manajemen sudah diganti dan izinkan manajemen hanya dari jaringan manajemen.
+IoT／攝影機／印表機與伺服器、電腦在同一個網段（建議分段）	IoT / kamera / printer berbagi segmen dengan server dan komputer (disarankan segmentasi)
+網段 %s/24 同時有 %d 台伺服器／NAS、%d 台電腦與 %d 台 IoT／攝影機／印表機。IoT 設備通常更新少、較易被入侵，被攻陷後可以直接連到伺服器與電腦。這是從設備類別分布推論的。	Jaringan %s/24 memiliki %d server/NAS, %d komputer, dan %d perangkat IoT/kamera/printer. Perangkat IoT biasanya jarang diperbarui dan lebih mudah diretas; setelah diretas, mereka dapat langsung menjangkau server dan komputer. Ini disimpulkan dari campuran jenis perangkat.
+把 IoT／攝影機放到獨立 VLAN，並用防火牆只允許它們連到需要的伺服器。	Tempatkan IoT/kamera di VLAN terpisah dan izinkan firewall hanya membiarkan mereka menjangkau server yang diperlukan.
+有線網路上出現消費級路由器／分享器（可能是未管理的設備）	Router konsumen / kotak berbagi muncul di jaringan kabel (mungkin perangkat tanpa manajemen)
+消費級分享器常被員工自己接進網路，可能開出第二個 DHCP 或無線網路，繞過公司的管理與防火牆。這是由 MAC 廠商與設備類型推論的。	Router konsumen sering dipasang sendiri oleh karyawan; router itu bisa menjalankan DHCP kedua atau jaringan Wi-Fi dan melewati manajemen serta firewall perusahaan. Ini disimpulkan dari vendor MAC dan jenis perangkat.
+確認它是誰接的、有沒有開 DHCP／無線；沒有核准就移除，或改成 AP 模式。	Cari tahu siapa yang memasangnya dan apakah DHCP/Wi-Fi aktif; lepaskan jika tidak disetujui, atau ubah ke mode AP.
+網段只有一台 DHCP 伺服器，而且不是預設閘道	Segmen ini hanya memiliki satu server DHCP, dan bukan gateway bawaan
+唯一回應 Offer 的 DHCP 是 %s，不是閘道 %s。若這是你預期的獨立 DHCP 伺服器就沒問題；若它是不明設備，單點故障或被替換都會影響全網段。	Satu-satunya server DHCP yang menjawab adalah %s, bukan gateway %s. Jika ini memang server DHCP terpisah yang Anda harapkan, tidak masalah; jika perangkat tak dikenal, satu titik kegagalan atau penggantian akan memengaruhi seluruh segmen.
+確認這台 DHCP 的身分，重要網段建議有備援。	Pastikan siapa pemilik server DHCP ini; segmen penting sebaiknya punya cadangan.
+開放的無線網路（沒有加密）：%s	Jaringan nirkabel terbuka (tanpa enkripsi): %s
+（隱藏）	(tersembunyi)
+附近的基地台 %s（%s）沒有任何加密，連上它的設備流量可被旁人讀取。這是本機無線網卡被動看到的廣播，訊號 %d%%。若是訪客網路，請確認它與內部網路隔離。	Access point terdekat %s (%s) sama sekali tidak dienkripsi; lalu lintas perangkat yang terhubung dapat dibaca orang lain. Ini adalah siaran yang ditangkap secara pasif oleh kartu nirkabel komputer ini, sinyal %d%%. Jika ini jaringan tamu, pastikan terisolasi dari jaringan internal.
+啟用 WPA2／WPA3；訪客網路用 captive portal 並隔離。	Aktifkan WPA2/WPA3; untuk jaringan tamu gunakan captive portal dan isolasi.
+使用 WEP 的無線網路：%s	Jaringan nirkabel memakai WEP: %s
+WEP 幾分鐘內就能被破解，等於沒有加密。	WEP dapat dibobol dalam hitungan menit; sama saja dengan tanpa enkripsi.
+改用 WPA2／WPA3。	Gunakan WPA2/WPA3.
+僅 WPA（TKIP）的無線網路：%s	Jaringan nirkabel hanya dengan WPA (TKIP): %s
+WPA1／TKIP 已被淘汰，有已知弱點。	WPA1/TKIP sudah usang dan punya kelemahan yang diketahui.
+改用 WPA2-AES 或 WPA3。	Gunakan WPA2-AES atau WPA3.
+同名無線網路「%s」使用不同的加密方式（可能的偽造基地台）	Jaringan nirkabel "%s" memakai pengaturan enkripsi berbeda (kemungkinan access point palsu)
+看到同一個 SSID 有 %s（%s）與 %s（%s）兩種加密設定。可能是同一個網路的不同基地台設定不一致，也可能是有人架設同名的偽造基地台（evil twin）。	SSID yang sama terlihat dengan %s (%s) dan %s (%s), dua pengaturan enkripsi berbeda. Access point berbeda dalam satu jaringan mungkin hanya dikonfigurasi tidak seragam, atau seseorang memasang access point dengan nama yang sama (evil twin).
+對照你自己的基地台清單，確認每個 BSSID 都是你的；不認得的請找出它的位置。	Bandingkan dengan daftar access point Anda dan pastikan setiap BSSID milik Anda; cari lokasi yang tidak Anda kenali.
+網路設備在這個網段廣播 LLDP／CDP（設備資訊可被同網段看到）	Perangkat jaringan menyiarkan LLDP/CDP di segmen ini (informasi perangkat terlihat oleh segmen)
+LLDP／CDP 會公布交換器的型號、軟體版本與埠名稱，對攻擊者很有用。	LLDP/CDP mengumumkan model switch, versi perangkat lunak, dan nama port, yang berguna bagi penyerang.
+在連接使用者的埠上關閉 LLDP／CDP。	Matikan LLDP/CDP pada port yang menghadap pengguna.
+DHCP snooping／動態 ARP 檢測：無法從網路上直接判斷	DHCP snooping / dynamic ARP inspection: tidak dapat ditentukan dari jaringan
+這些是交換器上的防護，從一般電腦看不到。本工具無法判斷是否啟用。	Ini adalah perlindungan di switch dan tidak terlihat dari komputer biasa. Alat ini tidak dapat mengetahui apakah keduanya aktif.
+登入交換器查看：show ip dhcp snooping、show ip arp inspection（Cisco 類指令，其他廠牌請查對應設定）。	Login ke switch dan periksa: show ip dhcp snooping, show ip arp inspection (perintah gaya Cisco; cari padanannya untuk merek lain).
+本機的 DNS 直接指向外部伺服器（沒有經過內部 DNS／閘道）	DNS komputer ini langsung mengarah ke server eksternal (tidak melalui DNS internal / gateway)
+本機從 DHCP 或手動設定拿到公共 DNS。若網路有內部 DNS 或過濾服務，這會繞過它們；若是被導向不明 DNS，可能是 DHCP 被竄改。	Komputer ini mendapat DNS publik dari DHCP atau pengaturan manual. Jika jaringan punya DNS internal atau pemfilteran, ini melewatinya; jika dialihkan ke DNS tak dikenal, DHCP mungkin telah dimanipulasi.
+確認這個 DNS 是你預期的。	Pastikan DNS ini memang yang Anda harapkan.
+已併入埠政策違規（不重複計分）	Digabung ke pelanggaran kebijakan port (tidak dihitung dua kali)
+%s/24：已用 %d、靜態或範圍外 %d、DHCP 範圍內 %d、空閒 %d	%s/24: %d dipakai, %d statis atau di luar rentang, %d di dalam rentang DHCP, %d bebas
+（DHCP 範圍 %s）	 (rentang DHCP %s)
+沒有資料（請先掃描）	Tidak ada data (pindai dulu)
+位址檢查	Pemeriksaan alamat
+只能檢查私有網段內的位址	Hanya alamat di jaringan privat yang dapat diperiksa
+同網段檢查	Pemeriksaan segmen yang sama
+這個 IP 和本機在同一個網段，可以直接用 ARP 找到	IP ini berada di segmen yang sama dengan komputer ini, sehingga dapat ditemukan langsung dengan ARP
+這個 IP 不在本機任何網卡的網段內：要經過閘道，請確認閘道設定；若設備本身的遮罩或網段設錯（例如 192.168.0.x 接到 192.168.1.x 網路）也會這樣	IP ini tidak berada di segmen antarmuka mana pun pada komputer ini: lalu lintas lewat gateway, jadi periksa pengaturan gateway; ini juga terjadi bila mask atau segmen perangkat itu sendiri salah (misalnya perangkat 192.168.0.x dicolokkan ke jaringan 192.168.1.x)
+閘道可達	Gateway terjangkau
+預設閘道 %s 有回應	Gateway bawaan %s menjawab
+預設閘道 %s 沒有回應（可能擋 ping，或閘道本身有問題）	Gateway bawaan %s tidak menjawab (mungkin memblokir ping, atau gateway itu sendiri bermasalah)
+本機沒有預設閘道	Komputer ini tidak punya gateway bawaan
+ARP（二層）	ARP (lapisan 2)
+找到 MAC 位址，設備在網路上而且回應 ARP	Alamat MAC ditemukan; perangkat ada di jaringan dan menjawab ARP
+沒有 ARP 回應：設備可能關機、拔線、接錯網路孔、被交換器埠安全封鎖，或 IP 設錯	Tidak ada balasan ARP: perangkat mungkin mati, dicabut, di port jaringan yang salah, diblokir oleh port security switch, atau IP-nya salah
+ICMP ping	Ping ICMP
+ping 有回應	Ping dijawab
+ARP 有但 ping 沒回應：設備或防火牆擋掉 ping（正常的防護，不代表壞了）	ARP dijawab tetapi ping tidak: perangkat atau firewall memblokir ping (perlindungan yang wajar, bukan tanda rusak)
+ping 沒回應	Ping tidak dijawab
+TCP 埠	Port TCP
+有開放的埠，服務正常	Ada port terbuka; layanan berfungsi
+有埠回應「拒絕」：設備活著，只是那些服務沒開	Beberapa port menjawab "ditolak": perangkat hidup, hanya saja layanannya tidak berjalan
+全部逾時、沒有拒絕：防火牆丟棄封包的跡象（過濾而非關閉）	Semua timeout tanpa penolakan: tanda firewall membuang paket (difilter, bukan tertutup)
+沒有任何回應	Tidak ada jawaban sama sekali
+IP 衝突	Konflik IP
+這個 IP 有衝突紀錄（兩個 MAC 搶用），請看衝突頁	IP ini punya catatan konflik (dua MAC memperebutkannya); lihat halaman konflik
+最近一次掃描沒有發現衝突	Pemindaian terakhir tidak menemukan konflik
+找不到使用中的網路連線（沒有 NetworkManager？）	Tidak ditemukan koneksi jaringan aktif (apakah NetworkManager terpasang?)
+將會執行：\n  nmcli device reapply %s\n（重新套用連線設定，等於重新向 DHCP 要一個 IP；只改變本機，不碰其他設備）	Perintah yang akan dijalankan:\n  nmcli device reapply %s\n(Menerapkan ulang pengaturan koneksi, mirip meminta IP ke DHCP lagi; hanya mengubah komputer ini dan tidak menyentuh perangkat lain)
+要改成的 IP 不合法或不是私有位址	IP tujuan tidak valid atau bukan alamat privat
+將會先用 ARP／ping 確認 %s 沒有人在用，然後執行：\n  nmcli connection modify "%s" ipv4.method manual ipv4.addresses %s/24\n  nmcli connection up "%s"\n（只改變本機的連線設定；網路會短暫中斷）	Pertama akan dipastikan dengan ARP/ping bahwa tidak ada yang memakai %s, lalu menjalankan:\n  nmcli connection modify "%s" ipv4.method manual ipv4.addresses %s/24\n  nmcli connection up "%s"\n(Hanya mengubah pengaturan koneksi komputer ini; jaringan akan terputus sebentar)
+修改本機網路的功能預設關閉（設定 POMELO_NETSCAN_FIX_WRITE=1 才會啟用）；目前只顯示建議。	Mengubah jaringan lokal dinonaktifkan secara bawaan (setel POMELO_NETSCAN_FIX_WRITE=1 untuk mengaktifkan); untuk saat ini hanya saran yang ditampilkan.
+找不到使用中的網路連線	Tidak ditemukan koneksi jaringan aktif
+IP 不合法	IP tidak valid
+%s 已經有人在用，不套用	%s sudah dipakai; tidak diterapkan
+還沒有衝突紀錄	Belum ada catatan konflik
+已解除	Teratasi
+進行中	Berlangsung
+至今	sampai sekarang
+使用須知\n\n這是給網路管理者在「自己有權管理的網路」上做資產盤點與診斷的工具。它會對你選定的私有網段送出探測封包（ARP、ping、TCP 連線、mDNS／SSDP 詢問等），並讀取設備自己公開的資訊。\n\n它不會：猜密碼、嘗試預設帳密、利用漏洞、癱瘓設備、欺騙 ARP、竄改任何設備的設定，也不會掃描公網位址。\n\n請確認這是你有權限掃描的網路。結果只存放在你的電腦上，不會上傳。	Pemberitahuan\n\nIni adalah alat bagi administrator jaringan untuk menginventarisasi dan mendiagnosis jaringan yang berwenang mereka kelola. Alat ini mengirim probe (ARP, ping, koneksi TCP, query mDNS/SSDP, dan sebagainya) ke rentang jaringan privat yang Anda pilih dan membaca informasi yang dipublikasikan perangkat tentang dirinya sendiri.\n\nAlat ini tidak akan: menebak kata sandi, mencoba kredensial bawaan, mengeksploitasi kerentanan, menjatuhkan perangkat, memalsukan ARP, atau mengubah pengaturan perangkat apa pun; alat ini juga tidak pernah memindai alamat publik.\n\nPastikan ini adalah jaringan yang boleh Anda pindai. Hasil hanya disimpan di komputer Anda dan tidak pernah diunggah.
+同意並繼續？[y/N]	Setuju dan lanjutkan? [y/N]
+第一次使用請先閱讀使用須知並加上 --accept-notice 表示同意（pomelo-netscan --help）。	Pada penggunaan pertama, baca pemberitahuan dan tambahkan --accept-notice untuk menyetujui (pomelo-netscan --help).
+嚴重	Kritis
+問題	Masalah
+警告	Peringatan
+注意	Catatan
+原因：	Alasan: 
+怎麼找到它：	Cara menemukannya:
+建議：	Saran: 
+證據：	Bukti:
+可信度：	Keyakinan:
+沒有發現。	Tidak ada yang ditemukan.
+--show-device 需要一個 IP 或 MAC	--show-device memerlukan alamat IP atau MAC
+無效的設備：請給 IP 位址或 MAC（aa:bb:cc:dd:ee:ff）	Perangkat tidak valid: berikan alamat IP atau MAC (aa:bb:cc:dd:ee:ff)
+--show-findings 需要類別：conflicts、anomalies、packets、policy、assess	--show-findings memerlukan kategori: conflicts, anomalies, packets, policy, assess
+無效的類別：只接受 conflicts、anomalies、packets、policy、assess	Kategori tidak valid: hanya conflicts, anomalies, packets, policy, dan assess yang diterima
+範本名稱：office printer camera strict loose	Nama templat: office printer camera strict loose
+讀不到檔案	Tidak dapat membaca berkas
+拒絕匯入	Impor ditolak
+已匯入 %d 條規則：%s\n	Mengimpor %d aturan: %s\n\n
+目前沒有政策	Saat ini tidak ada kebijakan
+找不到網卡	Tidak ditemukan antarmuka jaringan
+封包監聽需要輔助程式權限	Pemantauan paket memerlukan izin helper
+被動監聽中（只看標頭與統計，不儲存封包內容）。在交換式網路上預設只看得到進出本機的流量與廣播／多播；要看整個網段需要鏡像埠（SPAN）或混雜模式搭配。	Pemantauan pasif (hanya header dan statistik; isi paket tidak disimpan). Di jaringan ber-switch, biasanya Anda hanya melihat lalu lintas dari dan ke komputer ini serta broadcast/multicast; untuk melihat seluruh segmen diperlukan port mirror (SPAN) atau mode promiscuous.
+結束：共 %llu 個封包，%d 個異常%s\n	Selesai: %llu paket, %d anomali%s\n\n
+（流量很大，抽樣分析中）	 (lalu lintas padat, dianalisis dengan sampling)
+沒有封包異常紀錄。	Tidak ada catatan anomali paket.
+--traffic-top 尚未實作（輔助程式目前只輸出異常事件與總量統計）。	--traffic-top belum diimplementasikan (helper hanya mengeluarkan peristiwa anomali dan statistik total).
+本機沒有私有網段的網路介面	Komputer ini tidak punya antarmuka jaringan di jaringan privat
+讀不到 SNMP 檔案	Tidak dapat membaca berkas SNMP
+SNMPv3 請用 --snmp-v3-file 提供帳密（不接受命令列密碼）	Untuk SNMPv3 gunakan --snmp-v3-file untuk memberikan kredensial (kata sandi di baris perintah tidak diterima)
+讀不到 SNMPv3 帳密檔	Tidak dapat membaca berkas kredensial SNMPv3
+SNMPv3 帳密檔的 auth／priv 值不合法（priv 不支援 DES）	Nilai auth/priv tidak valid di berkas kredensial SNMPv3 (DES tidak didukung untuk priv)
+SNMPv3 帳密檔缺少 user	Berkas kredensial SNMPv3 tidak memiliki pengguna
+警告：HMAC-MD5 已不安全，只為相容舊設備；請改用 SHA 系列。	Peringatan: HMAC-MD5 tidak lagi aman dan hanya dipertahankan untuk perangkat lama; gunakan keluarga SHA.
+請先提供 SNMP 團體字串或 --snmp-v3-file	Berikan community string SNMP atau --snmp-v3-file terlebih dahulu
+失敗	Gagal
+失敗：這台沒有回應 SNMP	Gagal: perangkat ini tidak menjawab SNMP
+這個廠商不支援讀取無線用戶端清單（目前只支援 MikroTik）	Vendor ini tidak didukung untuk membaca daftar klien nirkabel (saat ini hanya MikroTik)
+範圍格式不對	Format rentang salah
+拒絕：這不是私有網段。本工具不掃描公網位址。	Ditolak: ini bukan jaringan privat. Alat ini tidak memindai alamat publik.
+拒絕：範圍太大（最大 /22）。	Ditolak: rentang terlalu besar (maksimum /22).
+這個範圍超過 /24（最多 /22）。請確認這是你有權限掃描的網路，並加上 --confirm-range。	Rentang ini lebih besar dari /24 (hingga /22). Pastikan ini jaringan yang boleh Anda pindai, dan tambahkan --confirm-range.
+注意：以降級模式掃描。	Catatan: pemindaian dalam mode terbatas.
+還沒有掃描結果：請先執行一次掃描。	Belum ada hasil pemindaian: jalankan pemindaian dahulu.
+已把目前的 %d 台設備設為已知基準。\n	Menetapkan %d perangkat saat ini sebagai baseline yang dikenal.\n\n
+找不到這台設備（可能沒有回應）。	Perangkat ini tidak ditemukan (mungkin tidak menjawab).
+埠	port
+服務	Layanan
+用途	Tujuan
+政策	Kebijakan
+資訊	Info
+匯出失敗	Ekspor gagal
+無法寫入輸出檔	Tidak dapat menulis berkas keluaran
+網路安全評估	Penilaian keamanan jaringan
+政策檔案讀不到或格式不對	Berkas kebijakan tidak dapat dibaca atau formatnya salah
+沒有政策可檢查：先用 --policy-template 取得範本並 --policy-import 匯入。	Tidak ada kebijakan untuk diperiksa: ambil templat dengan --policy-template dan impor dengan --policy-import.
+  （已用 ARP／ping 確認沒人使用）	  (dipastikan tidak terpakai dengan ARP/ping)
+找不到空的 IP	Tidak dapat menemukan IP bebas
+名稱	Nama
+類別	Kategori
+OS（可信度）	OS (keyakinan)
+開放埠	Port terbuka
+位置（你標註）：%s	Lokasi (diberi label oleh Anda): %s
+大概位置（推論，%d%%）：%s	Perkiraan lokasi (disimpulkan, %d%%): %s
+設備自述位置：%s	Lokasi yang dilaporkan perangkat: %s
+上游	Uplink
+位置未知（沒有交換器或標註資訊）	Lokasi tidak diketahui (tidak ada informasi switch atau label)
+IP 衝突：%s 同時被兩個 MAC 使用	Konflik IP: %s dipakai oleh dua MAC sekaligus
+兩台設備（MAC %s 與 %s）都在回應 IP %s 的 ARP 詢問。網路只能擇一送達，所以兩台都會時好時壞、連線被中斷、或把資料送到錯的設備。%s	Dua perangkat (MAC %s dan %s) sama-sama menjawab permintaan ARP untuk IP %s. Jaringan hanya dapat mengirim ke salah satunya, sehingga keduanya jadi tidak stabil, koneksi terputus, atau data masuk ke perangkat yang salah. %s
+而且這個 IP 是預設閘道，影響整個網段（也可能是 ARP 欺騙，請優先處理）。	Dan IP ini adalah gateway bawaan, sehingga memengaruhi seluruh segmen (bisa juga ARP spoofing; tangani lebih dulu).
+常見原因：有人手動設了固定 IP，剛好和 DHCP 發出去的重複。	Penyebab umum: seseorang mengatur IP tetap secara manual yang kebetulan sama dengan yang dibagikan DHCP.
+1. 到交換器查 MAC 位址表找出兩個 MAC 各在哪個埠；2. 把其中一台改成 DHCP，或換一個沒人用的固定 IP（可用「找空 IP」）；3. 在路由器為重要設備做 DHCP 保留；4. 確認不是惡意的 ARP 欺騙（若閘道的 MAC 變了要更小心）。	1. Periksa tabel alamat MAC switch untuk melihat port mana yang dipakai tiap MAC; 2. ubah salah satunya ke DHCP atau ke IP tetap yang tidak dipakai siapa pun (gunakan "Cari IP bebas"); 3. buat reservasi DHCP di router untuk perangkat penting; 4. pastikan ini bukan ARP spoofing berbahaya (lebih waspada jika MAC gateway berubah).
+可能的 IP 衝突：%s 的 ARP 位址與 NetBIOS 回報不同	Kemungkinan konflik IP: alamat ARP dan laporan NetBIOS dari %s berbeda
+ARP 回應的 MAC 是 %s，但同一個 IP 的 NetBIOS 回應說自己是 %s。可能是兩台設備搶同一個 IP，也可能是這台設備有多張網卡或經過代理 ARP（誤判可能）。	Balasan ARP menyebut MAC-nya %s, tetapi balasan NetBIOS dari IP yang sama menyebut %s. Dua perangkat mungkin berebut IP, atau perangkat ini punya beberapa kartu jaringan atau berada di belakang proxy ARP (alarm palsu mungkin terjadi).
+在兩個 MAC 各自找到設備（交換器 MAC 位址表），確認是否真的用同一個 IP；若是多網卡就沒問題。	Temukan perangkat di balik setiap MAC (tabel MAC switch) dan pastikan apakah keduanya benar-benar memakai IP yang sama; jika multi-homed, tidak masalah.
+同一個 MAC 使用了 %d 個 IP：%s	MAC yang sama memakai %d IP: %s
+MAC %s 同時對應到 %s。常見原因：一台設備設了多個 IP（多網卡、虛擬機橋接、DHCP 租約更換還沒過期）；也可能是 MAC 被複製或偽造。	MAC %s dipetakan ke %s secara bersamaan. Penyebab umum: satu perangkat dengan beberapa IP (beberapa kartu, bridging VM, lease DHCP lama yang belum kedaluwarsa); MAC juga mungkin disalin atau dipalsukan.
+確認這台設備是否有設多個 IP；若是 DHCP 換租約，等舊租約過期即可。若 MAC 屬於一般電腦卻有很多 IP，可能是橋接器、NAT 分享器或偽造，請查它所在的交換器埠。	Periksa apakah perangkat punya beberapa IP; jika karena pergantian lease DHCP, tunggu lease lama kedaluwarsa. Jika MAC komputer biasa punya banyak IP, mungkin itu bridge, kotak NAT, atau pemalsuan; lihat port switch tempatnya terhubung.
+主機名稱重複：%s	Nama host ganda: %s
+%s 與 %s 使用同一個主機名稱「%s」。名稱解析（mDNS、NetBIOS、DNS）會不穩定，用名稱連線時可能連到錯的那台。	%s dan %s memakai nama host yang sama "%s". Resolusi nama (mDNS, NetBIOS, DNS) menjadi tidak andal dan menghubungi lewat nama bisa sampai ke mesin yang salah.
+把其中一台改名（作業系統的主機名稱設定）；DHCP／DNS 若自動登錄，等舊紀錄過期。	Ganti nama salah satunya (pengaturan nama host sistem operasi); jika DHCP/DNS mendaftarkan nama otomatis, tunggu catatan lama kedaluwarsa.
+有 %d 台 DHCP 伺服器同時回應	%d server DHCP menjawab bersamaan
+網路上不只一台 DHCP 伺服器在發放 IP。用戶端會隨機拿到其中一台給的設定（可能是錯的網段、錯的閘道或 DNS），造成部分電腦連不上網。常見原因：有人把有 DHCP 功能的分享器接錯口（用 LAN 口接到公司網路）。	Lebih dari satu server DHCP membagikan IP. Klien mendapat pengaturan dari salah satunya secara acak (mungkin jaringan, gateway, atau DNS yang salah) dan sebagian komputer tidak bisa online. Penyebab umum: seseorang mencolokkan router ber-DHCP ke jaringan kantor (lewat port LAN-nya).
+1. 比對上面每台 Offer 的伺服器 IP，找出哪一台不是你預期的；2. 到交換器查它的 MAC 在哪個埠，把該設備拔掉或關閉它的 DHCP；3. 在交換器啟用 DHCP snooping，只信任連到正牌 DHCP 的埠。	1. Bandingkan IP server pada setiap offer di atas dan temukan yang tidak Anda duga; 2. temukan MAC-nya di switch, cabut perangkatnya atau matikan DHCP-nya; 3. aktifkan DHCP snooping di switch dan percayai hanya port server DHCP yang sebenarnya.
+DHCP %s 配發的網段與本網段不一致	Jaringan yang dibagikan DHCP %s tidak cocok dengan segmen ini
+這台 DHCP 想配發 %s（遮罩 %s），但本機在 %s。拿到它的設備會被放到另一個網段，連不到本網段的設備。	DHCP ini akan membagikan %s (mask %s), tetapi komputer ini berada di %s. Perangkat yang mendapatkannya ditempatkan di jaringan lain dan tidak dapat menjangkau perangkat di jaringan ini.
+找出這台 DHCP 伺服器並修正它的網段設定，或把它移出本網段。	Temukan server DHCP ini dan perbaiki pengaturan jaringannya, atau pindahkan keluar dari segmen ini.
+預設閘道 %s 的 MAC 改變了	MAC gateway bawaan %s berubah
+閘道 %s 上次是 %s，這次是 %s。可能是換了路由器、主備切換（VRRP），也可能是有人在做 ARP 欺騙想攔截流量。	Gateway %s sebelumnya %s dan sekarang %s. Router mungkin diganti, pengalihan primer/cadangan (VRRP) mungkin terjadi, atau seseorang melakukan ARP spoofing untuk mencegat lalu lintas.
+確認是否換過路由器；若沒有，立刻查新 MAC 在交換器的哪個埠，並在交換器啟用動態 ARP 檢測。	Periksa apakah router diganti; jika tidak, segera temukan port switch MAC baru itu dan aktifkan dynamic ARP inspection di switch.
+同網段有兩個以上的網際網路閘道（分享器）	Dua gateway internet (router) atau lebih di segmen yang sama
+有 2 台以上的設備自稱是網際網路閘道。其中一台可能是被誤接的分享器（NAT 後面又一層網路），會造成設備拿到不同網段、互相連不到。	Dua perangkat atau lebih mengaku sebagai gateway internet. Salah satunya mungkin router yang salah sambung (satu lapisan NAT lagi di belakangnya), sehingga perangkat berada di jaringan berbeda dan tidak saling menjangkau.
+確認哪一台是正牌閘道；其餘的若是無線分享器，請改成 AP 模式（關閉 DHCP／NAT，用 LAN 口接）。	Cari tahu mana gateway yang sebenarnya; jika yang lain router nirkabel, ubah ke mode AP (matikan DHCP/NAT dan sambungkan lewat port LAN).
+鄰居宣告的 VLAN %d 與預期的 VLAN %d 不同	VLAN %d yang diumumkan tetangga berbeda dari VLAN %d yang diharapkan
+LLDP／CDP 顯示接在這個埠的設備認為自己在別的 VLAN，可能是接入埠設錯 VLAN 或 trunk 混接。	LLDP/CDP menunjukkan perangkat di port ini merasa berada di VLAN lain; VLAN port akses mungkin salah atau ada trunk yang tercampur.
+檢查交換器該埠的 access VLAN 設定與鄰居的 VLAN 設定是否一致。	Periksa bahwa pengaturan VLAN akses port switch sama dengan pengaturan VLAN tetangganya.
+%s 可能是靜態 IP，卻落在 DHCP 範圍 %s 內	%s mungkin IP statis di dalam rentang DHCP %s
+這個 IP 在 DHCP 發放範圍內，卻沒有租約紀錄，可能是手動設的固定 IP。DHCP 之後可能把同一個 IP 發給別台，造成未來的 IP 衝突。	IP ini berada di dalam pool DHCP tetapi tidak punya catatan lease, jadi mungkin IP tetap yang diatur manual. DHCP bisa saja kelak memberikan IP yang sama ke perangkat lain dan menimbulkan konflik IP.
+把它改成範圍外的固定 IP，或在路由器為它做 DHCP 保留。	Ubah ke IP tetap di luar rentang, atau buat reservasi DHCP untuknya di router.
+新出現且不在已知清單／基準內	Baru dan tidak ada di daftar dikenal / baseline
+確認是誰的設備；是自己人的就按「加入已知」，不認得就查它在交換器的哪個埠。	Cari tahu milik siapa perangkat ini; jika milik Anda, tekan "Tambahkan ke dikenal"; jika tidak dikenali, cari port-nya di switch.
+新出現、不在已知清單內，而且使用隨機 MAC 卻開了服務	Baru, tidak ada di daftar dikenal, memakai MAC acak tetapi menyediakan layanan
+確認是誰的設備；訪客手機不會開服務，開服務的請查它在交換器的哪個埠。	Cari tahu milik siapa perangkat ini; ponsel tamu tidak menyediakan layanan, jadi cari port switch perangkat yang menyediakannya.
+使用隨機 MAC 卻開了服務（手機通常不開服務）	Memakai MAC acak tetapi menyediakan layanan (ponsel biasanya tidak)
+隨機 MAC 常見於手機，但開服務的設備一般用固定 MAC。查它是什麼設備。	MAC acak umum pada ponsel, tetapi perangkat yang menyediakan layanan biasanya memakai MAC tetap. Cari tahu perangkat apa ini.
+MAC 廠商是 Apple，但 SSH 是 Ubuntu（可能偽造 MAC）	Vendor MAC adalah Apple, tetapi SSH-nya Ubuntu (kemungkinan MAC palsu)
+MAC 與軟體特徵不一致，可能是仿冒；查它的實際位置。	MAC dan perangkat lunaknya tidak cocok; mungkin penyamar. Temukan lokasi aslinya.
+MAC 廠商是 Apple，但 SMB 回報是 Windows（可能偽造 MAC）	Vendor MAC adalah Apple, tetapi SMB melaporkan Windows (kemungkinan MAC palsu)
+MAC 與軟體特徵不一致，可能是仿冒。	MAC dan perangkat lunaknya tidak cocok; mungkin penyamar.
+MAC 廠商是 Cisco，但跑的是 Ubuntu（可能偽造 MAC）	Vendor MAC adalah Cisco, tetapi menjalankan Ubuntu (kemungkinan MAC palsu)
+MAC 與軟體特徵不一致。	MAC dan perangkat lunaknya tidak cocok.
+IoT 晶片廠商的 MAC 卻開了 SSH（不尋常）	MAC vendor chip IoT dengan SSH terbuka (tidak lazim)
+ESP 系列通常不跑 SSH，確認是不是被改造或偽造。	Chip ESP biasanya tidak menjalankan SSH; periksa apakah dimodifikasi atau dipalsukan.
+樹莓派 MAC 出現在印表機／攝影機類別	MAC Raspberry Pi di kategori printer/kamera
+確認是不是有人在印表機網段放了小電腦。	Periksa apakah seseorang menaruh komputer kecil di jaringan printer.
+虛擬機 MAC 卻自稱是實體網路設備	MAC mesin virtual yang mengaku sebagai perangkat jaringan fisik
+可能是仿冒。	Mungkin penyamar.
+SMB 說是 Windows，但 TTL 是 64（Windows 通常 128）	SMB menyebut Windows, tetapi TTL-nya 64 (Windows biasanya 128)
+可能經過 NAT／代理，或 OS 特徵被偽造，確認設備身分。	Mungkin lewat NAT/proxy, atau sidik jari OS-nya dipalsukan; pastikan identitas perangkat.
+Apple 的 MAC 卻有 Windows 的 TTL	MAC Apple dengan TTL Windows
+MAC 與 TTL 不一致，可能偽造。	MAC dan TTL tidak cocok; mungkin dipalsukan.
+開放 Telnet（明文登入）	Telnet terbuka (login teks biasa)
+關閉 Telnet，改用 SSH。	Matikan Telnet dan gunakan SSH.
+開放 FTP（明文）	FTP terbuka (teks biasa)
+改用 SFTP 或關閉。	Gunakan SFTP atau matikan.
+非伺服器卻開放資料庫埠	Port database terbuka pada perangkat non-server
+資料庫不該在一般設備上對全網段開放；確認用途並綁定到本機或加防火牆。	Database tidak seharusnya terbuka ke seluruh segmen pada perangkat biasa; pastikan tujuannya dan ikat ke localhost atau tambahkan firewall.
+Docker API 未加密開放（等同 root 權限）	Docker API terbuka tanpa enkripsi (setara akses root)
+立即關閉或改用 TLS 加驗證。	Tutup segera atau gunakan TLS dengan autentikasi.
+Android 偵錯橋（ADB）對網路開放	Android debug bridge (ADB) terbuka ke jaringan
+關閉 ADB 網路偵錯。	Matikan ADB lewat jaringan.
+遠端桌面／VNC 出現在不該有的設備	Remote desktop / VNC pada perangkat yang seharusnya tidak punya
+確認是否被人裝了遠端控制。	Periksa apakah seseorang memasang perangkat lunak kendali jarak jauh.
+攝影機／印表機開了 Telnet／FTP	Telnet/FTP terbuka pada kamera/printer
+IoT 設備的明文管理埠常是入侵入口，請關閉。	Port manajemen teks biasa pada perangkat IoT adalah jalan masuk yang umum; tutup.
+非預期的路由器／分享器（不是預設閘道）	Router/kotak berbagi yang tak terduga (bukan gateway bawaan)
+確認它是不是被誤接的分享器，可能造成雙重 NAT 或流氓 DHCP。	Periksa apakah ini router yang salah sambung; bisa menyebabkan NAT ganda atau DHCP palsu.
+有 SNMP 管理介面但不在已知設備內（未管理設備）	Punya antarmuka manajemen SNMP tetapi bukan perangkat yang dikenal (perangkat tanpa manajemen)
+確認是否納入管理並改掉預設團體字串。	Putuskan apakah akan dikelola, dan ganti community string bawaan.
+網頁標題像預設安裝頁	Judul halaman web tampak seperti halaman instalasi bawaan
+設備可能使用預設設定。	Perangkat mungkin memakai pengaturan bawaan.
+消費級路由器的管理頁面	Halaman manajemen router konsumen
+確認管理密碼不是預設，並關閉對一般網段的管理。	Pastikan kata sandi manajemen bukan bawaan dan matikan manajemen dari jaringan umum.
+MAC 沒變但 IP 換了（未核准的設備）	MAC tidak berubah tetapi IP berubah (perangkat tidak disetujui)
+確認是否 DHCP 變動。	Periksa apakah hanya perubahan DHCP.
+沒有基準時只能用規則偵測；按「把目前網路設為已知基準」可以偵測更多異常（新設備、行為變化）。	Tanpa baseline hanya aturan yang dapat dipakai untuk deteksi; tekan "Tetapkan jaringan saat ini sebagai baseline" untuk mendeteksi lebih banyak anomali (perangkat baru, perubahan perilaku).
+新開了埠 %d（%s）	Port baru terbuka %d (%s)
+確認是不是有人安裝了新服務。	Periksa apakah seseorang memasang layanan baru.
+換了交換器埠：%s → %s（位置變動）	Port switch berubah: %s → %s (perubahan lokasi)
+確認設備是否被搬動。	Periksa apakah perangkat dipindahkan.
+原本使用固定 MAC，現在改用隨機 MAC	Sebelumnya memakai MAC tetap, kini memakai MAC acak
+固定設備不會突然改用隨機 MAC，可能是別台設備佔用同一個 IP。	Perangkat tetap tidak tiba-tiba beralih ke MAC acak; perangkat lain mungkin mengambil IP yang sama.
+設備類型由「%s」變成「%s」（可能被替換或偽造）	Jenis perangkat berubah dari "%s" menjadi "%s" (mungkin diganti atau dipalsukan)
+確認是否換了設備。	Periksa apakah perangkat diganti.
+可疑設備：%s（異常分數 %d）	Perangkat mencurigakan: %s (skor anomali %d)
+這是「可疑」不是「確定」：請查證後可按「標為正常」，系統會記住。	Ini "mencurigakan", bukan "pasti": setelah diperiksa, Anda dapat menekan "Tandai normal" dan sistem akan mengingatnya.
+埠政策違規：%s 開了 %d 個不允許的埠（%s）	Pelanggaran kebijakan port: %s membuka %d port yang tidak diizinkan (%s)
+關閉該服務、改用加密版本、在防火牆封鎖；確屬必要就新增例外並寫明理由與到期日。	Matikan layanannya, gunakan versi terenkripsi, atau blokir di firewall; jika benar-benar diperlukan, tambahkan pengecualian dengan alasan dan tanggal kedaluwarsa.
+ 【新增違規】	 [pelanggaran baru]
+%s 開了常見高風險埠（建議建立埠政策）	%s membuka port yang umumnya berisiko (disarankan kebijakan port)
+到「埠政策」套用建議範本，定義哪些埠允許；確認這些服務是否必要。	Buka "Kebijakan port", terapkan templat yang disarankan dan tentukan port yang diizinkan; periksa apakah layanan ini diperlukan.
+（流量很大，目前是抽樣分析）	(lalu lintas padat, saat ini dianalisis dengan sampling)
+有嚴重問題需要處理	Ada masalah kritis yang harus ditangani
+有問題需要處理	Ada masalah yang harus ditangani
+有事情需要注意	Ada hal yang perlu dilihat
+一切正常	Semuanya baik-baik saja
+設備 %d 台｜新出現 %d｜消失 %d｜換 IP %d｜衝突 %d｜不明設備 %d｜危險埠 %d｜DHCP 伺服器 %d｜埠政策違規 %d｜封包異常 %d\n	%d perangkat | %d baru | %d hilang | %d IP berubah | %d konflik | %d tak dikenal | %d port berisiko | %d server DHCP | %d pelanggaran kebijakan | %d anomali paket\n\n
+分類：	Kategori:
+位置：	Lokasi:
+沒有待處理項目	Tak ada yang perlu diperbaiki
+網路狀態與安全評估報告	Laporan status jaringan dan penilaian keamanan
+　（已去識別化）	　(identitas disamarkan)
+設備	Perangkat
+新出現	Baru
+消失	Hilang
+衝突	Konflik
+不明設備	Perangkat tak dikenal
+危險埠	Port berisiko
+DHCP 伺服器	Server DHCP
+埠政策違規	Pelanggaran kebijakan port
+封包異常	Anomali paket
+換 IP	IP berubah
+分類分數	Skor kategori
+無資料	Tak ada data
+待處理項目	Item yang perlu ditangani
+嚴重度	Keparahan
+項目	Item
+建議	Saran
+被忽略的項目（不計分）	Item yang diabaikan (tidak dinilai)
+設備清單	Daftar perangkat
+廠商	Vendor
+類別／型號	Jenis / model
+附錄：評分方法與免責聲明	Lampiran: metode penilaian dan penafian
+本報告由 pomelo-netscan 產生：被動與標準握手式的網路盤點，不等於滲透測試或合規稽核；結果只存在本機。	Laporan ini dibuat oleh pomelo-netscan: inventaris jaringan pasif dengan handshake standar; bukan uji penetrasi maupun audit kepatuhan; hasil tetap di komputer ini.
+設備 %d｜新出現 %d｜消失 %d｜衝突 %d｜不明設備 %d｜危險埠 %d｜DHCP %d｜政策違規 %d｜封包異常 %d%s	Perangkat %d | Baru %d | Hilang %d | Konflik %d | Tak dikenal %d | Port berisiko %d | DHCP %d | Kebijakan %d | Anomali paket %d%s
+｜已去識別化	 | dianonimkan
+pomelo-netscan：被動與標準握手式盤點，不等於滲透測試或合規稽核。	pomelo-netscan: inventaris pasif dengan handshake standar; bukan uji penetrasi maupun audit kepatuhan.
+異常設備	Perangkat mencurigakan
+埠政策	Kebijakan port
+安全評估	Penilaian
+請先到「設定」同意使用須知	Setujui pemberitahuan di "Pengaturan" terlebih dahulu
+拒絕：這不是私有網段，本工具不掃描公網位址	Ditolak: ini bukan jaringan privat; alat ini tidak memindai alamat publik
+拒絕：範圍太大（最大 /22）	Ditolak: rentang terlalu besar (maksimum /22)
+取消	Batal
+我有權限，開始掃描	Saya berizin, mulai pindai
+確認掃描範圍	Konfirmasi rentang pemindaian
+這個範圍超過 /24。請確認這是你有權限掃描的網路。	Rentang ini lebih besar dari /24. Pastikan ini jaringan yang boleh Anda pindai.
+無法開始掃描	Tidak dapat memulai pemindaian
+已重新掃描這台設備	Perangkat ini dipindai ulang
+掃描完成：%d 台設備，%d 個待處理項目	Pemindaian selesai: %d perangkat, %d item perlu ditangani
+這是一台 %s（%s）	Ini adalah %s (%s)
+這是一台%s	Ini adalah %s
+有 %d 項問題需要處理	%d masalah perlu diperhatikan
+沒有發現問題	Tidak ditemukan masalah
+%s，%s。作業系統 %s（可信度 %d%%）%s%s，%s。	%s, %s. Sistem operasi %s (keyakinan %d%%)%s%s, %s.
+，開放 	, terbuka: 
+網路總覽	Ikhtisar
+拓樸圖	Topologi
+待處理	Perlu diperbaiki
+網路工具	Alat jaringan
+掃描	Pindai
+設定	Atur
+網路探索	Penemuan Jaringan
+盤點 · 診斷 · 安全	Inventaris · Diagnosis · Keamanan
+圖例	Legenda
+上次掃描 %d/%d %02d:%02d	Pindai terakhir %d/%d %02d:%02d
+掃描中…	Memindai…
+還沒有掃描過這個網路	Jaringan ini belum dipindai
+按下「開始掃描」，會盤點你目前網段的設備、開放的埠、作業系統與型號，並檢查衝突與安全問題。只做唯讀探測，結果只存在這台電腦。	Tekan “Mulai pindai” untuk menginventarisasi perangkat di jaringan Anda, port terbuka, sistem operasi, dan modelnya, serta memeriksa konflik dan masalah keamanan. Hanya probe baca; hasil tetap di komputer ini.
+開始掃描	Mulai pemindaian
+有 %d 個問題需要處理	%d masalah perlu diperhatikan
+有 %d 件需要注意	%d hal perlu dilihat
+沒有發現衝突、異常設備或需要處理的安全問題。	Tidak ditemukan konflik, perangkat mencurigakan, atau masalah keamanan yang perlu ditangani.
+/ 100	/ 100
+比上次：多 %d 台、少 %d 台、%d 台換了 IP	Sejak pemindaian terakhir: +%d, -%d, %d IP berubah
+這是第一次掃描：下次掃描會顯示與這次的差異。建立基準可以偵測更多異常。	Ini pemindaian pertama: pemindaian berikutnya akan menampilkan perbedaan dari yang ini. Menetapkan baseline memungkinkan lebih banyak anomali terdeteksi.
+尚未建立埠政策	Belum ada kebijakan port
+問題節點與它們的上游（點待處理項目會標出路徑）	Node bermasalah dan upstream-nya (klik item untuk menyorot jalurnya)
+開啟拓樸圖	Buka topologi
+待處理清單	Daftar tugas
+查看全部	Lihat semua
+這台設備沒有 MAC，無法標註	Perangkat ini tidak punya MAC dan tidak dapat diberi label
+1 樓大廳	Lobi lantai dasar
+2 樓辦公室	Kantor lantai 2
+3 樓機房	Ruang server lantai 3
+櫃台	Resepsionis
+清除標註	Hapus label
+標註位置	Beri label lokasi
+這台設備放在哪裡？（標註只存在這台電腦；同一個交換器埠或同一個 AP 下的設備會被推論在附近）	Di mana perangkat ini? (Label hanya disimpan di komputer ini; perangkat pada port switch atau AP yang sama dianggap berdekatan)
+已清除標註	Label dihapus
+已標註位置	Lokasi diberi label
+已加入已知設備	Ditambahkan ke perangkat dikenal
+已移除已知設備	Dihapus dari perangkat dikenal
+已隱藏（設定頁可顯示隱藏的設備）	Disembunyikan (Pengaturan dapat menampilkan perangkat tersembunyi)
+已標為正常並加入已知設備	Ditandai normal dan ditambahkan ke perangkat dikenal
+已複製 IP	IP disalin
+已複製 MAC	MAC disalin
+已匯出：%s	Diekspor: %s
+已刪除這台的紀錄	Catatan perangkat ini dihapus
+這會開啟封包分析器，需要你自己確認後才開始擷取	Ini akan membuka penganalisis paket; penangkapan baru dimulai setelah Anda mengonfirmasinya sendiri di sana
+已開啟封包分析器（%s）：請在該視窗內確認使用須知，才會開始擷取	Penganalisis paket dibuka (%s): konfirmasi pemberitahuan penggunaan di jendela itu sebelum penangkapan dimulai
+無法開啟封包分析器（找不到對應的網卡或程式）	Tidak dapat membuka penganalisis paket (tidak ada antarmuka jaringan atau program yang cocok)
+複製 IP	Salin IP
+複製 MAC	Salin MAC
+重新掃描這台	Pindai ulang yang ini
+標註位置…	Beri label lokasi…
+從已知設備移除	Hapus dari perangkat dikenal
+加入已知設備	Tambahkan ke perangkat dikenal
+標為正常（學習）	Tandai normal (pelajari)
+開啟網頁介面	Buka antarmuka web
+在終端機 ping／traceroute	ping / traceroute di terminal
+擷取這台的封包…	Tangkap paket perangkat ini…
+匯出這台	Ekspor yang ini
+隱藏	Sembunyikan
+刪除紀錄	Hapus catatan
+重新掃描全部	Pindai ulang semua
+匯出設備清單（CSV）	Ekspor daftar perangkat (CSV)
+匯出報告（HTML）	Ekspor laporan (HTML)
+匯出報告（HTML，去識別化）	Ekspor laporan (HTML, anonim)
+顯示隱藏的設備	Tampilkan perangkat tersembunyi
+尚未掃描到這台設備	Perangkat ini belum dipindai
+掃描歷史裡沒有 %s。你可以現在掃描這一台（只對它做唯讀探測），或回到設備清單。	%s tidak ada di riwayat pemindaian. Anda dapat memindai yang ini saja sekarang (hanya probe baca), atau kembali ke daftar perangkat.
+現在掃描這台	Pindai perangkat ini sekarang
+只能掃描私有網段的 IP；MAC 位址請先掃描整個網段。	Hanya IP di rentang privat yang dapat dipindai; untuk alamat MAC, pindai seluruh jaringan dahulu.
+還沒有資料：到「掃描」頁掃描一次。	Belum ada data: jalankan pemindaian di halaman Pindai.
+全部	Semua
+違規埠	Pelanggaran kebijakan
+搜尋 IP／名稱／廠商／類別	Cari IP / nama / vendor / jenis
+全部類別	Semua jenis
+路由器	Router
+交換器	Switch
+基地台	Access point
+印表機	Printer
+攝影機	Kamera
+NAS	NAS
+電腦	Komputer
+‹ 返回	‹ Kembali
+加入已知	Tambah ke dikenal
+標為正常	Tandai normal
+匯出	Ekspor
+基本資料與證據來源	Detail dan sumber bukti
+IP／MAC	IP / MAC
+型號	Model
+作業系統	Sistem Operasi
+位置	Lokasi
+TTL／跳數	TTL / hop
+未知	Tak dikenal
+TTL／埠／banner	TTL / port / banner
+證據（來源／欄位）	Bukti (sumber / bidang)
+開放的埠與政策判定	Port terbuka dan kebijakan
+埠／協定	Port / proto
+風險	Risiko
+高	tinggi
+中	Sedang
+低	Rendah
+不允許	Jangan Izinkan
+允許	Izinkan
+未規範	Tidak ditentukan
+沒有偵測到開放的 TCP 埠（可能是防火牆擋住，或這台沒有提供服務）	Tidak ada port TCP terbuka yang terdeteksi (firewall mungkin memblokirnya, atau perangkat ini tidak menyediakan layanan)
+OS	OS
+位置推斷	Lokasi
+已為 %d 台標註位置	Lokasi diatur untuk %d perangkat
+已清除 %d 台的位置標註	Label lokasi dihapus untuk %d perangkat
+已把 %d 台加入已知設備	%d perangkat ditambahkan ke perangkat dikenal
+已把 %d 台移出已知設備	%d perangkat dihapus dari perangkat dikenal
+已隱藏 %d 台（設定頁可顯示隱藏的設備）	%d perangkat disembunyikan (Pengaturan dapat menampilkan perangkat tersembunyi)
+已匯出選取的 %d 個節點：%s	%d node terpilih diekspor: %s
+已重新排列（自訂位置已清除）	Tata letak direset (posisi khusus dihapus)
+已取消這個節點的自訂位置	Posisi khusus node ini dihapus
+聚焦這台的上游路徑	Fokus ke jalur uplink yang ini
+標為已知設備（切換）	Tandai sebagai perangkat dikenal (beralih)
+從多選移除	Hapus dari pilihan
+加入多選	Tambah ke pilihan
+取消自訂位置（回到自動排列）	Hapus posisi khusus (kembali ke tata letak otomatis)
+批次：標註位置…	Massal: atur lokasi…
+批次：標為已知設備	Massal: tandai dikenal
+批次：隱藏	Massal: sembunyikan
+批次：匯出選取的節點	Massal: ekspor node terpilih
+適應視窗	Sesuaikan ke jendela
+重新排列（清除自訂位置）	Reset tata letak (hapus posisi khusus)
+顯示／隱藏圖例	Tampilkan / sembunyikan legenda
+網路階層視圖	Tampilan jaringan
+位置視圖	Tampilan lokasi
+切換成平移模式	Beralih ke mode geser
+切換成框選模式	Beralih ke mode pilih kotak
+全選設備	Pilih semua perangkat
+取消選取	Hapus pilihan
+搜尋（/）	Cari (/)
+匯出 PNG	Ekspor PNG
+匯出 SVG	Ekspor SVG
+匯出 PDF（A3）	Ekspor PDF (A3)
+匯出 PNG（去識別化）	Ekspor PNG (anonim)
+網路階層	Jaringan
+有問題	Bermasalah
+新設備	Baru
+平移	Geser
+框選	Pilih
+適應	Pas
+重新排列	Reset tata letak
+與上一份掃描比較	Bandingkan dengan pemindaian sebelumnya
+%s（第 %d 份／共 %d 份，唯讀）	%s (snapshot %d dari %d, hanya baca)
+%s（最近一次）	%s (terbaru)
+未知位置	Lokasi tidak diketahui
+已記住 %d 個節點的位置（右鍵「重新排列」可還原）	Posisi %d node diingat (klik kanan "Reset tata letak" untuk membatalkan)
+已記住位置（右鍵「重新排列」可還原）	Posisi diingat (klik kanan "Reset tata letak" untuk membatalkan)
+已選取 %d 個設備	%d perangkat dipilih
+（拖曳其中一個可整批移動）	(seret salah satunya untuk memindahkan seluruh grup)
+清除選取	Hapus pilihan
+位置，例如 3 樓機房	Lokasi, mis. ruang server lantai 3
+套用位置	Terapkan lokasi
+標為已知	Tandai dikenal
+匯出選取	Ekspor pilihan
+可疑原因	Mengapa mencurigakan
+開啟設備詳情	Buka detail perangkat
+這是推論出來的節點：交換器的這個埠下學到多個 MAC，表示後面接了集線器或無線基地台。純集線器沒有 MAC 與 IP，無法直接掃描。	Ini adalah node hasil simpulan: beberapa MAC dipelajari di balik port switch ini, artinya ada hub atau access point nirkabel yang tersambung di baliknya. Hub biasa tidak punya MAC atau IP dan tidak dapat dipindai langsung.
+沒有 SNMP／LLDP 資訊，不知道這些設備接在哪個交換器。	Tidak ada informasi SNMP/LLDP, sehingga tidak diketahui perangkat ini terhubung ke switch mana.
+使用者忽略 30 天	Diabaikan oleh pengguna selama 30 hari
+已忽略 30 天（不計分，報告仍會列出）	Diabaikan selama 30 hari (tidak dinilai; laporan tetap mencantumkannya)
+使用者選擇不再提示	Pengguna memilih untuk tidak diingatkan lagi
+已設為不再提示（不計分，報告仍會列出）	Diatur agar tidak diingatkan lagi (tidak dinilai; laporan tetap mencantumkannya)
+還沒有資料。	Belum ada data.
+共 %d 項待處理（紅 %d、橘 %d）；已忽略 %d 項，報告仍會列出	%d item perlu ditangani (merah %d, oranye %d); %d diabaikan, laporan tetap mencantumkannya
+ · 已忽略	 · diabaikan
+這一類沒有項目。	Tidak ada apa pun di kategori ini.
+可信度	Keyakinan
+為什麼會這樣	Mengapa ini terjadi
+怎麼找到它	Cara menemukannya
+建議的處理步驟	Langkah yang disarankan
+證據	Bukti
+進階探測的結果	Hasil pemeriksaan lanjutan
+忽略 30 天	Abaikan 30 hari
+不再提示	Jangan tampilkan lagi
+看設備	Tampilkan perangkat
+在封包分析器中查看	Lihat di penganalisis paket
+本機：重新取得 IP	PC ini: perbarui IP
+點左邊的項目，看原因、怎麼找到它與建議步驟。	Klik item di kiri untuk melihat alasannya, cara menemukannya, dan apa yang harus dilakukan.
+整個網路的安全狀態（本機的主機安全請看主機醫生）	Keamanan seluruh jaringan (untuk komputer ini lihat Host Doctor)
+%d 分	%d poin
+嚴重 %d · 問題 %d · 警告 %d · 注意 %d　（分數公式在下方，每項扣分都看得到）	Kritis %d · Masalah %d · Peringatan %d · Pemberitahuan %d  (rumus skor ada di bawah; setiap pengurangan dapat dilihat)
+分數走勢	Tren skor
+分類分數與最重要的一件事	Skor kategori dan masalah teratas
+沒有資料（例如沒有無線網卡、沒有監聽封包）	Tidak ada data (misalnya tidak ada kartu nirkabel, tidak ada pemantauan paket)
+前五大風險	5 risiko teratas
+沒有待處理的風險。	Tidak ada risiko yang perlu ditangani.
+匯出 HTML	Ekspor HTML
+匯出 PDF	Ekspor PDF
+去識別化 PDF	PDF anonim
+已套用範本：%s	Templat diterapkan: %s
+定義哪些埠「允許」、哪些「不允許」。範本只是建議，不是預設強制；沒有政策時只提示常見高風險埠。評估規則：範圍越具體越優先（設備 > 標籤 > 類別 > 網段 > 全部），同層「禁止」贏過「允許」；較具體範圍的允許清單可蓋掉較不具體範圍的禁止。	Tentukan port mana yang "diizinkan" dan mana yang "tidak diizinkan". Templat hanya saran, tidak dipaksakan secara bawaan; tanpa kebijakan hanya port yang umumnya berisiko yang ditunjukkan. Evaluasi: semakin spesifik cakupan semakin tinggi prioritas (perangkat > label > kategori > jaringan > semua); pada tingkat yang sama "tolak" mengalahkan "izinkan"; daftar izin pada cakupan yang lebih spesifik dapat menimpa penolakan pada cakupan yang kurang spesifik.
+建議範本	Templat yang disarankan
+編輯政策檔	Edit berkas kebijakan
+依規則	Per aturan
+依埠看違規	Per port
+依設備看違規	Per perangkat
+目前沒有政策。套用上面的範本開始，或用命令列 --policy-import。	Belum ada kebijakan. Terapkan templat di atas untuk memulai, atau gunakan --policy-import di baris perintah.
+政策：%s（%d 條規則）	Kebijakan: %s (%d aturan)
+只允許	Hanya izinkan
+禁止	Tolak
+沒有設備違反政策。	Tidak ada perangkat yang melanggar kebijakan.
+還沒有政策。	Belum ada kebijakan.
+%d 埠（%s）：%d 台設備開放	Port %d (%s): terbuka di %d perangkat
+%s（%s）：%d 個不允許的埠%s	%s (%s): %d port tidak diizinkan%s
+，其中有新增違規	, termasuk pelanggaran baru
+無法開始	Tidak dapat dimulai
+都是唯讀：不會改動任何設備	Semua di sini hanya baca: tidak ada perangkat yang pernah diubah
+還沒有資料：先到「掃描」頁掃描一次。	Belum ada data: jalankan pemindaian di halaman "Pindai" dahulu.
+找一個沒人用的 IP	Cari IP yang tidak terpakai
+避開已知設備與 DHCP 範圍（設定 netscan.dhcp_range），再用 ping、TCP 與 ARP 確認沒人回應。	Menghindari perangkat dikenal dan rentang DHCP (atur netscan.dhcp_range), lalu memastikan dengan ping, TCP, dan ARP bahwa tidak ada yang menjawab.
+找找看…	Mencari…
+找 3 個	Cari 3
+找不到（這個範圍已經很滿，或探測被擋）	Tidak ditemukan (rentang ini sangat penuh, atau probe diblokir)
+已確認沒人使用	Dipastikan tidak terpakai
+未確認	Belum dipastikan
+複製	Salin
+已複製	Disalin
+IP 規劃表	Rencana IP
+匯出 CSV	Ekspor CSV
+為什麼連不上這台？	Mengapa yang ini tidak bisa dijangkau?
+檢查中…	Memeriksa…
+檢查	Periksa
+衝突歷史	Riwayat konflik
+沒有進階權限：以降級模式掃描	Tanpa izin lanjutan: memindai dalam mode terbatas
+受限：沒有精確的 ARP 探測（看不到 IP 衝突的兩個 MAC）、沒有 LLDP／CDP 聆聽、沒有 DHCP 伺服器探測與封包監聽。提升：勾選下方「使用 pkexec 取得權限」，或請管理員 setcap cap_net_raw+ep。	Terbatas: tidak ada probe ARP presisi (dua MAC pada konflik IP tidak terlihat), tidak ada pendengaran LLDP/CDP, tidak ada probe server DHCP, dan tidak ada pemantauan paket. Untuk meningkatkan: aktifkan "Gunakan pkexec untuk izin" di bawah, atau minta administrator menjalankan setcap cap_net_raw+ep.
+範圍	Halaman
+只掃描私有網段；最大 /22，超過 /24 會要你確認	Hanya jaringan privat yang dipindai; maksimum /22, dan di atas /24 akan diminta konfirmasi
+速度	Kecepatan
+溫和	Pelan
+標準	Standar
+快速	Cepat
+每秒最多 40 個探測，同時 2 條連線／台	Paling banyak 40 probe per detik, 2 koneksi per perangkat sekaligus
+每秒最多 150 個探測	Paling banyak 150 probe per detik
+每秒最多 400 個探測（仍有上限，不是洪水）	Paling banyak 400 probe per detik (tetap dibatasi, bukan banjir)
+埠清單	Port
+common（約 100 個）、top1000，或 1-1024,8080；政策提到的埠會一併探測	umum (sekitar 100), top1000, atau 1-1024,8080; port yang disebut dalam kebijakan juga diprobe
+SNMP	SNMP
+使用者名稱	Nama Pengguna
+唯讀帳號；不會猜帳密	Akun hanya baca; kredensial tidak pernah ditebak
+無	Tidak Ada
+MD5（不安全）	MD5 (tidak aman)
+驗證	Autentikasi
+驗證密碼（至少 8 字元）	Kata sandi autentikasi (minimal 8 karakter)
+不加密	Tanpa enkripsi
+加密	Terenkripsi
+加密密碼（至少 8 字元）	Kata sandi privasi (minimal 8 karakter)
+MD5 已不安全，只為相容舊設備	MD5 tidak aman; hanya dipertahankan untuk perangkat lama
+你的團體字串（v2c）	Community string Anda (v2c)
+只在你輸入時才送；不會嘗試預設字串	Dikirim hanya bila Anda memasukkannya; string bawaan tidak pernah dicoba
+進階	Lanjutan
+使用 pkexec 取得進階權限	Gunakan pkexec untuk izin lanjutan
+測試 TLS 1.0／1.1（進階探測，會多送握手）	Uji TLS 1.0/1.1 (probe lanjutan, mengirim handshake tambahan)
+因為埠政策，這次會額外探測 %d 個埠	Karena kebijakan port, %d port tambahan akan diprobe kali ini
+停止	Berhenti
+已發現 %d 台，已掃 %d／%d，經過 %ld 秒%s	Ditemukan %d perangkat, dipindai %d/%d, %ld dtk berlalu%s
+預估剩餘約 %ld 秒	Sekitar %ld dtk lagi
+上次掃描：%s，%d 台設備；%s	Pemindaian terakhir: %s, %d perangkat; %s
+使用了進階權限（ARP 探測、LLDP）	memakai izin lanjutan (probe ARP, LLDP)
+降級模式	mode terbatas
+探測方法：ARP 探測／鄰居表、ICMP、TCP 連線、mDNS、SSDP、NetBIOS、IPP、SNMP（你提供團體字串時）、被動 LLDP／CDP。UDP 只對少數知名服務做，沒有回應不代表關閉。	Metode probe: probe ARP / tabel tetangga, ICMP, koneksi TCP, mDNS, SSDP, NetBIOS, IPP, SNMP (bila Anda memberikan community string), LLDP/CDP pasif. UDP hanya dipakai untuk beberapa layanan terkenal; tidak ada jawaban bukan berarti tertutup.
+還沒有掃描過。	Belum ada pemindaian.
+附近的無線基地台（本機無線網卡）	Access point nirkabel terdekat (kartu nirkabel komputer ini)
+距離是依訊號強度的粗估（牆壁、天線都會影響），只估本機到基地台	Jarak adalah perkiraan kasar dari kekuatan sinyal (dinding dan antena berpengaruh); hanya memperkirakan jarak komputer ini ke access point
+沒有加密	Tanpa enkripsi
+約 %.0f 公尺（粗估）	Sekitar %.0f m (perkiraan kasar)
+設定與使用須知	Pengaturan dan pemberitahuan
+使用須知	Pemberitahuan
+你已同意使用須知	Anda sudah menyetujui pemberitahuan
+同意使用須知，才能掃描	Setujui pemberitahuan untuk dapat memindai
+掃描完成後自動顯示總覽（拓樸圖）	Tampilkan ikhtisar (topologi) otomatis setelah pemindaian
+新的問題用通知提醒（節流：同一件事 24 小時一次）	Ingatkan saya tentang masalah baru lewat notifikasi (dibatasi: sekali per 24 jam untuk hal yang sama)
+每週自動做一次低速的安全評估（預設關閉）	Jalankan penilaian keamanan berkecepatan rendah otomatis setiap minggu (nonaktif secara bawaan)
+已開啟每週評估	Penilaian mingguan diaktifkan
+已關閉每週評估	Penilaian mingguan dinonaktifkan
+開啟後每週一次、溫和速度，對你目前的網段做 ARP（需要輔助程式權限，沒有就略過）、ping、約 100 個常見埠的 TCP 連線、mDNS 與 SSDP 詢問，不使用 SNMP、不做進階探測；有 C 以下的結果會發通知。只有你同意使用須知才會執行。	Jika aktif, seminggu sekali dengan kecepatan pelan, pada jaringan Anda saat ini: ARP (perlu izin helper, dilewati tanpanya), ping, koneksi TCP ke sekitar 100 port umum, query mDNS dan SSDP; tanpa SNMP dan tanpa probe lanjutan; hasil C atau lebih buruk akan mengirim notifikasi. Hanya berjalan jika Anda sudah menyetujui pemberitahuan.
+廠商資料（OUI）	Data vendor (OUI)
+封包監聽的觀察範圍	Yang dapat dilihat pemantauan paket
+在交換式網路上，預設只看得到進出本機的流量與廣播／多播；要看整個網段需要鏡像埠（SPAN）或混雜模式搭配。只分析標頭與統計，不儲存封包內容；命令列 pomelo-netscan --watch 啟動，需要輔助程式權限。	Di jaringan ber-switch, biasanya Anda hanya melihat lalu lintas dari dan ke komputer ini serta broadcast/multicast; untuk melihat seluruh segmen diperlukan port mirror (SPAN) atau mode promiscuous. Hanya header dan statistik yang dianalisis dan isi paket tidak disimpan; mulai dengan pomelo-netscan --watch di baris perintah, yang memerlukan izin helper.
+資料位置	Lokasi data
+所有結果只存在本機；沒有任何上傳。	Semua hasil tetap di komputer ini; tidak ada yang diunggah.
+同意並繼續	Setuju dan lanjutkan
+先看看	Lihat saja
+本機側處理：確認	Komputer ini: konfirmasi
+修改本機網路的功能預設關閉（POMELO_NETSCAN_FIX_WRITE=1 才會啟用），目前只顯示建議。	Mengubah jaringan lokal dinonaktifkan secara bawaan (POMELO_NETSCAN_FIX_WRITE=1 mengaktifkannya); untuk saat ini hanya saran yang ditampilkan.
+確認套用	Terapkan
+載入中…	Memuat…
+我有權限，開始	Saya berizin, mulai
+將掃描你目前的網段	Segmen jaringan Anda saat ini akan dipindai
+請確認這是你有權限掃描的網路。只做唯讀探測：ARP、ping、TCP 連線、mDNS／SSDP 詢問，不會改動任何設備。	Pastikan ini jaringan yang boleh Anda pindai. Hanya probe baca: ARP, ping, koneksi TCP, query mDNS/SSDP; tidak ada perangkat yang diubah.
+小柚想掃描網路	Pomelo ingin memindai jaringan
+系統的 IEEE 登記表 %s（%d 筆），找不到時用內附的精簡表（%d 筆）	Registri IEEE sistem %s (%d entri), dengan tabel pendek bawaan sebagai cadangan (%d entri)
+系統沒有 IEEE 登記表（ieee-data），使用內附的精簡常見廠商表（%d 筆，來源：IEEE MA-L 公開登記表）	Tidak ada registri IEEE sistem (ieee-data); memakai tabel pendek bawaan berisi vendor umum (%d entri, sumber: registri publik IEEE MA-L)
+第 %d 條規則（範圍：%s）只允許 %s，這個埠不在清單內。%s	Aturan %d (cakupan: %s) hanya mengizinkan %s, dan port ini tidak ada dalam daftar. %s
+第 %d 條規則（範圍：%s）禁止 %s。%s	Aturan %d (cakupan: %s) menolak %s. %s
+第 %d 條規則（範圍：%s）允許這個埠。	Aturan %d (cakupan: %s) mengizinkan port ini.
+處理：關閉該服務、改用加密版本、在防火牆封鎖；確屬必要就新增例外並寫明理由與到期日。	Yang harus dilakukan: matikan layanannya, gunakan versi terenkripsi, blokir di firewall; jika benar-benar diperlukan, tambahkan pengecualian dengan alasan dan tanggal kedaluwarsa.
+Telnet：明文傳送帳號密碼	Telnet: mengirim kata sandi dalam teks biasa
+FTP：明文傳送帳號密碼	FTP: mengirim kata sandi dalam teks biasa
+TFTP：沒有驗證	TFTP: tanpa autentikasi
+rexec：明文遠端執行	rexec: eksekusi jarak jauh teks biasa
+rlogin：明文遠端登入	rlogin: login jarak jauh teks biasa
+rsh：明文遠端執行	rsh: eksekusi jarak jauh teks biasa
+Windows RPC：不該對一般網段開放	Windows RPC: tidak seharusnya terbuka di jaringan biasa
+NetBIOS：舊式檔案分享	NetBIOS: berbagi berkas warisan
+SMB：檔案分享，常是勒索軟體橫向移動的路徑	SMB: berbagi berkas, jalur umum penyebaran ransomware
+遠端桌面：常被暴力破解	Remote desktop: sering diserang brute force
+VNC：弱驗證的遠端桌面	VNC: remote desktop dengan autentikasi lemah
+MySQL 資料庫埠	Port database MySQL
+PostgreSQL 資料庫埠	Port database PostgreSQL
+SQL Server 資料庫埠	Port database SQL Server
+Oracle 資料庫埠	Port database Oracle
+MongoDB（舊版預設無驗證）	MongoDB (versi lama tanpa autentikasi secara bawaan)
+Redis（預設無驗證）	Redis (tanpa autentikasi secara bawaan)
+Elasticsearch（預設無驗證）	Elasticsearch (tanpa autentikasi secara bawaan)
+Memcached（無驗證，可被放大攻擊）	Memcached (tanpa autentikasi, dapat disalahgunakan untuk amplifikasi)
+Docker API 未加密：等同 root	Docker API tanpa enkripsi: setara root
+Android 偵錯橋：可被直接控制	Android debug bridge: dapat dikendalikan langsung
+SNMP：v1/v2c 為明文團體字串	SNMP: community string v1/v2c berupa teks biasa
+RPC portmapper	RPC portmapper
+NFS 檔案分享	Berbagi berkas NFS
+WinRM 遠端管理	Manajemen jarak jauh WinRM
+MQTT 未加密	MQTT tanpa enkripsi
+HTTP：網頁未加密（管理介面請改用 HTTPS）	HTTP: web tanpa enkripsi (gunakan HTTPS untuk halaman manajemen)
+HTTP 替代埠	Port alternatif HTTP
+SSH：加密遠端登入	SSH: login jarak jauh terenkripsi
+TR-069：ISP 遠端管理	TR-069: manajemen jarak jauh oleh ISP
+MikroTik Winbox 管理	Manajemen MikroTik Winbox
+UPnP：不該對外	UPnP: tidak seharusnya terekspos
+檔案太大（上限 64 KB）	Berkas terlalu besar (batas 64 KB)
+第 %d 行太長	Baris %d terlalu panjang
+第 %d 行不認得	Baris %d tidak dikenali
+規則太多（上限 128 條）	Terlalu banyak aturan (batas 128)
+第 %d 行：網段不合法	Baris %d: jaringan tidak valid
+第 %d 行：未知的設備類別	Baris %d: kategori perangkat tidak dikenal
+第 %d 行：MAC 不合法	Baris %d: MAC tidak valid
+第 %d 行：標籤是空的	Baris %d: label kosong
+第 %d 行：不認得的範圍	Baris %d: cakupan tidak dikenal
+第 %d 行：埠規格不合法	Baris %d: spesifikasi port tidak valid
+第 %d 行：例外格式是 MAC;理由;到期日	Baris %d: format pengecualian adalah MAC;alasan;tanggal kedaluwarsa
+第 %d 行：例外的 MAC 不合法	Baris %d: MAC tidak valid dalam pengecualian
+第 %d 行：到期日格式是 YYYY-MM-DD	Baris %d: format tanggal kedaluwarsa adalah YYYY-MM-DD
+第 %d 行：不認得的欄位 %.20s	Baris %d: bidang tidak dikenal %.20s
+第 %d 行：缺少 scope 或 deny／allow	Baris %d: cakupan atau tolak/izinkan tidak ada
+一般辦公網路	Jaringan kantor
+攝影機／IoT	Kamera / IoT
+嚴格	Ketat
+寬鬆	Longgar
+網域主瀏覽器	Domain master browser
+網域控制站	Domain controller
+檔案伺服器	Server berkas
+檔案傳輸	Transfer berkas
+遠端登入（加密）	Login jarak jauh (terenkripsi)
+遠端登入（明文，不建議）	Login jarak jauh (teks biasa, tidak disarankan)
+寄信	Pengiriman surel
+網域名稱	Nama domain
+簡易檔案傳輸	Transfer berkas sederhana
+網頁	Web
+網頁（替代埠）	Web (port alternatif)
+Kerberos 驗證	Autentikasi Kerberos
+收信	Penerimaan surel
+遠端程序呼叫（NFS 用）	Remote procedure call (dipakai NFS)
+校時	Sinkronisasi waktu
+Windows 遠端程序呼叫	Windows remote procedure call
+NetBIOS 名稱	Nama NetBIOS
+NetBIOS 工作階段	Sesi NetBIOS
+收信（IMAP）	Penerimaan surel (IMAP)
+網路管理（SNMP）	Manajemen jaringan (SNMP)
+BGP 路由	Perutean BGP
+目錄服務	Layanan direktori
+服務定位	Lokasi layanan
+網頁（加密）	Web (terenkripsi)
+檔案分享（SMB）	Berbagi berkas (SMB)
+寄信（加密）	Pengiriman surel (terenkripsi)
+VPN（IKE）	VPN (IKE)
+工業控制（Modbus）	Kendali industri (Modbus)
+系統日誌／rsh	Log sistem / rsh
+列印（LPD）	Pencetakan (LPD)
+檔案分享（AFP）	Berbagi berkas (AFP)
+串流（攝影機）	Streaming (kamera)
+寄信（提交）	Pengiriman surel (submission)
+網路列印（IPP／CUPS）	Pencetakan jaringan (IPP/CUPS)
+目錄服務（加密）	Layanan direktori (terenkripsi)
+MPLS	MPLS
+檔案同步	Sinkronisasi berkas
+VMware 管理	Manajemen VMware
+FTPS 資料	Data FTPS
+FTPS	FTPS
+收信（IMAP 加密）	Penerimaan surel (IMAP, terenkripsi)
+收信（POP3 加密）	Penerimaan surel (POP3, terenkripsi)
+SOCKS 代理	Proxy SOCKS
+OpenVPN	OpenVPN
+Microsoft SQL Server	Microsoft SQL Server
+Oracle 資料庫	Database Oracle
+L2TP	L2TP
+PPTP VPN	VPN PPTP
+MQTT（物聯網）	MQTT (IoT)
+UPnP 裝置探索	Penemuan perangkat UPnP
+cPanel	cPanel
+Docker API（未加密）	Docker API (tanpa enkripsi)
+Docker API（加密）	Docker API (terenkripsi)
+開發用網頁	Server web pengembangan
+網頁代理	Proxy web
+iSCSI 儲存	Penyimpanan iSCSI
+MySQL／MariaDB	MySQL / MariaDB
+Windows 遠端桌面	Remote desktop Windows
+STUN／語音	STUN / suara
+iTunes 分享	Berbagi iTunes
+WS-Discovery	WS-Discovery
+網頁（加密，替代埠）	Web (terenkripsi, port alternatif)
+IPsec NAT-T	IPsec NAT-T
+網頁／NAS／UPnP	Web / NAS / UPnP
+NAS 管理（加密）	Manajemen NAS (terenkripsi)
+網路電話（SIP）	Telepon internet (SIP)
+網路電話（加密）	Telepon internet (terenkripsi)
+即時通訊	Pesan instan
+mDNS 名稱探索	Penemuan nama mDNS
+Windows 網路裝置探索	Penemuan perangkat jaringan Windows
+PostgreSQL	PostgreSQL
+Android 偵錯橋（不建議對外）	Android debug bridge (tidak disarankan terekspos)
+Kibana	Kibana
+RabbitMQ	RabbitMQ
+VNC 遠端桌面	Remote desktop VNC
+Windows 遠端管理	Manajemen jarak jauh Windows
+Windows 遠端管理（加密）	Manajemen jarak jauh Windows (terenkripsi)
+Redis	Redis
+Kubernetes API	Kubernetes API
+路由器遠端管理（TR-069）	Manajemen jarak jauh router (TR-069)
+Chromecast／網頁	Chromecast / web
+Google Cast	Google Cast
+InfluxDB	InfluxDB
+Home Assistant	Home Assistant
+DLNA 媒體伺服器	Server media DLNA
+MikroTik Winbox	MikroTik Winbox
+VXLAN	VXLAN
+MikroTik API	MikroTik API
+MQTT（加密）	MQTT (terenkripsi)
+網頁／管理（替代埠）	Web / manajemen (port alternatif)
+印表機直接列印（JetDirect）	Pencetakan langsung (JetDirect)
+Elasticsearch	Elasticsearch
+Webmin	Webmin
+Ubiquiti 探索	Penemuan Ubiquiti
+Memcached	Memcached
+Dropbox 區網同步	Sinkronisasi LAN Dropbox
+MongoDB	MongoDB
+Plex 媒體伺服器	Server media Plex
+攝影機（XMEye 類）	Kamera (tipe XMEye)
+攝影機／錄影機（Dahua）	Kamera / perekam (Dahua)
+UPnP 裝置描述	Deskripsi perangkat UPnP
+DB2／網頁管理	DB2 / manajemen web
+RTP 串流	Streaming RTP
+IRC	IRC
+AirPlay	AirPlay
+串流伺服器	Server streaming
+TTL 初始值 128（Windows 常見）	TTL awal 128 (umum untuk Windows)
+TTL 初始值 64（Linux、Android、macOS、多數嵌入式）	TTL awal 64 (Linux, Android, macOS, sebagian besar perangkat tertanam)
+TTL 初始值 64	TTL awal 64
+TTL 初始值 255（交換器、路由器、印表機等網路設備常見）	TTL awal 255 (umum untuk switch, router, printer, dan perangkat jaringan lain)
+TTL 初始值 255	TTL awal 255
+同時開放 135 與 445（Windows RPC＋SMB）	Port 135 dan 445 sama-sama terbuka (Windows RPC + SMB)
+開放 3389（遠端桌面）	Port 3389 terbuka (remote desktop)
+開放 5985（WinRM）	Port 5985 terbuka (WinRM)
+有 SMB 但沒有 135（較像 Samba）	SMB tanpa 135 (lebih mirip Samba)
+開放 135（Windows RPC）	Port 135 terbuka (Windows RPC)
+同時開放 22 與 631（Linux＋CUPS）	Port 22 dan 631 sama-sama terbuka (Linux + CUPS)
+開放 548（AFP，常見於 Mac／舊 NAS）	Port 548 terbuka (AFP, umum pada Mac / NAS lama)
+開放 62078（iOS 裝置同步服務）	Port 62078 terbuka (layanan sinkronisasi perangkat iOS)
+開放 5555（Android 偵錯橋）	Port 5555 terbuka (Android debug bridge)
+開放 8291（Winbox）	Port 8291 terbuka (Winbox)
+開放 8728（RouterOS API）	Port 8728 terbuka (RouterOS API)
+SSH banner 含 Ubuntu	Banner SSH berisi Ubuntu
+SSH banner 含 Debian	Banner SSH berisi Debian
+SSH banner 含 Raspbian	Banner SSH berisi Raspbian
+SSH banner 含 FreeBSD	Banner SSH berisi FreeBSD
+SSH banner 含 OpenBSD	Banner SSH berisi OpenBSD
+SSH banner 含 for_Windows	Banner SSH berisi for_Windows
+SSH 是 Dropbear（路由器、嵌入式 Linux 常見）	SSH adalah Dropbear (umum pada router dan Linux tertanam)
+SSH 是 OpenSSH	SSH adalah OpenSSH
+SSH banner 含 Cisco	Banner SSH berisi Cisco
+SSH banner 是 ROSSSH	Banner SSH adalah ROSSSH
+HTTP Server 標頭是 IIS	Header HTTP Server adalah IIS
+HTTP Server 標頭是 Microsoft-HTTPAPI	Header HTTP Server adalah Microsoft-HTTPAPI
+HTTP Server 標頭含 Ubuntu	Header HTTP Server berisi Ubuntu
+HTTP Server 標頭含 Debian	Header HTTP Server berisi Debian
+HTTP Server 標頭含 CentOS	Header HTTP Server berisi CentOS
+HTTP Server 標頭含 Fedora	Header HTTP Server berisi Fedora
+HTTP Server 標頭含 Rocky	Header HTTP Server berisi Rocky
+HTTP Server 標頭含 Win	Header HTTP Server berisi Win
+HTTP 是 lighttpd（嵌入式常見）	HTTP adalah lighttpd (umum pada perangkat tertanam)
+HTTP 是 GoAhead（嵌入式韌體）	HTTP adalah GoAhead (firmware tertanam)
+HTTP 是 mini_httpd（嵌入式韌體）	HTTP adalah mini_httpd (firmware tertanam)
+HTTP Server 標頭含 RouterOS	Header HTTP Server berisi RouterOS
+HTTP 是 CUPS（Linux／macOS 的列印服務）	HTTP adalah CUPS (layanan cetak Linux/macOS)
+UPnP Server 字串含 Windows	String UPnP Server berisi Windows
+UPnP Server 字串含 Linux（路由器、電視、NAS 常見）	String UPnP Server berisi Linux (umum pada router, TV, NAS)
+UPnP Server 字串含 Darwin	String UPnP Server berisi Darwin
+UPnP Server 字串含 Android	String UPnP Server berisi Android
+SMB／NTLM 回報的作業系統版本是 Windows	Versi sistem operasi yang dilaporkan SMB/NTLM adalah Windows
+SMB 回報是 Samba	SMB melaporkan Samba
+SMB 方言 3.1.1（Windows 10／Server 2016 以後；Samba 4.x 也支援）	Dialek SMB 3.1.1 (Windows 10 / Server 2016 dan lebih baru; Samba 4.x juga mendukungnya)
+NetBIOS 有檔案伺服器名稱（Windows 或 Samba）	NetBIOS punya nama server berkas (Windows atau Samba)
+DHCP 廠商類別 MSFT	Kelas vendor DHCP MSFT
+DHCP 廠商類別 android-dhcp	Kelas vendor DHCP android-dhcp
+廣播 AirPlay 服務	Mengumumkan layanan AirPlay
+廣播 companion-link（Apple 裝置）	Mengumumkan companion-link (perangkat Apple)
+廣播 apple-mobdev（Apple 裝置）	Mengumumkan apple-mobdev (perangkat Apple)
+廣播 Google Cast	Mengumumkan Google Cast
+廣播 _workstation（Avahi，Linux 桌面）	Mengumumkan _workstation (Avahi, desktop Linux)
+Telnet banner 含 Cisco	Banner Telnet berisi Cisco
+Telnet banner 含 Linux	Banner Telnet berisi Linux
+Telnet banner 含 BusyBox	Banner Telnet berisi BusyBox
+FTP banner 是 Microsoft FTP Service	Banner FTP adalah Microsoft FTP Service
+FTP 是 vsftpd（Linux）	FTP adalah vsftpd (Linux)
+SMTP 是 Postfix	SMTP adalah Postfix
+SMTP 是 Microsoft ESMTP	SMTP adalah Microsoft ESMTP
+SNMP sysDescr 含 Linux	SNMP sysDescr berisi Linux
+SNMP sysDescr 含 Windows	SNMP sysDescr berisi Windows
+SNMP sysDescr 含 Darwin	SNMP sysDescr berisi Darwin
+SNMP sysDescr 含 Cisco IOS	SNMP sysDescr berisi Cisco IOS
+SNMP sysDescr 含 RouterOS	SNMP sysDescr berisi RouterOS
+SNMP sysDescr 含 FreeBSD	SNMP sysDescr berisi FreeBSD
+LLDP 系統描述含 Linux	Deskripsi sistem LLDP berisi Linux
+LLDP 系統描述含 Cisco IOS	Deskripsi sistem LLDP berisi Cisco IOS
+CDP 軟體版本含 Cisco IOS	Versi perangkat lunak CDP berisi Cisco IOS
+網頁標題含 Synology（DSM 是 Linux）	Judul web berisi Synology (DSM adalah Linux)
+網頁標題含 QNAP	Judul web berisi QNAP
+網頁標題含 OpenWrt	Judul web berisi OpenWrt
+網頁標題含 LuCI（OpenWrt）	Judul web berisi LuCI (OpenWrt)
+TCP 視窗縮放 8（Windows 常見）	TCP window scale 8 (umum untuk Windows)
+TCP 視窗縮放 7（Linux 常見）	TCP window scale 7 (umum untuk Linux)
+TCP 視窗縮放 6 加時間戳（Apple 常見）	TCP window scale 6 dengan timestamp (umum untuk Apple)
+MAC 廠商是 Apple 且 TTL 64	Vendor MAC adalah Apple dan TTL 64
+MAC 廠商是 Microsoft	Vendor MAC adalah Microsoft
+MAC 廠商是 Raspberry Pi	Vendor MAC adalah Raspberry Pi
+MAC 廠商是 Espressif（ESP 系列 IoT 晶片）	Vendor MAC adalah Espressif (chip IoT ESP)
+三星 MAC 且使用隨機 MAC（手機常見）	MAC Samsung memakai MAC acak (umum pada ponsel)
+隨機 MAC、TTL 64 且沒有開放服務（手機常見）	MAC acak, TTL 64, dan tidak ada layanan terbuka (umum pada ponsel)
+無法判斷	Tidak dapat ditentukan
+開放 9100（JetDirect 列印）	Port 9100 terbuka (pencetakan JetDirect)
+開放 515（LPD 列印）	Port 515 terbuka (pencetakan LPD)
+同時有 631 與 9100	631 dan 9100 sama-sama ada
+IPP 回報印表機型號	IPP melaporkan model printer
+廣播 _printer 服務	Mengumumkan layanan _printer
+廣播 _ipp 服務	Mengumumkan layanan _ipp
+廣播 _pdl-datastream 服務	Mengumumkan layanan _pdl-datastream
+UPnP 裝置類型是 Printer	Jenis perangkat UPnP adalah Printer
+SNMP 裝置描述含 Printer	Deskripsi perangkat SNMP berisi Printer
+網頁標題含 LaserJet	Judul web berisi LaserJet
+網頁標題含 printer	Judul web berisi printer
+HTTP 伺服器是 HP 印表機內嵌網頁	Server HTTP adalah server web tertanam printer HP
+HTTP 伺服器是 EmWeb（印表機常見）	Server HTTP adalah EmWeb (umum pada printer)
+廠商是 Epson（印表機大廠）	Vendor adalah Epson (pembuat printer besar)
+廠商是 Brother	Vendor adalah Brother
+廠商是 Canon 且沒有電腦常見服務	Vendor adalah Canon dan tidak ada layanan yang umum pada komputer
+廠商是 Ricoh	Vendor adalah Ricoh
+廠商是 Kyocera	Vendor adalah Kyocera
+廠商是 Lexmark	Vendor adalah Lexmark
+廠商是 Xerox	Vendor adalah Xerox
+廠商是 Konica Minolta	Vendor adalah Konica Minolta
+開放 554（RTSP 串流）	Port 554 terbuka (streaming RTSP)
+開放 37777（Dahua 攝影機）	Port 37777 terbuka (kamera Dahua)
+開放 34567（XMEye 類攝影機）	Port 34567 terbuka (kamera tipe XMEye)
+RTSP 伺服器有回應	Server RTSP menjawab
+廠商是 Hikvision	Vendor adalah Hikvision
+廠商是 Dahua	Vendor adalah Dahua
+廠商是 Axis	Vendor adalah Axis
+廠商是 Vivotek	Vendor adalah Vivotek
+廠商是 Reolink	Vendor adalah Reolink
+網頁標題含 Network Camera	Judul web berisi Network Camera
+網頁標題含 NVR	Judul web berisi NVR
+HTTP 伺服器是 App-webs（攝影機韌體常見）	Server HTTP adalah App-webs (umum pada firmware kamera)
+HTTP 伺服器含 Hikvision	Server HTTP berisi Hikvision
+HTTP 伺服器是 DNVRS-Webs（Dahua 類錄影機）	Server HTTP adalah DNVRS-Webs (perekam tipe Dahua)
+UPnP 裝置類型是網路攝影機	Jenis perangkat UPnP adalah kamera jaringan
+廠商是 Synology	Vendor adalah Synology
+廠商是 QNAP	Vendor adalah QNAP
+廠商是 WD 且有網頁	Vendor adalah WD dan punya halaman web
+網頁標題含 Synology	Judul web berisi Synology
+網頁標題含 NAS	Judul web berisi NAS
+廣播 AFP 服務	Mengumumkan layanan AFP
+廣播 Time Machine 磁碟服務	Mengumumkan layanan disk Time Machine
+UPnP 媒體伺服器	Server media UPnP
+5000／5001 加 445（NAS 管理介面常見組合）	5000/5001 plus 445 (kombinasi umum untuk manajemen NAS)
+NFS 加 SMB（檔案伺服器）	NFS plus SMB (server berkas)
+UPnP 裝置類型是網際網路閘道	Jenis perangkat UPnP adalah gateway internet
+是這個網段的預設閘道	Adalah gateway bawaan segmen ini
+網頁標題含 Router	Judul web berisi Router
+網頁標題含 Gateway	Judul web berisi Gateway
+SNMP sysDescr 含 router	SNMP sysDescr berisi router
+開放 7547（TR-069，ISP 路由器）	Port 7547 terbuka (TR-069, router ISP)
+DNS＋網頁（路由器常見）	DNS plus web (umum pada router)
+HTTP 伺服器含 RouterOS	Server HTTP berisi RouterOS
+開放 8291（MikroTik Winbox）	Port 8291 terbuka (MikroTik Winbox)
+廠商是 MikroTik	Vendor adalah MikroTik
+廠商是 DrayTek	Vendor adalah DrayTek
+廠商是 Fortinet（防火牆）	Vendor adalah Fortinet (firewall)
+廠商是 SonicWall（防火牆）	Vendor adalah SonicWall (firewall)
+廠商是 ARRIS（數據機）	Vendor adalah ARRIS (modem)
+廠商是 Sagemcom（閘道器）	Vendor adalah Sagemcom (gateway)
+廠商是 AVM（Fritz!Box）	Vendor adalah AVM (Fritz!Box)
+LLDP 能力宣告含路由器	Kemampuan LLDP mencakup router
+CDP 能力宣告含路由器	Kemampuan CDP mencakup router
+LLDP 能力宣告是無線基地台	Kemampuan LLDP menyebut access point nirkabel
+LLDP 能力宣告含交換器（橋接）	Kemampuan LLDP mencakup switch (bridge)
+CDP 能力宣告含交換器	Kemampuan CDP mencakup switch
+LLDP 能力宣告含中繼器（集線器）	Kemampuan LLDP mencakup repeater (hub)
+SNMP sysDescr 含 switch	SNMP sysDescr berisi switch
+SNMP sysDescr 含 Switch	SNMP sysDescr berisi Switch
+SNMP 讀得到 LLDP 鄰居表（管理型交換器或路由器）	SNMP dapat membaca tabel tetangga LLDP (switch atau router terkelola)
+SNMP 有多個乙太網路埠	SNMP menunjukkan beberapa port Ethernet
+網頁標題含 Switch	Judul web berisi Switch
+網頁標題含 Smart Managed Switch	Judul web berisi Smart Managed Switch
+HTTP 驗證領域含 Switch	Realm autentikasi HTTP berisi Switch
+Cisco 網路設備（SSH、TTL 255）	Perangkat jaringan Cisco (SSH, TTL 255)
+廠商是 Accton（交換器代工）	Vendor adalah Accton (pembuat switch)
+廠商是 Allied Telesis	Vendor adalah Allied Telesis
+廠商是 Planet	Vendor adalah Planet
+廠商是 Moxa（工業交換器）	Vendor adalah Moxa (switch industri)
+網頁標題含 Access Point	Judul web berisi Access Point
+網頁標題含 Wireless	Judul web berisi Wireless
+網頁標題含 UniFi	Judul web berisi UniFi
+網頁標題含 AP	Judul web berisi AP
+UPnP 裝置類型是 WLANAccessPoint	Jenis perangkat UPnP adalah WLANAccessPoint
+這個 MAC 是本機看得到的 Wi-Fi 基地台（BSSID 相符）	MAC ini adalah access point Wi-Fi yang dapat dilihat komputer ini (BSSID cocok)
+SNMP sysDescr 含 Access Point	SNMP sysDescr berisi Access Point
+廠商是 Ubiquiti（交換器、基地台、路由器都有）	Vendor adalah Ubiquiti (membuat switch, access point, dan router)
+廠商是 Ruckus	Vendor adalah Ruckus
+廠商是 Aruba	Vendor adalah Aruba
+廠商是 Meraki	Vendor adalah Meraki
+廠商是 TP-Link（路由器、基地台、攝影機、燈泡都有）	Vendor adalah TP-Link (router, access point, kamera, dan bohlam)
+MAC 前綴屬於 VMware	Prefiks MAC milik VMware
+MAC 前綴屬於 QEMU／KVM	Prefiks MAC milik QEMU/KVM
+MAC 前綴屬於 Parallels	Prefiks MAC milik Parallels
+MAC 前綴屬於 Xen	Prefiks MAC milik Xen
+Hyper-V 虛擬網卡	Kartu jaringan virtual Hyper-V
+VirtualBox 虛擬網卡	Kartu jaringan virtual VirtualBox
+SMB 回報作業系統是 Windows	SMB melaporkan sistem operasinya Windows
+135＋445（Windows）	135 + 445 (Windows)
+TTL 128	TTL 128
+有 NetBIOS 名稱	Punya nama NetBIOS
+只有 SSH、TTL 64（Linux 主機）	Hanya SSH, TTL 64 (host Linux)
+廠商是 Raspberry Pi	Vendor adalah Raspberry Pi
+Apple 同伴連線服務（手機、平板、電腦、電視盒）	Layanan companion link Apple (ponsel, tablet, komputer, kotak TV)
+Apple 廠商加 _workstation	Vendor Apple plus _workstation
+Apple 廠商加 AFP	Vendor Apple plus AFP
+Apple 廠商加 SSH	Vendor Apple plus SSH
+Apple 廠商加螢幕分享	Vendor Apple plus berbagi layar
+Apple 廠商加 AirPlay（Apple TV／HomePod／Mac）	Vendor Apple plus AirPlay (Apple TV / HomePod / Mac)
+開放 62078（iPhone／iPad）	Port 62078 terbuka (iPhone / iPad)
+隨機 MAC 且沒有開放服務（手機常見）	MAC acak dan tidak ada layanan terbuka (umum pada ponsel)
+三星裝置（手機、電視、家電都有）	Perangkat Samsung (ada ponsel, TV, dan peralatan rumah)
+廠商是 Xiaomi	Vendor adalah Xiaomi
+廠商是 OnePlus	Vendor adalah OnePlus
+廠商是 OPPO	Vendor adalah OPPO
+廠商是 vivo	Vendor adalah vivo
+廣播 Google Cast（Chromecast、電視、喇叭）	Mengumumkan Google Cast (Chromecast, TV, speaker)
+開放 8008／8009（Chromecast）	Port 8008/8009 terbuka (Chromecast)
+UPnP MediaRenderer（電視、喇叭）	UPnP MediaRenderer (TV, speaker)
+廠商是 Roku	Vendor adalah Roku
+廠商是 Sonos（喇叭）	Vendor adalah Sonos (speaker)
+Sony 的 MediaRenderer	MediaRenderer milik Sony
+LG 的 MediaRenderer	MediaRenderer milik LG
+廠商是 Amazon（Echo、Fire TV、Kindle）	Vendor adalah Amazon (Echo, Fire TV, Kindle)
+廠商是 Nintendo（遊戲機）	Vendor adalah Nintendo (konsol game)
+廠商是 Sony PlayStation	Vendor adalah Sony PlayStation
+廠商是 Espressif（IoT 晶片）	Vendor adalah Espressif (chip IoT)
+廠商是 Tuya（智慧家電）	Vendor adalah Tuya (rumah pintar)
+廠商是 Philips／Signify	Vendor adalah Philips/Signify
+廠商是 Nest	Vendor adalah Nest
+廠商是 ecobee	Vendor adalah ecobee
+廠商是 Wyze	Vendor adalah Wyze
+廠商是 Honeywell	Vendor adalah Honeywell
+廠商是 Siemens	Vendor adalah Siemens
+開放 1883（MQTT）	Port 1883 terbuka (MQTT)
+開放 8883（MQTT 加密）	Port 8883 terbuka (MQTT terenkripsi)
+開放 502（Modbus 工業控制）	Port 502 terbuka (kendali industri Modbus)
+開放 8123（Home Assistant）	Port 8123 terbuka (Home Assistant)
+廣播 HomeKit 附件服務	Mengumumkan layanan aksesori HomeKit
+廣播 Matter 服務	Mengumumkan layanan Matter
+廣播 HomeKit	Mengumumkan HomeKit
+開放資料庫埠 3306	Port database 3306 terbuka
+開放資料庫埠 5432	Port database 5432 terbuka
+開放 Redis	Redis terbuka
+開放 MongoDB	MongoDB terbuka
+開放 SQL Server	SQL Server terbuka
+開放 Elasticsearch	Elasticsearch terbuka
+開放 Docker API	Docker API terbuka
+開放 Kubernetes API	Kubernetes API terbuka
+開放 SMTP	SMTP terbuka
+開放 LDAP	LDAP terbuka
+Kerberos＋LDAP（網域控制站）	Kerberos + LDAP (domain controller)
+nginx＋SSH（網頁伺服器）	nginx + SSH (server web)
+Apache＋SSH（網頁伺服器）	Apache + SSH (server web)
+IIS 網頁伺服器	Server web IIS
+開放 902（VMware 主機管理）	Port 902 terbuka (manajemen host VMware)
+開放 8006（Proxmox）	Port 8006 terbuka (Proxmox)
+隨機（本地管理）MAC，手機常用的隱私位址，查不到廠商	MAC acak (dikelola lokal), alamat privasi yang umum dipakai ponsel; vendor tidak dapat dicari
+找不到輔助程式 pomelo-netscan-helper	Program helper pomelo-netscan-helper tidak ditemukan
+輔助程式沒有 CAP_NET_RAW 權限（可用 pkexec 取得，或由管理員 setcap cap_net_raw+ep）	Helper tidak punya izin CAP_NET_RAW (dapatkan dengan pkexec, atau minta administrator menjalankan setcap cap_net_raw+ep)
+拒絕：這不是私有網段。本工具只掃描私有網段（10／172.16／192.168／100.64／169.254），公網位址完全不支援。	Ditolak: ini bukan jaringan privat. Alat ini hanya memindai jaringan privat (10 / 172.16 / 192.168 / 100.64 / 169.254); alamat publik sama sekali tidak didukung.
+拒絕：範圍太大（最大 /22，約 1000 台）。	Ditolak: rentang terlalu besar (maksimum /22, sekitar 1000 perangkat).
+探索設備	Menemukan perangkat
+ARP 探測…	Probe ARP…
+沒有 raw socket 權限，已降級：改用 TCP 連線觸發 ARP 與 ping 探索，並讀 /proc/net/arp。精確的 ARP 探測、IP 衝突直接證據（兩個 MAC 同時回應）、LLDP／CDP 被動聆聽、DHCP 伺服器探測、封包監聽都不可用。要提升請用「取得進階權限」（pkexec）或請管理員執行 setcap cap_net_raw+ep 在輔助程式上。	Tanpa izin raw socket, jadi mode terbatas: koneksi TCP dipakai untuk memicu ARP dan penemuan lewat ping, dan /proc/net/arp dibaca. Probe ARP presisi, bukti langsung konflik IP (dua MAC menjawab bersamaan), pendengaran LLDP/CDP pasif, probe server DHCP, dan pemantauan paket tidak tersedia. Untuk meningkatkan, gunakan "Dapatkan izin lanjutan" (pkexec) atau minta administrator menjalankan setcap cap_net_raw+ep pada helper.
+\n另外：偵測到本機啟用了 firewalld，它可能擋掉部分探測的回應（例如 ICMP 或 mDNS）；本工具只讀取、不會修改防火牆規則。	\nSelain itu: firewalld aktif di komputer ini dan dapat memblokir sebagian balasan probe (misalnya ICMP atau mDNS); alat ini hanya membaca dan tidak pernah mengubah aturan firewall.
+協定探索（mDNS／SSDP／LLDP）	Penemuan protokol (mDNS / SSDP / LLDP)
+DHCP 伺服器探測	Probe server DHCP
+掃描埠與辨識服務	Memindai port dan mengenali layanan
+分析	Analisis
+這是執行掃描的本機	Ini adalah komputer yang menjalankan pemindaian
+agent 不支援這個安全等級（請檢查驗證與加密設定）	Agent tidak mendukung tingkat keamanan ini (periksa pengaturan autentikasi dan privasi)
+agent 不認得這個使用者名稱	Agent tidak mengenali nama pengguna ini
+agent 的引擎編號不符	Engine ID agent tidak cocok
+驗證失敗：密碼或驗證演算法不符	Autentikasi gagal: kata sandi atau algoritma autentikasi salah
+解密失敗：加密密碼或演算法不符	Dekripsi gagal: kata sandi atau algoritma privasi salah
+agent 回了未知的報告	Agent mengirim laporan yang tidak dikenal
+SNMPv3 需要使用者名稱	SNMPv3 memerlukan nama pengguna
+SNMPv3 設定值不合法	Pengaturan SNMPv3 tidak valid
+SNMPv3 不允許只加密不驗證	SNMPv3 tidak mengizinkan privasi tanpa autentikasi
+SNMPv3 缺少驗證密碼	Kata sandi autentikasi SNMPv3 tidak ada
+SNMPv3 缺少加密密碼	Kata sandi privasi SNMPv3 tidak ada
+SNMPv3 密碼至少 8 個字元（RFC 3414）	Kata sandi SNMPv3 minimal 8 karakter (RFC 3414)
+這個驗證演算法產生的金鑰不夠長，無法搭配此 AES 長度（請改用 SHA 系列或 AES-128）	Kunci dari algoritma autentikasi ini terlalu pendek untuk panjang AES ini (gunakan keluarga SHA atau AES-128)
+agent 沒有回報引擎編號	Agent tidak melaporkan engine ID
+回應的驗證欄位不符	Bidang autentikasi pada respons tidak cocok
+回應的驗證碼不符（可能被竄改或密碼錯誤）	Kode autentikasi pada respons tidak cocok (dimanipulasi, atau kata sandi salah)
+回應的加密欄位不符	Bidang privasi pada respons tidak cocok
+解密後內容無法解析：加密密碼或演算法不符	Isi hasil dekripsi tidak dapat diurai: kata sandi atau algoritma privasi salah
+回應格式錯誤	Respons cacat
+回應與請求不符	Respons tidak cocok dengan permintaan
+正常	Normal
+離線／消失	Offline / hilang
+台（沒有二層資訊，推論連到上游）	perangkat (tanpa informasi lapisan 2, disimpulkan terhubung ke upstream)
+台有問題	 bermasalah
+台要注意	 untuk dipantau
+新增	Baru
+連線變更（換了上游或 AP）	Tautan berubah (upstream atau AP baru)
+已確認連線	Tautan terkonfirmasi
+推論	Disimpulkan
+網路拓樸圖	Topologi jaringan
+  ·  已去識別化（MAC 後半與主機名稱遮蔽）	  ·  dianonimkan (separuh akhir MAC dan nama host disamarkan)
+主機名稱含樓層線索「%.*s」	Nama host mengandung petunjuk lantai "%.*s"
+主機名稱含房間線索	Nama host mengandung petunjuk ruangan
+依據：和已標註設備在同一群組（%s），其中 %d／%d 台標了「%s」。這是推論，不是 GPS。	Dasar: berada dalam grup yang sama (%s) dengan perangkat berlabel, %d/%d di antaranya berlabel "%s". Ini simpulan, bukan GPS.
+網際網路／上游	Internet / upstream
+ 台（含推論）	 perangkat (termasuk yang disimpulkan)
+ 台	 perangkat
+閘道（沒有掃描到）	Gateway (tidak dipindai)
+未知上游	Uplink tidak diketahui
+推斷有集線器或 AP（埠下 %d 台）	Hub atau AP hasil simpulan (%d perangkat di balik port)
+其餘 %d 台正常	%d perangkat lain baik-baik saja
+（完整的圖在拓樸圖頁）	(peta lengkap ada di halaman Topologi)
+路由器／閘道	Router / gateway
+交換器／集線器	Switch / hub
+無線基地台	Access point
+印表機／複合機	Printer / MFP
+攝影機／NVR	Kamera / NVR
+電腦（Windows）	Komputer (Windows)
+電腦（Linux）	Komputer (Linux)
+電腦（Mac）	Komputer (Mac)
+手機／平板	Ponsel / tablet
+電視／串流盒	TV / streamer
+IoT／智慧家電	IoT / rumah pintar
+伺服器	Server
+虛擬機	Mesin virtual
+ARP 欺騙／中毒跡象	Tanda-tanda spoofing/poisoning ARP
+同一個 IP 出現了不同的 MAC。先確認是不是設備換網卡或換了網路孔；不是的話，找出新 MAC 在交換器的哪個埠，隔離該設備，並在交換器開啟動態 ARP 檢測（DAI）與 DHCP snooping。	IP yang sama muncul dengan MAC yang berbeda. Periksa dulu apakah perangkat mengganti kartu jaringan atau pindah port switch; jika tidak, cari port switch tempat MAC baru itu berada, isolasi perangkatnya, lalu aktifkan Dynamic ARP Inspection (DAI) dan DHCP snooping di switch.
+免費 ARP 洪水	Banjir ARP gratuitous
+有設備不停宣告自己的位址。檢查是否有設備軟體異常、雙網卡綁定錯誤，或有人在干擾 ARP 表；必要時在交換器啟用埠安全。	Ada perangkat yang terus-menerus mengumumkan alamatnya sendiri. Periksa apakah perangkat lunak perangkat bermasalah, bonding NIC salah konfigurasi, atau ada yang mengganggu tabel ARP; jika perlu aktifkan port security di switch.
+ARP 請求風暴	Badai permintaan ARP
+有設備短時間送出大量 ARP 請求，可能在掃描網段、網路迴圈或軟體異常。找出該 MAC 所在的埠。	Sebuah perangkat mengirim banyak permintaan ARP dalam waktu singkat; bisa jadi sedang memindai jaringan, ada loop jaringan, atau perangkat lunak bermasalah. Cari port tempat MAC itu berada.
+網段掃描行為（水平掃描）	Penyapuan jaringan (pemindaian horizontal)
+有設備在短時間內對大量不同主機送連線請求。若不是你的資產管理或監控系統，請找出這台設備並檢查是否中毒。可把已知的掃描器加入忽略清單。	Sebuah perangkat mengirim permintaan koneksi ke banyak host berbeda dalam waktu singkat. Jika bukan sistem manajemen aset atau pemantauan Anda, cari perangkat ini dan periksa apakah terinfeksi. Pemindai yang dikenal dapat ditambahkan ke daftar abaikan.
+埠掃描行為（垂直掃描）	Pemindaian port (pemindaian vertikal)
+有設備在短時間內對同一台主機嘗試大量不同埠。請找出來源設備；若是自己的弱點掃描器，加入忽略清單。	Sebuah perangkat mencoba banyak port berbeda pada satu host dalam waktu singkat. Cari perangkat sumbernya; jika itu pemindai kerentanan milik Anda sendiri, tambahkan ke daftar abaikan.
+ICMP 掃頻	Penyapuan ICMP
+有設備對大量位址送 ping。可能是掃描器或監控系統輪詢。	Sebuah perangkat melakukan ping ke banyak alamat. Mungkin pemindai atau sistem pemantauan yang melakukan polling.
+廣播風暴	Badai broadcast
+廣播封包量異常高，通常是網路迴圈（兩個交換器接成圈）或故障網卡。檢查交換器是否啟用 STP，並找出流量最大的埠。	Volume broadcast sangat tinggi, biasanya karena loop jaringan (dua switch terhubung membentuk lingkaran) atau kartu jaringan rusak. Periksa apakah STP aktif di switch dan cari port dengan lalu lintas terbesar.
+多播風暴	Badai multicast
+多播封包量異常高。檢查 IPTV、串流設備或迴圈；交換器可啟用 IGMP snooping。	Volume multicast sangat tinggi. Periksa IPTV, perangkat streaming, atau loop; switch dapat mengaktifkan IGMP snooping.
+SYN 洪水跡象	Tanda-tanda SYN flood
+單一目標收到大量連線請求。確認目標是否在被攻擊或有設備重試失控；必要時在防火牆限制單一來源的連線速率。	Satu target menerima banyak permintaan koneksi. Pastikan apakah target sedang diserang atau ada perangkat yang mencoba ulang tanpa kendali; jika perlu, batasi laju koneksi per sumber di firewall.
+ICMP 洪水跡象	Tanda-tanda ICMP flood
+單一目標收到大量 ping。找出來源並檢查。	Satu target menerima banyak ping. Cari dan periksa sumbernya.
+UDP 洪水跡象	Tanda-tanda UDP flood
+單一目標收到大量 UDP 封包。確認是否是串流、備份或攻擊；找出來源。	Satu target menerima banyak paket UDP. Pastikan apakah itu streaming, pencadangan, atau serangan; cari sumbernya.
+DHCP 耗盡跡象	Tanda-tanda kehabisan DHCP
+短時間出現許多不同 MAC 的 DHCP 請求，可能想把位址池用光。在交換器啟用埠安全（限制每埠 MAC 數）與 DHCP snooping。	Dalam waktu singkat muncul banyak permintaan DHCP dari MAC yang berbeda, mungkin untuk menghabiskan pool alamat. Aktifkan port security (batasi jumlah MAC per port) dan DHCP snooping di switch.
+畸形封包	Paket cacat
+封包標頭不合規範（常見於掃描工具、故障網卡或惡意流量）。找出來源設備並檢查。	Header paket tidak sesuai spesifikasi (umum pada alat pemindai, kartu jaringan rusak, atau lalu lintas berbahaya). Cari dan periksa perangkat sumbernya.
+非預期的 IPv6 路由器公告	Pengumuman router IPv6 tak terduga
+出現第二個發送路由器公告（RA）的設備，可能是誤設定的電腦分享網路，或有人想攔截 IPv6 流量。在交換器啟用 RA Guard。	Ada perangkat kedua yang mengirim pengumuman router (RA); bisa jadi komputer yang salah konfigurasi berbagi koneksi, atau seseorang yang mencoba mencegat lalu lintas IPv6. Aktifkan RA Guard di switch.
+非預期的 STP BPDU	BPDU STP tak terduga
+一般電腦不該送 STP。可能是接了未管理的交換器造成迴圈，或有人想當根橋。啟用 BPDU Guard。	Komputer biasa tidak seharusnya mengirim STP. Mungkin ada switch unmanaged yang menyebabkan loop, atau seseorang yang mencoba menjadi root bridge. Aktifkan BPDU Guard.
+雙重 VLAN 標籤（VLAN 跳躍特徵）	Tag VLAN ganda (tanda VLAN hopping)
+封包帶兩層 VLAN 標籤。檢查接入埠是否設成 trunk、原生 VLAN 是否被使用。	Paket membawa dua tag VLAN. Periksa apakah port akses diatur sebagai trunk dan apakah native VLAN digunakan.
+有人在用明文協定	Ada yang memakai protokol teks biasa
+此設備使用不加密的協定（Telnet、FTP、POP3、IMAP、SNMP v1/v2c）。盡量改用加密版本。本工具只看埠號，不讀內容。	Perangkat ini memakai protokol tanpa enkripsi (Telnet, FTP, POP3, IMAP, SNMP v1/v2c). Sebisa mungkin beralih ke versi terenkripsi. Alat ini hanya melihat nomor port dan tidak pernah membaca isi.
+大量失敗連線	Banyak koneksi gagal
+某設備大量連線被拒絕，常見於掃描、設定錯誤或蠕蟲。	Banyak koneksi dari sebuah perangkat ditolak, umum terjadi pada pemindaian, salah konfigurasi, atau worm.
+週期性信標（可疑）	Beacon periodik (mencurigakan)
+設備以非常固定的間隔連到同一個外部位址，可能是正常的心跳（IoT、更新檢查），也可能是被控制的跡象。確認這台設備該不該連那個位址。	Sebuah perangkat terhubung ke alamat eksternal yang sama dengan interval yang sangat teratur. Bisa berupa heartbeat normal (IoT, pemeriksaan pembaruan) atau tanda sedang dikendalikan. Pastikan apakah perangkat ini memang boleh terhubung ke alamat tersebut.
+流量突然暴增	Lonjakan lalu lintas mendadak
+該設備流量遠高於它自己的平常水準。確認是否在備份、更新或異常上傳。	Lalu lintas perangkat ini jauh di atas tingkat normalnya sendiri. Periksa apakah sedang ada pencadangan, pembaruan, atau unggahan tidak wajar.
+大量對外上傳	Unggahan keluar dalam jumlah besar
+該設備往私有網段外送出大量資料（只統計量，不看內容）。確認是否為備份或雲端同步。	Perangkat ini mengirim banyak data ke luar jaringan privat (hanya volume yang dihitung, isi tidak pernah diperiksa). Periksa apakah itu pencadangan atau sinkronisasi cloud.
+來源位址偽造或 IP 衝突	Alamat sumber dipalsukan atau konflik IP
+有封包使用本機的 IP 位址，但來源 MAC 不是本機。可能是 IP 衝突或偽造。	Beberapa paket memakai alamat IP komputer ini, tetapi MAC sumbernya bukan milik komputer ini. Bisa jadi konflik IP atau spoofing.

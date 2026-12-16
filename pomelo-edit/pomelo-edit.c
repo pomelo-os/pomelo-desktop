@@ -46,7 +46,7 @@
 /* 文件                                                                */
 /* ------------------------------------------------------------------ */
 
-typedef struct { char *s; int n, cap; } Line;   /* 一行（不含換行），UTF-8 */
+typedef struct { char *s; int n, cap; signed char pdir; } Line;   /* pdir：段落方向 0＝看第一個強方向字元、1＝固定由左到右、2＝固定由右到左 */   /* 一行（不含換行），UTF-8 */
 typedef struct { char *text; size_t n; int cy, cx; } Snap;
 typedef struct { int line, start, end; } Row;    /* 畫面上的一列（自動換行時一行會切成好幾列） */
 
@@ -495,6 +495,121 @@ static double textw(const char *s, int n)
 	return pm_textw(mcr, out);
 }
 
+/* ------------------------------------------------------------------ */
+/* 由右到左（阿拉伯文、希伯來文）與雙向混排                            */
+/* 一列裡完全沒有由右到左的字元（而且段落沒被手動設成由右到左）時，     */
+/* 一切照舊（用前綴寬度）；只有含這類字元的列才走下面的路徑            */
+/* ------------------------------------------------------------------ */
+
+#define BIDI_MAX 8000
+typedef struct { int bidi, rtl; double shift; } RI;
+static char bbuf[40000];   /* 目前這一列 tab 展開後的文字 */
+
+static int line_rtl(Line *l) { return l->pdir ? l->pdir == 2 : pm_text_para_rtl(l->s, (size_t)MIN(l->n, BIDI_MAX)); }
+static int exp_off(const char *s, int idx) { int t = 0; for (int i = 0; i < idx; i++) if (s[i] == '\t') t += 3; return idx + t; }
+static int unexp_off(const char *s, int n, int e)
+{
+	int x = 0, i = 0;
+	while (i < n) { int w = s[i] == '\t' ? 4 : 1; if (x + w > e) break; x += w; i++; }
+	return i;
+}
+
+/* 開始處理一列：設好基本方向。bidi＝1 時 bbuf 是展開後的文字、shift 是由右到左段落靠右對齊的位移。用完要 ri_end() */
+static RI ri_begin(Line *l, Row *rw)
+{
+	RI r = { 0, 0, 0 };
+	int n = MIN(rw->end - rw->start, BIDI_MAX);
+	if (l->pdir == 2 || pm_text_has_rtl(l->s + rw->start, (size_t)n)) {
+		r.bidi = 1;
+		r.rtl = line_rtl(l);
+		expand_tabs(l->s + rw->start, n, bbuf, sizeof bbuf);
+		pm_text_set_base(r.rtl ? 2 : 1);
+		if (r.rtl) {
+			efont(mcr, fsize, 0);
+			r.shift = MAX(0, textw_avail - pm_textw(mcr, bbuf));
+		}
+	} else if (pm_is_rtl()) pm_text_set_base(1);   /* 介面是由右到左，但這列是一般文字：當成由左到右 */
+	return r;
+}
+static void ri_end(void) { pm_text_set_base(0); }
+
+/* 位移 idx（行內的位元組）在這一列的 x（相對於文字起點） */
+static double row_x(Line *l, Row *rw, int idx)
+{
+	RI r = ri_begin(l, rw);
+	double x;
+	if (r.bidi) { efont(mcr, fsize, 0); x = pm_text_caret_x(mcr, bbuf, (size_t)exp_off(l->s + rw->start, idx - rw->start)) + r.shift; }
+	else x = textw(l->s + rw->start, idx - rw->start);
+	ri_end();
+	return x;
+}
+
+/* x（相對於文字起點）最接近的游標位置 */
+static int row_index_at(Line *l, Row *rw, double rel)
+{
+	RI r = ri_begin(l, rw);
+	int res;
+	if (r.bidi) {
+		efont(mcr, fsize, 0);
+		size_t e = pm_text_index_at(mcr, bbuf, rel - r.shift);
+		res = rw->start + unexp_off(l->s + rw->start, MIN(rw->end - rw->start, BIDI_MAX), (int)e);
+	} else res = -1;
+	ri_end();
+	return res;
+}
+
+typedef struct { double l, r; } Box;
+static int box_cmp(const void *a, const void *b) { double x = ((const Box *)a)->l, y = ((const Box *)b)->l; return x < y ? -1 : x > y; }
+
+/* 一列裡 [from, to) 這段的畫面範圍（合併相鄰的）；雙向混排時可能是好幾段。回傳段數，寫進 out（最多 cap 段） */
+static int row_boxes(Line *l, Row *rw, int from, int to, Box *out, int cap)
+{
+	RI r = ri_begin(l, rw);
+	int nb = 0;
+	if (!r.bidi) {
+		out[nb++] = (Box){ textw(l->s + rw->start, from - rw->start), textw(l->s + rw->start, to - rw->start) };
+		ri_end();
+		return nb;
+	}
+	efont(mcr, fsize, 0);
+	int n = MIN(to - rw->start, BIDI_MAX), base = rw->start;
+	Box *tmp = malloc(sizeof(Box) * (size_t)(n - (from - base) + 1));
+	int nt = 0;
+	for (int i = from - base; i < n;) {
+		int nx = next_char(l->s + base, n, i);
+		double a, b, c, d2;
+		int e0 = exp_off(l->s + base, i);
+		if (pm_text_char_box(mcr, bbuf, (size_t)e0, &a, &b)) {
+			if (l->s[base + i] == '\t' && pm_text_char_box(mcr, bbuf, (size_t)e0 + 3, &c, &d2)) { a = MIN(a, c); b = MAX(b, d2); }
+			tmp[nt++] = (Box){ a + r.shift, b + r.shift };
+		}
+		i = nx;
+	}
+	qsort(tmp, (size_t)nt, sizeof *tmp, box_cmp);
+	for (int i = 0; i < nt; i++) {
+		if (nb && tmp[i].l <= out[nb - 1].r + 0.6) { if (tmp[i].r > out[nb - 1].r) out[nb - 1].r = tmp[i].r; }
+		else if (nb < cap) out[nb++] = tmp[i];
+	}
+	free(tmp);
+	ri_end();
+	return nb;
+}
+
+/* 游標在畫面上往左（dir < 0）或往右（dir > 0）一格。回傳新位移；已經在這一列視覺上的盡頭回傳 -1（呼叫端照邏輯順序換行）。
+ * 沒有由右到左字元的列也走這裡時 rtl_row 會是 0，回傳 -2 表示「請用舊的邏輯移動」 */
+static int row_move(Line *l, Row *rw, int cx, int dir, int *para_rtl)
+{
+	RI r = ri_begin(l, rw);
+	*para_rtl = r.rtl;
+	if (!r.bidi) { ri_end(); return -2; }
+	efont(mcr, fsize, 0);
+	int e = exp_off(l->s + rw->start, cx - rw->start);
+	size_t m = pm_text_move(mcr, bbuf, (size_t)e, dir);
+	ri_end();
+	if ((int)m == e) return -1;
+	return rw->start + unexp_off(l->s + rw->start, MIN(rw->end - rw->start, BIDI_MAX), (int)m);
+}
+
 static void add_row(Doc *d, int line, int start, int end)
 {
 	if (d->nrows == d->rcap) { d->rcap = MAX(d->rcap * 2, 256); d->rows = realloc(d->rows, (size_t)d->rcap * sizeof *d->rows); }
@@ -881,13 +996,13 @@ static void ensure_visible(Doc *d)
 	if (d->scroll_row < 0) d->scroll_row = 0;
 	if (!wrap) {
 		Row *rw = &d->rows[r];
-		double cxp = textw(d->lines[d->cy].s + rw->start, d->cx - rw->start), area = textw_avail;
+		double cxp = row_x(&d->lines[d->cy], rw, d->cx), area = textw_avail;
 		if (cxp - d->scroll_x > area - 20) d->scroll_x = cxp - area + 40;
 		if (cxp < d->scroll_x + 10) d->scroll_x = MAX(0, cxp - 40);
 	} else if (!d->big) d->scroll_x = 0;
 	if (d->big) {
 		Row *rw = &d->rows[r];
-		double cxp = textw(d->lines[d->cy].s + rw->start, d->cx - rw->start), area = textw_avail;
+		double cxp = row_x(&d->lines[d->cy], rw, d->cx), area = textw_avail;
 		if (cxp - d->scroll_x > area - 20) d->scroll_x = cxp - area + 40;
 		if (cxp < d->scroll_x + 10) d->scroll_x = MAX(0, cxp - 40);
 	}
@@ -1192,7 +1307,8 @@ static void draw_matches(cairo_t *cr, Doc *d, Row *rw, double x, double y)
 	int m = (int)strlen(find_s);
 	for (int i = MAX(0, rw->start - m + 1); (i = find_in(l->s, MIN(l->n, rw->end + m - 1), i, find_s)) >= 0 && i < rw->end; i += m) {
 		int a = MAX(i, rw->start), b = MIN(i + m, rw->end);
-		double sx = x + textw(l->s + rw->start, a - rw->start), ex = x + textw(l->s + rw->start, b - rw->start);
+		double sx = x + row_x(l, rw, a), ex = x + row_x(l, rw, b);
+		if (sx > ex) { double tmp = sx; sx = ex; ex = tmp; }
 		pm_rgb(cr, col_hl);
 		pm_rrect(cr, sx - 1, y + 2, ex - sx + 2, lh - 4, 3, 3);
 		cairo_fill(cr);
@@ -1201,6 +1317,7 @@ static void draw_matches(cairo_t *cr, Doc *d, Row *rw, double x, double y)
 
 static void draw(void)
 {
+	if (getenv("POMELO_EDIT_STATE") && D) { FILE *sf = fopen(getenv("POMELO_EDIT_STATE"), "w"); if (sf) { fprintf(sf, "%d %d %d %d %d\n", D->cy, D->cx, D->ay, D->ax, D->lines[D->cy].pdir); fclose(sf); } }   /* 測試用 */
 	Doc *d = D;
 	if (d->layout_dirty) layout(d);
 	ensure_visible(d);
@@ -1249,12 +1366,18 @@ static void draw(void)
 			int from = rw->line == y1 ? MAX(x1, rw->start) : rw->start;
 			int to = rw->line == y2 ? MIN(x2, rw->end) : rw->end;
 			if (from < to || (rw->line < y2 && rw->end == l->n)) {
-				double sx = tx + textw(l->s + rw->start, from - rw->start);
-				double ex = from < to ? tx + textw(l->s + rw->start, to - rw->start) : sx;
-				if (rw->line < y2 && rw->end == l->n) ex += 8;   /* 換行也算選到 */
+				Box bx[64];
+				int nbx = from < to ? row_boxes(l, rw, from, to, bx, 63) : 0;
+				if (rw->line < y2 && rw->end == l->n) {   /* 換行也算選到 */
+					double e = row_x(l, rw, l->n);
+					int prtl = l->pdir == 2 || (l->pdir == 0 && pm_text_has_rtl(l->s, (size_t)MIN(l->n, BIDI_MAX)) && line_rtl(l));
+					bx[nbx++] = prtl ? (Box){ e - 8, e } : (Box){ e, e + 8 };
+				}
 				pm_rgba(cr, T->sel, focused ? 0.3 : 0.15);
-				cairo_rectangle(cr, sx, y, ex - sx, lh);
-				cairo_fill(cr);
+				for (int bi = 0; bi < nbx; bi++) {
+					cairo_rectangle(cr, tx + bx[bi].l, y, bx[bi].r - bx[bi].l, lh);
+					cairo_fill(cr);
+				}
 			}
 		}
 		/* 不自動換行時只畫看得到的部分（很長的行不會慢） */
@@ -1263,10 +1386,15 @@ static void draw(void)
 		expand_tabs(l->s + s, MIN(e - s, 8000), out, sizeof out);
 		efont(cr, fsize, 0);
 		pm_rgb(cr, col_text);
-		pm_text(cr, tx, y + lh / 2, out);
+		{
+			RI ri = ri_begin(l, rw);
+			if (ri.bidi) { efont(cr, fsize, 0); pm_text(cr, tx + ri.shift, y + lh / 2, bbuf); }
+			else pm_text(cr, tx, y + lh / 2, out);
+			ri_end();
+		}
 		/* 游標 */
 		if (rw->line == d->cy && d->cx >= rw->start && (d->cx < rw->end || (d->cx == rw->end && (r + 1 == d->nrows || d->rows[r + 1].line != d->cy))) && focused && !bar_focus) {
-			double cxp = tx + textw(l->s + rw->start, d->cx - rw->start);
+			double cxp = tx + row_x(l, rw, d->cx);
 			pm_rgb(cr, T->sel);
 			cairo_rectangle(cr, cxp, y + 2, 1.8, lh - 4);
 			cairo_fill(cr);
@@ -1331,7 +1459,7 @@ static void draw(void)
 		int ix = 120, iy = MENU_H + TAB_H, ih = BAR_H;
 		if (!bar_focus) {
 			int r = row_of(d, d->cy, d->cx);
-			ix = (int)(x0 - d->scroll_x + textw(d->lines[d->cy].s + d->rows[r].start, d->cx - d->rows[r].start));
+			ix = (int)(x0 - d->scroll_x + row_x(&d->lines[d->cy], &d->rows[r], d->cx));
 			iy = (int)(top + (r - d->scroll_row) * lh);
 			ih = (int)lh;
 			if (preedit[0] && focused) {
@@ -1355,7 +1483,7 @@ static void draw(void)
 	/* 輸入法視窗跟著游標 */
 	if (xic && !bar_focus) {
 		int r = row_of(d, d->cy, d->cx);
-		XPoint spot = { (short)(x0 - d->scroll_x + textw(d->lines[d->cy].s + d->rows[r].start, d->cx - d->rows[r].start)), (short)(top + (r - d->scroll_row + 1) * lh) };
+		XPoint spot = { (short)(x0 - d->scroll_x + row_x(&d->lines[d->cy], &d->rows[r], d->cx)), (short)(top + (r - d->scroll_row + 1) * lh) };
 		XVaNestedList attr = XVaCreateNestedList(0, XNSpotLocation, &spot, NULL);
 		XSetICValues(xic, XNPreeditAttributes, attr, NULL);
 		XFree(attr);
@@ -2009,6 +2137,10 @@ static int x_to_offset(Doc *d, Row *rw, double px)
 {
 	Line *l = &d->lines[rw->line];
 	double rel = px - (text_x0() - d->scroll_x);
+	{
+		int bi = row_index_at(l, rw, rel);   /* 含由右到左字元的列：照畫面順序找 */
+		if (bi >= 0) return CLAMP(bi, rw->start, rw->end);
+	}
 	if (rel <= 0) return rw->start;
 	/* 二分搜尋：第一個「中線」超過滑鼠位置的字（很長的一行也很快） */
 	int lo = rw->start, hi = rw->end;
@@ -2036,6 +2168,22 @@ static void indent_of(Line *l, char *out, size_t n)
 	out[k] = 0;
 }
 
+/* 左右鍵：含由右到左字元的列照畫面方向移動。回傳 1＝已處理；0＝請照舊（邏輯順序）移動。
+ * 到了這一列視覺上的盡頭：由左到右的段落往左＝上一行行尾、往右＝下一行行首；由右到左的段落相反 */
+static int visual_step(Doc *d, int dir, int extend)
+{
+	if (d->layout_dirty) layout(d);
+	int r = row_of(d, d->cy, d->cx), prtl = 0;
+	Line *l = &d->lines[d->cy];
+	int to = row_move(l, &d->rows[r], d->cx, dir, &prtl);
+	if (to == -2) return 0;
+	if (to >= 0) { move_to(d, d->cy, to, extend); return 1; }
+	int fwd = (dir > 0) != (prtl != 0);   /* 這一步在邏輯上是往後還是往前 */
+	if (fwd) { if (d->cx < l->n) move_to(d, d->cy, next_char(l->s, l->n, d->cx), extend); else if (d->cy < d->nlines - 1) move_to(d, d->cy + 1, 0, extend); }
+	else { if (d->cx > 0) move_to(d, d->cy, prev_char(l->s, d->cx), extend); else if (d->cy > 0) move_to(d, d->cy - 1, d->lines[d->cy - 1].n, extend); }
+	return 1;
+}
+
 static void keypress(XKeyEvent *e)
 {
 	char buf[64];
@@ -2051,6 +2199,13 @@ static void keypress(XKeyEvent *e)
 	buf[len] = 0;
 	int ctrl = !!(e->state & (ControlMask | Mod4Mask)), shift = !!(e->state & ShiftMask), alt = !!(e->state & Mod1Mask);
 	Doc *d = D;
+	/* Ctrl+左 Shift＝這一段由左到右；Ctrl+右 Shift＝由右到左（再按一次回到自動判斷） */
+	if ((k0 == XK_Shift_L || k0 == XK_Shift_R || ks == XK_Shift_L || ks == XK_Shift_R) && (e->state & ControlMask)) {
+		int want = (k0 == XK_Shift_L || ks == XK_Shift_L) ? 1 : 2;
+		d->lines[d->cy].pdir = d->lines[d->cy].pdir == want ? 0 : (signed char)want;
+		d->layout_dirty = 1;
+		return;
+	}
 
 	/* 打開選單列 */
 	if ((alt && !ctrl && (k0 == XK_f || k0 == XK_e || k0 == XK_v)) || ks == XK_F10) { open_bar(k0 == XK_e ? 1 : k0 == XK_v ? 2 : 0); return; }
@@ -2148,12 +2303,12 @@ static void keypress(XKeyEvent *e)
 	Line *l = &d->lines[d->cy];
 	switch (ks) {
 	case XK_Left:
-		if (shift || !has_sel(d)) { if (d->cx > 0) move_to(d, d->cy, prev_char(l->s, d->cx), shift); else if (d->cy > 0) move_to(d, d->cy - 1, d->lines[d->cy - 1].n, shift); }
+		if (shift || !has_sel(d)) { if (!visual_step(d, -1, shift)) { if (d->cx > 0) move_to(d, d->cy, prev_char(l->s, d->cx), shift); else if (d->cy > 0) move_to(d, d->cy - 1, d->lines[d->cy - 1].n, shift); } }
 		else { int y1, x1, y2, x2; sel_bounds(d, &y1, &x1, &y2, &x2); move_to(d, y1, x1, 0); }
 		d->goal_x = -1;
 		return;
 	case XK_Right:
-		if (shift || !has_sel(d)) { if (d->cx < l->n) move_to(d, d->cy, next_char(l->s, l->n, d->cx), shift); else if (d->cy < d->nlines - 1) move_to(d, d->cy + 1, 0, shift); }
+		if (shift || !has_sel(d)) { if (!visual_step(d, 1, shift)) { if (d->cx < l->n) move_to(d, d->cy, next_char(l->s, l->n, d->cx), shift); else if (d->cy < d->nlines - 1) move_to(d, d->cy + 1, 0, shift); } }
 		else { int y1, x1, y2, x2; sel_bounds(d, &y1, &x1, &y2, &x2); move_to(d, y2, x2, 0); }
 		d->goal_x = -1;
 		return;
@@ -2161,7 +2316,7 @@ static void keypress(XKeyEvent *e)
 		if (d->layout_dirty) layout(d);
 		int r = row_of(d, d->cy, d->cx);
 		/* 上下移動時記住原本的水平位置（經過短的行也不會跑掉） */
-		if (d->goal_x < 0) d->goal_x = text_x0() - d->scroll_x + textw(l->s + d->rows[r].start, d->cx - d->rows[r].start);
+		if (d->goal_x < 0) d->goal_x = text_x0() - d->scroll_x + row_x(l, &d->rows[r], d->cx);
 		int vis = visible_rows();
 		int nr = ks == XK_Up ? r - 1 : ks == XK_Down ? r + 1 : ks == XK_Page_Up ? r - vis : r + vis;
 		double gx = d->goal_x;

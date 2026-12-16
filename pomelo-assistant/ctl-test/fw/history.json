@@ -1,0 +1,1 @@
+[{"t":1794636908,"uid":"root","act":"backup","detail":"20261114-061508-028"},{"t":1794636909,"uid":"root","act":"protect-apply","detail":"ipset"},{"t":1794636909,"uid":"root","act":"ban","detail":"198.51.100.7"},{"t":1794636909,"uid":"root","act":"ban","detail":"203.0.113.99"},{"t":1794636909,"uid":"root","act":"ban","detail":"198.51.100.0/24"}]

@@ -810,7 +810,7 @@ static void delete_now(const Arg *a)
 /* 在游標附近彈出選單（X：螢幕座標；原生：視窗座標） */
 static void popup_at_pointer(MenuItem *m, int n)
 {
-	if (wl) { pmwl_menu(wl, m, n, mouse_x - 60, mouse_y - 10); return; }
+	if (wl) { pmwl_menu(wl, m, n, (int)pm_rtl_x(W, mouse_x) - 60, mouse_y - 10); return; }
 	Window r, c; int rx, ry, wx, wy; unsigned mk;
 	XQueryPointer(dpy, win, &r, &c, &rx, &ry, &wx, &wy, &mk);
 	pm_popup(m, n, rx - 60, ry - 10);
@@ -1417,6 +1417,61 @@ static int header_hit(int px)
 	return 0;
 }
 
+static void select_only(int i);
+
+/* 框選：在空白處按住拖曳，框到的項目都選起來（按著 Ctrl 或 Shift 就加選） */
+static struct { int on, x0, y0, x1, y1, n; unsigned char *base; } rb;   /* y 是內容座標（含捲動），x 是視窗座標 */
+
+static void rb_rect(int *x, int *y, int *w, int *h)
+{
+	int ya = rb.y0 - scrolly, yb = rb.y1 - scrolly;
+	*x = MIN(rb.x0, rb.x1); *w = abs(rb.x1 - rb.x0);
+	*y = MIN(ya, yb); *h = abs(yb - ya);
+}
+
+static void rb_begin(int x, int y, int add)
+{
+	free(rb.base);
+	rb.base = NULL;
+	rb.n = nents;
+	if (add && nents > 0 && (rb.base = malloc((size_t)nents)))
+		for (int k = 0; k < nents; k++) rb.base[k] = ents[k].sel;
+	if (!add) select_only(-1);
+	rb.on = 1;
+	rb.x0 = rb.x1 = x;
+	rb.y0 = rb.y1 = y + scrolly;
+}
+
+static void rb_update(int x, int y)
+{
+	if (!rb.on) return;
+	/* 拖到上下邊緣外就捲動 */
+	int top = content_y(), bot = H - ST_H;
+	if (y < top) { scrolly -= MIN(40, top - y + 8); clamp_scroll(); }
+	else if (y > bot) { scrolly += MIN(40, y - bot + 8); clamp_scroll(); }
+	rb.x1 = CLAMP(x, content_x(), W - 1);
+	rb.y1 = CLAMP(y, top, bot) + scrolly;
+	int rx, ry, rw, rh;
+	rb_rect(&rx, &ry, &rw, &rh);
+	int keep = rb.base && rb.n == nents;
+	for (int k = 0; k < nents; k++) ents[k].sel = keep ? rb.base[k] : 0;
+	for (int i = 0; i < nvis; i++) {
+		int x, y, w, h;
+		item_rect(i, &x, &y, &w, &h);
+		if (!view) { x += 6; w -= 12; h -= 4; }
+		if (x < rx + rw && x + w > rx && y < ry + rh && y + h > ry) ents[vis[i]].sel = 1;
+	}
+	draw();
+}
+
+static void rb_end(void)
+{
+	rb.on = 0;
+	free(rb.base);
+	rb.base = NULL;
+	draw();
+}
+
 static void draw_content(cairo_t *cr)
 {
 	int x0 = content_x(), y0 = content_y(), cw = content_w(), ch = content_h();
@@ -1553,6 +1608,16 @@ static void draw_content(cairo_t *cr)
 		pm_rgba(cr, pm_dark ? 0xffffff : 0x000000, 0.25);
 		cairo_fill(cr);
 	}
+	if (rb.on) {
+		int rx, ry, rw, rh;
+		rb_rect(&rx, &ry, &rw, &rh);
+		cairo_rectangle(cr, rx + 0.5, ry + 0.5, rw, rh);
+		pm_rgba(cr, T->sel, 0.18);
+		cairo_fill_preserve(cr);
+		pm_rgba(cr, T->sel, 0.8);
+		cairo_set_line_width(cr, 1);
+		cairo_stroke(cr);
+	}
 	cairo_restore(cr);
 	if (view) draw_list_header(cr);
 	if (dp.hl_here) {   /* 拖進目前的資料夾：整塊內容加框 */
@@ -1612,12 +1677,21 @@ static void apply_settings(void)
 	}
 }
 
+/* RTL：視窗整個鏡射（側邊欄在右、工具列與清單由右往左），滑鼠 x 換成鏡射後的座標 */
+static void rtl_ev(XEvent *ev)
+{
+	if (!pm_is_rtl()) return;
+	if (ev->type == ButtonPress || ev->type == ButtonRelease) ev->xbutton.x = W - ev->xbutton.x;
+	else if (ev->type == MotionNotify) ev->xmotion.x = W - ev->xmotion.x;
+}
+
 static void draw(void)
 {
 	Paint p;
 	cairo_t *cr;
 	if (wl) { cr = pmwl_begin(wl, &W, &H); if (!cr) return; }
 	else cr = pm_paint_begin(&p, win, W, H);
+	pm_rtl_begin(cr, W);
 	ime_h = 0;
 	draw_content(cr);
 	draw_toolbar(cr);
@@ -2679,6 +2753,10 @@ static void bmotion(XMotionEvent *m)
 	XMotionEvent last = *m;
 	XEvent ev;
 	if (!wl) while (XCheckTypedWindowEvent(dpy, win, MotionNotify, &ev)) last = ev.xmotion;   /* 只處理最新的位置 */
+	if (rb.on) {
+		if (last.state & Button1Mask) rb_update(last.x, last.y); else rb_end();
+		return;
+	}
 	if (wl) {
 		if (!dr.active && dr.pending && (last.state & Button1Mask) && (abs(last.x - dr.px) > 5 || abs(last.y - dr.py) > 5))
 			native_drag_begin();
@@ -2694,6 +2772,7 @@ static void bmotion(XMotionEvent *m)
 static void brelease(XButtonEvent *e)
 {
 	if (e->button != Button1) return;
+	if (rb.on) { rb_end(); return; }
 	if (dr.active) { drag_release(e->time); return; }
 	if (dr.pending && dr.click_i >= 0 && dr.click_i < nvis) {
 		if (dr.defer == 2) { ents[vis[dr.click_i]].sel = 0; cursor_i = anchor = dr.click_i; }
@@ -2795,7 +2874,11 @@ static void bpress(XButtonEvent *e)
 	}
 	if (e->button != Button1) return;
 	dr.pending = dr.defer = 0;
-	if (i < 0) { select_only(-1); return; }
+	if (i < 0) {   /* 空白處：開始框選 */
+		if (e->x >= content_x() && e->y >= content_y() && e->y < H - ST_H) rb_begin(e->x, e->y, (e->state & (ControlMask | Mod4Mask | ShiftMask)) != 0);
+		else select_only(-1);
+		return;
+	}
 	if (e->state & (ControlMask | Mod4Mask)) {
 		/* 已選取的先不取消：可能是要按著 Ctrl 拖曳拷貝，放開時才取消 */
 		if (ents[vis[i]].sel) dr.defer = 2;
@@ -3018,6 +3101,7 @@ static void native_main(const char *start_dir)
 			case PMW_LEAVE: if (dr.active) break; /* fallthrough */
 			default:
 				if (!pmwl_to_xevent(&pe, &ev)) break;
+				rtl_ev(&ev);
 				if (ev.type == MotionNotify) { mouse_x = ev.xmotion.x; mouse_y = ev.xmotion.y; }
 				else if (ev.type == ButtonPress || ev.type == ButtonRelease) { mouse_x = ev.xbutton.x; mouse_y = ev.xbutton.y; }
 				if (ev.type == KeyPress) {
@@ -3144,6 +3228,7 @@ int main(int argc, char *argv[])
 			XEvent ev;
 			XNextEvent(dpy, &ev);
 			if (XFilterEvent(&ev, None)) continue;
+			rtl_ev(&ev);
 			if (ev.type == KeyPress) { keypress(&ev.xkey); dirty = 1; }
 			else if (ev.type == ButtonPress) { bpress(&ev.xbutton); dirty = 1; }
 			else if (ev.type == ButtonRelease) { brelease(&ev.xbutton); dirty = 1; }

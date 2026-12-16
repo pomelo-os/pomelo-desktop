@@ -1,0 +1,5 @@
+# pomelo-hardening: auto-updates
+# Pomelo 主機醫生「安全強化」：每天自動更新套件清單，並自動安裝「安全性」更新（unattended-upgrades 預設只裝安全來源）。
+# 刪掉這個檔案就還原。
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";

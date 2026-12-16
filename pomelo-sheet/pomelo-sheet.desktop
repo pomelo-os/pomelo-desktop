@@ -1,0 +1,26 @@
+[Desktop Entry]
+Name=Sheet
+Name[zh_TW]=試算表
+Name[zh_CN]=电子表格
+Name[ja]=表計算
+Name[ko]=스프레드시트
+Name[fr]=Feuille de calcul
+Name[de]=Tabellenkalkulation
+Name[es]=Hoja de cálculo
+Name[it]=Foglio di calcolo
+Name[pt_BR]=Planilha
+Name[ru]=Электронная таблица
+Name[vi]=Bảng tính
+Name[th]=สเปรดชีต
+Name[id]=Lembar Kerja
+GenericName=Spreadsheet
+GenericName[zh_TW]=試算表
+Comment=開啟、編輯、存檔 Excel（.xlsx）與 OpenDocument（.ods）試算表
+Comment[en]=Open, edit and save Excel (.xlsx) and OpenDocument (.ods) spreadsheets
+Keywords=sheet;spreadsheet;excel;xlsx;ods;calc;試算表;表格;excel檔案;
+Exec=pomelo-sheet %f
+Icon=pomelo-sheet
+Type=Application
+Categories=Office;Spreadsheet;
+StartupWMClass=pomelo-sheet
+MimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.oasis.opendocument.spreadsheet;
