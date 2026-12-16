@@ -1,5 +1,7 @@
 # Pomelo 🍊
 
+**版本 0.43**　·　授權 [GPL-3.0-or-later](LICENSE)
+
 輕量、省資源的 X11 桌面。全部用 C 寫成，只依賴 Xlib、cairo 等基本函式庫；
 每個元件都是獨立套件，可以只裝需要的部分。
 
@@ -161,9 +163,9 @@ Pomelo 不相依、也不建議安裝任何 GNOME 元件（gnome-keyring、polic
 | 發行版 | 套件 | 安裝 |
 |---|---|---|
 | Ubuntu 24.04、26.04 | .deb（版本例如 0.33+ubuntu24.04） | `sudo apt install ./*.deb` |
-| Ubuntu 26.04 arm64（樹莓派 5、Ampere 等 aarch64 機器） | .deb（0.42+ubuntu26.04，_arm64） | 同上 |
-| Fedora 44、45 | .rpm（0.42-1.fc44、0.42-1.fc45） | `sudo dnf install ./*.rpm` |
-| Rocky Linux 9.8（AlmaLinux 9、RHEL 9） | .rpm（0.42-1.el9） | 先 `sudo dnf install epel-release && sudo dnf config-manager --set-enabled crb`，再 `sudo dnf install ./*.rpm` |
+| Ubuntu 26.04 arm64（樹莓派 5、Ampere 等 aarch64 機器） | .deb（0.43+ubuntu26.04，_arm64） | 同上 |
+| Fedora 44、45 | .rpm（0.43-1.fc44、0.43-1.fc45） | `sudo dnf install ./*.rpm` |
+| Rocky Linux 9.8（AlmaLinux 9、RHEL 9） | .rpm（0.43-1.el9） | 先 `sudo dnf install epel-release && sudo dnf config-manager --set-enabled crb`，再 `sudo dnf install ./*.rpm` |
 
 每個發行版的安裝包都附有自己的「使用手冊.md」（由 `docs/使用手冊.md.in` 產生，繁體中文）。有翻譯的語言另附「使用手冊.<語言碼>.md／.html／.pdf」（由 `docs/使用手冊.<語言碼>.md.in` 產生；目前有英文 `en`，機器翻譯、未經母語人士校閱，與繁中不一致時以繁中為準）；挑檔案看檔名的語言碼，沒有你的語言就看繁中版。安裝包裡沒有程式會讀這份手冊，所以沒有「依介面語言自動挑檔」的入口。
 
@@ -364,8 +366,8 @@ Rocky Linux／RHEL 9 的 pomelo-input 套件附了一份沒有修改的 xcb-imdk
 發行時附一份原始碼 RPM `pomelo-<版本>-1.src.rpm` 與可以直接閱讀的 `pomelo.spec`（一份 spec 含全部子套件）：
 
 ```sh
-sudo dnf builddep pomelo-0.42-1.src.rpm        # Rocky／RHEL 9 要先啟用 EPEL 與 CRB
-rpmbuild --rebuild pomelo-0.42-1.src.rpm       # 或：mock -r fedora-44-x86_64 pomelo-0.42-1.src.rpm
+sudo dnf builddep pomelo-0.43-1.src.rpm        # Rocky／RHEL 9 要先啟用 EPEL 與 CRB
+rpmbuild --rebuild pomelo-0.43-1.src.rpm       # 或：mock -r fedora-44-x86_64 pomelo-0.43-1.src.rpm
 ```
 
 所有第三方原始碼（wlroots、xcb-imdkit 等）都在 SRPM 裡，重建不需要網路。步驟與疑難排解見 [docs/用SRPM重建.md](docs/用SRPM重建.md)。

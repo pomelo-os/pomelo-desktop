@@ -29,7 +29,7 @@ const char *pm_tr(const char *s);
 #ifndef N_
 #define N_(s) (s)
 #endif
-#define VP_VERSION "0.42"
+#define VP_VERSION "0.43"
 #define LEN_(a) (sizeof(a) / sizeof((a)[0]))
 
 /* ---- 固定位置（輔助程式與讀取端共用；測試用 POMELO_VPN_ROOT 只在非特權的讀取端有效） */

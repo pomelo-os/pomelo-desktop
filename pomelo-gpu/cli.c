@@ -342,7 +342,7 @@ int gp_cli(int argc, char **argv)
 		else if (!strcmp(a, "--duration") && i + 1 < argc) duration = atoi(argv[++i]);
 		else if (!strcmp(a, "--page") && i + 1 < argc) gp_cpy(gp_opt_page, sizeof gp_opt_page, argv[++i]);
 		else if (!strcmp(a, "--help") || !strcmp(a, "-h")) { usage(); return 0; }
-		else if (!strcmp(a, "--version")) { puts("pomelo-gpu 0.42"); return 0; }
+		else if (!strcmp(a, "--version")) { puts("pomelo-gpu 0.43"); return 0; }
 		else { fprintf(stderr, "pomelo-gpu: %s: %s\n", _("不認得的選項"), a); usage(); return 64; }
 	}
 	if (!(brief || notify_check || summary || json || list || procs || models || watch || csv)) return -1;

@@ -127,6 +127,13 @@ static void measure(Note *nt)
 	cairo_surface_destroy(s);
 }
 
+/* 點在關閉鈕上嗎（座標是視窗內的實際位置；RTL 時版面鏡射，鈕在左邊） */
+static int close_hit(int x, int y)
+{
+	int cx = pm_is_rtl() ? 20 : W - 20;
+	return x >= cx - 14 && x <= cx + 14 && y >= 4 && y <= 34;
+}
+
 static void draw_note(Note *nt)
 {
 	unsigned bg = pm_dark ? 0x2c2c2e : 0xf6f6f8, fg = pm_dark ? 0xf2f2f2 : 0x1d1d1f, dim = pm_dark ? 0xa1a1a6 : 0x6e6e73;
@@ -168,8 +175,17 @@ static void draw_note(Note *nt)
 	char buf[300];
 	pm_font(cr, 11.5, 0);
 	pm_rgb(cr, dim);
-	pm_ellipsize(cr, nt->app[0] ? nt->app : _("通知"), W - tx - 16, buf, sizeof buf);
+	pm_ellipsize(cr, nt->app[0] ? nt->app : _("通知"), W - tx - 40, buf, sizeof buf);
 	pm_text(cr, tx, 20, buf);
+	{   /* 右上角的關閉鈕（RTL 在左上）：點它只關閉，不觸發通知的預設動作 */
+		double cx = W - 20, cy = 18;
+		pm_rgb(cr, dim);
+		cairo_set_line_width(cr, 1.4);
+		cairo_set_line_cap(cr, CAIRO_LINE_CAP_ROUND);
+		cairo_move_to(cr, cx - 4, cy - 4); cairo_line_to(cr, cx + 4, cy + 4);
+		cairo_move_to(cr, cx + 4, cy - 4); cairo_line_to(cr, cx - 4, cy + 4);
+		cairo_stroke(cr);
+	}
 	pm_font(cr, 13.5, 1);
 	pm_rgb(cr, fg);
 	pm_ellipsize(cr, nt->summary, W - tx - 16, buf, sizeof buf);
@@ -518,6 +534,7 @@ int main(int argc, char *argv[])
 				if (ev.type == PMW_EXPOSE) draw_note(&notes[i]);
 				else if (ev.type == PMW_CLOSE) { pmwl_destroy(notes[i].wl); notes[i].wl = NULL; }   /* 螢幕拔掉了 */
 				else if (ev.type == PMW_DOWN) {
+					if (ev.button == 3 || close_hit(ev.x, ev.y)) { close_note(i, 2); break; }   /* 右鍵或 × 只關閉 */
 					if (notes[i].has_default) emit_action(notes[i].id, "default");
 					close_note(i, 2);
 				}
@@ -532,6 +549,7 @@ int main(int argc, char *argv[])
 			} else if (ev.type == ButtonPress) {
 				for (int i = 0; i < nnotes; i++)
 					if (notes[i].win == ev.xbutton.window) {
+						if (ev.xbutton.button == 3 || close_hit(ev.xbutton.x, ev.xbutton.y)) { close_note(i, 2); break; }
 						if (notes[i].has_default) emit_action(notes[i].id, "default");
 						close_note(i, 2);
 						break;

@@ -4,7 +4,7 @@ Pomelo 除了各發行版現成的 .rpm，也附一份**原始碼 RPM**：
 
 | 檔案 | 說明 |
 |---|---|
-| `pomelo-0.42-1.src.rpm` | SRPM：裡面是 spec 與原始碼包（`pomelo-0.42-source.tar.gz`），重建不需要上網 |
+| `pomelo-0.43-1.src.rpm` | SRPM：裡面是 spec 與原始碼包（`pomelo-0.43-source.tar.gz`），重建不需要上網 |
 | `pomelo.spec` | 同一份 spec，可以直接閱讀（一份 spec 含全部子套件） |
 
 用它可以在自己的 Fedora 44／45、Rocky Linux／RHEL／AlmaLinux 9 上，從原始碼重建出和我們發行的套件一樣的 .rpm
@@ -28,9 +28,9 @@ sudo dnf config-manager --set-enabled crb
 ## 方法一：rpmbuild --rebuild
 
 ```sh
-rpm -Uvh pomelo-0.42-1.src.rpm                          # 解到 ~/rpmbuild/（SOURCES 與 SPECS）
+rpm -Uvh pomelo-0.43-1.src.rpm                          # 解到 ~/rpmbuild/（SOURCES 與 SPECS）
 sudo dnf builddep ~/rpmbuild/SPECS/pomelo.spec          # 裝建置需要的 -devel 套件（只要做一次）
-rpmbuild --rebuild pomelo-0.42-1.src.rpm
+rpmbuild --rebuild pomelo-0.43-1.src.rpm
 ```
 
 建置相依請用 **spec** 裝（上面第二行），不要直接對 .src.rpm 做 `dnf builddep`：SRPM 的標頭是在 Fedora 上產生的，記的是 Fedora 的相依
@@ -38,22 +38,22 @@ rpmbuild --rebuild pomelo-0.42-1.src.rpm
 `rpmbuild --rebuild` 與 mock 都會重新讀 spec，不受影響。
 
 建好的套件在 `~/rpmbuild/RPMS/x86_64/`（`pomelo-desktop` 等只有 meta 的套件在 `noarch/`），新的 SRPM 在 `~/rpmbuild/SRPMS/`。
-`Release` 會依你的發行版展開，例如 Fedora 44 是 `pomelo-terminal-0.42-1.fc44.x86_64.rpm`、Rocky 9 是 `…-0.42-1.el9.x86_64.rpm`。
+`Release` 會依你的發行版展開，例如 Fedora 44 是 `pomelo-terminal-0.43-1.fc44.x86_64.rpm`、Rocky 9 是 `…-0.43-1.el9.x86_64.rpm`。
 整個過程不需要網路下載原始碼（wlroots、xcb-imdkit 等第三方原始碼和補丁都在 SRPM 的原始碼包裡）。
 
 安裝：
 
 ```sh
 cd ~/rpmbuild/RPMS
-sudo dnf install ./x86_64/*.rpm ./noarch/*.rpm     # 或只裝要的，例如 sudo dnf install ./x86_64/libpomelo-0.42* ./x86_64/pomelo-terminal-0.42*
+sudo dnf install ./x86_64/*.rpm ./noarch/*.rpm     # 或只裝要的，例如 sudo dnf install ./x86_64/libpomelo-0.43* ./x86_64/pomelo-terminal-0.43*
 ```
 
 ## 方法二：mock（乾淨的環境，不弄髒本機）
 
 ```sh
 sudo dnf install mock && sudo usermod -aG mock $USER      # 第一次，重新登入後生效
-mock -r fedora-44-x86_64 --rebuild pomelo-0.42-1.src.rpm
-mock -r rocky+epel-9-x86_64 --rebuild pomelo-0.42-1.src.rpm    # Rocky 9（要有 mock-core-configs 的 rocky+epel-9 設定）
+mock -r fedora-44-x86_64 --rebuild pomelo-0.43-1.src.rpm
+mock -r rocky+epel-9-x86_64 --rebuild pomelo-0.43-1.src.rpm    # Rocky 9（要有 mock-core-configs 的 rocky+epel-9 設定）
 ```
 
 結果在 `/var/lib/mock/<設定名>/result/`。
@@ -61,8 +61,8 @@ mock -r rocky+epel-9-x86_64 --rebuild pomelo-0.42-1.src.rpm    # Rocky 9（要�
 ## 要改程式再打包
 
 ```sh
-rpm -ivh pomelo-0.42-1.src.rpm                 # 解到 ~/rpmbuild/SOURCES 與 SPECS
-# 改 ~/rpmbuild/SOURCES/pomelo-0.42-source.tar.gz 裡的程式，或在 spec 裡加 Patch
+rpm -ivh pomelo-0.43-1.src.rpm                 # 解到 ~/rpmbuild/SOURCES 與 SPECS
+# 改 ~/rpmbuild/SOURCES/pomelo-0.43-source.tar.gz 裡的程式，或在 spec 裡加 Patch
 rpmbuild -ba ~/rpmbuild/SPECS/pomelo.spec
 ```
 

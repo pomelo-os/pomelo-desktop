@@ -1,6 +1,7 @@
 Pomelo 更新紀錄
 
 0.43 開發中（2026-12-14 起）：
+- 通知：右上角加關閉鈕 ×（點它只關閉，不觸發通知的預設動作）；在通知上按右鍵也只關閉；點通知其他地方仍是執行預設動作並關閉（2026-12-16；pomelo-notify；原生 Wayland 與 X11 路徑都改；headless 截圖測過左鍵 ×、右鍵，RTL 鏡射只靠座標推算，沒有截圖）
 - 文字排版與由右到左（RTL）介面（2026-12-14；libpomelo/shape.c 取代 textfb.c、widgets.c、pomelo.c、pomelo.h；pomelo-panel、launcher、files、greeter、notify、control-center；docs/多語系與文字排版.md；packaging）：
   · 排版：字串含阿拉伯文、希伯來文、天城文（印地文）、孟加拉文、泰文或組合附加符號時，自動走 FriBidi（雙向、括號鏡射）＋HarfBuzz（連寫、連字、聲調與母音疊位）＋字型後援（Noto Sans Arabic／Hebrew／Devanagari／Bengali／Thai，找不到再用 DejaVu 等，最後依字元涵蓋率挑）；拉丁、希臘、西里爾、預組合越南文、中日韓走原本的快速路徑（每次多約 0.1 µs，量測見文件）。不用 pango。程式照常呼叫 cairo_show_text／cairo_text_extents，不用改。新 API：pm_is_rtl、pm_set_rtl、pm_text_caret_x、pm_text_index_at、pm_text_move、pm_text_is_rtl_at、pm_rtl_begin、pm_rtl_x、pm_unmirror_begin、pm_icon_mirrors、pm_ctm_mirrored。
   · RTL 鏡射：LANG 為 ar、he、fa、ur…（或 POMELO_FORCE_RTL=1）時，pm_ui_* 元件（約 35 個用 pm_ui_run 的程式）、pm_ask 對話框、選單、選單列與 Dock、啟動器、檔案管理員、登入畫面、通知（貼左上）、控制中心（貼左）整個視窗鏡射：字不翻、圖片與圖示不翻（方向性圖示白名單）、勾勾不翻、› ‹ → ← 互換、滑鼠座標換算。
